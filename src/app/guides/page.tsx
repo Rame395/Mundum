@@ -72,9 +72,9 @@ export default async function GuidesIndexPage() {
 
       <div className="min-h-screen bg-white text-[#1e1915]">
         {/* Split Editorial Hero with Vivid Bright Photography Collage (Zero Dark Wash) */}
-        <section className="bg-[#f6fbf8] border-b border-[#cde4d6] pt-28 sm:pt-32 pb-12 sm:pb-16">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            <div className="lg:col-span-6 space-y-5">
+        <section className="bg-[#f6fbf8] border-b border-[#cde4d6] pt-24 sm:pt-32 pb-10 sm:pb-16">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-6 space-y-4 sm:space-y-5">
               <nav
                 aria-label="Breadcrumb"
                 className="flex flex-wrap items-center gap-2 text-xs text-[#6b6258]"
@@ -104,80 +104,80 @@ export default async function GuidesIndexPage() {
                 our Kathmandu operations team.
               </p>
 
-              <div className="grid grid-cols-3 gap-3 pt-1">
-                <div className="rounded-xl bg-white border border-[#cde4d6] p-3">
-                  <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#6b6258]">
-                    <BookOpen className="h-3.5 w-3.5 text-[#208048]" />
-                    <span>Guides</span>
+              <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-1">
+                <div className="rounded-[12px] bg-white border border-[#cde4d6] px-2.5 py-2.5 sm:p-3.5 min-w-0">
+                  <div className="flex items-center gap-1 sm:gap-1.5 text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider text-[#6b6258]">
+                    <BookOpen className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#208048] shrink-0" />
+                    <span className="truncate">Guides</span>
                   </div>
-                  <p className="font-heading text-lg font-bold text-[#1e1915] mt-0.5 tabular-nums">
+                  <p className="font-heading text-[13.5px] sm:text-lg font-bold text-[#1e1915] mt-1 tabular-nums leading-tight truncate">
                     {guides.length > 0 ? guides.length : "Playbook"}
                   </p>
                 </div>
-                <div className="rounded-xl bg-white border border-[#cde4d6] p-3">
-                  <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#6b6258]">
-                    <MapPin className="h-3.5 w-3.5 text-[#d4943a]" />
-                    <span>Regions</span>
+                <div className="rounded-[12px] bg-white border border-[#cde4d6] px-2.5 py-2.5 sm:p-3.5 min-w-0">
+                  <div className="flex items-center gap-1 sm:gap-1.5 text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider text-[#6b6258]">
+                    <MapPin className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#d4943a] shrink-0" />
+                    <span className="truncate">Regions</span>
                   </div>
-                  <p className="font-heading text-lg font-bold text-[#1e1915] mt-0.5 tabular-nums">
+                  <p className="font-heading text-[13.5px] sm:text-lg font-bold text-[#1e1915] mt-1 tabular-nums leading-tight truncate">
                     {uniqueLocations > 0 ? uniqueLocations : 3} Countries
                   </p>
                 </div>
-                <div className="rounded-xl bg-white border border-[#cde4d6] p-3">
-                  <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#6b6258]">
-                    <ShieldCheck className="h-3.5 w-3.5 text-[#208048]" />
-                    <span>Authored</span>
+                <div className="rounded-[12px] bg-white border border-[#cde4d6] px-2.5 py-2.5 sm:p-3.5 min-w-0">
+                  <div className="flex items-center gap-1 sm:gap-1.5 text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider text-[#6b6258]">
+                    <ShieldCheck className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#208048] shrink-0" />
+                    <span className="truncate">Authored</span>
                   </div>
-                  <p className="font-heading text-lg font-bold text-[#1e1915] mt-0.5">
+                  <p className="font-heading text-[13.5px] sm:text-lg font-bold text-[#1e1915] mt-1 leading-tight truncate">
                     Local Leads
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Right Dual Scenic Photo Frame — 100% Full Clarity Photography */}
-            <div className="lg:col-span-6 grid grid-cols-12 gap-3 sm:gap-4 items-stretch">
-              <div className="col-span-7 relative min-h-[260px] sm:min-h-[340px] overflow-hidden rounded-[20px] border border-[#cde4d6] shadow-md">
+            {/* Right Dual Scenic Photo Frame — 100% Full Clarity Upright Photography */}
+            <div className="lg:col-span-6 grid grid-cols-12 gap-2.5 sm:gap-4 items-stretch">
+              <div className="col-span-7 relative min-h-[220px] sm:min-h-[340px] overflow-hidden rounded-[16px] sm:rounded-[20px] border border-[#cde4d6] shadow-md">
                 <SafeImage
-                  src="/images/everest-bridge-trek-clear.jpg"
-                  alt="Trekkers crossing Himalayan suspension bridge"
+                  src="/images/hillary-bridge-namche.jpg"
+                  alt="Trekkers crossing the Hillary suspension bridge in Khumbu"
                   fill
                   priority
-                  sizes="(max-width: 1024px) 60vw, 360px"
+                  sizes="(max-width: 1024px) 58vw, 360px"
                   className="object-cover"
                 />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 to-transparent" />
-                <span className="absolute bottom-3 left-3.5 text-[11px] font-semibold text-white">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
+                <span className="absolute inset-x-3 bottom-2.5 text-[11px] sm:text-xs font-semibold leading-tight text-white">
                   Khumbu Trail Corridors
                 </span>
               </div>
 
-              <div className="col-span-5 flex flex-col gap-3 sm:gap-4">
-                <div className="relative flex-1 min-h-[125px] overflow-hidden rounded-[18px] border border-[#cde4d6] shadow-sm">
+              <div className="col-span-5 flex flex-col gap-2.5 sm:gap-4">
+                <div className="relative flex-1 min-h-[104px] sm:min-h-[160px] overflow-hidden rounded-[14px] sm:rounded-[18px] border border-[#cde4d6] shadow-sm">
                   <SafeImage
                     src="/images/trips/kathmandu.jpg"
                     alt="Kathmandu valley heritage stupa"
                     fill
                     priority
-                    sizes="(max-width: 1024px) 40vw, 240px"
+                    sizes="(max-width: 1024px) 42vw, 240px"
                     className="object-cover"
                   />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/65 to-transparent" />
-                  <span className="absolute bottom-2.5 left-3 text-[11px] font-semibold text-white">
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
+                  <span className="absolute inset-x-2.5 sm:inset-x-3 bottom-2 sm:bottom-2.5 text-[10.5px] sm:text-[11px] font-semibold leading-tight text-white">
                     Kathmandu &amp; Heritage
                   </span>
                 </div>
 
-                <div className="relative flex-1 min-h-[125px] overflow-hidden rounded-[18px] border border-[#e7cfa8] shadow-sm">
+                <div className="relative flex-1 min-h-[104px] sm:min-h-[160px] overflow-hidden rounded-[14px] sm:rounded-[18px] border border-[#e7cfa8] shadow-sm">
                   <SafeImage
                     src="/images/trips/langtang.jpg"
                     alt="Langtang alpine ridges and villages"
                     fill
-                    sizes="(max-width: 1024px) 40vw, 240px"
+                    sizes="(max-width: 1024px) 42vw, 240px"
                     className="object-cover"
                   />
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/65 to-transparent" />
-                  <span className="absolute bottom-2.5 left-3 text-[11px] font-semibold text-white">
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/75 via-black/25 to-transparent" />
+                  <span className="absolute inset-x-2.5 sm:inset-x-3 bottom-2 sm:bottom-2.5 text-[10.5px] sm:text-[11px] font-semibold leading-tight text-white">
                     Alpine Passes &amp; Lodges
                   </span>
                 </div>

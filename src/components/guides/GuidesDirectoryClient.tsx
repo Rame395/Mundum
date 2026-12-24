@@ -321,7 +321,7 @@ export function GuidesDirectoryClient({
       ) : null}
 
       {/* Interactive Essential Himalayan Planning Playbook (Always Useful Even Before CMS Guides Are Added) */}
-      <section className="rounded-[22px] border border-[#cde4d6] bg-[#f6fbf8] p-6 sm:p-8 lg:p-10 space-y-8">
+      <section className="rounded-[20px] sm:rounded-[22px] border border-[#cde4d6] bg-[#f6fbf8] p-4 sm:p-8 lg:p-10 space-y-6 sm:space-y-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#cde4d6] pb-6">
           <div className="space-y-1.5 max-w-2xl">
             <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#b3751e]">
@@ -357,14 +357,14 @@ export function GuidesDirectoryClient({
                   key={topic.id}
                   type="button"
                   onClick={() => setActiveHandbook(topic.id)}
-                  className={`w-full text-left rounded-[14px] border p-4 flex items-center gap-3.5 transition-all cursor-pointer ${
+                  className={`w-full text-left rounded-[14px] border p-3.5 sm:p-4 flex items-center gap-3 sm:gap-3.5 transition-all cursor-pointer ${
                     active
                       ? "bg-[#13382c] border-[#13382c] text-white shadow-sm"
                       : "bg-white border-[#cde4d6] text-[#1e1915] hover:border-[#208048]"
                   }`}
                 >
                   <span
-                    className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${
+                    className={`grid h-10 w-10 shrink-0 place-items-center rounded-[10px] ${
                       active
                         ? "bg-white/15 text-[#ecc077]"
                         : "bg-[#eaf6ef] text-[#208048]"
@@ -380,7 +380,7 @@ export function GuidesDirectoryClient({
                     >
                       Chapter 0{idx + 1} · {topic.tag}
                     </span>
-                    <span className="block font-heading text-sm sm:text-base font-bold truncate">
+                    <span className="block font-heading text-sm sm:text-base font-bold leading-snug line-clamp-2 sm:line-clamp-1">
                       {topic.title}
                     </span>
                   </div>
@@ -390,7 +390,7 @@ export function GuidesDirectoryClient({
           </div>
 
           {/* Right Detailed Brief Panel */}
-          <div className="lg:col-span-7 rounded-[18px] border border-[#cde4d6] bg-white p-6 sm:p-8 space-y-5 shadow-2xs">
+          <div className="lg:col-span-7 rounded-[18px] border border-[#cde4d6] bg-white p-5 sm:p-8 space-y-5 shadow-2xs">
             <div className="flex items-start justify-between gap-4">
               <div className="space-y-1">
                 <span className="inline-block rounded-full bg-[#fdf6eb] border border-[#e7cfa8] px-3 py-0.5 text-[11px] font-bold text-[#9a6315]">
