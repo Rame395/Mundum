@@ -69,36 +69,36 @@ export default function LatestBlogSection({
       aria-labelledby="latest-journal-heading"
       className="relative z-30 w-full bg-[#eaf6ef] border-t border-[#cde4d6]/80 scroll-mt-20"
     >
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-16 lg:py-20">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-16 lg:py-20">
         {/* Centered Header */}
         <ScrollReveal direction="up" distance={18}>
           <div className="text-center max-w-3xl mx-auto">
-            <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#1b564a] mb-2.5">
+            <span className="inline-flex items-center gap-2 text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-[#1b564a] mb-2">
               <span className="h-[2px] w-5 rounded-full bg-[#d4943a]" />
               Travel Stories &amp; Trail Guides
               <span className="h-[2px] w-5 rounded-full bg-[#d4943a]" />
             </span>
             <h2
               id="latest-journal-heading"
-              className="font-heading font-extrabold text-[#1e1915] text-[clamp(1.65rem,2.9vw,2.5rem)] leading-[1.15] tracking-[-0.02em]"
+              className="font-heading font-extrabold text-[#1e1915] text-[clamp(1.5rem,2.9vw,2.5rem)] leading-[1.15] tracking-[-0.02em]"
             >
               Latest From Our{" "}
               <span className="text-[#d4943a]">Journal</span>
             </h2>
-            <p className="mt-2.5 text-[14.5px] sm:text-[15.5px] text-[#4a423a]">
+            <p className="mt-2 text-[13.5px] sm:text-[15.5px] text-[#4a423a]">
               Field notes, route conditions, and practical Himalayan trekking advice from our expedition team
             </p>
           </div>
         </ScrollReveal>
 
         {/* Row 1: Featured Spotlight Article (Image Left + Editorial Copy Right) */}
-        <ScrollReveal direction="up" distance={20} className="mt-10 sm:mt-12">
+        <ScrollReveal direction="up" distance={20} className="mt-7 sm:mt-12">
           <Link
             href={`/journal/${featuredPost.slug}`}
-            className="group grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center rounded-[20px] bg-white border border-[#cde4d6] hover:border-[#d4943a] p-4 sm:p-6 shadow-[0_16px_40px_-22px_rgba(30,25,21,0.18)] hover:shadow-[0_22px_48px_-20px_rgba(20,94,53,0.2)] transition-all duration-300"
+            className="group grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-10 items-center rounded-[18px] sm:rounded-[20px] bg-white border border-[#cde4d6] hover:border-[#d4943a] p-3.5 sm:p-6 shadow-[0_16px_40px_-22px_rgba(30,25,21,0.18)] hover:shadow-[0_22px_48px_-20px_rgba(20,94,53,0.2)] transition-all duration-300"
           >
             {/* Left Featured Photograph */}
-            <div className="lg:col-span-6 relative aspect-[16/10] sm:aspect-[16/11] w-full overflow-hidden rounded-[14px] bg-[#1e1915]">
+            <div className="lg:col-span-6 relative aspect-[16/9] sm:aspect-[16/11] w-full overflow-hidden rounded-[12px] sm:rounded-[14px] bg-[#1e1915]">
               <SafeImage
                 src={featuredPost.image}
                 alt={featuredPost.title}
@@ -128,24 +128,24 @@ export default function LatestBlogSection({
                 )}
               </div>
 
-              <h3 className="mt-4 font-heading font-extrabold text-[22px] sm:text-[28px] lg:text-[31px] text-[#1e1915] group-hover:text-[#1b564a] leading-[1.2] tracking-[-0.015em] transition-colors">
+              <h3 className="mt-3 sm:mt-4 font-heading font-extrabold text-[19px] sm:text-[28px] lg:text-[31px] text-[#1e1915] group-hover:text-[#1b564a] leading-[1.2] tracking-[-0.015em] transition-colors">
                 {featuredPost.title}
               </h3>
 
               {featuredPost.subtitle?.trim() && (
-                <p className="mt-3 text-[14px] sm:text-[15px] font-medium text-[#1e1915]/85 leading-relaxed">
+                <p className="mt-2 sm:mt-3 text-[13.5px] sm:text-[15px] font-medium text-[#1e1915]/85 leading-relaxed line-clamp-2 sm:line-clamp-none">
                   {featuredPost.subtitle}
                 </p>
               )}
 
               {featuredSummary && (
-                <p className="mt-2.5 text-[13.5px] sm:text-[14.5px] leading-[1.7] text-[#4a423a] line-clamp-3">
+                <p className="mt-2 text-[13px] sm:text-[14.5px] leading-[1.65] text-[#4a423a] line-clamp-2 sm:line-clamp-3">
                   {featuredSummary}
                 </p>
               )}
 
-              <div className="mt-6">
-                <span className="inline-flex items-center gap-1.5 text-[13.5px] font-bold text-[#1e1915] group-hover:text-[#d4943a] transition-colors">
+              <div className="mt-4 sm:mt-6">
+                <span className="inline-flex items-center gap-1.5 text-[13px] sm:text-[13.5px] font-bold text-[#1e1915] group-hover:text-[#d4943a] transition-colors">
                   <span>Read Article</span>
                   <ArrowUpRight className="h-4 w-4 text-[#d4943a] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
@@ -154,10 +154,14 @@ export default function LatestBlogSection({
           </Link>
         </ScrollReveal>
 
-        {/* Row 2: 3-Column Supporting Article Grid */}
+        {/* Row 2: Horizontal Swipe Strip on Mobile + 3-Column Supporting Article Grid on md+ */}
         {gridPosts.length > 0 && (
-          <div className="mt-6 sm:mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
-            {gridPosts.map((post, idx) => {
+          <ScrollReveal
+            direction="up"
+            distance={20}
+            className="mt-5 sm:mt-8 flex md:grid md:grid-cols-3 gap-4 sm:gap-6 lg:gap-7 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-2 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 no-scrollbar"
+          >
+            {gridPosts.map((post) => {
               const tags = getPostTags(post);
               const dateLabel = formatShortDateUTC(
                 post.updatedAt || post.publishedAt
@@ -170,12 +174,9 @@ export default function LatestBlogSection({
               ).trim();
 
               return (
-                <ScrollReveal
+                <div
                   key={post.id}
-                  direction="up"
-                  distance={20}
-                  delay={idx * 70}
-                  className="h-full"
+                  className="w-[78vw] max-w-[305px] shrink-0 snap-start md:w-auto md:max-w-none h-full"
                 >
                   <Link
                     href={`/journal/${post.slug}`}
@@ -247,10 +248,10 @@ export default function LatestBlogSection({
                       </div>
                     </div>
                   </Link>
-                </ScrollReveal>
+                </div>
               );
             })}
-          </div>
+          </ScrollReveal>
         )}
 
         {/* Centered All Articles CTA */}

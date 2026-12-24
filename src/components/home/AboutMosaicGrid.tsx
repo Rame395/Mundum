@@ -153,9 +153,9 @@ export default function AboutMosaicGrid() {
   }, [reducedMotion, exitingIndex, handleNext]);
 
   return (
-    <div className="flex flex-col items-center py-5 px-12 sm:px-16">
+    <div className="flex flex-col items-center py-3 sm:py-5 px-6 sm:px-16">
       {/* Fanned Card Deck Stage */}
-      <div className="relative mx-auto w-full max-w-[305px] sm:max-w-[340px] h-[410px] sm:h-[435px] select-none">
+      <div className="relative mx-auto w-full max-w-[270px] sm:max-w-[340px] h-[360px] sm:h-[435px] select-none">
         {PILLAR_CARDS.map((card, idx) => {
           const depth = (idx - activeIndex + total) % total;
           const isFront = depth === 0;

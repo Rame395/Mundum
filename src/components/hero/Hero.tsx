@@ -399,7 +399,7 @@ export function Hero({ slides, initialIndex = 0, trustStats }: HeroProps) {
           else goPrev();
         }
       }}
-      className="relative w-full min-h-[100dvh] flex flex-col justify-end overflow-hidden bg-[#0d2418]"
+      className="relative w-full min-h-[88dvh] sm:min-h-[94dvh] lg:min-h-[100dvh] flex flex-col justify-end overflow-hidden bg-[#0d2418]"
     >
       <p
         className="sr-only"
@@ -511,26 +511,26 @@ export function Hero({ slides, initialIndex = 0, trustStats }: HeroProps) {
       />
 
       {/* Foreground */}
-      <div className="relative z-30 w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-24 pb-7 sm:pb-9 lg:pb-10">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-7 lg:gap-10">
+      <div className="relative z-30 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-20 sm:pt-24 pb-5 sm:pb-9 lg:pb-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-7 lg:gap-10">
           {/* Text column: one left edge, clear vertical rhythm */}
           <div className="min-w-0 w-full max-w-[640px]">
             <div key={displayIndex} className="flex flex-col items-start">
               <div
                 aria-hidden="true"
-                className="w-10 h-[3px] rounded-full bg-[#ecc077] mb-4 animate-hero-reveal"
+                className="w-10 h-[3px] rounded-full bg-[#ecc077] mb-3 sm:mb-4 animate-hero-reveal"
                 style={{ animationDelay: "0ms" }}
               />
 
               {keyMetrics.length > 0 && (
                 <div
-                  className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] sm:text-[13.5px] font-semibold uppercase tracking-[0.14em] leading-none text-[#ecc077] drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)] animate-hero-reveal"
+                  className="mb-2 sm:mb-3 flex flex-wrap items-center gap-x-2.5 sm:gap-x-3 gap-y-1 text-[11.5px] sm:text-[13.5px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] leading-none text-[#ecc077] drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)] animate-hero-reveal"
                   style={{ animationDelay: "40ms" }}
                 >
                   {keyMetrics.map((metric, idx) => (
                     <span
                       key={`${metric}-${idx}`}
-                      className="inline-flex items-center gap-3"
+                      className="inline-flex items-center gap-2.5 sm:gap-3"
                     >
                       {idx > 0 && (
                         <span
@@ -545,7 +545,7 @@ export function Hero({ slides, initialIndex = 0, trustStats }: HeroProps) {
               )}
 
               <h1
-                className="font-heading font-extrabold uppercase text-white text-[clamp(2rem,3.7vw,3.5rem)] leading-[1.04] tracking-[-0.015em] text-balance drop-shadow-[0_4px_24px_rgba(0,0,0,0.5)] animate-hero-reveal"
+                className="font-heading font-extrabold uppercase text-white text-[clamp(1.75rem,3.7vw,3.5rem)] leading-[1.05] tracking-[-0.015em] text-balance drop-shadow-[0_4px_24px_rgba(0,0,0,0.5)] animate-hero-reveal"
                 style={{ animationDelay: "80ms" }}
               >
                 {displaySlide.title}
@@ -553,7 +553,7 @@ export function Hero({ slides, initialIndex = 0, trustStats }: HeroProps) {
 
               {displaySlide.subtitle?.trim() && (
                 <p
-                  className="mt-4 max-w-[52ch] text-[14.5px] sm:text-[16px] leading-[1.6] text-white/95 line-clamp-2 drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] animate-hero-reveal"
+                  className="mt-2.5 sm:mt-4 max-w-[52ch] text-[13.5px] sm:text-[16px] leading-[1.55] text-white/95 line-clamp-2 drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] animate-hero-reveal"
                   style={{ animationDelay: "120ms" }}
                 >
                   {displaySlide.subtitle}
@@ -561,29 +561,28 @@ export function Hero({ slides, initialIndex = 0, trustStats }: HeroProps) {
               )}
 
               <div
-                className="mt-6 flex flex-wrap items-center gap-3 animate-hero-reveal"
+                className="mt-4 sm:mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3 animate-hero-reveal"
                 style={{ animationDelay: "160ms" }}
               >
                 <Link
                   href={primaryHref}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#c48428] hover:bg-[#a86d1a] px-7 py-3.5 text-[14px] font-semibold text-white shadow-[0_10px_26px_rgba(196,132,40,0.4)] transition-colors active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#c48428] hover:bg-[#a86d1a] px-5 sm:px-7 py-2.5 sm:py-3.5 text-[13px] sm:text-[14px] font-semibold text-white shadow-[0_10px_26px_rgba(196,132,40,0.4)] transition-colors active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <span>{primaryCtaLabel}</span>
-                  <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
                 </Link>
 
                 <Link
                   href={customizeHref}
-                  className="inline-flex items-center justify-center rounded-full border border-white/55 bg-white/15 hover:bg-white/25 px-7 py-3.5 text-[14px] font-semibold text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="inline-flex items-center justify-center rounded-full border border-white/55 bg-white/15 hover:bg-white/25 px-5 sm:px-7 py-2.5 sm:py-3.5 text-[13px] sm:text-[14px] font-semibold text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   Customize Trip
                 </Link>
               </div>
             </div>
 
-            {/* Trust bar: solid tint instead of backdrop-blur (blur over a
-                moving layer is a common cause of stutter). */}
-            <div className="mt-7 bg-black/45 border border-white/15 rounded-2xl sm:rounded-full px-4 py-2 inline-flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-white">
+            {/* Trust bar: compact on mobile, pill on desktop */}
+            <div className="mt-4 sm:mt-7 bg-black/45 border border-white/15 rounded-xl sm:rounded-full px-3 sm:px-4 py-1.5 sm:py-2 inline-flex flex-wrap items-center gap-x-2.5 sm:gap-x-3.5 gap-y-1 text-white">
               {trustStats?.tripadvisorUrl ? (
                 <a
                   href={trustStats.tripadvisorUrl}
@@ -674,7 +673,7 @@ export function Hero({ slides, initialIndex = 0, trustStats }: HeroProps) {
               <div
                 role="group"
                 aria-label="Upcoming expeditions"
-                className="flex items-end gap-3 overflow-x-auto no-scrollbar py-1"
+                className="flex items-end gap-2.5 sm:gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar py-1"
               >
                 {queuedIndices.map((slideIdx) => {
                   const slide = slides[slideIdx];
@@ -697,7 +696,7 @@ export function Hero({ slides, initialIndex = 0, trustStats }: HeroProps) {
                       onClick={() => transitionTo(slideIdx)}
                       onPointerEnter={() => warmUp(slideIdx)}
                       onFocus={() => warmUp(slideIdx)}
-                      className={`group relative shrink-0 w-[136px] sm:w-[156px] lg:w-[180px] xl:w-[200px] h-[172px] sm:h-[198px] lg:h-[244px] xl:h-[276px] rounded-[14px] overflow-hidden shadow-[0_16px_36px_rgba(0,0,0,0.45)] ring-1 ring-white/25 hover:ring-white/55 focus-visible:ring-2 focus-visible:ring-white transition-[transform,opacity,box-shadow] duration-200 text-left cursor-pointer ${
+                      className={`group relative shrink-0 snap-start w-[116px] sm:w-[156px] lg:w-[180px] xl:w-[200px] h-[132px] sm:h-[198px] lg:h-[244px] xl:h-[276px] rounded-[12px] sm:rounded-[14px] overflow-hidden shadow-[0_16px_36px_rgba(0,0,0,0.45)] ring-1 ring-white/25 hover:ring-white/55 focus-visible:ring-2 focus-visible:ring-white transition-[transform,opacity,box-shadow] duration-200 text-left cursor-pointer ${
                         isSourceExpanding
                           ? "opacity-0 pointer-events-none"
                           : "opacity-95 hover:opacity-100 hover:-translate-y-1"

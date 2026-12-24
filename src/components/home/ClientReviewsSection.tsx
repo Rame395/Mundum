@@ -290,7 +290,7 @@ export default function ClientReviewsSection({
       aria-labelledby="client-reviews-heading"
       className="relative z-30 w-full bg-white border-t border-[#cbe4d5] scroll-mt-20"
     >
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-16 lg:py-20">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-16 lg:py-20">
         {/* Consistent Header Row */}
         <ScrollReveal direction="up" distance={18}>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
@@ -349,10 +349,10 @@ export default function ClientReviewsSection({
         </ScrollReveal>
 
         {/* Overlapping 2-Column Showcase */}
-        <div className="mt-9 sm:mt-11 grid grid-cols-1 lg:grid-cols-12 items-start lg:items-center gap-6 lg:gap-0">
+        <div className="mt-7 sm:mt-11 grid grid-cols-1 lg:grid-cols-12 items-start lg:items-center gap-5 lg:gap-0">
           {/* Left: Authentic Mundum Travels Group Photograph */}
           <ScrollReveal direction="up" distance={22} className="lg:col-span-6">
-            <div className="relative aspect-[5/4] sm:aspect-[6/5] w-full overflow-hidden rounded-[16px] border border-[#cde4d6] bg-[#0d2418] shadow-[0_22px_50px_-20px_rgba(13,36,24,0.3)]">
+            <div className="relative aspect-[16/10] sm:aspect-[6/5] w-full overflow-hidden rounded-[16px] border border-[#cde4d6] bg-[#0d2418] shadow-[0_22px_50px_-20px_rgba(13,36,24,0.3)]">
               <SafeImage
                 src={photoSrc}
                 alt={currentReview.tripName || "Mundum Travels expedition group"}

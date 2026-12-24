@@ -182,9 +182,9 @@ export default function CompanyStatsAboutSection({
         />
       </svg>
 
-      <div className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-14 lg:py-16">
+      <div className="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-14 lg:py-16">
         {/* Top Row: Compact Double-Ring Circles with Minimal Icon Margin */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8">
           {stats.map((item, idx) => (
             <ScrollReveal
               key={item.label}

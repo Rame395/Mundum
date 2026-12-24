@@ -44,22 +44,22 @@ export default function DestinationsShowcase({
       aria-labelledby="destinations-showcase-heading"
       className="relative z-30 w-full bg-[#eaf6ef] border-b border-[#cbe4d5]"
     >
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-16 lg:py-20">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-16 lg:py-20">
         <ScrollReveal direction="up" distance={20}>
           <div className="text-center max-w-4xl mx-auto">
-            <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#1b564a] mb-2.5">
+            <span className="inline-flex items-center gap-2 text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-[#1b564a] mb-2">
               <span className="h-[2px] w-5 rounded-full bg-[#d4943a]" />
               Himalayan Regions
               <span className="h-[2px] w-5 rounded-full bg-[#d4943a]" />
             </span>
             <h2
               id="destinations-showcase-heading"
-              className="font-heading font-extrabold text-[#1e1915] text-[clamp(1.6rem,2.85vw,2.5rem)] leading-[1.15] tracking-[-0.02em] md:whitespace-nowrap"
+              className="font-heading font-extrabold text-[#1e1915] text-[clamp(1.5rem,2.85vw,2.5rem)] leading-[1.15] tracking-[-0.02em] md:whitespace-nowrap"
             >
               Sacred Trails Across the{" "}
               <span className="text-[#d4943a]">Himalayas</span>
             </h2>
-            <p className="mt-2.5 max-w-2xl mx-auto text-[14.5px] sm:text-[15.5px] text-[#4a423a]">
+            <p className="mt-2 max-w-2xl mx-auto text-[13.5px] sm:text-[15.5px] text-[#4a423a]">
               Walk ancient caravan paths, high alpine passes, and monastery valleys across{" "}
               {countryNamesText}
             </p>
@@ -145,8 +145,8 @@ export default function DestinationsShowcase({
           })}
         </div>
 
-        {/* Mobile / Small Tablet Cards (No Hover Required) */}
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 md:hidden">
+        {/* Mobile / Small Tablet 2-Column Grid (Compact — shows all countries together) */}
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:hidden">
           {activeCountries.map((country) => {
             const count = tripCounts.get(country.slug) ?? 0;
             const imageSrc =
@@ -156,26 +156,26 @@ export default function DestinationsShowcase({
               <Link
                 key={country.id}
                 href={`/destinations/country/${country.slug}`}
-                className="group relative aspect-[16/10] w-full overflow-hidden rounded-[12px] bg-[#0d2418] shadow-md"
+                className="group relative aspect-[4/4.6] sm:aspect-[16/10] w-full overflow-hidden rounded-[12px] bg-[#0d2418] shadow-md"
               >
                 <SafeImage
                   src={imageSrc}
                   alt={country.name}
                   fill
-                  sizes="(min-width: 640px) 50vw, 100vw"
+                  sizes="(min-width: 640px) 50vw, 48vw"
                   className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-black/82 via-black/25 to-transparent"
                 />
-                <div className="relative z-10 h-full flex flex-col items-center justify-end pb-5 px-4 text-center">
-                  <h3 className="font-heading font-extrabold text-white text-[24px] leading-none drop-shadow-md">
+                <div className="relative z-10 h-full flex flex-col items-center justify-end pb-3.5 sm:pb-5 px-2.5 sm:px-4 text-center">
+                  <h3 className="font-heading font-extrabold text-white text-[18px] sm:text-[24px] leading-tight drop-shadow-md">
                     {country.name}
                   </h3>
-                  <span className="mt-2.5 inline-flex items-center gap-2 rounded-[8px] bg-[#d4943a] px-4 py-1.5 text-[12px] font-bold text-white shadow-sm">
-                    <span>View Trips</span>
-                    <span className="rounded-full bg-black/20 px-1.5 py-0.5 text-[10.5px] tabular-nums">
+                  <span className="mt-1.5 sm:mt-2.5 inline-flex items-center gap-1.5 sm:gap-2 rounded-[8px] bg-[#d4943a] px-2.5 sm:px-4 py-1 sm:py-1.5 text-[11px] sm:text-[12px] font-bold text-white shadow-sm">
+                    <span>Trips</span>
+                    <span className="rounded-full bg-black/20 px-1.5 py-0.5 text-[10px] tabular-nums">
                       {count}
                     </span>
                   </span>

@@ -89,7 +89,7 @@ export default function HomeFaqSection({ faqs, settings }: HomeFaqSectionProps) 
       aria-labelledby="home-faq-heading"
       className="relative z-30 w-full bg-white border-t border-[#cde4d6]/80"
     >
-      <div className="max-w-[960px] mx-auto px-5 sm:px-8 py-14 sm:py-16 lg:py-20">
+      <div className="max-w-[960px] mx-auto px-4 sm:px-8 py-10 sm:py-16 lg:py-20">
         {/* Consistent Mundum Heading Pattern */}
         <ScrollReveal direction="up" distance={20}>
           <div className="text-center max-w-4xl mx-auto">

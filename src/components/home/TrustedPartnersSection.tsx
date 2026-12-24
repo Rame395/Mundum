@@ -57,41 +57,41 @@ export default function TrustedPartnersSection() {
       aria-labelledby="trusted-partners-heading"
       className="relative z-30 w-full bg-[#f5fbf7] border-t border-[#d7ebe0]"
     >
-      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-16 lg:py-18">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-16 lg:py-18">
         <ScrollReveal direction="up" distance={18}>
           <div className="text-center max-w-4xl mx-auto">
-            <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#1b564a] mb-2.5">
+            <span className="inline-flex items-center gap-2 text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-[#1b564a] mb-2">
               <span className="h-[2px] w-5 rounded-full bg-[#d4943a]" />
               Trusted by the Best
               <span className="h-[2px] w-5 rounded-full bg-[#d4943a]" />
             </span>
             <h2
               id="trusted-partners-heading"
-              className="font-heading font-extrabold text-[#1e1915] text-[clamp(1.65rem,2.9vw,2.45rem)] leading-[1.15] tracking-[-0.02em]"
+              className="font-heading font-extrabold text-[#1e1915] text-[clamp(1.5rem,2.9vw,2.45rem)] leading-[1.15] tracking-[-0.02em]"
             >
               Our Trusted <span className="text-[#d4943a]">Partners</span>
             </h2>
           </div>
         </ScrollReveal>
 
-        {/* Centered Full-Clarity Official Partner Logos (Zero Fade, Zero Clipping) */}
+        {/* Responsive 2-col Mobile Logo Grid + Open Flex Wrap on Desktop */}
         <ScrollReveal direction="up" distance={18} delay={0.05}>
-          <div className="mt-10 sm:mt-12 flex flex-wrap items-center justify-center gap-x-10 sm:gap-x-12 lg:gap-x-14 gap-y-8">
+          <div className="mt-7 sm:mt-12 grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-items-center sm:justify-center gap-x-6 sm:gap-x-12 lg:gap-x-14 gap-y-6 sm:gap-y-8">
             {OFFICIAL_LOGOS.map((partner) => (
               <div
                 key={partner.id}
                 title={partner.name}
-                className="flex items-center gap-3 shrink-0 transition-transform duration-300 hover:-translate-y-0.5"
+                className="flex items-center justify-center gap-2.5 sm:gap-3 shrink-0 transition-transform duration-300 hover:-translate-y-0.5"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={partner.src}
                   alt={partner.name}
                   loading="lazy"
-                  className={`${partner.heightClass} w-auto object-contain shrink-0`}
+                  className={`${partner.heightClass} max-h-12 sm:max-h-none w-auto object-contain shrink-0`}
                 />
                 {partner.caption && (
-                  <span className="whitespace-pre-line font-heading font-bold text-[12px] sm:text-[13px] leading-tight text-[#1e1915]">
+                  <span className="whitespace-pre-line font-heading font-bold text-[10.5px] sm:text-[13px] leading-tight text-[#1e1915]">
                     {partner.caption}
                   </span>
                 )}
