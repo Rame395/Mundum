@@ -37,7 +37,7 @@ export default function CustomerMfaVerifyClient({ email }: { email: string }) {
         setError(json.error || "Invalid verification code");
         return;
       }
-      window.dispatchEvent(new Event("bha-auth-changed"));
+      window.dispatchEvent(new Event("mt-auth-changed"));
       router.push(json.redirectTo || "/account");
       router.refresh();
     } catch {
@@ -49,7 +49,7 @@ export default function CustomerMfaVerifyClient({ email }: { email: string }) {
 
   async function handleLogout() {
     await authFetch("/api/auth/logout", { method: "POST" });
-    window.dispatchEvent(new Event("bha-auth-changed"));
+    window.dispatchEvent(new Event("mt-auth-changed"));
     router.push("/login");
     router.refresh();
   }

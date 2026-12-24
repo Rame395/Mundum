@@ -90,14 +90,14 @@ export function ElevationProfile({
       >
         <defs>
           <linearGradient id={`fill-${gid}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#558b1f" stopOpacity="0.22" />
-            <stop offset="65%" stopColor="#3f6e15" stopOpacity="0.08" />
-            <stop offset="100%" stopColor="#3f6e15" stopOpacity="0" />
+            <stop offset="0%" stopColor="#208048" stopOpacity="0.24" />
+            <stop offset="65%" stopColor="#208048" stopOpacity="0.08" />
+            <stop offset="100%" stopColor="#208048" stopOpacity="0" />
           </linearGradient>
           <linearGradient id={`stroke-${gid}`} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#558b1f" />
-            <stop offset="52%" stopColor="#315710" />
-            <stop offset="100%" stopColor="#3f6e15" />
+            <stop offset="0%" stopColor="#208048" />
+            <stop offset="52%" stopColor="#1b564a" />
+            <stop offset="100%" stopColor="#d4943a" />
           </linearGradient>
         </defs>
 
@@ -108,7 +108,7 @@ export function ElevationProfile({
             x2={W}
             y1={padTop + f * (H - padTop - padBottom)}
             y2={padTop + f * (H - padTop - padBottom)}
-            stroke="#e7e3dc"
+            stroke="#cde4d6"
             strokeDasharray="4 6"
             vectorEffect="non-scaling-stroke"
           />
@@ -130,7 +130,7 @@ export function ElevationProfile({
             x2={coords[hover]!.x}
             y1={0}
             y2={H}
-            stroke="#3f6e15"
+            stroke="#208048"
             strokeOpacity="0.32"
             strokeDasharray="3 3"
             vectorEffect="non-scaling-stroke"
@@ -166,10 +166,10 @@ export function ElevationProfile({
             <span
               className={`block rounded-full border-2 border-white transition-transform ${
                 isPeak
-                  ? "h-4 w-4 bg-[#315710] shadow-[0_0_12px_rgba(63,110,21,0.45)]"
+                  ? "h-4 w-4 bg-[#d4943a] shadow-[0_0_12px_rgba(212,148,58,0.5)]"
                   : isHovered
-                  ? "h-3.5 w-3.5 scale-110 bg-[#3f6e15] shadow-sm"
-                  : "h-2.5 w-2.5 bg-[#558b1f]"
+                  ? "h-3.5 w-3.5 scale-110 bg-[#208048] shadow-sm"
+                  : "h-2.5 w-2.5 bg-[#208048]"
               }`}
             />
             {show && (
@@ -183,7 +183,7 @@ export function ElevationProfile({
                 {(points[i]!.sub || isPeak) && (
                   <div
                     className={`font-mono text-[9px] font-bold uppercase tracking-widest ${
-                      isDarkTooltip ? "text-[#a3cf75]" : "text-[#3f6e15]"
+                      isDarkTooltip ? "text-[#ecc077]" : "text-[#208048]"
                     }`}
                   >
                     {isPeak ? "PEAK · " : ""}

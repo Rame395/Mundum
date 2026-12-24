@@ -9,6 +9,7 @@ import { checkRateLimit } from "@/lib/auth/rate-limit";
 const MAX_RAW_UPLOAD_BYTES = 10 * 1024 * 1024; // 10 MB raw camera/photo input
 const MAX_STORED_BYTES = 5 * 1024 * 1024; // 5 MB stored limit
 const ALLOWED_FOLDERS = new Set([
+  "hero",
   "trips",
   "maps",
   "blog",
@@ -46,7 +47,7 @@ function loadSharp(): SharpFn | null {
 function detectImageExtension(
   buffer: Buffer,
   mimeType: string
-): ".jpg" | ".png" | ".webp" | null {
+): ".jpg" | ".png" | ".webp" | ".avif" | null {
   const mime = mimeType.toLowerCase();
 
   if (
@@ -81,6 +82,26 @@ function detectImageExtension(
   ) {
     if (mime && mime !== "image/webp") return null;
     return ".webp";
+  }
+
+  if (
+    buffer.length >= 12 &&
+    buffer.subarray(4, 8).toString("ascii") === "ftyp"
+  ) {
+    const majorBrand = buffer.subarray(8, 12).toString("ascii");
+    const compatBrands = buffer
+      .subarray(16, Math.min(buffer.length, 64))
+      .toString("ascii");
+    const isAvifBrand =
+      majorBrand === "avif" ||
+      majorBrand === "avis" ||
+      ((majorBrand === "mif1" || majorBrand === "msf1") &&
+        (compatBrands.includes("avif") || compatBrands.includes("avis")));
+
+    if (isAvifBrand) {
+      if (mime && mime !== "image/avif") return null;
+      return ".avif";
+    }
   }
 
   return null;
@@ -123,7 +144,7 @@ export async function POST(request: Request) {
         {
           ok: false,
           error:
-            'Invalid upload folder. Allowed: "trips", "maps", "blog", "reviews", "legal", "team", "gallery".',
+            'Invalid upload folder. Allowed: "hero", "trips", "maps", "blog", "reviews", "legal", "team", "gallery".',
         },
         { status: 400 }
       );
@@ -164,17 +185,20 @@ export async function POST(request: Request) {
         {
           ok: false,
           error:
-            "Unsupported or invalid image format. Use a valid JPG, PNG, or WebP file.",
+            "Unsupported or invalid image format. Use a valid JPG, PNG, WebP, or AVIF file.",
         },
         { status: 400 }
       );
     }
 
     let finalBuffer: Buffer = rawBuffer;
-    let finalExt: ".jpg" | ".png" | ".webp" = detectedExt;
+    let finalExt: ".jpg" | ".png" | ".webp" | ".avif" = detectedExt;
 
     const sharp = loadSharp();
-    if (sharp) {
+    if (
+      sharp &&
+      (detectedExt !== ".avif" || rawBuffer.length > MAX_STORED_BYTES)
+    ) {
       try {
         const compressed = await sharp(rawBuffer)
           .rotate()

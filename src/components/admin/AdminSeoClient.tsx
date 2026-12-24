@@ -61,7 +61,7 @@ const CORE_ROUTES: { routePath: string; label: string }[] = [
 ];
 
 const INPUT_CLS =
-  "w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] placeholder:text-slate-400 focus:border-[#3f6e15] focus:outline-none focus:ring-2 focus:ring-[#3f6e15]/15";
+  "w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#1e1915] placeholder:text-slate-400 focus:border-[#208048] focus:outline-none focus:ring-2 focus:ring-[#208048]/15";
 
 const LABEL_CLS =
   "block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5";
@@ -452,7 +452,7 @@ export default function AdminSeoClient({
           <Link
             href="/llms.txt"
             target="_blank"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-[#3f6e15] hover:border-[#3f6e15] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2 text-sm font-medium text-[#208048] hover:border-[#208048] transition-colors"
           >
             <span>View llms.txt</span>
             <ArrowUpRight className="h-4 w-4" />
@@ -460,7 +460,7 @@ export default function AdminSeoClient({
           <Link
             href="/sitemap.xml"
             target="_blank"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-[#3f6e15] hover:border-[#3f6e15] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#cde4d6] bg-white px-4 py-2 text-sm font-medium text-[#208048] hover:border-[#208048] transition-colors"
           >
             <span>View Sitemap.xml</span>
             <ArrowUpRight className="h-4 w-4" />
@@ -469,7 +469,7 @@ export default function AdminSeoClient({
       }
     >
       {/* 2-Tab Switcher */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-4">
+      <div className="flex flex-wrap items-center gap-2 border-b border-[#cde4d6] pb-4">
         <button
           type="button"
           onClick={() => {
@@ -478,8 +478,8 @@ export default function AdminSeoClient({
           }}
           className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold cursor-pointer transition-colors ${
             tab === "global"
-              ? "bg-[#3f6e15] text-white shadow-xs"
-              : "border border-slate-200 bg-white text-[#57534d] hover:border-[#3f6e15] hover:text-[#3f6e15]"
+              ? "bg-[#208048] text-white shadow-xs"
+              : "border border-[#cde4d6] bg-white text-[#57534d] hover:border-[#208048] hover:text-[#208048]"
           }`}
         >
           <Globe className="h-4 w-4" />
@@ -494,8 +494,8 @@ export default function AdminSeoClient({
           }}
           className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold cursor-pointer transition-colors ${
             tab === "pages"
-              ? "bg-[#3f6e15] text-white shadow-xs"
-              : "border border-slate-200 bg-white text-[#57534d] hover:border-[#3f6e15] hover:text-[#3f6e15]"
+              ? "bg-[#208048] text-white shadow-xs"
+              : "border border-[#cde4d6] bg-white text-[#57534d] hover:border-[#208048] hover:text-[#208048]"
           }`}
         >
           <Search className="h-4 w-4" />
@@ -519,8 +519,8 @@ export default function AdminSeoClient({
           }}
           className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold cursor-pointer transition-colors ${
             tab === "redirects"
-              ? "bg-[#3f6e15] text-white shadow-xs"
-              : "border border-slate-200 bg-white text-[#57534d] hover:border-[#3f6e15] hover:text-[#3f6e15]"
+              ? "bg-[#208048] text-white shadow-xs"
+              : "border border-[#cde4d6] bg-white text-[#57534d] hover:border-[#208048] hover:text-[#208048]"
           }`}
         >
           <Route className="h-4 w-4" />
@@ -544,8 +544,8 @@ export default function AdminSeoClient({
           }}
           className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold cursor-pointer transition-colors ${
             tab === "audit"
-              ? "bg-[#3f6e15] text-white shadow-xs"
-              : "border border-slate-200 bg-white text-[#57534d] hover:border-[#3f6e15] hover:text-[#3f6e15]"
+              ? "bg-[#208048] text-white shadow-xs"
+              : "border border-[#cde4d6] bg-white text-[#57534d] hover:border-[#208048] hover:text-[#208048]"
           }`}
         >
           <ShieldCheck className="h-4 w-4" />
@@ -587,9 +587,9 @@ export default function AdminSeoClient({
       {tab === "global" && (
         <form onSubmit={saveGlobalSettings} className="space-y-6">
           {/* Live Google Search Snippet Preview */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-3">
+          <div className="rounded-2xl border border-[#cde4d6] bg-white p-6 shadow-xs space-y-3">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#3f6e15] flex items-center gap-1.5">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#208048] flex items-center gap-1.5">
                 <Sparkles className="h-3.5 w-3.5" />
                 Live Google Search Preview (Default Site Snippet)
               </p>
@@ -599,7 +599,7 @@ export default function AdminSeoClient({
                 idealMax={65}
               />
             </div>
-            <div className="rounded-xl border border-slate-200 bg-[#f8fafc] p-4 max-w-2xl space-y-1">
+            <div className="rounded-xl border border-[#cde4d6] bg-[#f6fbf8] p-4 max-w-2xl space-y-1">
               <p className="text-xs text-slate-600 truncate">{siteUrl}</p>
               <p className="text-lg font-medium text-[#1a0dab] leading-snug">
                 {settings.defaultMetaTitle || initialSettings.siteName}
@@ -612,8 +612,8 @@ export default function AdminSeoClient({
 
           <div className="grid gap-6 lg:grid-cols-2">
             {/* Default Metadata */}
-            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
-              <h2 className="font-heading font-bold text-xl text-[#1c1917] border-b border-slate-100 pb-3">
+            <section className="rounded-2xl border border-[#cde4d6] bg-white p-6 shadow-xs space-y-4">
+              <h2 className="font-heading font-bold text-xl text-[#1e1915] border-b border-slate-100 pb-3">
                 Default Global Search Meta
               </h2>
 
@@ -672,7 +672,7 @@ export default function AdminSeoClient({
                   <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700">
                     Default OpenGraph Image
                   </label>
-                  <label className="inline-flex items-center gap-1.5 rounded-lg border border-[#3f6e15]/30 bg-[#3f6e15]/8 hover:bg-[#3f6e15]/15 px-2.5 py-1 text-xs font-semibold text-[#3f6e15] cursor-pointer transition-colors">
+                  <label className="inline-flex items-center gap-1.5 rounded-lg border border-[#208048]/30 bg-[#208048]/8 hover:bg-[#208048]/15 px-2.5 py-1 text-xs font-semibold text-[#208048] cursor-pointer transition-colors">
                     {uploadingTarget === "global" ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
                     ) : (
@@ -685,7 +685,7 @@ export default function AdminSeoClient({
                     </span>
                     <input
                       type="file"
-                      accept="image/jpeg,image/png,image/webp"
+                      accept="image/jpeg,image/png,image/webp,image/avif"
                       disabled={uploadingTarget !== null}
                       onChange={(e) => handleOgImageUpload(e, "global")}
                       className="sr-only"
@@ -699,10 +699,10 @@ export default function AdminSeoClient({
                     <img
                       src={settings.defaultOgImage}
                       alt="Default OpenGraph preview"
-                      className="h-14 w-24 shrink-0 rounded-lg border border-slate-200 object-cover bg-slate-100"
+                      className="h-14 w-24 shrink-0 rounded-lg border border-[#cde4d6] object-cover bg-slate-100"
                     />
                   ) : (
-                    <div className="h-14 w-24 shrink-0 rounded-lg border border-slate-200 bg-slate-50 grid place-items-center text-slate-400">
+                    <div className="h-14 w-24 shrink-0 rounded-lg border border-[#cde4d6] bg-slate-50 grid place-items-center text-slate-400">
                       <ImageIcon className="h-5 w-5" />
                     </div>
                   )}
@@ -738,7 +738,7 @@ export default function AdminSeoClient({
                           }));
                         }
                       }}
-                      className="w-full rounded-xl border border-slate-200 bg-[#f8fafc] px-3 py-2 text-xs text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                      className="w-full rounded-xl border border-[#cde4d6] bg-[#f6fbf8] px-3 py-2 text-xs text-[#1e1915] focus:border-[#208048] focus:outline-none"
                     >
                       <option value="">Or choose image preset...</option>
                       {HERO_IMAGE_PRESETS.map((p) => (
@@ -753,8 +753,8 @@ export default function AdminSeoClient({
             </section>
 
             {/* Search Console & Analytics */}
-            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
-              <h2 className="font-heading font-bold text-xl text-[#1c1917] border-b border-slate-100 pb-3">
+            <section className="rounded-2xl border border-[#cde4d6] bg-white p-6 shadow-xs space-y-4">
+              <h2 className="font-heading font-bold text-xl text-[#1e1915] border-b border-slate-100 pb-3">
                 Google Verification &amp; Analytics
               </h2>
 
@@ -844,12 +844,12 @@ export default function AdminSeoClient({
           </div>
 
           {/* Synced Organization & Social Identity Summary (single source in /admin/company) */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
+          <section className="rounded-2xl border border-[#cde4d6] bg-white p-6 shadow-xs space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2">
-                <Share2 className="h-4 w-4 text-[#3f6e15]" />
+                <Share2 className="h-4 w-4 text-[#208048]" />
                 <div>
-                  <h2 className="font-heading font-bold text-xl text-[#1c1917]">
+                  <h2 className="font-heading font-bold text-xl text-[#1e1915]">
                     Synced Organization Schema &amp; Social Profiles
                   </h2>
                   <p className="text-xs text-[#57534d]">
@@ -861,7 +861,7 @@ export default function AdminSeoClient({
 
               <Link
                 href="/admin/company"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#3f6e15]/30 bg-[#3f6e15]/5 hover:bg-[#3f6e15] hover:text-white px-4 py-2 text-xs font-semibold text-[#3f6e15] transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#208048]/30 bg-[#208048]/5 hover:bg-[#208048] hover:text-white px-4 py-2 text-xs font-semibold text-[#208048] transition-colors"
               >
                 <span>Edit in Company &amp; Social</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -869,35 +869,35 @@ export default function AdminSeoClient({
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-xs">
-              <div className="rounded-xl border border-slate-100 bg-[#f8fafc] p-3">
+              <div className="rounded-xl border border-slate-100 bg-[#f6fbf8] p-3">
                 <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500">
                   Agency Name
                 </span>
-                <span className="mt-0.5 block font-semibold text-[#1c1917] truncate">
+                <span className="mt-0.5 block font-semibold text-[#1e1915] truncate">
                   {initialSettings.siteName}
                 </span>
               </div>
-              <div className="rounded-xl border border-slate-100 bg-[#f8fafc] p-3">
+              <div className="rounded-xl border border-slate-100 bg-[#f6fbf8] p-3">
                 <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500">
                   Contact Email
                 </span>
-                <span className="mt-0.5 block font-semibold text-[#1c1917] truncate">
+                <span className="mt-0.5 block font-semibold text-[#1e1915] truncate">
                   {initialSettings.contactEmail}
                 </span>
               </div>
-              <div className="rounded-xl border border-slate-100 bg-[#f8fafc] p-3">
+              <div className="rounded-xl border border-slate-100 bg-[#f6fbf8] p-3">
                 <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500">
                   Phone / WhatsApp
                 </span>
-                <span className="mt-0.5 block font-semibold text-[#1c1917] truncate">
+                <span className="mt-0.5 block font-semibold text-[#1e1915] truncate">
                   {initialSettings.contactPhone}
                 </span>
               </div>
-              <div className="rounded-xl border border-slate-100 bg-[#f8fafc] p-3">
+              <div className="rounded-xl border border-slate-100 bg-[#f6fbf8] p-3">
                 <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-500">
                   Office Address
                 </span>
-                <span className="mt-0.5 block font-semibold text-[#1c1917] truncate">
+                <span className="mt-0.5 block font-semibold text-[#1e1915] truncate">
                   {initialSettings.officeAddress}
                 </span>
               </div>
@@ -920,7 +920,7 @@ export default function AdminSeoClient({
                   className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
                     ch.ok
                       ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                      : "border-slate-200 bg-slate-50 text-slate-400"
+                      : "border-[#cde4d6] bg-slate-50 text-slate-400"
                   }`}
                 >
                   {ch.label}
@@ -932,7 +932,7 @@ export default function AdminSeoClient({
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#3f6e15] hover:bg-[#315710] px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60 cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#208048] hover:bg-[#1b564a] px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60 cursor-pointer shadow-xs"
               >
                 {saving ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -950,9 +950,9 @@ export default function AdminSeoClient({
       {tab === "pages" && (
         <div className="grid gap-6 lg:grid-cols-[300px_1fr]">
           {/* Route Selector Sidebar */}
-          <aside className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-4 self-start">
+          <aside className="rounded-2xl border border-[#cde4d6] bg-white p-5 shadow-xs space-y-4 self-start">
             <div>
-              <h2 className="font-heading font-bold text-lg text-[#1c1917]">
+              <h2 className="font-heading font-bold text-lg text-[#1e1915]">
                 Select Route
               </h2>
               <p className="text-xs text-[#57534d]">
@@ -973,8 +973,8 @@ export default function AdminSeoClient({
                     onClick={() => selectRoute(r.routePath, r.label)}
                     className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-xs font-medium cursor-pointer transition-colors ${
                       isSelected
-                        ? "bg-[#3f6e15] text-white font-semibold"
-                        : "border border-slate-200 bg-[#f8fafc] text-[#1c1917] hover:border-[#3f6e15]"
+                        ? "bg-[#208048] text-white font-semibold"
+                        : "border border-[#cde4d6] bg-[#f6fbf8] text-[#1e1915] hover:border-[#208048]"
                     }`}
                   >
                     <span className="truncate">{r.label}</span>
@@ -1007,8 +1007,8 @@ export default function AdminSeoClient({
                         onClick={() => selectRoute(r.routePath, r.pageLabel)}
                         className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-xs font-medium cursor-pointer ${
                           isSelected
-                            ? "bg-[#3f6e15] text-white font-semibold"
-                            : "border border-slate-200 bg-[#f8fafc] text-[#1c1917] hover:border-[#3f6e15]"
+                            ? "bg-[#208048] text-white font-semibold"
+                            : "border border-[#cde4d6] bg-[#f6fbf8] text-[#1e1915] hover:border-[#208048]"
                         }`}
                       >
                         <span className="truncate font-mono">{r.routePath}</span>
@@ -1035,12 +1035,12 @@ export default function AdminSeoClient({
                     }
                   }}
                   placeholder="/destinations/region/..."
-                  className="flex-1 min-w-0 rounded-xl border border-slate-300 bg-white px-2.5 py-2 font-mono text-xs text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                  className="flex-1 min-w-0 rounded-xl border border-slate-300 bg-white px-2.5 py-2 font-mono text-xs text-[#1e1915] focus:border-[#208048] focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={addOrOpenCustomRoute}
-                  className="rounded-xl bg-[#3f6e15] hover:bg-[#315710] px-3 py-2 text-white cursor-pointer"
+                  className="rounded-xl bg-[#208048] hover:bg-[#1b564a] px-3 py-2 text-white cursor-pointer"
                   aria-label="Open route"
                 >
                   <Plus className="h-4 w-4" />
@@ -1052,21 +1052,21 @@ export default function AdminSeoClient({
           {/* Route Meta Form */}
           <form
             onSubmit={savePageSeo}
-            className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-5"
+            className="rounded-2xl border border-[#cde4d6] bg-white p-6 shadow-xs space-y-5"
           >
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
               <div>
-                <span className="font-mono text-xs font-semibold text-[#3f6e15]">
+                <span className="font-mono text-xs font-semibold text-[#208048]">
                   {pageForm.routePath}
                 </span>
-                <h2 className="font-heading font-bold text-2xl text-[#1c1917]">
+                <h2 className="font-heading font-bold text-2xl text-[#1e1915]">
                   {pageForm.pageLabel}
                 </h2>
               </div>
               <Link
                 href={pageForm.routePath}
                 target="_blank"
-                className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-[#f8fafc] px-3 py-1.5 text-xs font-semibold text-[#3f6e15] hover:border-[#3f6e15]"
+                className="inline-flex items-center gap-1 rounded-xl border border-[#cde4d6] bg-[#f6fbf8] px-3 py-1.5 text-xs font-semibold text-[#208048] hover:border-[#208048]"
               >
                 <span>Open Page</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -1074,7 +1074,7 @@ export default function AdminSeoClient({
             </div>
 
             {/* SERP Preview */}
-            <div className="rounded-xl border border-slate-200 bg-[#f8fafc] p-4 space-y-1">
+            <div className="rounded-xl border border-[#cde4d6] bg-[#f6fbf8] p-4 space-y-1">
               <p className="text-xs text-slate-600 truncate">
                 {`${siteUrl}${pageForm.routePath === "/" ? "" : pageForm.routePath}`}
               </p>
@@ -1152,7 +1152,7 @@ export default function AdminSeoClient({
                   <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700">
                     OG Share Image URL
                   </label>
-                  <label className="inline-flex items-center gap-1.5 rounded-lg border border-[#3f6e15]/30 bg-[#3f6e15]/8 hover:bg-[#3f6e15]/15 px-2.5 py-1 text-xs font-semibold text-[#3f6e15] cursor-pointer transition-colors">
+                  <label className="inline-flex items-center gap-1.5 rounded-lg border border-[#208048]/30 bg-[#208048]/8 hover:bg-[#208048]/15 px-2.5 py-1 text-xs font-semibold text-[#208048] cursor-pointer transition-colors">
                     {uploadingTarget === "page" ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
                     ) : (
@@ -1165,7 +1165,7 @@ export default function AdminSeoClient({
                     </span>
                     <input
                       type="file"
-                      accept="image/jpeg,image/png,image/webp"
+                      accept="image/jpeg,image/png,image/webp,image/avif"
                       disabled={uploadingTarget !== null}
                       onChange={(e) => handleOgImageUpload(e, "page")}
                       className="sr-only"
@@ -1198,14 +1198,14 @@ export default function AdminSeoClient({
               </div>
             </div>
 
-            <label className="flex items-center gap-2.5 rounded-xl border border-slate-200 bg-[#f8fafc] p-3.5 text-sm font-medium text-[#1c1917] cursor-pointer">
+            <label className="flex items-center gap-2.5 rounded-xl border border-[#cde4d6] bg-[#f6fbf8] p-3.5 text-sm font-medium text-[#1e1915] cursor-pointer">
               <input
                 type="checkbox"
                 checked={pageForm.noIndex}
                 onChange={(e) =>
                   setPageForm((p) => ({ ...p, noIndex: e.target.checked }))
                 }
-                className="h-4 w-4 accent-[#3f6e15]"
+                className="h-4 w-4 accent-[#208048]"
               />
               <span>
                 Hide this page from Google search results (`noindex, nofollow`)
@@ -1216,7 +1216,7 @@ export default function AdminSeoClient({
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#3f6e15] hover:bg-[#315710] px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60 cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#208048] hover:bg-[#1b564a] px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60 cursor-pointer shadow-xs"
               >
                 {saving ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -1235,10 +1235,10 @@ export default function AdminSeoClient({
         <div className="space-y-6">
           <form
             onSubmit={handleCreateRedirect}
-            className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4"
+            className="rounded-2xl border border-[#cde4d6] bg-white p-6 shadow-xs space-y-4"
           >
             <div>
-              <h2 className="font-heading text-lg font-bold text-[#1c1917]">
+              <h2 className="font-heading text-lg font-bold text-[#1e1915]">
                 Add 301 / 302 URL Redirect
               </h2>
               <p className="text-xs text-[#57534d] mt-0.5">
@@ -1304,7 +1304,7 @@ export default function AdminSeoClient({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#3f6e15] hover:bg-[#315710] px-4 py-2.5 text-sm font-semibold text-white cursor-pointer disabled:opacity-60"
+                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#208048] hover:bg-[#1b564a] px-4 py-2.5 text-sm font-semibold text-white cursor-pointer disabled:opacity-60"
                 >
                   <Plus className="h-4 w-4" />
                   <span>Add Rule</span>
@@ -1326,8 +1326,8 @@ export default function AdminSeoClient({
             </div>
           </form>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-4">
-            <h3 className="font-heading text-lg font-bold text-[#1c1917]">
+          <div className="rounded-2xl border border-[#cde4d6] bg-white p-6 shadow-xs space-y-4">
+            <h3 className="font-heading text-lg font-bold text-[#1e1915]">
               Configured Redirects ({redirects.length})
             </h3>
             {redirects.length === 0 ? (
@@ -1348,16 +1348,16 @@ export default function AdminSeoClient({
                           className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${
                             rule.isActive
                               ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                              : "border-slate-200 bg-slate-100 text-slate-600"
+                              : "border-[#cde4d6] bg-slate-100 text-slate-600"
                           }`}
                         >
                           {rule.statusCode} · {rule.isActive ? "Active" : "Paused"}
                         </span>
-                        <span className="font-semibold text-[#1c1917]">
+                        <span className="font-semibold text-[#1e1915]">
                           {rule.sourcePath}
                         </span>
-                        <ArrowRight className="h-3.5 w-3.5 text-[#3f6e15]" />
-                        <span className="text-[#3f6e15]">{rule.targetPath}</span>
+                        <ArrowRight className="h-3.5 w-3.5 text-[#208048]" />
+                        <span className="text-[#208048]">{rule.targetPath}</span>
                       </div>
                       {rule.note && (
                         <p className="text-xs text-[#57534d]">{rule.note}</p>
@@ -1368,7 +1368,7 @@ export default function AdminSeoClient({
                       <button
                         type="button"
                         onClick={() => handleToggleRedirect(rule)}
-                        className="rounded-lg border border-slate-200 bg-white hover:border-[#3f6e15] px-3 py-1.5 text-xs font-semibold text-[#1c1917] cursor-pointer"
+                        className="rounded-lg border border-[#cde4d6] bg-white hover:border-[#208048] px-3 py-1.5 text-xs font-semibold text-[#1e1915] cursor-pointer"
                       >
                         {rule.isActive ? "Pause" : "Activate"}
                       </button>
@@ -1392,9 +1392,9 @@ export default function AdminSeoClient({
       {/* TAB 4: SEO HEALTH AUDIT */}
       {tab === "audit" && (
         <div className="space-y-6">
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs flex flex-wrap items-center justify-between gap-4">
+          <div className="rounded-2xl border border-[#cde4d6] bg-white p-6 shadow-xs flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-1">
-              <h2 className="font-heading text-lg font-bold text-[#1c1917]">
+              <h2 className="font-heading text-lg font-bold text-[#1e1915]">
                 Site-Wide Technical &amp; On-Page SEO Audit
               </h2>
               <p className="text-xs text-[#57534d]">
@@ -1409,8 +1409,8 @@ export default function AdminSeoClient({
                 onClick={() => setAuditFilter("issues")}
                 className={`rounded-xl px-3.5 py-2 text-xs font-semibold cursor-pointer ${
                   auditFilter === "issues"
-                    ? "bg-[#3f6e15] text-white"
-                    : "border border-slate-200 bg-white text-[#57534d]"
+                    ? "bg-[#208048] text-white"
+                    : "border border-[#cde4d6] bg-white text-[#57534d]"
                 }`}
               >
                 Needs Attention ({itemsWithIssues.length})
@@ -1420,8 +1420,8 @@ export default function AdminSeoClient({
                 onClick={() => setAuditFilter("all")}
                 className={`rounded-xl px-3.5 py-2 text-xs font-semibold cursor-pointer ${
                   auditFilter === "all"
-                    ? "bg-[#3f6e15] text-white"
-                    : "border border-slate-200 bg-white text-[#57534d]"
+                    ? "bg-[#208048] text-white"
+                    : "border border-[#cde4d6] bg-white text-[#57534d]"
                 }`}
               >
                 All Pages ({auditItems.length})
@@ -1429,7 +1429,7 @@ export default function AdminSeoClient({
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+          <div className="rounded-2xl border border-[#cde4d6] bg-white p-6 shadow-xs">
             {displayedAuditItems.length === 0 ? (
               <div className="flex items-center gap-2.5 text-sm font-medium text-emerald-700 py-4">
                 <CheckCircle2 className="h-5 w-5" />
@@ -1444,16 +1444,16 @@ export default function AdminSeoClient({
                   >
                     <div className="min-w-0 space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#57534d]">
+                        <span className="rounded-full border border-[#cde4d6] bg-slate-50 px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#57534d]">
                           {item.kind}
                         </span>
-                        <span className="font-heading text-base font-bold text-[#1c1917]">
+                        <span className="font-heading text-base font-bold text-[#1e1915]">
                           {item.name}
                         </span>
                         <Link
                           href={item.publicUrl}
                           target="_blank"
-                          className="text-xs font-mono text-[#3f6e15] hover:underline"
+                          className="text-xs font-mono text-[#208048] hover:underline"
                         >
                           {item.publicUrl}
                         </Link>
@@ -1481,7 +1481,7 @@ export default function AdminSeoClient({
 
                     <Link
                       href={item.editUrl}
-                      className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white hover:border-[#3f6e15] hover:text-[#3f6e15] px-3 py-1.5 text-xs font-semibold text-[#1c1917] transition-colors shrink-0"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#cde4d6] bg-white hover:border-[#208048] hover:text-[#208048] px-3 py-1.5 text-xs font-semibold text-[#1e1915] transition-colors shrink-0"
                     >
                       <span>Fix SEO</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />

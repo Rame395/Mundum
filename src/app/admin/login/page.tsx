@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -83,7 +84,7 @@ function AdminLoginForm() {
       <div className="space-y-1.5">
         <label
           htmlFor="admin-email"
-          className="block text-xs font-semibold uppercase tracking-wider text-[#374151]"
+          className="block text-xs font-bold uppercase tracking-wider text-[#1b564a]"
         >
           Email Address
         </label>
@@ -94,8 +95,8 @@ function AdminLoginForm() {
           autoComplete="username"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="admin@brothersholidays.com"
-          className="w-full rounded-[10px] border border-[#d6d0c4] bg-white px-4 py-3 text-sm text-[#111827] placeholder:text-slate-400 transition-colors focus:border-[#3f6e15] focus:outline-none focus:ring-2 focus:ring-[#3f6e15]/15"
+          placeholder="admin@ommundumtreks.com"
+          className="w-full rounded-[10px] border border-[#cde4d6] bg-[#f6fbf8] px-4 py-3 text-sm text-[#1e1915] placeholder:text-[#8c8175] transition-colors focus:border-[#208048] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#208048]/15"
         />
       </div>
 
@@ -103,13 +104,13 @@ function AdminLoginForm() {
         <div className="flex items-center justify-between">
           <label
             htmlFor="admin-password"
-            className="block text-xs font-semibold uppercase tracking-wider text-[#374151]"
+            className="block text-xs font-bold uppercase tracking-wider text-[#1b564a]"
           >
             Password
           </label>
           <Link
             href="/admin/forgot-password"
-            className="text-xs font-semibold text-[#3f6e15] hover:underline"
+            className="text-xs font-semibold text-[#208048] hover:text-[#1b564a] hover:underline"
           >
             Forgot password?
           </Link>
@@ -123,13 +124,13 @@ function AdminLoginForm() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Enter your password"
-            className="w-full rounded-[10px] border border-[#d6d0c4] bg-white px-4 py-3 pr-11 text-sm text-[#111827] placeholder:text-slate-400 transition-colors focus:border-[#3f6e15] focus:outline-none focus:ring-2 focus:ring-[#3f6e15]/15"
+            className="w-full rounded-[10px] border border-[#cde4d6] bg-[#f6fbf8] px-4 py-3 pr-11 text-sm text-[#1e1915] placeholder:text-[#8c8175] transition-colors focus:border-[#208048] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#208048]/15"
           />
           <button
             type="button"
             onClick={() => setShowPassword((v) => !v)}
             aria-label={showPassword ? "Hide password" : "Show password"}
-            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#111827] cursor-pointer"
+            className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#6b6258] hover:text-[#1e1915] cursor-pointer"
           >
             {showPassword ? (
               <EyeOff className="h-4 w-4" />
@@ -143,18 +144,18 @@ function AdminLoginForm() {
       <div className="space-y-1">
         <label
           htmlFor="admin-remember-me"
-          className="flex items-center gap-2.5 text-sm font-medium text-[#111827] cursor-pointer select-none"
+          className="flex items-center gap-2.5 text-sm font-medium text-[#1e1915] cursor-pointer select-none"
         >
           <input
             id="admin-remember-me"
             type="checkbox"
             checked={rememberMe}
             onChange={(e) => setRememberMe(e.target.checked)}
-            className="h-4 w-4 rounded-[4px] border-[#d6d0c4] text-[#3f6e15] accent-[#3f6e15] focus:ring-[#3f6e15]/30 cursor-pointer"
+            className="h-4 w-4 rounded-[4px] border-[#cde4d6] text-[#208048] accent-[#208048] focus:ring-[#208048]/30 cursor-pointer"
           />
           <span>Remember me for 10 days</span>
         </label>
-        <p className="pl-6 text-xs text-[#57534d]">
+        <p className="pl-6 text-xs text-[#6b6258]">
           Skip verification codes on this browser for 10 days.
         </p>
       </div>
@@ -164,10 +165,10 @@ function AdminLoginForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="w-full flex items-center justify-center gap-2 rounded-[10px] bg-[#3f6e15] hover:bg-[#315710] px-5 py-3 text-sm font-semibold text-white transition-colors disabled:opacity-60 cursor-pointer shadow-sm"
+        className="w-full flex items-center justify-center gap-2 rounded-full bg-[#208048] hover:bg-[#1b564a] px-5 py-3 text-sm font-bold text-white transition-colors disabled:opacity-60 cursor-pointer shadow-sm"
       >
         <Lock className="h-4 w-4" />
-        <span>{submitting ? "Signing in..." : "Sign In"}</span>
+        <span>{submitting ? "Signing in..." : "Sign In to Studio"}</span>
       </button>
     </form>
   );
@@ -175,92 +176,113 @@ function AdminLoginForm() {
 
 export default function AdminLoginPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-10 bg-[#f8f7f4] bg-[radial-gradient(ellipse_at_top,_rgba(63,110,21,0.08),_transparent_60%)]">
-      <div className="w-full max-w-[920px] rounded-[20px] border border-[#e7e3dc] bg-white shadow-[0_20px_60px_-24px_rgba(17,24,39,0.14)] overflow-hidden flex flex-col md:flex-row">
-        <aside className="hidden md:flex md:w-[44%] flex-col justify-between bg-[#10210c] p-10 text-white relative overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center px-4 py-10 bg-[#f6fbf8]">
+      <div className="w-full max-w-[960px] rounded-[24px] border border-[#cde4d6] bg-white shadow-[0_24px_64px_-24px_rgba(19,56,44,0.2)] overflow-hidden grid grid-cols-1 md:grid-cols-12">
+        {/* Left Full-Clarity Mountain Photo Panel */}
+        <aside className="hidden md:flex md:col-span-5 relative flex-col justify-between p-8 text-white overflow-hidden bg-[#13382c]">
+          <Image
+            src="/images/trips/hero-ama-dablam.jpg"
+            alt="Himalayan peaks of Khumbu"
+            fill
+            priority
+            sizes="420px"
+            className="object-cover"
+          />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full blur-3xl"
-            style={{ background: "rgba(139,195,74,0.16)" }}
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-black/25 to-black/85"
           />
-          <div className="relative space-y-6">
-            <div>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/images/brothers_logo_navbar.png"
-                alt="Brothers Holidays Adventure"
-                className="h-12 w-auto object-contain"
-              />
-            </div>
 
-            <div className="space-y-3">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#a3cf75]">
-                Operations Portal
+          <div className="relative z-10 flex items-center gap-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/mundum_mark.png"
+              alt="Mundum Travels"
+              className="h-10 w-auto object-contain"
+            />
+            <div>
+              <p className="font-heading text-base font-extrabold tracking-tight text-white">
+                Mundum <span className="text-[#ecc077]">Studio</span>
               </p>
-              <h2 className="font-heading text-3xl font-bold tracking-tight text-white leading-tight">
-                Brothers Holidays Adventure
-              </h2>
-              <p className="text-sm leading-relaxed text-white/75">
-                Manage treks, departures, client bookings, and inquiries from Kathmandu.
+              <p className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#ecc077]">
+                Kathmandu HQ
               </p>
             </div>
           </div>
 
-          <ul className="relative space-y-3.5 pt-8 border-t border-white/10 text-xs text-white/85">
-            <li className="flex items-center gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-white/10 text-[#a3cf75]">
-                <Clock className="h-4 w-4" />
-              </span>
-              <span>Stay signed in for 10 days on trusted devices</span>
-            </li>
-            <li className="flex items-center gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-white/10 text-[#a3cf75]">
-                <ShieldCheck className="h-4 w-4" />
-              </span>
-              <span>Email verification on new browsers</span>
-            </li>
-            <li className="flex items-center gap-3">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-white/10 text-[#a3cf75]">
-                <Lock className="h-4 w-4" />
-              </span>
-              <span>Protected admin workspace</span>
-            </li>
-          </ul>
+          <div className="relative z-10 space-y-5">
+            <div className="space-y-2">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#ecc077]">
+                Operations Portal
+              </p>
+              <h2 className="font-heading text-2xl font-bold text-white leading-snug drop-shadow">
+                Himalayan Catalog &amp; Guest Bookings
+              </h2>
+              <p className="text-xs leading-relaxed text-white/85">
+                Manage treks, itineraries, travel guides, reviews, and live client requests.
+              </p>
+            </div>
+
+            <ul className="space-y-2.5 pt-4 border-t border-white/20 text-xs text-white/90">
+              <li className="flex items-center gap-2.5">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-black/45 text-[#ecc077]">
+                  <Clock className="h-3.5 w-3.5" />
+                </span>
+                <span>10-day trusted device sessions</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-black/45 text-[#ecc077]">
+                  <ShieldCheck className="h-3.5 w-3.5" />
+                </span>
+                <span>Email verification on new browsers</span>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-black/45 text-[#ecc077]">
+                  <Lock className="h-3.5 w-3.5" />
+                </span>
+                <span>Protected Mundum workspace</span>
+              </li>
+            </ul>
+          </div>
         </aside>
 
-        <div className="flex-1 p-7 sm:p-10 flex flex-col justify-between">
+        {/* Right Sign-In Form */}
+        <div className="md:col-span-7 p-7 sm:p-10 flex flex-col justify-between bg-white">
           <div className="space-y-6">
-            <div className="flex items-center gap-3 md:hidden pb-4 border-b border-[#e7e3dc]">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[#10210c] p-1.5">
+            <div className="flex items-center gap-3 md:hidden pb-4 border-b border-[#cde4d6]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#13382c] p-1.5">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/images/brothers_logo_navbar.png"
-                  alt="Brothers Holidays Adventure"
+                  src="/images/mundum_mark.png"
+                  alt="Mundum Travels"
                   className="h-full w-auto object-contain"
                 />
               </div>
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#3f6e15]">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#b3751e]">
                   Operations Portal
                 </p>
-                <p className="text-sm font-semibold text-[#111827]">
-                  Brothers Holidays Adventure
+                <p className="text-sm font-bold text-[#1e1915]">
+                  Mundum Travels
                 </p>
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <h1 className="font-heading font-bold text-2xl sm:text-3xl text-[#111827] tracking-tight">
+              <span className="inline-block rounded-full bg-[#eaf6ef] border border-[#cde4d6] px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#1b564a]">
+                Authorized Access Only
+              </span>
+              <h1 className="font-heading font-bold text-2xl sm:text-3xl text-[#1e1915] tracking-tight pt-1">
                 Administrator Sign In
               </h1>
-              <p className="text-sm text-[#57534d]">
-                Enter your email and password to access the dashboard.
+              <p className="text-sm text-[#4a423a]">
+                Enter your credentials to launch the Mundum Studio workspace.
               </p>
             </div>
 
             <Suspense
               fallback={
-                <div className="py-12 text-center text-sm font-medium text-[#3f6e15]">
+                <div className="py-12 text-center text-sm font-medium text-[#208048]">
                   Loading sign-in form...
                 </div>
               }
@@ -269,11 +291,11 @@ export default function AdminLoginPage() {
             </Suspense>
           </div>
 
-          <div className="mt-8 pt-4 border-t border-[#e7e3dc] flex items-center justify-between text-xs text-[#57534d]">
-            <span>Thamel, Kathmandu · Admin</span>
+          <div className="mt-8 pt-4 border-t border-[#eaf6ef] flex items-center justify-between text-xs text-[#6b6258]">
+            <span>Gairidhara, Kathmandu · Admin</span>
             <Link
               href="/"
-              className="font-semibold text-[#3f6e15] hover:underline transition-colors"
+              className="font-semibold text-[#208048] hover:underline transition-colors"
             >
               ← Back to Website
             </Link>

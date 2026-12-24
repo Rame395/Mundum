@@ -9,7 +9,7 @@ import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata("/gallery", {
-    title: "Himalayan Expedition Photo Gallery | BROTHERS Holidays Adventure",
+    title: "Himalayan Expedition Photo Gallery | Mundum Travels",
     description:
       "Explore authentic photography from Everest Base Camp, Annapurna Circuit, Manaslu, Langtang, and high-altitude Sherpa expeditions across Nepal.",
   });

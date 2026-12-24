@@ -14,7 +14,7 @@ export function readCookie(name: string): string {
 }
 
 export async function ensureCsrfToken(): Promise<string> {
-  const existing = readCookie("bha_csrf");
+  const existing = readCookie("mt_csrf");
   if (existing) return existing;
 
   try {
@@ -31,7 +31,7 @@ export async function ensureCsrfToken(): Promise<string> {
     // Ignore transient fetch failure; server will return clear CSRF message if absent
   }
 
-  return readCookie("bha_csrf");
+  return readCookie("mt_csrf");
 }
 
 export async function authFetch(

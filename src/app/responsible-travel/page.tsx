@@ -10,7 +10,7 @@ import { buildBreadcrumbJsonLd } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Responsible Travel",
   description:
-    "Ethical porter welfare, Leave No Trace trail stewardship, 20 kg load limits, and community-owned Himalayan teahouse partnerships at Brothers Holidays Adventure.",
+    "Ethical porter welfare, Leave No Trace trail stewardship, 20 kg load limits, and community-owned Himalayan teahouse partnerships at Mundum Travels.",
 };
 
 const COMMITMENTS = [

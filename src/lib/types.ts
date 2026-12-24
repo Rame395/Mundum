@@ -429,3 +429,28 @@ export interface GalleryItemDTO {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface HeroSlideDTO {
+  id: string;
+  title: string;
+  subtitle: string;
+  duration: string;
+  altitude: string;
+  imageUrl: string;
+  linkUrl: string;
+  ctaLabel: string;
+  sortOrder: number;
+  isPublished: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface HomeFaqDTO {
+  id: string;
+  question: string;
+  answer: string;
+  sortOrder: number;
+  isPublished: boolean;
+  createdAt: string;
+  updatedAt: string;
+}

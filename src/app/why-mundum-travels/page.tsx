@@ -16,9 +16,9 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { buildBreadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Why Brothers Holidays",
+  title: "Why Mundum Travels",
   description:
-    "Discover why trekkers choose Brothers Holidays Adventure: Sherpa mountain leadership, honest Kathmandu direct USD pricing, safe acclimatisation, and 24/7 trail support.",
+    "Discover why trekkers choose Mundum Travels: Sherpa mountain leadership, honest Kathmandu direct USD pricing, safe acclimatisation, and 24/7 trail support.",
 };
 
 const ADVANTAGES = [
@@ -54,21 +54,21 @@ const ADVANTAGES = [
   },
 ];
 
-export default function WhyBrothersHolidaysPage() {
+export default function WhyMundumTravelsPage() {
   return (
     <>
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: "Home", path: "/" },
           { name: "Company", path: "/about" },
-          { name: "Why Brothers Holidays", path: "/why-brothers-holidays" },
+          { name: "Why Mundum Travels", path: "/why-mundum-travels" },
         ])}
       />
 
       <main className="min-h-screen bg-white text-[#111827]">
         <CompanyPageHero
-          eyebrow="The Brothers Difference · Thamel, Kathmandu"
-          title="Why Brothers Holidays"
+          eyebrow="The Mundum Difference · Thamel, Kathmandu"
+          title="Why Mundum Travels"
           subtitle="Direct Kathmandu outfitting built by mountain guides rather than middlemen—combining conservative altitude safety with warm local hospitality."
           imageSrc="/images/trips/annapurna.jpg"
           imageAlt="Annapurna snow peaks glowing in crisp morning light along Nepal's trekking trails"
@@ -145,7 +145,7 @@ export default function WhyBrothersHolidaysPage() {
               </div>
             </div>
 
-            <CompanyPagesFooterNav currentPath="/why-brothers-holidays" />
+            <CompanyPagesFooterNav currentPath="/why-mundum-travels" />
           </div>
         </section>
       </main>

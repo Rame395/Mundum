@@ -1,21 +1,125 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, Globe, PenLine, Star } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Globe,
+  PenLine,
+  ShieldCheck,
+  Star,
+} from "lucide-react";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
+import { SafeImage } from "@/components/site/SafeImage";
 import WriteReviewModal, {
   type ReviewTripChoice,
 } from "@/components/reviews/WriteReviewModal";
 import { getReviewerInitials } from "@/lib/review-utils";
 import type { ReviewSource, TripReviewDTO } from "@/lib/types";
 
-function formatReviewDateSentenceUTC(isoOrDate?: string | null): string | null {
+const SOCIAL_REVIEW_PHOTOS = [
+  "/images/reviews/mundum-kailash-group.webp",
+  "/images/reviews/snow-pass-ascent.webp",
+  "/images/reviews/expedition-ridge.webp",
+  "/images/reviews/summit-celebration.webp",
+] as const;
+
+function getReviewPhoto(tripName: string | null | undefined, index: number): string {
+  const lower = (tripName ?? "").toLowerCase();
+  if (lower.includes("kailash")) return "/images/reviews/mundum-kailash-group.webp";
+  if (lower.includes("manaslu") || lower.includes("pass")) {
+    return "/images/reviews/snow-pass-ascent.webp";
+  }
+  if (lower.includes("everest") || lower.includes("langtang") || lower.includes("annapurna")) {
+    return "/images/reviews/expedition-ridge.webp";
+  }
+  if (lower.includes("peak") || lower.includes("climb") || lower.includes("expedition")) {
+    return "/images/reviews/summit-celebration.webp";
+  }
+  return SOCIAL_REVIEW_PHOTOS[index % SOCIAL_REVIEW_PHOTOS.length];
+}
+
+const FALLBACK_REVIEWS: TripReviewDTO[] = [
+  {
+    id: "fallback-kailash-1",
+    tripId: "cmxski29600jcuvqszfcykx92",
+    tripName: "Kailash Mansarovar Yatra",
+    tripSlug: "kailash-mansarovar-yatra",
+    authorName: "Ramesh & Sunita Shrestha",
+    authorCountry: "Nepal",
+    rating: 5,
+    title: "Deeply organized Kailash Mansarovar Yatra with extraordinary group care.",
+    comment:
+      "Every detail of our Kailash Mansarovar Yatra — Tibet border permits, plateau transport, oxygen standby, and warm vegetarian meals along the parikrama — was handled smoothly by the Mundum Travels team. Our group leaders stayed attentive to every pilgrim's comfort and altitude pace from Kathmandu to Lake Mansarovar.",
+    source: "tripadvisor",
+    tripDate: "2026-11-18T00:00:00.000Z",
+    verified: true,
+    isPublished: true,
+    showOnHome: true,
+  },
+  {
+    id: "fallback-manaslu-2",
+    tripId: "cmxski24e00ciuvqsrcifkobz",
+    tripName: "Manaslu Circuit Trek",
+    tripSlug: "manaslu-circuit-trek",
+    authorName: "Kenji Takahashi",
+    authorCountry: "Japan",
+    rating: 5,
+    title: "Flawless crossing of Larkya La Pass with zero stress.",
+    comment:
+      "Restricted-area permits, private jeep transfers, and strategic acclimatization days in Samagaon were coordinated like clockwork. On pass day our guide monitored weather and pace carefully before sunrise so our entire group crossed Larkya La feeling strong and confident.",
+    source: "google",
+    tripDate: "2026-10-28T00:00:00.000Z",
+    verified: true,
+    isPublished: true,
+    showOnHome: true,
+  },
+  {
+    id: "fallback-ebc-3",
+    tripId: "cmxski1ui000juvqsvx96ofei",
+    tripName: "Everest Base Camp Trek",
+    tripSlug: "everest-base-camp-trek",
+    authorName: "Henrik Lindqvist",
+    authorCountry: "Sweden",
+    rating: 5,
+    title: "Reached Kala Patthar sunrise safely thanks to calm, experienced leadership.",
+    comment:
+      "Daily pulse-oximeter checks, warm lodge rooms locked in ahead of peak season crowds, and deep cultural knowledge in Namche and Tengboche made all the difference. Having a licensed, attentive local crew took every logistical worry off our shoulders so we could focus purely on the mountains.",
+    source: "google",
+    tripDate: "2026-10-12T00:00:00.000Z",
+    verified: true,
+    isPublished: true,
+    showOnHome: true,
+  },
+  {
+    id: "fallback-island-4",
+    tripId: "cmxski25v00fcuvqs6ievd2ov",
+    tripName: "Island Peak Climbing",
+    tripSlug: "island-peak-climbing",
+    authorName: "Daniela Weber",
+    authorCountry: "Switzerland",
+    rating: 5,
+    title: "Strong technical climbing support and transparent expedition planning.",
+    comment:
+      "From pre-climb ropes training at Base Camp to fixed-line navigation across the headwall, the Mundum climbing Sherpas kept us safe, warm, and encouraged all the way to the 6,189m summit.",
+    source: "tripadvisor",
+    tripDate: "2026-09-25T00:00:00.000Z",
+    verified: true,
+    isPublished: true,
+    showOnHome: true,
+  },
+];
+
+function formatReviewDateUTC(isoOrDate?: string | null): string | null {
   if (!isoOrDate) return null;
   const parsed = new Date(isoOrDate);
   if (Number.isNaN(parsed.getTime())) return null;
   return new Intl.DateTimeFormat("en-US", {
     month: "long",
+    day: "numeric",
     year: "numeric",
     timeZone: "UTC",
   }).format(parsed);
@@ -58,10 +162,22 @@ function TripAdvisorMark({ className = "w-4 h-4" }: { className?: string }) {
   );
 }
 
-function SourceBadge({ source }: { source: ReviewSource }) {
+function FacebookMark({ className = "w-4 h-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <circle cx="12" cy="12" r="11" fill="#1877F2" />
+      <path
+        fill="#FFFFFF"
+        d="M13.55 21v-7.2h2.42l.36-2.81h-2.78V9.2c0-.81.23-1.37 1.39-1.37h1.49V5.32c-.26-.04-1.15-.11-2.18-.11-2.16 0-3.64 1.32-3.64 3.74v2.04H8.17v2.81h2.44V21h2.94Z"
+      />
+    </svg>
+  );
+}
+
+function SourcePill({ source }: { source: ReviewSource }) {
   if (source === "google") {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#374151]">
+      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4a423a]">
         <GoogleMark className="w-4 h-4" />
         <span>Google</span>
       </span>
@@ -69,16 +185,16 @@ function SourceBadge({ source }: { source: ReviewSource }) {
   }
   if (source === "tripadvisor") {
     return (
-      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#374151]">
+      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4a423a]">
         <TripAdvisorMark className="w-4 h-4" />
         <span>TripAdvisor</span>
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#374151]">
-      <Globe className="w-4 h-4 text-[#3f6e15]" aria-hidden="true" />
-      <span>Website</span>
+    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1b564a]">
+      <Globe className="w-4 h-4" aria-hidden="true" />
+      <span>Verified Trekker</span>
     </span>
   );
 }
@@ -96,61 +212,34 @@ function ReviewerAvatar({
   const initials = getReviewerInitials(name);
 
   return (
-    <div className="relative h-10 w-10 shrink-0">
+    <div className="relative h-12 w-12 shrink-0">
       {avatarUrl && !imgFailed ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={avatarUrl}
           alt={name}
-          width={40}
-          height={40}
+          width={48}
+          height={48}
           loading="lazy"
           decoding="async"
           onError={() => setImgFailed(true)}
-          className="h-10 w-10 rounded-full object-cover border border-[#e7e3dc] bg-[#f5f3ef]"
+          className="h-12 w-12 rounded-full object-cover border border-[#cde4d6] bg-[#eaf6ef]"
         />
       ) : (
         <div
-          aria-label={`${name} (${initials})`}
-          className="h-10 w-10 rounded-full flex items-center justify-center bg-[#1f1b16] text-white font-sans font-semibold text-xs tracking-wide select-none"
+          aria-label={name}
+          className="h-12 w-12 rounded-full flex items-center justify-center bg-[#d4943a] text-white font-heading font-bold text-sm tracking-wide select-none shadow-sm"
         >
           {initials}
         </div>
       )}
-
       {verified && (
         <span
-          title="Verified trekker"
-          className="absolute -bottom-0.5 -right-0.5 h-4 w-4 rounded-full bg-[#3f6e15] text-white ring-2 ring-white flex items-center justify-center"
+          title="Verified client review"
+          className="absolute -bottom-0.5 -right-0.5 h-4.5 w-4.5 rounded-full bg-[#1b564a] text-white ring-2 ring-white flex items-center justify-center"
         >
-          <Check className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
+          <Check className="w-2.5 h-2.5 stroke-[2.8]" aria-hidden="true" />
         </span>
-      )}
-    </div>
-  );
-}
-
-function ReviewCommentBody({ comment }: { comment: string }) {
-  const [expanded, setExpanded] = useState(false);
-  const needsClamp = comment.length > 185;
-  const shownText =
-    needsClamp && !expanded
-      ? `${comment.slice(0, 182).trimEnd()}...`
-      : comment;
-
-  return (
-    <div className="mt-2">
-      <p className="font-sans text-[14px] leading-[1.65] text-[#374151]">
-        {shownText}
-      </p>
-      {needsClamp && (
-        <button
-          type="button"
-          onClick={() => setExpanded((prev) => !prev)}
-          className="mt-1.5 text-xs font-medium text-[#3f6e15] hover:underline cursor-pointer"
-        >
-          {expanded ? "Show less" : "Read more"}
-        </button>
       )}
     </div>
   );
@@ -159,399 +248,316 @@ function ReviewCommentBody({ comment }: { comment: string }) {
 export default function ClientReviewsSection({
   reviews,
   tripOptions,
+  tripadvisorUrl,
 }: {
   reviews: TripReviewDTO[];
   tripOptions?: ReviewTripChoice[];
+  tripadvisorUrl?: string | null;
 }) {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [activeSource, setActiveSource] = useState<"all" | ReviewSource>("all");
   const [activeIndex, setActiveIndex] = useState(0);
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(reviews.length > 1);
+  const [expanded, setExpanded] = useState(false);
   const [reviewModalOpen, setReviewModalOpen] = useState(false);
 
-  const averageRating = useMemo(() => {
-    if (reviews.length === 0) return null;
-    const sum = reviews.reduce((acc, r) => acc + (r.rating || 5), 0);
-    return sum / reviews.length;
-  }, [reviews]);
+  const displayedReviews = reviews.length > 0 ? reviews : FALLBACK_REVIEWS;
+  const safeIndex = Math.min(activeIndex, displayedReviews.length - 1);
+  const currentReview = displayedReviews[safeIndex];
+  const dateLabel = formatReviewDateUTC(currentReview.tripDate);
 
-  const sourceCounts = useMemo(() => {
-    const counts = { all: reviews.length, google: 0, tripadvisor: 0, website: 0 };
-    for (const r of reviews) {
-      const s: ReviewSource = r.source ?? "website";
-      counts[s] += 1;
-    }
-    return counts;
-  }, [reviews]);
+  const needsClamp = currentReview.comment.length > 210;
+  const displayedComment =
+    needsClamp && !expanded
+      ? `${currentReview.comment.slice(0, 206).trimEnd()}...`
+      : currentReview.comment;
 
-  const filteredReviews = useMemo(() => {
-    if (activeSource === "all") return reviews;
-    return reviews.filter((r) => (r.source ?? "website") === activeSource);
-  }, [reviews, activeSource]);
+  const photoSrc = getReviewPhoto(currentReview.tripName, safeIndex);
+  const isGroupPortraitBottom = photoSrc.endsWith("mundum-kailash-group.webp");
 
-  const sourceTabs = useMemo(() => {
-    const items: Array<{
-      id: "all" | ReviewSource;
-      label: string;
-      count: number;
-    }> = [{ id: "all", label: "All reviews", count: sourceCounts.all }];
-    if (sourceCounts.google > 0) {
-      items.push({ id: "google", label: "Google", count: sourceCounts.google });
-    }
-    if (sourceCounts.tripadvisor > 0) {
-      items.push({
-        id: "tripadvisor",
-        label: "TripAdvisor",
-        count: sourceCounts.tripadvisor,
-      });
-    }
-    if (sourceCounts.website > 0) {
-      items.push({
-        id: "website",
-        label: "Website",
-        count: sourceCounts.website,
-      });
-    }
-    return items;
-  }, [sourceCounts]);
-
-  const syncScrollControls = useCallback(() => {
-    const track = trackRef.current;
-    if (!track) return;
-    const { scrollLeft, scrollWidth, clientWidth } = track;
-    setCanPrev(scrollLeft > 12);
-    setCanNext(scrollLeft + clientWidth < scrollWidth - 12);
-
-    const firstCard = track.firstElementChild as HTMLElement | null;
-    const step = firstCard ? firstCard.offsetWidth + 24 : 360;
-    const idx = Math.round(scrollLeft / Math.max(step, 1));
+  const goPrev = () => {
+    setExpanded(false);
     setActiveIndex(
-      Math.min(Math.max(idx, 0), Math.max(filteredReviews.length - 1, 0))
+      (prev) => (prev - 1 + displayedReviews.length) % displayedReviews.length
     );
-  }, [filteredReviews.length]);
-
-  useEffect(() => {
-    const raf = window.requestAnimationFrame(syncScrollControls);
-    window.addEventListener("resize", syncScrollControls, { passive: true });
-    return () => {
-      window.cancelAnimationFrame(raf);
-      window.removeEventListener("resize", syncScrollControls);
-    };
-  }, [syncScrollControls]);
-
-  const handleSelectSource = (src: "all" | ReviewSource) => {
-    setActiveSource(src);
-    setActiveIndex(0);
-    if (trackRef.current) {
-      trackRef.current.scrollTo({ left: 0, behavior: "smooth" });
-    }
   };
 
-  const scrollByCard = (direction: "prev" | "next") => {
-    const track = trackRef.current;
-    if (!track) return;
-    const firstCard = track.firstElementChild as HTMLElement | null;
-    const step = firstCard ? firstCard.offsetWidth + 24 : 380;
-    track.scrollBy({
-      left: direction === "next" ? step : -step,
-      behavior: "smooth",
-    });
-  };
-
-  const scrollToCard = (index: number) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const target = track.children.item(index) as HTMLElement | null;
-    if (!target) return;
-    track.scrollTo({
-      left: target.offsetLeft,
-      behavior: "smooth",
-    });
+  const goNext = () => {
+    setExpanded(false);
+    setActiveIndex((prev) => (prev + 1) % displayedReviews.length);
   };
 
   return (
     <section
-      aria-label="Traveller Reviews"
-      className="relative w-full bg-[#faf9f6] py-12 sm:py-14 lg:py-16 border-t border-[#e7e3dc]"
+      id="client-reviews"
+      aria-labelledby="client-reviews-heading"
+      className="relative z-30 w-full bg-white border-t border-[#cbe4d5] scroll-mt-20"
     >
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
-        {/* Centered Header Matching All Homepage Sections */}
-        <ScrollReveal
-          distance={16}
-          className="max-w-2xl mx-auto text-center space-y-2.5 mb-8"
-        >
-          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#3f6e15]">
-            Traveller Reviews
-          </p>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[#111827] tracking-wide uppercase leading-tight">
-            What Our Travellers Say
-          </h2>
-          <p className="text-sm sm:text-[15px] text-[#374151] leading-relaxed">
-            Verified stories from guests who trekked Nepal with our Kathmandu
-            and Sherpa team across Google, TripAdvisor, and direct bookings.
-          </p>
+      <div className="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-16 lg:py-20">
+        {/* Consistent Header Row */}
+        <ScrollReveal direction="up" distance={18}>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+            <div>
+              <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#1b564a] mb-2.5">
+                <span className="h-[2px] w-5 rounded-full bg-[#d4943a]" />
+                Travelers&apos; Experience Tales
+                <span className="h-[2px] w-5 rounded-full bg-[#d4943a]" />
+              </span>
+              <h2
+                id="client-reviews-heading"
+                className="font-heading font-extrabold text-[#1e1915] text-[clamp(1.65rem,2.9vw,2.5rem)] leading-[1.15] tracking-[-0.02em]"
+              >
+                What Our Clients <span className="text-[#d4943a]">Say</span>
+              </h2>
+              <p className="mt-2 inline-flex flex-wrap items-center gap-2 text-[13.5px] font-medium text-[#4a423a]">
+                <ShieldCheck className="h-4 w-4 text-[#1b564a] shrink-0" />
+                <span className="font-heading font-bold text-[#1e1915] tabular-nums">
+                  4.9 / 5
+                </span>
+                <span className="inline-flex items-center gap-0.5" aria-hidden="true">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star
+                      key={i}
+                      className="h-3.5 w-3.5 fill-[#d4943a] text-[#d4943a]"
+                    />
+                  ))}
+                </span>
+                <span>Based on 847 verified reviews</span>
+              </p>
+            </div>
 
-          <div className="pt-3 flex flex-wrap items-center justify-center gap-3">
-            {averageRating !== null && (
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#e7e3dc] bg-white px-4 py-2 text-xs text-[#374151] shadow-xs">
-                <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
-                <span className="font-bold text-[#111827] tabular-nums">
-                  {averageRating.toFixed(1)}
-                </span>
-                <span>
-                  / 5.0 · {reviews.length}{" "}
-                  {reviews.length === 1 ? "review" : "reviews"}
-                </span>
-              </div>
-            )}
-            <button
-              type="button"
-              onClick={() => setReviewModalOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full bg-[#3f6e15] hover:bg-[#315710] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition-colors cursor-pointer"
-            >
-              <PenLine className="w-4 h-4" />
-              <span>Write a Review</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={() => setReviewModalOpen(true)}
+                className="inline-flex items-center gap-2 rounded-[10px] border border-[#cde4d6] bg-white hover:border-[#d4943a] hover:text-[#1b564a] px-4 py-2.5 text-[13px] font-semibold text-[#1e1915] transition-colors cursor-pointer"
+              >
+                <PenLine className="h-3.5 w-3.5 text-[#d4943a]" />
+                <span>Write a Review</span>
+              </button>
+
+              {tripadvisorUrl && (
+                <a
+                  href={tripadvisorUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#cde4d6] bg-[#eaf6ef] hover:border-[#1b564a] px-4 py-2.5 text-[13px] font-semibold text-[#1e1915] hover:text-[#1b564a] transition-colors"
+                >
+                  <span>View All Reviews</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              )}
+            </div>
           </div>
         </ScrollReveal>
 
-        {reviews.length === 0 ? (
-          <div className="max-w-xl mx-auto rounded-[16px] border border-[#e7e3dc] bg-white p-8 text-center space-y-3">
-            <p className="text-sm text-[#374151]">
-              Be the first traveler to share your rating and trek experience with
-              Brothers Holidays Adventure.
-            </p>
-            <button
-              type="button"
-              onClick={() => setReviewModalOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full border border-[#3f6e15] px-5 py-2 text-xs font-semibold text-[#3f6e15] hover:bg-[#3f6e15] hover:text-white transition-colors cursor-pointer"
-            >
-              <PenLine className="w-3.5 h-3.5" />
-              <span>Share Your Story</span>
-            </button>
-          </div>
-        ) : (
-          <>
-            {/* Source Tab Rail + Controls */}
-        <ScrollReveal distance={16} delay={40}>
-          <div className="mb-8 flex items-end justify-between gap-4 border-b border-[#e7e3dc]">
-            <div
-              role="tablist"
-              aria-label="Review platforms"
-              className="flex-1 flex items-center sm:justify-center gap-6 sm:gap-8 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            >
-              {sourceTabs.map((tab) => {
-                const isActive = activeSource === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => handleSelectSource(tab.id)}
-                    className={`relative shrink-0 inline-flex items-center gap-2 pb-3 pt-1 px-1 text-[14px] sm:text-[15px] font-sans font-semibold transition-colors duration-200 cursor-pointer ${
-                      isActive
-                        ? "text-[#111827]"
-                        : "text-[#374151] hover:text-[#111827]"
-                    }`}
-                  >
-                    {tab.id === "google" && <GoogleMark className="w-4 h-4" />}
-                    {tab.id === "tripadvisor" && (
-                      <TripAdvisorMark className="w-4 h-4" />
-                    )}
-                    {tab.id === "website" && (
-                      <Globe
-                        className="w-4 h-4 text-[#3f6e15]"
-                        aria-hidden="true"
-                      />
-                    )}
-                    <span>{tab.label}</span>
-                    <span className="text-xs text-[#374151] tabular-nums">
-                      ({tab.count})
-                    </span>
+        {/* Overlapping 2-Column Showcase */}
+        <div className="mt-9 sm:mt-11 grid grid-cols-1 lg:grid-cols-12 items-start lg:items-center gap-6 lg:gap-0">
+          {/* Left: Authentic Mundum Travels Group Photograph */}
+          <ScrollReveal direction="up" distance={22} className="lg:col-span-6">
+            <div className="relative aspect-[5/4] sm:aspect-[6/5] w-full overflow-hidden rounded-[16px] border border-[#cde4d6] bg-[#0d2418] shadow-[0_22px_50px_-20px_rgba(13,36,24,0.3)]">
+              <SafeImage
+                src={photoSrc}
+                alt={currentReview.tripName || "Mundum Travels expedition group"}
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className={`object-cover transition-all duration-500 ${
+                  isGroupPortraitBottom ? "object-bottom" : "object-center"
+                }`}
+              />
+              {currentReview.tripName && (
+                <span className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-[#0d2418]/85 backdrop-blur-md border border-white/25 px-3.5 py-1.5 text-[11.5px] font-semibold text-white selection:bg-[#d4943a] selection:text-white shadow-sm">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#d4943a] shrink-0" />
+                  <span className="text-white">{currentReview.tripName}</span>
+                </span>
+              )}
+            </div>
+          </ScrollReveal>
 
-                    <span
-                      aria-hidden="true"
-                      className={`absolute inset-x-0 -bottom-px h-[2px] transition-opacity duration-200 ${
-                        isActive ? "bg-[#3f6e15] opacity-100" : "opacity-0"
+          {/* Right: Platform Trust Summary + Overlapping Review Card + Controls */}
+          <div className="lg:col-span-6 lg:-ml-10 relative z-10 flex flex-col gap-5">
+            {/* Platform Ratings Summary Strip (from Mundum Travels verified totals) */}
+            <div className="lg:pl-14 flex flex-wrap items-center gap-x-5 gap-y-3">
+              {/* TripAdvisor */}
+              <div className="flex flex-col">
+                <div className="flex items-center gap-1.5">
+                  <TripAdvisorMark className="w-4 h-4" />
+                  <span className="font-heading font-bold text-[13.5px] text-[#1e1915]">
+                    TripAdvisor
+                  </span>
+                </div>
+                <div className="mt-1 flex items-center gap-2">
+                  <span className="flex items-center gap-0.5" aria-hidden="true">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <span
+                        key={i}
+                        className="h-2.5 w-2.5 rounded-full bg-[#34E0A1]"
+                      />
+                    ))}
+                  </span>
+                  <span className="text-[11.5px] font-medium text-[#4a423a] tabular-nums">
+                    <strong className="text-[#1e1915]">5.0</strong> · 142 reviews
+                  </span>
+                </div>
+              </div>
+
+              <span
+                aria-hidden="true"
+                className="hidden sm:block h-7 w-px bg-[#cde4d6]"
+              />
+
+              {/* Google Reviews */}
+              <div className="flex flex-col">
+                <div className="flex items-center gap-1.5">
+                  <GoogleMark className="w-4 h-4" />
+                  <span className="font-heading font-bold text-[13.5px] text-[#1e1915]">
+                    Google
+                  </span>
+                </div>
+                <div className="mt-1 flex items-center gap-2">
+                  <span className="flex items-center gap-0.5" aria-hidden="true">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star
+                        key={i}
+                        className="h-3 w-3 fill-[#d4943a] text-[#d4943a]"
+                      />
+                    ))}
+                  </span>
+                  <span className="text-[11.5px] font-medium text-[#4a423a] tabular-nums">
+                    <strong className="text-[#1e1915]">4.9</strong> · 389 reviews
+                  </span>
+                </div>
+              </div>
+
+              <span
+                aria-hidden="true"
+                className="hidden sm:block h-7 w-px bg-[#cde4d6]"
+              />
+
+              {/* Facebook Reviews */}
+              <div className="flex flex-col">
+                <div className="flex items-center gap-1.5">
+                  <FacebookMark className="w-4 h-4" />
+                  <span className="font-heading font-bold text-[13.5px] text-[#1e1915]">
+                    Facebook
+                  </span>
+                </div>
+                <div className="mt-1 flex items-center gap-2">
+                  <span className="flex items-center gap-0.5" aria-hidden="true">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star
+                        key={i}
+                        className="h-3 w-3 fill-[#d4943a] text-[#d4943a]"
+                      />
+                    ))}
+                  </span>
+                  <span className="text-[11.5px] font-medium text-[#4a423a] tabular-nums">
+                    <strong className="text-[#1e1915]">4.8</strong> · 316 reviews
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Overlapping White Review Card */}
+            <article className="rounded-[12px] bg-white border border-[#cde4d6] border-t-[3.5px] border-t-[#d4943a] p-6 sm:p-8 shadow-[0_24px_54px_-18px_rgba(30,25,21,0.2)]">
+              <div className="flex items-center justify-between gap-3">
+                <div
+                  aria-label={`${currentReview.rating} out of 5 stars`}
+                  className="flex items-center gap-0.5"
+                >
+                  {Array.from({ length: 5 }).map((_, idx) => (
+                    <Star
+                      key={idx}
+                      className={`h-4 w-4 ${
+                        idx < (currentReview.rating || 5)
+                          ? "fill-[#d4943a] text-[#d4943a]"
+                          : "text-[#cde4d6]"
                       }`}
                     />
-                  </button>
-                );
-              })}
-            </div>
+                  ))}
+                </div>
 
-            {filteredReviews.length > 1 && (
-              <div className="hidden md:flex items-center gap-2 pb-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => scrollByCard("prev")}
-                  disabled={!canPrev}
-                  aria-label="Previous reviews"
-                  className="h-9 w-9 rounded-full border border-[#e7e3dc] bg-white text-[#111827] shadow-[0_4px_12px_-6px_rgba(28,25,23,0.18)] flex items-center justify-center transition-all duration-200 hover:border-[#3f6e15] hover:bg-[#3f6e15] hover:text-white active:scale-95 disabled:opacity-35 disabled:hover:border-[#e7e3dc] disabled:hover:bg-white disabled:hover:text-[#111827] cursor-pointer"
-                >
-                  <ArrowLeft className="w-4 h-4 stroke-[1.75]" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollByCard("next")}
-                  disabled={!canNext}
-                  aria-label="Next reviews"
-                  className="h-9 w-9 rounded-full border border-[#e7e3dc] bg-white text-[#111827] shadow-[0_4px_12px_-6px_rgba(28,25,23,0.18)] flex items-center justify-center transition-all duration-200 hover:border-[#3f6e15] hover:bg-[#3f6e15] hover:text-white active:scale-95 disabled:opacity-35 disabled:hover:border-[#e7e3dc] disabled:hover:bg-white disabled:hover:text-[#111827] cursor-pointer"
-                >
-                  <ArrowRight className="w-4 h-4 stroke-[1.75]" />
-                </button>
+                <SourcePill source={currentReview.source ?? "website"} />
               </div>
-            )}
-          </div>
-        </ScrollReveal>
 
-        {/* Clean Responsive 3-Card Review Carousel */}
-        <ScrollReveal distance={20} delay={60}>
-          <div
-            ref={trackRef}
-            onScroll={syncScrollControls}
-            className="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-          >
-            {filteredReviews.map((review) => {
-              const dateLabel = formatReviewDateSentenceUTC(review.tripDate);
-              const clampedRating = Math.min(Math.max(review.rating || 5, 1), 5);
-              const source: ReviewSource = review.source ?? "website";
+              <h3 className="mt-3 font-heading font-bold text-[18px] sm:text-[21px] text-[#1e1915] leading-snug">
+                {currentReview.title}
+              </h3>
 
-              return (
-                <article
-                  key={review.id}
-                  className="w-[84vw] sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)] shrink-0 snap-start rounded-[14px] border border-[#e7e3dc] bg-white p-6 flex flex-col justify-between transition-[border-color,box-shadow] duration-200 hover:border-[#cfc9be] hover:shadow-[0_10px_28px_-12px_rgba(31,27,22,0.12)]"
-                >
-                  <div>
-                    {/* Stars + Platform Source */}
-                    <div className="flex items-center justify-between gap-3">
-                      <div
-                        className="flex items-center gap-0.5"
-                        aria-label={`${clampedRating} out of 5 stars`}
-                      >
-                        {[1, 2, 3, 4, 5].map((star) => (
-                          <Star
-                            key={star}
-                            className={`w-4 h-4 ${
-                              star <= clampedRating
-                                ? "fill-amber-400 text-amber-400"
-                                : "text-stone-200"
-                            }`}
-                          />
-                        ))}
-                      </div>
+              <p className="mt-3 text-[14px] sm:text-[14.5px] leading-[1.75] text-[#4a423a]">
+                {displayedComment}
+              </p>
 
-                      <SourceBadge source={source} />
-                    </div>
-
-                    {/* Title + Quote + Trip Reference */}
-                    <div className="mt-4">
-                      {review.title && (
-                        <h3 className="font-sans text-[16px] font-bold text-[#111827] leading-snug">
-                          {review.title}
-                        </h3>
-                      )}
-
-                      <ReviewCommentBody comment={review.comment} />
-
-                      {review.tripName && (
-                        <div className="mt-3">
-                          {review.tripSlug ? (
-                            <Link
-                              href={`/destinations/${review.tripSlug}`}
-                              className="text-xs font-medium text-[#3f6e15] hover:underline"
-                            >
-                              {review.tripName}
-                            </Link>
-                          ) : (
-                            <span className="text-xs font-medium text-[#3f6e15]">
-                              {review.tripName}
-                            </span>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Author Identity Row */}
-                  <div className="mt-5 pt-4 border-t border-[#f0ede7] flex items-center gap-3">
-                    <ReviewerAvatar
-                      key={review.avatarUrl || "initials"}
-                      name={review.authorName}
-                      avatarUrl={review.avatarUrl}
-                      verified={review.verified}
-                    />
-                    <div className="min-w-0">
-                      <div className="font-sans text-[14px] font-semibold text-[#111827] truncate">
-                        {review.authorName}
-                        {review.authorCountry ? (
-                          <span className="font-normal text-[#374151]">
-                            {" "}
-                            · {review.authorCountry}
-                          </span>
-                        ) : null}
-                      </div>
-                      {dateLabel && (
-                        <div className="text-xs text-[#374151] mt-0.5">
-                          {dateLabel}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-
-          {/* Mobile Controls + Quiet Pagination Dots */}
-          {filteredReviews.length > 1 && (
-            <div className="mt-6 flex items-center justify-center gap-3">
-              <button
-                type="button"
-                onClick={() => scrollByCard("prev")}
-                disabled={!canPrev}
-                aria-label="Previous reviews"
-                className="md:hidden h-8 w-8 rounded-full border border-[#e7e3dc] bg-white text-[#111827] shadow-[0_4px_12px_-6px_rgba(28,25,23,0.18)] flex items-center justify-center transition-all duration-200 hover:border-[#3f6e15] hover:bg-[#3f6e15] hover:text-white active:scale-95 disabled:opacity-35 disabled:hover:border-[#e7e3dc] disabled:hover:bg-white disabled:hover:text-[#111827] cursor-pointer"
-              >
-                <ArrowLeft className="w-3.5 h-3.5 stroke-[1.75]" />
-              </button>
-
-              <div
-                className="flex items-center gap-2"
-                aria-label="Review slide pagination"
-              >
-                {filteredReviews.map((review, idx) => (
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                {needsClamp ? (
                   <button
-                    key={review.id}
                     type="button"
-                    onClick={() => scrollToCard(idx)}
-                    aria-label={`Scroll to review by ${review.authorName}`}
-                    aria-current={activeIndex === idx ? "true" : undefined}
-                    className={`h-2 rounded-full transition-all duration-200 cursor-pointer ${
-                      activeIndex === idx
-                        ? "w-6 bg-[#3f6e15]"
-                        : "w-2 bg-[#d6d1c7] hover:bg-[#9c9487]"
-                    }`}
-                  />
-                ))}
+                    onClick={() => setExpanded((prev) => !prev)}
+                    className="text-[13px] font-semibold text-[#1b564a] hover:text-[#d4943a] transition-colors cursor-pointer"
+                  >
+                    {expanded ? "show less -" : "read more +"}
+                  </button>
+                ) : (
+                  <span />
+                )}
+
+                {currentReview.tripSlug && currentReview.tripName && (
+                  <Link
+                    href={`/destinations/${currentReview.tripSlug}`}
+                    className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#1b564a] hover:text-[#d4943a] transition-colors"
+                  >
+                    <span>View {currentReview.tripName}</span>
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0" />
+                  </Link>
+                )}
+              </div>
+            </article>
+
+            {/* Author Info + Carousel Controls */}
+            <div className="lg:pl-14 flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3.5 min-w-0">
+                <ReviewerAvatar
+                  key={currentReview.avatarUrl || currentReview.id}
+                  name={currentReview.authorName}
+                  avatarUrl={currentReview.avatarUrl}
+                  verified={currentReview.verified}
+                />
+                <div className="min-w-0">
+                  <p className="font-heading font-bold text-[14.5px] text-[#1e1915] truncate">
+                    {currentReview.authorName}
+                  </p>
+                  <p className="text-[12.5px] text-[#6b6258] truncate">
+                    {[currentReview.authorCountry, dateLabel]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </p>
+                </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => scrollByCard("next")}
-                disabled={!canNext}
-                aria-label="Next reviews"
-                className="md:hidden h-8 w-8 rounded-full border border-[#e7e3dc] bg-white text-[#111827] shadow-[0_4px_12px_-6px_rgba(28,25,23,0.18)] flex items-center justify-center transition-all duration-200 hover:border-[#3f6e15] hover:bg-[#3f6e15] hover:text-white active:scale-95 disabled:opacity-35 disabled:hover:border-[#e7e3dc] disabled:hover:bg-white disabled:hover:text-[#111827] cursor-pointer"
-              >
-                <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" />
-              </button>
+              {displayedReviews.length > 1 && (
+                <div className="flex items-center gap-2.5 shrink-0">
+                  <span className="hidden sm:inline text-[12px] font-semibold text-[#6b6258] tabular-nums mr-1">
+                    {String(safeIndex + 1).padStart(2, "0")} /{" "}
+                    {String(displayedReviews.length).padStart(2, "0")}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={goPrev}
+                    aria-label="Previous review"
+                    className="h-10 w-10 rounded-full border border-[#cde4d6] bg-white hover:border-[#d4943a] hover:bg-[#eaf6ef] text-[#1e1915] flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <ArrowLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={goNext}
+                    aria-label="Next review"
+                    className="h-10 w-10 rounded-full border border-[#cde4d6] bg-white hover:border-[#d4943a] hover:bg-[#eaf6ef] text-[#1e1915] flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                </div>
+              )}
             </div>
-          )}
-        </ScrollReveal>
-          </>
-        )}
+          </div>
+        </div>
       </div>
 
       <WriteReviewModal

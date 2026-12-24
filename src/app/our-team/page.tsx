@@ -12,7 +12,7 @@ import { buildBreadcrumbJsonLd } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Our Team",
   description:
-    "Meet the licensed Sherpa expedition leaders, senior trekking guides, and Kathmandu operations crew at Brothers Holidays Adventure.",
+    "Meet the licensed Sherpa expedition leaders, senior trekking guides, and Kathmandu operations crew at Mundum Travels.",
 };
 
 const FALLBACK_TEAM = [
@@ -99,7 +99,7 @@ export default async function OurTeamPage() {
           title="Our Mountain Team"
           subtitle="Senior Sherpa climbers, government-licensed trekking guides, wilderness medics, and Thamel operations staff who lead every departure directly."
           imageSrc="/images/trips/peak.jpg"
-          imageAlt="High Himalayan ridge ascent led by Brothers Holidays Adventure mountain guides"
+          imageAlt="High Himalayan ridge ascent led by Mundum Travels mountain guides"
         />
 
         {/* Roster Section with Signature Ridge & Trekker Watermark */}

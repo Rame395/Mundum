@@ -244,32 +244,77 @@ export default function AdminTripsClient({
         <>
           <Link
             href="/admin/taxonomy"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-[#1c1917] hover:border-[#3f6e15] hover:text-[#3f6e15] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#cde4d6] bg-white px-4 py-2 text-xs font-semibold text-[#1e1915] hover:border-[#208048] hover:text-[#208048] transition-colors"
           >
-            <Globe2 className="h-4 w-4 text-[#3f6e15]" />
+            <Globe2 className="h-3.5 w-3.5 text-[#208048]" />
             <span>Countries &amp; Regions</span>
           </Link>
           <Link
             href="/admin/categories"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-[#1c1917] hover:border-[#3f6e15] hover:text-[#3f6e15] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#cde4d6] bg-white px-4 py-2 text-xs font-semibold text-[#1e1915] hover:border-[#208048] hover:text-[#208048] transition-colors"
           >
-            <Layers className="h-4 w-4 text-[#3f6e15]" />
+            <Layers className="h-3.5 w-3.5 text-[#208048]" />
             <span>Categories</span>
           </Link>
           {canWrite && (
             <Link
               href="/admin/trips/new"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#3f6e15] hover:bg-[#315710] px-4 py-2 text-sm font-semibold text-white transition-colors shadow-xs"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#208048] hover:bg-[#1b564a] px-4 py-2 text-xs font-bold text-white transition-colors shadow-xs"
             >
-              <Plus className="h-4 w-4" />
+              <Plus className="h-3.5 w-3.5" />
               <span>New Trip</span>
             </Link>
           )}
         </>
       }
     >
+      {/* Quick Catalog Summary */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="rounded-[16px] border border-[#cde4d6] bg-white px-5 py-4 flex items-center justify-between">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#6b6258]">
+              Catalog Total
+            </p>
+            <p className="font-heading text-2xl font-bold text-[#1e1915] tabular-nums">
+              {trips.length}
+            </p>
+          </div>
+          <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#eaf6ef] text-[#208048]">
+            <Mountain className="h-5 w-5" />
+          </span>
+        </div>
+
+        <div className="rounded-[16px] border border-[#cde4d6] bg-white px-5 py-4 flex items-center justify-between">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#6b6258]">
+              Published Live
+            </p>
+            <p className="font-heading text-2xl font-bold text-[#208048] tabular-nums">
+              {trips.filter((t) => t.isPublished).length}
+            </p>
+          </div>
+          <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#eaf6ef] text-[#208048]">
+            <Globe2 className="h-5 w-5" />
+          </span>
+        </div>
+
+        <div className="rounded-[16px] border border-[#e7cfa8] bg-[#fdf6eb] px-5 py-4 flex items-center justify-between">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#9a6315]">
+              Featured / Top Treks
+            </p>
+            <p className="font-heading text-2xl font-bold text-[#1e1915] tabular-nums">
+              {trips.filter((t) => t.isFeatured || t.isTopTrek).length}
+            </p>
+          </div>
+          <span className="grid h-10 w-10 place-items-center rounded-xl bg-white border border-[#e7cfa8] text-[#b3751e]">
+            <Star className="h-5 w-5" />
+          </span>
+        </div>
+      </div>
+
       {/* Filters */}
-      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
+      <div className="flex flex-wrap items-center gap-3 rounded-[18px] border border-[#cde4d6] bg-white p-4 shadow-2xs">
         <label className="relative flex-1 min-w-[220px]">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
           <input
@@ -277,7 +322,7 @@ export default function AdminTripsClient({
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search trip name, slug, or area..."
-            className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-3.5 text-sm text-[#1c1917] placeholder:text-slate-400 focus:border-[#3f6e15] focus:outline-none focus:ring-2 focus:ring-[#3f6e15]/15"
+            className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-3.5 text-sm text-[#1e1915] placeholder:text-slate-400 focus:border-[#208048] focus:outline-none focus:ring-2 focus:ring-[#208048]/15"
           />
         </label>
 
@@ -285,7 +330,7 @@ export default function AdminTripsClient({
           aria-label="Filter by country"
           value={countryFilter}
           onChange={(e) => setCountryFilter(e.target.value)}
-          className="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+          className="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
         >
           <option value="all">All Countries ({trips.length})</option>
           {countries.map((c) => (
@@ -299,7 +344,7 @@ export default function AdminTripsClient({
           aria-label="Filter by category"
           value={categoryFilter}
           onChange={(e) => setCategoryFilter(e.target.value)}
-          className="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+          className="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
         >
           <option value="all">All Categories</option>
           {categories.map((cat) => (
@@ -315,7 +360,7 @@ export default function AdminTripsClient({
           onChange={(e) =>
             setStatusFilter(e.target.value as "all" | "published" | "draft")
           }
-          className="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+          className="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
         >
           <option value="all">All Statuses</option>
           <option value="published">Published Only</option>
@@ -336,7 +381,7 @@ export default function AdminTripsClient({
             {statusMsg.editId && (
               <Link
                 href={`/admin/trips/${statusMsg.editId}`}
-                className="font-semibold text-[#3f6e15] underline hover:text-[#315710]"
+                className="font-semibold text-[#208048] underline hover:text-[#1b564a]"
               >
                 Edit Copy →
               </Link>
@@ -353,11 +398,11 @@ export default function AdminTripsClient({
       )}
 
       {/* Trips Table */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
+      <section className="rounded-2xl border border-[#cde4d6] bg-white p-6 shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <tr className="border-b border-[#cde4d6] text-xs font-semibold uppercase tracking-wider text-slate-500">
                 <th className="pb-3 pr-4">Trip</th>
                 <th className="pb-3 pr-4">Country / Region</th>
                 <th className="pb-3 pr-4">Categories</th>
@@ -377,19 +422,19 @@ export default function AdminTripsClient({
                       <img
                         src={t.image}
                         alt={t.name}
-                        className="h-11 w-16 rounded-lg object-cover border border-slate-200 shrink-0"
+                        className="h-11 w-16 rounded-lg object-cover border border-[#cde4d6] shrink-0"
                       />
                       <div className="min-w-0">
                         <Link
                           href={`/admin/trips/${t.id}`}
-                          className="font-semibold text-[#1c1917] hover:text-[#3f6e15] truncate max-w-[230px] block"
+                          className="font-semibold text-[#1e1915] hover:text-[#208048] truncate max-w-[230px] block"
                         >
                           {t.name}
                         </Link>
                         <Link
                           href={`/destinations/${t.slug}`}
                           target="_blank"
-                          className="inline-flex items-center gap-1 font-mono text-xs text-[#3f6e15] hover:underline"
+                          className="inline-flex items-center gap-1 font-mono text-xs text-[#208048] hover:underline"
                         >
                           <span>/{t.slug}</span>
                           <ArrowUpRight className="h-3 w-3" />
@@ -398,7 +443,7 @@ export default function AdminTripsClient({
                     </div>
                   </td>
                   <td className="py-3.5 pr-4">
-                    <p className="text-[#1c1917] font-medium">
+                    <p className="text-[#1e1915] font-medium">
                       {countryNameMap.get(t.country) ?? t.country}
                     </p>
                     <p className="text-xs text-[#57534d]">
@@ -413,7 +458,7 @@ export default function AdminTripsClient({
                         t.categories.map((catSlug) => (
                           <span
                             key={catSlug}
-                            className="inline-flex items-center rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 text-xs font-medium text-[#3f6e15] whitespace-nowrap"
+                            className="inline-flex items-center rounded-full border border-[#cde4d6] bg-[#eaf6ef] px-2.5 py-0.5 text-xs font-medium text-[#208048] whitespace-nowrap"
                           >
                             {categoryNameMap.get(catSlug) ?? catSlug}
                           </span>
@@ -425,7 +470,7 @@ export default function AdminTripsClient({
                       )}
                     </div>
                   </td>
-                  <td className="py-3.5 pr-4 text-xs text-[#1c1917] tabular-nums whitespace-nowrap">
+                  <td className="py-3.5 pr-4 text-xs text-[#1e1915] tabular-nums whitespace-nowrap">
                     <span className="font-semibold">
                       {t.days}d · {t.maxAltitude.toLocaleString("en-US")}m
                     </span>
@@ -434,7 +479,7 @@ export default function AdminTripsClient({
                       {t._count.reviews ?? 0} reviews
                     </span>
                   </td>
-                  <td className="py-3.5 pr-4 font-semibold text-[#3f6e15] tabular-nums whitespace-nowrap">
+                  <td className="py-3.5 pr-4 font-semibold text-[#208048] tabular-nums whitespace-nowrap">
                     {formatPriceUsd(t.price)}
                   </td>
                   <td className="py-3.5 pr-4">
@@ -447,7 +492,7 @@ export default function AdminTripsClient({
                       className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold cursor-pointer disabled:opacity-60 ${
                         t.isPublished
                           ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                          : "border-slate-200 bg-slate-100 text-slate-600"
+                          : "border-[#cde4d6] bg-slate-100 text-slate-600"
                       }`}
                     >
                       {t.isPublished ? "PUBLISHED" : "DRAFT"}
@@ -463,8 +508,8 @@ export default function AdminTripsClient({
                         }
                         className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold cursor-pointer disabled:opacity-60 ${
                           t.isFeatured
-                            ? "border-[#3f6e15]/25 bg-[#e9f5dc] text-[#315710]"
-                            : "border-slate-200 bg-slate-50 text-slate-500"
+                            ? "border-[#e7cfa8] bg-[#fdf6eb] text-[#9a6315]"
+                            : "border-[#cde4d6] bg-white text-[#6b6258]"
                         }`}
                       >
                         <Star className="h-3 w-3" />
@@ -480,8 +525,8 @@ export default function AdminTripsClient({
                         title="Include in Top Treks in Nepal homepage tab"
                         className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold cursor-pointer disabled:opacity-60 ${
                           t.isTopTrek
-                            ? "border-emerald-200 bg-emerald-50 text-[#3f6e15]"
-                            : "border-slate-200 bg-slate-50 text-slate-500"
+                            ? "border-[#cde4d6] bg-[#eaf6ef] text-[#208048]"
+                            : "border-[#cde4d6] bg-white text-[#6b6258]"
                         }`}
                       >
                         <Mountain className="h-3 w-3" />
@@ -493,7 +538,7 @@ export default function AdminTripsClient({
                     <div className="inline-flex items-center gap-1.5">
                       <Link
                         href={`/admin/trips/${t.id}`}
-                        className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-[#1c1917] hover:border-[#3f6e15] hover:text-[#3f6e15]"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[#cde4d6] bg-white px-2.5 py-1.5 text-xs font-medium text-[#1e1915] hover:border-[#208048] hover:text-[#208048]"
                       >
                         <Edit3 className="h-3.5 w-3.5" />
                         <span>{canWrite ? "Edit" : "View"}</span>
@@ -505,7 +550,7 @@ export default function AdminTripsClient({
                             disabled={busyId === t.id}
                             onClick={() => void handleDuplicateTrip(t.id, t.name)}
                             title="Duplicate trip as draft"
-                            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs text-[#3f6e15] hover:border-[#3f6e15] cursor-pointer disabled:opacity-50"
+                            className="inline-flex items-center gap-1 rounded-lg border border-[#cde4d6] bg-white px-2.5 py-1.5 text-xs text-[#208048] hover:border-[#208048] cursor-pointer disabled:opacity-50"
                           >
                             <Copy className="h-3.5 w-3.5" />
                           </button>

@@ -76,7 +76,7 @@ export async function checkBreachedPassword(password: string): Promise<{
     const res = await fetch(`https://api.pwnedpasswords.com/range/${prefix}`, {
       headers: {
         "Add-Padding": "true",
-        "User-Agent": "BrothersHolidaysAuthCheck/1.0",
+        "User-Agent": "MundumTravelsAuthCheck/1.0",
       },
       signal: AbortSignal.timeout(2500),
       cache: "no-store",
@@ -125,7 +125,7 @@ function getEncryptionKey(): Buffer {
   if (fallbackSecret && fallbackSecret.length >= 32) {
     return crypto
       .createHash("sha256")
-      .update(`bha-enc:${fallbackSecret}`, "utf8")
+      .update(`mt-enc:${fallbackSecret}`, "utf8")
       .digest();
   }
   throw new Error(

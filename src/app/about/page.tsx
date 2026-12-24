@@ -160,7 +160,7 @@ export default async function AboutPage() {
                 className="animate-blog-fade-up text-white/90 text-sm sm:text-base md:text-lg font-light max-w-2xl mx-auto leading-relaxed drop-shadow-xs"
                 style={{ animationDelay: "180ms" }}
               >
-                Brothers Holidays Adventure was founded by Himalayan mountain
+                Mundum Travels was founded by Himalayan mountain
                 guides with one quiet conviction: the finest journeys move at
                 the rhythm of the trail, honouring both the peaks and the Sherpa
                 communities who call them home.
@@ -208,7 +208,7 @@ export default async function AboutPage() {
               <p className="text-base sm:text-lg text-[#374151] leading-[1.85] max-w-3xl mx-auto">
                 Born in Thamel, Kathmandu from decades of rope-fixing, high-pass
                 guiding, and family roots across the Khumbu, Annapurna, and
-                Manaslu valleys, Brothers Holidays Adventure chooses depth over
+                Manaslu valleys, Mundum Travels chooses depth over
                 volume. While commercial operators compress acclimatization and
                 pack crowds behind a single guide, we preserve strict 1:6
                 guide-to-guest ratios, unhurried rest days, and genuine ties
@@ -463,7 +463,7 @@ export default async function AboutPage() {
               <p className="mt-5 text-white/85 text-base sm:text-lg font-light max-w-2xl mx-auto leading-relaxed">
                 We don&apos;t sell checklists of viewpoints. We hold space for
                 shared tea around yak-dung stoves, sunrise stillness above five
-                thousand meters, and the quiet brotherhood of the trail.
+                thousand meters, and the quiet fellowship of the trail.
               </p>
             </ScrollReveal>
           </div>

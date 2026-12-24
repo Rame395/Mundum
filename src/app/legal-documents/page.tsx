@@ -28,7 +28,7 @@ const LEGAL_CREDENTIALS = [
     ministry: "Government of Nepal · Ministry of Industry",
     title: "Company Registration Certificate",
     summary:
-      "Registered private limited adventure and trekking operator incorporated in Kathmandu, Nepal under Brothers Holidays Adventure Pvt. Ltd.",
+      "Registered private limited adventure and trekking operator incorporated in Kathmandu, Nepal under Mundum Travels Pvt. Ltd.",
     icon: Building2,
   },
   {
@@ -88,7 +88,7 @@ export default async function LegalDocumentsPage() {
           { name: "Home", path: "/" },
           { name: "Company", path: "/about" },
           {
-            name: "Legal Documents – Brothers Holidays Adventure Pvt. Ltd.",
+            name: "Legal Documents – Mundum Travels Pvt. Ltd.",
             path: "/legal-documents",
           },
         ])}

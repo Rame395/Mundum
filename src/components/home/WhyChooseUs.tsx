@@ -408,10 +408,10 @@ export default function WhyChooseUs() {
           className="max-w-2xl mx-auto text-center space-y-2.5"
         >
           <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#3f6e15]">
-            The Brothers Difference
+            The Mundum Difference
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[#111827] tracking-wide uppercase leading-tight">
-            Why Brothers Holidays
+            Why Mundum Travels
           </h2>
           <p className="text-sm sm:text-[15px] text-[#374151] leading-relaxed">
             Built in Kathmandu on local Sherpa leadership, structured

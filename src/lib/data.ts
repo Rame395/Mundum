@@ -1,4 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache";
+import { normalizeImageSrc } from "@/lib/image-src";
 import prisma from "@/lib/prisma";
 import { normalizeReviewSource } from "@/lib/review-utils";
 import {
@@ -12,6 +13,8 @@ import type {
   DestinationTaxonomyDTO,
   ExpeditionObjectiveDTO,
   GalleryItemDTO,
+  HeroSlideDTO,
+  HomeFaqDTO,
   JournalPostDTO,
   LegalDocumentDTO,
   NavTripDTO,
@@ -25,9 +28,9 @@ import type {
 
 const DEFAULT_SITE_SETTINGS: SiteSettingDTO = {
   id: "default",
-  siteName: "BROTHERS Holidays Adventure",
+  siteName: "Mundum Travels",
   tagline: "Himalayan Field Journal & Premium Expeditions",
-  contactEmail: "info@brothersholidays.com",
+  contactEmail: "info@mundumtravels.com",
   contactPhone: "+977-1-4700000",
   whatsappNumber: "+9779800000000",
   officeAddress: "Thamel, Kathmandu 44600, Nepal",
@@ -52,7 +55,7 @@ const DEFAULT_SITE_SETTINGS: SiteSettingDTO = {
   bingSiteVerification: null,
   facebookPixelId: null,
   defaultMetaTitle:
-    "Brother Holidays | Nepal Trekking & Himalayan Expeditions — BROTHERS Holidays Adventure",
+    "Mundum Travels | Nepal Trekking & Himalayan Expeditions",
   defaultMetaDescription:
     "Licensed Kathmandu Sherpa guides leading Everest Base Camp, Annapurna Circuit, Manaslu, Langtang, Tibet & Bhutan treks. Transparent pricing, acclimatization-first itineraries, and 24/7 mountain safety.",
   defaultOgImage: "/images/trips/hero-ama-dablam.jpg",
@@ -321,7 +324,20 @@ export async function getDestinationTaxonomy(): Promise<DestinationTaxonomyDTO> 
     }),
   ]);
 
-  return { countries, categories, regions };
+  return {
+    countries: countries.map((c) => ({
+      ...c,
+      heroImage: normalizeImageSrc(c.heroImage, `/images/trips/${c.slug}.jpg`),
+    })),
+    categories: categories.map((c) => ({
+      ...c,
+      heroImage: normalizeImageSrc(c.heroImage, `/images/trips/${c.slug}.jpg`),
+    })),
+    regions: regions.map((r) => ({
+      ...r,
+      heroImage: normalizeImageSrc(r.heroImage, `/images/trips/${r.slug}.jpg`),
+    })),
+  };
 }
 
 export async function getPublishedTrips(): Promise<TripDTO[]> {
@@ -354,9 +370,17 @@ export async function getCountryBySlug(slug: string) {
   cacheLife("hours");
   cacheTag("taxonomy", `country-${slug}`);
 
-  return prisma.destinationCountry.findFirst({
+  const country = await prisma.destinationCountry.findFirst({
     where: { slug, isActive: true },
   });
+  if (!country) return null;
+  return {
+    ...country,
+    heroImage: normalizeImageSrc(
+      country.heroImage,
+      `/images/trips/${country.slug}.jpg`
+    ),
+  };
 }
 
 export async function getRegionBySlug(slug: string) {
@@ -364,7 +388,7 @@ export async function getRegionBySlug(slug: string) {
   cacheLife("hours");
   cacheTag("taxonomy", `region-${slug}`);
 
-  return prisma.destinationRegion.findFirst({
+  const region = await prisma.destinationRegion.findFirst({
     where: { slug, isActive: true },
     include: {
       country: {
@@ -372,6 +396,14 @@ export async function getRegionBySlug(slug: string) {
       },
     },
   });
+  if (!region) return null;
+  return {
+    ...region,
+    heroImage: normalizeImageSrc(
+      region.heroImage,
+      `/images/trips/${region.slug}.jpg`
+    ),
+  };
 }
 
 export async function getCategoryBySlug(slug: string) {
@@ -379,9 +411,17 @@ export async function getCategoryBySlug(slug: string) {
   cacheLife("hours");
   cacheTag("taxonomy", `category-${slug}`);
 
-  return prisma.tripCategory.findFirst({
+  const category = await prisma.tripCategory.findFirst({
     where: { slug, isActive: true },
   });
+  if (!category) return null;
+  return {
+    ...category,
+    heroImage: normalizeImageSrc(
+      category.heroImage,
+      `/images/trips/${category.slug}.jpg`
+    ),
+  };
 }
 
 export async function getPublishedTripsByFilter(filter: {
@@ -962,5 +1002,81 @@ export async function getPublishedGalleryItems(): Promise<GalleryItemDTO[]> {
     isPublished: g.isPublished,
     createdAt: g.createdAt.toISOString(),
     updatedAt: g.updatedAt.toISOString(),
+  }));
+}
+
+interface HeroSlideRow {
+  id: string;
+  title: string;
+  subtitle: string;
+  duration: string;
+  altitude: string;
+  imageUrl: string;
+  linkUrl: string;
+  ctaLabel: string;
+  sortOrder: number;
+  isPublished: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export async function getPublishedHeroSlides(): Promise<HeroSlideDTO[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("hero-slides");
+
+  const rows = await prisma.$queryRaw<HeroSlideRow[]>`
+    SELECT "id", "title", "subtitle", "duration", "altitude", "imageUrl", "linkUrl", "ctaLabel", "sortOrder", "isPublished", "createdAt", "updatedAt"
+    FROM "HeroSlide"
+    WHERE "isPublished" = true
+    ORDER BY "sortOrder" ASC, "createdAt" ASC
+  `;
+
+  return rows.map((s) => ({
+    id: s.id,
+    title: s.title,
+    subtitle: s.subtitle,
+    duration: s.duration,
+    altitude: s.altitude,
+    imageUrl: s.imageUrl,
+    linkUrl: s.linkUrl,
+    ctaLabel: s.ctaLabel,
+    sortOrder: s.sortOrder,
+    isPublished: s.isPublished,
+    createdAt: s.createdAt.toISOString(),
+    updatedAt: s.updatedAt.toISOString(),
+  }));
+}
+
+interface HomeFaqRow {
+  id: string;
+  question: string;
+  answer: string;
+  sortOrder: number;
+  isPublished: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export async function getPublishedHomeFaqs(): Promise<HomeFaqDTO[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("home-faqs");
+
+  const rows = await prisma.$queryRaw<HomeFaqRow[]>`
+    SELECT "id", "question", "answer", "sortOrder", "isPublished", "createdAt", "updatedAt"
+    FROM "HomeFaq"
+    WHERE "isPublished" = true
+    ORDER BY "sortOrder" ASC, "createdAt" ASC
+  `;
+
+  return rows.map((f) => ({
+    id: f.id,
+    question: f.question,
+    answer: f.answer,
+    sortOrder: f.sortOrder,
+    isPublished: f.isPublished,
+    createdAt: f.createdAt.toISOString(),
+    updatedAt: f.updatedAt.toISOString(),
   }));
 }

@@ -1,367 +1,738 @@
 "use client";
 
-import { ArrowRight, ChevronDown, Search, Volume2, VolumeX } from "lucide-react";
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  Pause,
+  Play,
+  ShieldCheck,
+  Star,
+} from "lucide-react";
 
-// Hero videos play in order and crossfade into each other, then loop back to the first
-const HERO_VIDEOS = [
-  "/videos/hero-ama-dablam.mp4",
-  "/videos/hero_video.mp4",
-];
-// Seconds before the end of a video when the next one starts fading in
-const CROSSFADE_LEAD = 1;
+export interface HeroSlideItem {
+  id: string;
+  title: string;
+  subtitle?: string;
+  duration?: string;
+  difficulty?: string;
+  altitude?: string;
+  imageUrl: string;
+  linkUrl: string;
+  ctaLabel: string;
+}
 
-const EYEBROW_TEXT = "Kathmandu · Trekking & Expeditions";
+export interface HeroTrustStats {
+  ratingValue: string;
+  reviewCount: number;
+  tripadvisorUrl?: string | null;
+}
 
-// Scoped CSS for the hero intro sequence (word mask reveal + staggered fades)
-const HERO_INTRO_CSS = `
-.hero-d-mask{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em 0 .1em;margin:-.08em 0 -.1em}
-.hero-d-word{display:inline-block;will-change:transform;animation:heroDWordUp 1100ms cubic-bezier(.16,1,.3,1) both}
-.hero-d-fade{animation:heroDFadeUp 900ms cubic-bezier(.16,1,.3,1) both}
-.hero-d-eyebrow{animation:heroDEyebrow 800ms cubic-bezier(.16,1,.3,1) both}
-.hero-d-rule{transform-origin:left center;animation:heroDRule 900ms cubic-bezier(.16,1,.3,1) both}
-@keyframes heroDWordUp{from{transform:translate3d(0,110%,0)}to{transform:translate3d(0,0,0)}}
-@keyframes heroDFadeUp{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-@keyframes heroDEyebrow{from{opacity:0;transform:translate3d(-10px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-@keyframes heroDRule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@media (prefers-reduced-motion:reduce){.hero-d-word,.hero-d-fade,.hero-d-eyebrow,.hero-d-rule{animation:none!important}}
-`;
+interface HeroProps {
+  slides: HeroSlideItem[];
+  initialIndex?: number;
+  trustStats?: HeroTrustStats;
+}
 
-function RevealLine({
-  text,
-  className,
-  startDelay,
-}: {
-  text: string;
-  className: string;
-  startDelay: number;
-}) {
+interface ExpandingState {
+  slideIndex: number;
+  fromInset: { top: number; right: number; bottom: number; left: number };
+  expanded: boolean;
+}
+
+/* ───────────── Tuning knobs ───────────── */
+const AUTOPLAY_MS = 5000; // time each slide stays (drives the progress bar too)
+const MORPH_MS = 380; // card → full-screen expand duration
+const MORPH_EASE = "cubic-bezier(0.32, 0.72, 0, 1)"; // fast start, soft landing
+const LOAD_WAIT_MS = 1200; // max wait for an un-loaded image before switching anyway
+
+const ctrlBtn =
+  "h-10 w-10 inline-flex items-center justify-center rounded-full border border-white/35 bg-black/45 hover:bg-black/65 text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+
+function TripAdvisorGlyph() {
   return (
-    <span className={`block sm:whitespace-nowrap ${className}`}>
-      {text.split(" ").map((word, i, arr) => (
-        <span key={`${word}-${i}`}>
-          <span className="hero-d-mask">
-            <span
-              className="hero-d-word"
-              style={{ animationDelay: `${startDelay + i * 90}ms` }}
-            >
-              {word}
-            </span>
-          </span>
-          {i < arr.length - 1 ? " " : null}
-        </span>
-      ))}
-    </span>
+    <svg
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className="h-4 w-4 shrink-0"
+      fill="none"
+    >
+      <circle cx="12" cy="12" r="11" fill="#34E0A1" />
+      <circle cx="8.7" cy="12.5" r="2.6" fill="#0B1F16" />
+      <circle cx="15.3" cy="12.5" r="2.6" fill="#0B1F16" />
+      <circle cx="8.7" cy="12.5" r="1.15" fill="#FFFFFF" />
+      <circle cx="15.3" cy="12.5" r="1.15" fill="#FFFFFF" />
+      <path d="M12 13.8L10.7 16h2.6L12 13.8z" fill="#0B1F16" />
+      <path
+        d="M7.2 8.9c1.5-.9 3.1-1.3 4.8-1.3s3.3.4 4.8 1.3"
+        stroke="#0B1F16"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+    </svg>
   );
 }
 
-export function Hero() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
-  const transitioningRef = useRef(false);
-  const audioRef = useRef<HTMLAudioElement>(null);
-  const fadeRafRef = useRef<number>(0);
+function GoogleGlyph() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4 shrink-0">
+      <path
+        fill="#4285F4"
+        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+      />
+    </svg>
+  );
+}
 
-  const [activeVideo, setActiveVideo] = useState(0);
-  const [soundOn, setSoundOn] = useState(false);
-  const [heroInView, setHeroInView] = useState(true);
+export function Hero({ slides, initialIndex = 0, trustStats }: HeroProps) {
+  const safeCount = slides.length;
+  const startIndex =
+    safeCount > 0 ? Math.min(Math.max(initialIndex, 0), safeCount - 1) : 0;
 
-  const fadeAudioTo = useCallback((targetVol: number, pauseAfter = false) => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (fadeRafRef.current) {
-      window.cancelAnimationFrame(fadeRafRef.current);
-      fadeRafRef.current = 0;
+  const [activeIndex, setActiveIndex] = useState(startIndex);
+  const [displayIndex, setDisplayIndex] = useState(startIndex);
+  const [expanding, setExpanding] = useState<ExpandingState | null>(null);
+
+  // Autoplay holds: keyboard focus, explicit pause button, hidden tab.
+  const [focusHold, setFocusHold] = useState(false);
+  const [userPaused, setUserPaused] = useState(false);
+  const [tabHidden, setTabHidden] = useState(false);
+  const [reduceMotion, setReduceMotion] = useState(false);
+
+  // Slides whose full-size image is mounted (active, neighbours, hovered).
+  const [warm, setWarm] = useState<Set<number>>(() => new Set([startIndex]));
+
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const cardRefs = useRef<Map<number, HTMLButtonElement>>(new Map());
+  const isTransitioningRef = useRef(false);
+  const commitTimerRef = useRef<number | null>(null);
+  const rafOneRef = useRef<number | null>(null);
+  const rafTwoRef = useRef<number | null>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+
+  // Image-ready gating: never start the morph before the image is loaded,
+  // otherwise the layer expands while still blank/decoding (looks laggy).
+  const loadedRef = useRef<Set<number>>(new Set());
+  const pendingRef = useRef<number | null>(null);
+  const pendingTimerRef = useRef<number | null>(null);
+  const transitionToRef = useRef<(i: number, force?: boolean) => void>(
+    () => {}
+  );
+
+  const autoplayEnabled = safeCount > 1 && !reduceMotion;
+  const holdAutoplay = focusHold || userPaused || tabHidden;
+
+  const clearScheduledMotion = useCallback(() => {
+    if (commitTimerRef.current !== null) {
+      window.clearTimeout(commitTimerRef.current);
+      commitTimerRef.current = null;
     }
-    const startVol = audio.volume;
-    const startTime = performance.now();
-    const duration = 450;
-
-    const step = (now: number) => {
-      const progress = Math.min(1, (now - startTime) / duration);
-      audio.volume = Math.max(
-        0,
-        Math.min(1, startVol + (targetVol - startVol) * progress)
-      );
-      if (progress < 1) {
-        fadeRafRef.current = window.requestAnimationFrame(step);
-      } else {
-        fadeRafRef.current = 0;
-        if (pauseAfter && targetVol === 0) {
-          audio.pause();
-        }
-      }
-    };
-
-    fadeRafRef.current = window.requestAnimationFrame(step);
+    if (rafOneRef.current !== null) {
+      window.cancelAnimationFrame(rafOneRef.current);
+      rafOneRef.current = null;
+    }
+    if (rafTwoRef.current !== null) {
+      window.cancelAnimationFrame(rafTwoRef.current);
+      rafTwoRef.current = null;
+    }
   }, []);
 
-  const toggleSound = () => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    if (!soundOn) {
-      audio.volume = 0;
-      audio
-        .play()
-        .then(() => {
-          setSoundOn(true);
-          fadeAudioTo(0.35);
-        })
-        .catch(() => {
-          setSoundOn(false);
-        });
-    } else {
-      setSoundOn(false);
-      fadeAudioTo(0, true);
-    }
-  };
-
-  // Pause hero video & sound whenever scrolled below the fold
   useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setHeroInView(entry?.isIntersecting ?? true);
-      },
-      { threshold: 0 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      clearScheduledMotion();
+      if (pendingTimerRef.current !== null) {
+        window.clearTimeout(pendingTimerRef.current);
+      }
+    };
+  }, [clearScheduledMotion]);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduceMotion(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
   }, []);
 
   useEffect(() => {
-    if (!soundOn || !audioRef.current) return;
-    const audio = audioRef.current;
-    if (!heroInView) {
-      fadeAudioTo(0, true);
-    } else {
-      audio.play().catch(() => {});
-      fadeAudioTo(0.35);
-    }
-  }, [heroInView, soundOn, fadeAudioTo]);
-
-  useEffect(() => {
-    if (!soundOn) return;
-    const onVisibility = () => {
-      const audio = audioRef.current;
-      if (!audio) return;
-      if (document.hidden) {
-        fadeAudioTo(0, true);
-      } else if (heroInView) {
-        audio.play().catch(() => {});
-        fadeAudioTo(0.35);
-      }
-    };
+    const onVisibility = () => setTabHidden(document.hidden);
+    onVisibility();
     document.addEventListener("visibilitychange", onVisibility);
     return () => document.removeEventListener("visibilitychange", onVisibility);
-  }, [soundOn, heroInView, fadeAudioTo]);
-
-  useEffect(() => {
-    const audio = audioRef.current;
-    return () => {
-      if (fadeRafRef.current) {
-        window.cancelAnimationFrame(fadeRafRef.current);
-      }
-      audio?.pause();
-    };
   }, []);
 
-  // Pause/resume active hero video based on viewport visibility & reduced motion
+  // If the focused card was removed from the queue (it became the active
+  // slide), keyboard focus is lost without a blur event. Release the hold.
   useEffect(() => {
-    const video = videoRefs.current[activeVideo];
-    if (!video) return;
-    if (
-      !heroInView ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      video.pause();
-    } else {
-      video.play().catch(() => {});
-    }
-  }, [heroInView, activeVideo]);
+    const el = sectionRef.current;
+    if (el && !el.contains(document.activeElement)) setFocusHold(false);
+  }, [activeIndex]);
 
-  const handleVideoTimeUpdate = (idx: number) => {
-    if (idx !== activeVideo || transitioningRef.current) return;
-    const v = videoRefs.current[idx];
-    if (!v || !v.duration) return;
-    if (v.duration - v.currentTime <= CROSSFADE_LEAD) {
-      transitioningRef.current = true;
-      const nextIdx = (idx + 1) % HERO_VIDEOS.length;
-      const next = videoRefs.current[nextIdx];
-      if (next) {
-        next.currentTime = 0;
-        next.play().catch(() => {});
+  const warmUp = useCallback((idx: number) => {
+    setWarm((prev) => (prev.has(idx) ? prev : new Set(prev).add(idx)));
+  }, []);
+
+  const handleImageLoaded = useCallback((idx: number) => {
+    loadedRef.current.add(idx);
+    if (pendingRef.current === idx) {
+      pendingRef.current = null;
+      if (pendingTimerRef.current !== null) {
+        window.clearTimeout(pendingTimerRef.current);
+        pendingTimerRef.current = null;
       }
-      setActiveVideo(nextIdx);
-      window.setTimeout(() => {
-        if (v !== videoRefs.current[nextIdx]) v.pause();
-        transitioningRef.current = false;
-      }, 1050);
+      transitionToRef.current(idx, true);
     }
-  };
+  }, []);
+
+  const transitionTo = useCallback(
+    (targetIndex: number, force = false) => {
+      if (safeCount <= 1 || isTransitioningRef.current) return;
+      const normalized = ((targetIndex % safeCount) + safeCount) % safeCount;
+      if (normalized === activeIndex) return;
+
+      const sectionEl = sectionRef.current;
+      const cardEl = cardRefs.current.get(normalized);
+
+      // Wait (briefly) for the image to be ready before morphing.
+      if (!force && !reduceMotion && !loadedRef.current.has(normalized)) {
+        warmUp(normalized);
+        pendingRef.current = normalized;
+        if (pendingTimerRef.current !== null) {
+          window.clearTimeout(pendingTimerRef.current);
+        }
+        pendingTimerRef.current = window.setTimeout(() => {
+          pendingTimerRef.current = null;
+          if (pendingRef.current === normalized) {
+            pendingRef.current = null;
+            transitionToRef.current(normalized, true);
+          }
+        }, LOAD_WAIT_MS);
+        return;
+      }
+
+      if (reduceMotion || !sectionEl || !cardEl) {
+        setDisplayIndex(normalized);
+        setActiveIndex(normalized);
+        return;
+      }
+
+      const sectionRect = sectionEl.getBoundingClientRect();
+      const cardRect = cardEl.getBoundingClientRect();
+
+      if (cardRect.width <= 0 || cardRect.height <= 0) {
+        setDisplayIndex(normalized);
+        setActiveIndex(normalized);
+        return;
+      }
+
+      clearScheduledMotion();
+      isTransitioningRef.current = true;
+      setDisplayIndex(normalized);
+
+      setExpanding({
+        slideIndex: normalized,
+        fromInset: {
+          top: Math.max(0, cardRect.top - sectionRect.top),
+          right: Math.max(0, sectionRect.right - cardRect.right),
+          bottom: Math.max(0, sectionRect.bottom - cardRect.bottom),
+          left: Math.max(0, cardRect.left - sectionRect.left),
+        },
+        expanded: false,
+      });
+
+      // Two frames so the browser paints the "from" state before we animate.
+      rafOneRef.current = window.requestAnimationFrame(() => {
+        rafTwoRef.current = window.requestAnimationFrame(() => {
+          setExpanding((prev) => (prev ? { ...prev, expanded: true } : null));
+        });
+      });
+
+      commitTimerRef.current = window.setTimeout(() => {
+        setActiveIndex(normalized);
+        setExpanding(null);
+        isTransitioningRef.current = false;
+        commitTimerRef.current = null;
+      }, MORPH_MS + 40);
+    },
+    [activeIndex, clearScheduledMotion, reduceMotion, safeCount, warmUp]
+  );
+
+  useEffect(() => {
+    transitionToRef.current = transitionTo;
+  }, [transitionTo]);
+
+  const goNext = useCallback(() => {
+    transitionTo(activeIndex + 1);
+  }, [activeIndex, transitionTo]);
+
+  const goPrev = useCallback(() => {
+    transitionTo(activeIndex - 1);
+  }, [activeIndex, transitionTo]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      const el = sectionRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const onScreen = rect.bottom > 80 && rect.top < window.innerHeight - 80;
+      if (!onScreen) return;
+      if (e.key === "ArrowRight") goNext();
+      if (e.key === "ArrowLeft") goPrev();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [goNext, goPrev]);
+
+  if (safeCount === 0) return null;
+
+  const baseSlide = slides[activeIndex] ?? slides[0];
+  const displaySlide = slides[displayIndex] ?? slides[0];
+  const expandingSlide =
+    expanding !== null ? slides[expanding.slideIndex] ?? null : null;
+
+  const queuedIndices = Array.from(
+    { length: Math.max(0, safeCount - 1) },
+    (_, offset) => (activeIndex + 1 + offset) % safeCount
+  );
+
+  const keyMetrics = [
+    displaySlide.duration?.trim() || "",
+    displaySlide.altitude?.trim()
+      ? `${displaySlide.altitude.trim()} Max Elevation`
+      : "",
+    displaySlide.difficulty?.trim() || "",
+  ].filter(Boolean);
+
+  const primaryHref = displaySlide.linkUrl || "/destinations";
+  const rawCtaLabel = displaySlide.ctaLabel?.trim() || "";
+  const primaryCtaLabel =
+    rawCtaLabel && rawCtaLabel.toLowerCase() !== "explore now"
+      ? rawCtaLabel
+      : "View Trip Details";
+  const customizeHref = `/contact?trip=${encodeURIComponent(displaySlide.title)}`;
+
+  const hasRating = Boolean(
+    trustStats?.ratingValue && trustStats.reviewCount > 0
+  );
+  const ratingLabel = hasRating
+    ? `${trustStats!.ratingValue} on TripAdvisor, ${trustStats!.reviewCount.toLocaleString()} reviews`
+    : "TripAdvisor Rated";
+
+  const trustInner = (
+    <>
+      <TripAdvisorGlyph />
+      <span className="text-[12px] sm:text-[13px] font-medium tracking-tight text-white">
+        {hasRating ? (
+          <span className="inline-flex items-center gap-1">
+            <Star
+              aria-hidden="true"
+              className="h-3.5 w-3.5 shrink-0 fill-[#34E0A1] text-[#34E0A1]"
+            />
+            <strong className="font-semibold">{trustStats!.ratingValue}</strong>
+            <span className="text-white/85">
+              · {trustStats!.reviewCount.toLocaleString()} reviews
+            </span>
+          </span>
+        ) : (
+          "TripAdvisor Rated"
+        )}
+      </span>
+    </>
+  );
 
   return (
     <section
-      id="hero"
-      aria-label="Explore Brothers Holidays Adventure — Himalayan Trekking in Nepal"
       ref={sectionRef}
-      className="relative z-0 h-svh lg:h-screen min-h-[580px] bg-[#0a121c] text-white overflow-hidden"
+      aria-roledescription="carousel"
+      aria-label="Featured expeditions"
+      // Only keyboard focus pauses autoplay. A mouse click also focuses a
+      // button, which would otherwise freeze the carousel after any click.
+      onFocus={(e) => {
+        if ((e.target as HTMLElement).matches(":focus-visible")) {
+          setFocusHold(true);
+        }
+      }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+          setFocusHold(false);
+        }
+      }}
+      onTouchStart={(e) => {
+        const t = e.touches[0];
+        touchStart.current = t ? { x: t.clientX, y: t.clientY } : null;
+      }}
+      onTouchEnd={(e) => {
+        const start = touchStart.current;
+        touchStart.current = null;
+        const t = e.changedTouches[0];
+        if (!start || !t) return;
+        const dx = t.clientX - start.x;
+        const dy = t.clientY - start.y;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          if (dx < 0) goNext();
+          else goPrev();
+        }
+      }}
+      className="relative w-full min-h-[100dvh] flex flex-col justify-end overflow-hidden bg-[#0d2418]"
     >
-      <style>{HERO_INTRO_CSS}</style>
+      <p
+        className="sr-only"
+        aria-live={autoplayEnabled && !holdAutoplay ? "off" : "polite"}
+        aria-atomic="true"
+      >
+        {`Slide ${activeIndex + 1} of ${safeCount}: ${baseSlide.title}`}
+      </p>
 
-      {/* Full-Bleed Crossfading Himalayan Videos (Desktop & Mobile) */}
-      <div className="pointer-events-none absolute inset-0 z-0 bg-[#0a121c]">
-        {HERO_VIDEOS.map((src, idx) => (
-          <video
-            key={src}
-            ref={(el) => {
-              videoRefs.current[idx] = el;
-            }}
-            src={src}
-            autoPlay={idx === 0}
-            muted
-            playsInline
-            preload="auto"
-            onTimeUpdate={() => handleVideoTimeUpdate(idx)}
-            aria-hidden={idx !== activeVideo}
-            className={`absolute inset-0 z-[1] h-full w-full object-cover object-center transition-opacity duration-[1000ms] ease-in-out ${
-              idx === activeVideo ? "opacity-100" : "opacity-0"
-            }`}
-          />
-        ))}
-        <audio
-          ref={audioRef}
-          src="/audio/himalayan_sound.mp3"
-          loop
-          preload="none"
-        />
-
-        {/* Subtle protective layer between video and text so copy stays crisp without hiding the peaks */}
+      {/* Progress line. Its animation end triggers the next slide. */}
+      {autoplayEnabled && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[2] bg-[#071018]/25"
-          style={{
-            backgroundImage:
-              "linear-gradient(to bottom, rgba(7, 16, 24, 0.56) 0%, rgba(7, 16, 24, 0.16) 32%, rgba(7, 16, 24, 0.34) 68%, rgba(7, 16, 24, 0.72) 100%)",
-          }}
-        />
-      </div>
-
-      {/* Unified Centered Himalayan Stack (Desktop & Mobile) */}
-      <div className="pointer-events-none relative z-[20] flex h-full flex-col items-center justify-center text-center px-5 sm:px-8 pt-12 pb-16 sm:pb-20">
-        <div className="mb-3 sm:mb-3.5 flex items-center justify-center gap-2.5 sm:gap-3">
-          <span
-            className="hero-d-rule h-px w-6 sm:w-10 origin-right bg-[#a3cf75]/85"
-            style={{ animationDelay: "100ms" }}
-          />
-          <span
-            className="hero-d-eyebrow text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.22em] sm:tracking-[0.24em] text-[#a3cf75] [text-shadow:0_2px_12px_rgba(7,15,24,0.85)]"
-            style={{ animationDelay: "250ms" }}
-          >
-            {EYEBROW_TEXT}
-          </span>
-          <span
-            className="hero-d-rule h-px w-6 sm:w-10 origin-left bg-[#a3cf75]/85"
-            style={{ animationDelay: "100ms" }}
+          className="absolute top-0 inset-x-0 z-[60] h-[2.5px] bg-white/10 pointer-events-none"
+        >
+          <div
+            key={`timer-${displayIndex}`}
+            onAnimationEnd={goNext}
+            className="h-full w-full bg-[#d4943a] animate-hero-timer"
+            style={{
+              animationDuration: `${AUTOPLAY_MS}ms`,
+              animationPlayState: holdAutoplay ? "paused" : "running",
+            }}
           />
         </div>
+      )}
 
-        {/* drop-shadow lives on the h1 so the word masks don't clip it */}
-        <h1 className="font-serif font-bold uppercase tracking-[0.03em] leading-[1.02] select-none text-[clamp(2.25rem,8.8vw,4.45rem)] [filter:drop-shadow(0_8px_24px_rgba(7,15,24,0.75))]">
-          <RevealLine text="Walk Above" className="text-white" startDelay={350} />
-          <RevealLine
-            text="The Himalayan Clouds"
-            className="text-[#9ad65c]"
-            startDelay={650}
-          />
-        </h1>
+      {/* Base background: only active / nearby / requested slides mount */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        {slides.map((slide, idx) => {
+          const isBase = idx === activeIndex;
+          const isNeighbor =
+            idx === (activeIndex + 1) % safeCount ||
+            idx === (activeIndex + 2) % safeCount ||
+            idx === (activeIndex - 1 + safeCount) % safeCount;
+          const shouldRender =
+            isBase || idx === displayIndex || isNeighbor || warm.has(idx);
+          if (!shouldRender) return null;
+          const isCustomUpload = slide.imageUrl.startsWith("/api/uploads/");
+          return (
+            <div
+              key={slide.id}
+              aria-hidden={!isBase}
+              className={`absolute inset-0 ${
+                isBase ? "opacity-100 z-10" : "opacity-0 z-0"
+              }`}
+            >
+              <Image
+                src={slide.imageUrl}
+                alt={isBase ? baseSlide.title : ""}
+                fill
+                quality={80}
+                priority={idx === startIndex}
+                unoptimized={isCustomUpload}
+                sizes="100vw"
+                onLoad={() => handleImageLoaded(idx)}
+                className="object-cover object-[50%_58%]"
+              />
+            </div>
+          );
+        })}
+      </div>
 
-        <p
-          className="hero-d-fade mt-3.5 sm:mt-4 max-w-[520px] text-[13.5px] sm:text-[15px] leading-relaxed text-white/90 [text-shadow:0_2px_12px_rgba(7,15,24,0.85)]"
-          style={{ animationDelay: "1200ms" }}
-        >
-          Small-group Nepal treks &amp; high-altitude expeditions led by our
-          local Kathmandu team.
-        </p>
-
-        {/* Compact Centered Search Bar (opens SearchModal) */}
-        <button
-          type="button"
-          onClick={() =>
-            window.dispatchEvent(new CustomEvent("bha-open-search"))
-          }
-          style={{ animationDelay: "1320ms" }}
-          aria-label="Search treks, places, or regions"
-          className="hero-d-fade pointer-events-auto mt-5 sm:mt-6 flex h-11 w-full max-w-[490px] items-center justify-between gap-2.5 sm:gap-3 rounded-[8px] border border-white/30 bg-[#071018]/60 hover:bg-[#071018]/78 hover:border-white/50 backdrop-blur-xs pl-3.5 sm:pl-4 pr-1.5 text-left text-[13px] sm:text-[13.5px] text-white/85 shadow-[0_10px_28px_rgba(7,21,38,0.42)] transition-colors cursor-pointer"
-        >
-          <span className="flex items-center gap-2 sm:gap-2.5 min-w-0">
-            <Search className="h-4 w-4 text-[#9ad65c] shrink-0" />
-            <span className="truncate">
-              Search Everest, Annapurna, Manaslu, or days...
-            </span>
-          </span>
-          <span className="rounded-[6px] bg-[#3f6e15] hover:bg-[#315710] px-3.5 sm:px-4 py-1.5 text-[12px] sm:text-[12.5px] font-medium text-white shrink-0 transition-colors">
-            Search
-          </span>
-        </button>
-
-        {/* Compact Centered CTA Row */}
+      {/* Morph layer: clip-path only (no scale, no blur above it) for a
+          lighter per-frame cost. */}
+      {expanding && expandingSlide && (
         <div
-          className="hero-d-fade pointer-events-auto mt-3.5 sm:mt-4 flex items-center justify-center gap-3 w-full max-w-[360px] sm:max-w-none"
-          style={{ animationDelay: "1440ms" }}
+          aria-hidden="true"
+          className="absolute inset-0 z-10 overflow-hidden pointer-events-none"
+          style={{
+            willChange: "clip-path",
+            transform: "translateZ(0)",
+            transitionProperty: "clip-path",
+            transitionDuration: `${MORPH_MS}ms`,
+            transitionTimingFunction: MORPH_EASE,
+            clipPath: expanding.expanded
+              ? "inset(0px 0px 0px 0px round 0px)"
+              : `inset(${expanding.fromInset.top}px ${expanding.fromInset.right}px ${expanding.fromInset.bottom}px ${expanding.fromInset.left}px round 14px)`,
+          }}
         >
-          <Link
-            href="/contact"
-            className="inline-flex h-10 flex-1 sm:flex-none sm:w-[160px] items-center justify-center gap-2 rounded-[8px] bg-[#3f6e15] hover:bg-[#315710] active:scale-[0.99] text-[13px] font-medium text-white shadow-[0_8px_24px_rgba(7,21,38,0.45)] transition-[background-color,transform] duration-150 cursor-pointer ring-1 ring-white/20 whitespace-nowrap"
-          >
-            <span>Plan a trek</span>
-          </Link>
-          <Link
-            href="/destinations/country/nepal"
-            className="group inline-flex h-10 flex-1 sm:flex-none sm:w-[160px] items-center justify-center gap-2 rounded-[8px] border border-white/50 bg-[#0b1720]/45 backdrop-blur-xs hover:bg-white/[0.16] hover:border-white/80 text-[13px] font-medium text-white shadow-[0_8px_24px_rgba(7,21,38,0.35)] transition-[background-color,border-color] duration-150 cursor-pointer whitespace-nowrap"
-          >
-            <span>Explore treks</span>
-            <ArrowRight className="h-3.5 w-3.5 stroke-[1.7] opacity-90 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5" />
-          </Link>
+          <Image
+            src={expandingSlide.imageUrl}
+            alt=""
+            fill
+            quality={80}
+            unoptimized={expandingSlide.imageUrl.startsWith("/api/uploads/")}
+            sizes="100vw"
+            className="object-cover object-[50%_58%]"
+          />
         </div>
-      </div>
+      )}
 
-      {/* Hero-Only Sound Button (Bottom Right on Desktop & Mobile) */}
-      <button
-        type="button"
-        onClick={toggleSound}
-        style={{ animationDelay: "1550ms" }}
-        aria-pressed={soundOn}
-        aria-label={
-          soundOn ? "Mute Himalayan ambient sound" : "Play Himalayan ambient sound"
-        }
-        className="hero-d-fade pointer-events-auto absolute bottom-4 right-4 sm:bottom-6 sm:right-8 z-[25] inline-flex h-9 items-center justify-center gap-2 rounded-full border border-white/30 bg-[#0b1720]/55 backdrop-blur-xs hover:bg-white/[0.16] hover:border-white/70 px-3.5 text-[12px] font-medium text-white shadow-[0_6px_20px_rgba(7,21,38,0.35)] transition-[background-color,border-color] duration-150 cursor-pointer whitespace-nowrap"
-      >
-        {soundOn ? (
-          <>
-            <span className="flex items-end gap-[2.5px] h-3" aria-hidden="true">
-              <span className="w-[2px] h-full rounded-full bg-[#9ad65c] animate-hero-eq-1" />
-              <span className="w-[2px] h-full rounded-full bg-[#9ad65c] animate-hero-eq-2" />
-              <span className="w-[2px] h-full rounded-full bg-[#9ad65c] animate-hero-eq-3" />
-            </span>
-            <span>Himalayan Sound</span>
-            <Volume2 className="h-3.5 w-3.5 text-[#9ad65c]" />
-          </>
-        ) : (
-          <>
-            <VolumeX className="h-3.5 w-3.5 text-white/75" />
-            <span>Sound</span>
-          </>
-        )}
-      </button>
+      {/* Lighter scrims: protect the text without muddying the photo */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 z-20 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse 60% 62% at 12% 82%, rgba(6,14,10,0.52) 0%, rgba(6,14,10,0.2) 55%, transparent 82%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-[26%] z-20 pointer-events-none bg-gradient-to-t from-black/45 via-black/10 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-28 z-20 pointer-events-none bg-gradient-to-b from-black/30 to-transparent"
+      />
 
-      {/* Scroll cue, bottom center */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-5 z-[20] hidden sm:flex justify-center">
-        <div className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.26em] text-white/70 [text-shadow:0_2px_8px_rgba(0,0,0,0.75)]">
-          <span>Scroll to explore</span>
-          <ChevronDown className="h-3.5 w-3.5 animate-bounce" />
+      {/* Foreground */}
+      <div className="relative z-30 w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-24 pb-7 sm:pb-9 lg:pb-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-7 lg:gap-10">
+          {/* Text column: one left edge, clear vertical rhythm */}
+          <div className="min-w-0 w-full max-w-[640px]">
+            <div key={displayIndex} className="flex flex-col items-start">
+              <div
+                aria-hidden="true"
+                className="w-10 h-[3px] rounded-full bg-[#ecc077] mb-4 animate-hero-reveal"
+                style={{ animationDelay: "0ms" }}
+              />
+
+              {keyMetrics.length > 0 && (
+                <div
+                  className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] sm:text-[13.5px] font-semibold uppercase tracking-[0.14em] leading-none text-[#ecc077] drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)] animate-hero-reveal"
+                  style={{ animationDelay: "40ms" }}
+                >
+                  {keyMetrics.map((metric, idx) => (
+                    <span
+                      key={`${metric}-${idx}`}
+                      className="inline-flex items-center gap-3"
+                    >
+                      {idx > 0 && (
+                        <span
+                          aria-hidden="true"
+                          className="h-3 w-px bg-white/40"
+                        />
+                      )}
+                      <span>{metric}</span>
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              <h1
+                className="font-heading font-extrabold uppercase text-white text-[clamp(2rem,3.7vw,3.5rem)] leading-[1.04] tracking-[-0.015em] text-balance drop-shadow-[0_4px_24px_rgba(0,0,0,0.5)] animate-hero-reveal"
+                style={{ animationDelay: "80ms" }}
+              >
+                {displaySlide.title}
+              </h1>
+
+              {displaySlide.subtitle?.trim() && (
+                <p
+                  className="mt-4 max-w-[52ch] text-[14.5px] sm:text-[16px] leading-[1.6] text-white/95 line-clamp-2 drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] animate-hero-reveal"
+                  style={{ animationDelay: "120ms" }}
+                >
+                  {displaySlide.subtitle}
+                </p>
+              )}
+
+              <div
+                className="mt-6 flex flex-wrap items-center gap-3 animate-hero-reveal"
+                style={{ animationDelay: "160ms" }}
+              >
+                <Link
+                  href={primaryHref}
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#c48428] hover:bg-[#a86d1a] px-7 py-3.5 text-[14px] font-semibold text-white shadow-[0_10px_26px_rgba(196,132,40,0.4)] transition-colors active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <span>{primaryCtaLabel}</span>
+                  <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                </Link>
+
+                <Link
+                  href={customizeHref}
+                  className="inline-flex items-center justify-center rounded-full border border-white/55 bg-white/15 hover:bg-white/25 px-7 py-3.5 text-[14px] font-semibold text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  Customize Trip
+                </Link>
+              </div>
+            </div>
+
+            {/* Trust bar: solid tint instead of backdrop-blur (blur over a
+                moving layer is a common cause of stutter). */}
+            <div className="mt-7 bg-black/45 border border-white/15 rounded-2xl sm:rounded-full px-4 py-2 inline-flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-white">
+              {trustStats?.tripadvisorUrl ? (
+                <a
+                  href={trustStats.tripadvisorUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${ratingLabel} (opens in a new tab)`}
+                  className="inline-flex items-center gap-2 hover:opacity-90 transition-opacity"
+                >
+                  {trustInner}
+                </a>
+              ) : (
+                <span className="inline-flex items-center gap-2">
+                  {trustInner}
+                </span>
+              )}
+
+              <span aria-hidden="true" className="h-3.5 w-px bg-white/25" />
+
+              <Link
+                href="/#client-reviews"
+                className="inline-flex items-center gap-2 hover:opacity-90 transition-opacity"
+              >
+                <GoogleGlyph />
+                <span className="text-[12px] sm:text-[13px] font-medium tracking-tight text-white">
+                  Google 4.9 (389)
+                </span>
+              </Link>
+
+              <span aria-hidden="true" className="h-3.5 w-px bg-white/25" />
+
+              <span className="inline-flex items-center gap-1.5 text-[12px] sm:text-[13px] font-medium text-white">
+                <ShieldCheck
+                  aria-hidden="true"
+                  className="h-4 w-4 text-[#34d399] shrink-0"
+                />
+                <span>TAAN · NTB Licensed</span>
+              </span>
+            </div>
+          </div>
+
+          {/* Right column: controls + taller upcoming cards */}
+          {queuedIndices.length > 0 && (
+            <div className="w-full lg:w-auto lg:mr-14 shrink-0">
+              <div className="mb-3 flex items-center justify-between gap-3">
+                <p
+                  className="text-[12px] font-medium tabular-nums text-white/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.8)]"
+                  aria-hidden="true"
+                >
+                  {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                  {String(safeCount).padStart(2, "0")}
+                </p>
+                <div className="flex items-center gap-2">
+                  {autoplayEnabled && (
+                    <button
+                      type="button"
+                      onClick={() => setUserPaused((p) => !p)}
+                      aria-label={
+                        userPaused ? "Resume auto-advance" : "Pause auto-advance"
+                      }
+                      className={ctrlBtn}
+                    >
+                      {userPaused ? (
+                        <Play aria-hidden="true" className="h-4 w-4" />
+                      ) : (
+                        <Pause aria-hidden="true" className="h-4 w-4" />
+                      )}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={goPrev}
+                    aria-label="Previous expedition"
+                    className={ctrlBtn}
+                  >
+                    <ChevronLeft aria-hidden="true" className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={goNext}
+                    aria-label="Next expedition"
+                    className={ctrlBtn}
+                  >
+                    <ChevronRight aria-hidden="true" className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+
+              <div
+                role="group"
+                aria-label="Upcoming expeditions"
+                className="flex items-end gap-3 overflow-x-auto no-scrollbar py-1"
+              >
+                {queuedIndices.map((slideIdx) => {
+                  const slide = slides[slideIdx];
+                  if (!slide) return null;
+                  const isSourceExpanding =
+                    expanding !== null && expanding.slideIndex === slideIdx;
+                  const isCustomUpload = slide.imageUrl.startsWith("/api/uploads/");
+                  const cardEyebrow =
+                    slide.altitude?.trim() || slide.duration?.trim() || "";
+
+                  return (
+                    <button
+                      key={slide.id}
+                      ref={(el) => {
+                        if (el) cardRefs.current.set(slideIdx, el);
+                        else cardRefs.current.delete(slideIdx);
+                      }}
+                      type="button"
+                      aria-label={`View ${slide.title}`}
+                      onClick={() => transitionTo(slideIdx)}
+                      onPointerEnter={() => warmUp(slideIdx)}
+                      onFocus={() => warmUp(slideIdx)}
+                      className={`group relative shrink-0 w-[136px] sm:w-[156px] lg:w-[180px] xl:w-[200px] h-[172px] sm:h-[198px] lg:h-[244px] xl:h-[276px] rounded-[14px] overflow-hidden shadow-[0_16px_36px_rgba(0,0,0,0.45)] ring-1 ring-white/25 hover:ring-white/55 focus-visible:ring-2 focus-visible:ring-white transition-[transform,opacity,box-shadow] duration-200 text-left cursor-pointer ${
+                        isSourceExpanding
+                          ? "opacity-0 pointer-events-none"
+                          : "opacity-95 hover:opacity-100 hover:-translate-y-1"
+                      }`}
+                    >
+                      <Image
+                        src={slide.imageUrl}
+                        alt=""
+                        fill
+                        unoptimized={isCustomUpload}
+                        sizes="(min-width: 1280px) 200px, (min-width: 1024px) 180px, (min-width: 640px) 156px, 136px"
+                        className="object-cover object-center"
+                      />
+
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-x-0 bottom-0 h-[68%] bg-gradient-to-t from-black/90 via-black/55 to-transparent"
+                      />
+
+                      <div className="relative z-10 h-full flex flex-col justify-end p-3 sm:p-3.5">
+                        {cardEyebrow && (
+                          <p className="text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#ecc077] drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)] mb-1">
+                            {cardEyebrow}
+                          </p>
+                        )}
+                        <p className="font-heading font-bold uppercase text-white text-[12.5px] sm:text-[13px] xl:text-[14px] leading-[1.15] line-clamp-3 drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)]">
+                          {slide.title}
+                        </p>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>

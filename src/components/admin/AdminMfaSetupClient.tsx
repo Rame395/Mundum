@@ -137,7 +137,7 @@ export default function AdminMfaSetupClient({
   function handleDownloadBackupCodes() {
     if (!backupCodes) return;
     const text = [
-      "BROTHERS Holidays Adventure — Admin Recovery Backup Codes",
+      "Mundum Travels — Admin Recovery Backup Codes",
       `Account: ${adminEmail}`,
       `Generated: ${new Date().toISOString()}`,
       "",
@@ -148,32 +148,32 @@ export default function AdminMfaSetupClient({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "brothers-admin-backup-codes.txt";
+    a.download = "mundum-admin-backup-codes.txt";
     a.click();
     URL.revokeObjectURL(url);
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-[#f8fafc] bg-[radial-gradient(ellipse_at_top,_rgba(16,75,135,0.08),_transparent_55%)]">
+    <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-[#f6fbf8]">
       <div className="w-full max-w-lg space-y-6">
         <div className="text-center space-y-2">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#122607] text-[#a3cf75] shadow-md">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[14px] bg-[#13382c] text-[#ecc077] shadow-md">
             <ShieldCheck className="h-6 w-6" />
           </div>
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#3f6e15]">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#b3751e]">
             Mandatory Administrator MFA
           </p>
-          <h1 className="font-heading font-bold text-3xl text-[#1c1917]">
+          <h1 className="font-heading font-bold text-3xl text-[#1e1915]">
             {backupCodes ? "Save Your Recovery Codes" : "Enroll Authenticator App"}
           </h1>
-          <p className="text-sm text-[#57534d]">
+          <p className="text-sm text-[#4a423a]">
             Signed in as{" "}
-            <span className="text-[#1c1917] font-semibold">{adminName}</span> (
+            <span className="text-[#1e1915] font-semibold">{adminName}</span> (
             {adminEmail})
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-lg space-y-6">
+        <div className="rounded-[20px] border border-[#cde4d6] bg-white p-6 sm:p-8 shadow-lg space-y-6">
           {error && (
             <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
               {error}
@@ -182,7 +182,7 @@ export default function AdminMfaSetupClient({
 
           {backupCodes ? (
             <div className="space-y-5">
-              <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900 leading-relaxed">
+              <div className="rounded-xl border border-[#e7cfa8] bg-[#fdf6eb] px-4 py-3 text-xs text-[#9a6315] leading-relaxed">
                 Store these 10 one-time recovery codes in a password manager or printed vault. They will <strong>never</strong> be shown again.
               </div>
 
@@ -190,7 +190,7 @@ export default function AdminMfaSetupClient({
                 {backupCodes.map((c) => (
                   <div
                     key={c}
-                    className="rounded-lg border border-slate-200 bg-[#f8fafc] px-3 py-2 font-mono text-xs text-center font-semibold text-[#3f6e15] tracking-wider"
+                    className="rounded-lg border border-[#cde4d6] bg-[#f6fbf8] px-3 py-2 font-mono text-xs text-center font-semibold text-[#1b564a] tracking-wider"
                   >
                     {c}
                   </div>
@@ -201,11 +201,11 @@ export default function AdminMfaSetupClient({
                 <button
                   type="button"
                   onClick={handleCopyBackupCodes}
-                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-[#f8fafc] px-4 py-2.5 text-sm font-medium text-[#1c1917] hover:border-[#3f6e15] cursor-pointer"
+                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl border border-[#cde4d6] bg-[#f6fbf8] px-4 py-2.5 text-sm font-medium text-[#1e1915] hover:border-[#208048] cursor-pointer"
                 >
                   {copiedCodes ? (
                     <>
-                      <Check className="h-4 w-4 text-emerald-600" />
+                      <Check className="h-4 w-4 text-[#208048]" />
                       <span>Copied</span>
                     </>
                   ) : (
@@ -218,7 +218,7 @@ export default function AdminMfaSetupClient({
                 <button
                   type="button"
                   onClick={handleDownloadBackupCodes}
-                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-[#f8fafc] px-4 py-2.5 text-sm font-medium text-[#1c1917] hover:border-[#3f6e15] cursor-pointer"
+                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl border border-[#cde4d6] bg-[#f6fbf8] px-4 py-2.5 text-sm font-medium text-[#1e1915] hover:border-[#208048] cursor-pointer"
                 >
                   <Download className="h-4 w-4" />
                   <span>Download .txt</span>
@@ -231,19 +231,19 @@ export default function AdminMfaSetupClient({
                   router.push("/admin");
                   router.refresh();
                 }}
-                className="w-full rounded-xl bg-[#3f6e15] hover:bg-[#315710] px-5 py-3 text-sm font-semibold text-white cursor-pointer shadow-sm"
+                className="w-full rounded-full bg-[#208048] hover:bg-[#1b564a] px-5 py-3 text-sm font-bold text-white cursor-pointer shadow-sm"
               >
-                Continue to Admin Portal →
+                Continue to Mundum Studio →
               </button>
             </div>
           ) : loadingSetup ? (
-            <div className="py-14 text-center text-sm font-medium text-[#3f6e15]">
+            <div className="py-14 text-center text-sm font-medium text-[#208048]">
               Generating encrypted TOTP secret...
             </div>
           ) : (
             <>
               <div className="flex flex-col sm:flex-row items-center gap-6">
-                <div className="rounded-xl border border-slate-200 bg-white p-2.5 shrink-0 shadow-xs">
+                <div className="rounded-xl border border-[#cde4d6] bg-white p-2.5 shrink-0 shadow-xs">
                   {qrDataUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -257,20 +257,20 @@ export default function AdminMfaSetupClient({
                     </div>
                   )}
                 </div>
-                <div className="space-y-3 text-sm text-[#57534d] leading-relaxed">
+                <div className="space-y-3 text-sm text-[#4a423a] leading-relaxed">
                   <p>
                     Scan this QR code using{" "}
-                    <strong className="text-[#1c1917]">
+                    <strong className="text-[#1e1915]">
                       Google Authenticator, 1Password, Authy, or Microsoft Authenticator
                     </strong>
                     .
                   </p>
                   {manualKey && (
                     <div className="space-y-1">
-                      <span className="block text-xs font-semibold uppercase tracking-wider text-slate-700">
+                      <span className="block text-xs font-bold uppercase tracking-wider text-[#1b564a]">
                         Manual Entry Key
                       </span>
-                      <code className="block break-all rounded-lg border border-slate-200 bg-[#f8fafc] px-3 py-2 font-mono text-xs text-[#3f6e15]">
+                      <code className="block break-all rounded-lg border border-[#cde4d6] bg-[#f6fbf8] px-3 py-2 font-mono text-xs text-[#208048]">
                         {manualKey}
                       </code>
                     </div>
@@ -278,7 +278,7 @@ export default function AdminMfaSetupClient({
                   <button
                     type="button"
                     onClick={handleRegenerate}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#3f6e15] hover:underline cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#208048] hover:underline cursor-pointer"
                   >
                     <RefreshCw className="h-3.5 w-3.5" />
                     Regenerate Secret
@@ -288,12 +288,12 @@ export default function AdminMfaSetupClient({
 
               <form
                 onSubmit={handleConfirm}
-                className="space-y-4 pt-3 border-t border-slate-200"
+                className="space-y-4 pt-3 border-t border-[#eaf6ef]"
               >
                 <div className="space-y-1.5">
                   <label
                     htmlFor="admin-totp-confirm"
-                    className="block text-xs font-semibold uppercase tracking-wider text-slate-700"
+                    className="block text-xs font-bold uppercase tracking-wider text-[#1b564a]"
                   >
                     6-Digit Authenticator Code
                   </label>
@@ -307,14 +307,14 @@ export default function AdminMfaSetupClient({
                     value={code}
                     onChange={(e) => setCode(e.target.value)}
                     placeholder="000000"
-                    className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-center font-mono text-xl tracking-[0.4em] text-[#1c1917] placeholder:text-slate-300 focus:border-[#3f6e15] focus:outline-none focus:ring-2 focus:ring-[#3f6e15]/15"
+                    className="w-full rounded-xl border border-[#cde4d6] bg-[#f6fbf8] px-4 py-3 text-center font-mono text-xl tracking-[0.4em] text-[#1e1915] placeholder:text-[#b4c9bc] focus:border-[#208048] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#208048]/15"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full rounded-xl bg-[#3f6e15] hover:bg-[#315710] px-5 py-3 text-sm font-semibold text-white disabled:opacity-60 cursor-pointer shadow-sm"
+                  className="w-full rounded-full bg-[#208048] hover:bg-[#1b564a] px-5 py-3 text-sm font-bold text-white disabled:opacity-60 cursor-pointer shadow-sm"
                 >
                   {submitting
                     ? "Confirming..."
@@ -329,7 +329,7 @@ export default function AdminMfaSetupClient({
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#57534d] hover:text-[#1c1917] cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6b6258] hover:text-[#1e1915] cursor-pointer"
           >
             <LogOut className="h-4 w-4" />
             Sign Out

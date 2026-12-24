@@ -99,7 +99,7 @@ const EMPTY_FORM: BlogFormState = {
   image: "",
   category: "Field Dispatch",
   tagsText: "",
-  authorName: "Brothers Field Team",
+  authorName: "Mundum Field Team",
   authorRole: "Senior Alpine Lead",
   badge: "Field Note",
   dispatchNo: "JOURNAL",
@@ -351,7 +351,7 @@ export default function AdminBlogClient({
       image: form.image.trim(),
       category: form.category.trim() || "Field Dispatch",
       tags: splitCommaList(form.tagsText),
-      authorName: form.authorName.trim() || "Brothers Field Team",
+      authorName: form.authorName.trim() || "Mundum Field Team",
       authorRole: form.authorRole.trim() || "Senior Alpine Lead",
       badge: form.badge.trim() || form.category.trim() || "Field Note",
       dispatchNo: form.dispatchNo.trim() || "JOURNAL",
@@ -557,7 +557,7 @@ export default function AdminBlogClient({
           <button
             type="button"
             onClick={startNew}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#3f6e15] hover:bg-[#315710] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#208048] hover:bg-[#1b564a] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>New Article</span>
@@ -592,20 +592,20 @@ export default function AdminBlogClient({
         {/* Blog Editor Form + Live SEO Meter */}
         <form
           onSubmit={handleSave}
-          className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs space-y-6"
+          className="rounded-2xl border border-[#cde4d6] bg-white p-5 sm:p-7 shadow-xs space-y-6"
         >
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div className="flex items-center gap-2.5">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#3f6e15]/10 text-[#3f6e15]">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#208048]/10 text-[#208048]">
                 <FileText className="h-4.5 w-4.5" />
               </span>
               <div>
-                <h2 className="font-heading text-xl font-bold text-[#1c1917]">
+                <h2 className="font-heading text-xl font-bold text-[#1e1915]">
                   {editingId ? "Edit Blog Article" : "Write New Blog Article"}
                 </h2>
                 <p className="text-xs text-[#57534d]">
                   Public URL:{" "}
-                  <span className="font-mono text-[#3f6e15]">
+                  <span className="font-mono text-[#208048]">
                     /journal/{effectiveSlug || "your-article-slug"}
                   </span>
                 </p>
@@ -618,7 +618,7 @@ export default function AdminBlogClient({
                   href={`/journal/${effectiveSlug}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-[#f8fafc] hover:border-[#3f6e15] hover:text-[#3f6e15] px-3.5 py-2 text-xs font-semibold text-[#1c1917] transition-colors"
+                  className="inline-flex items-center gap-1 rounded-full border border-[#cde4d6] bg-[#f6fbf8] hover:border-[#208048] hover:text-[#208048] px-3.5 py-2 text-xs font-semibold text-[#1e1915] transition-colors"
                 >
                   <span>View Live Post</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -629,7 +629,7 @@ export default function AdminBlogClient({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#3f6e15] hover:bg-[#315710] disabled:opacity-60 px-5 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#208048] hover:bg-[#1b564a] disabled:opacity-60 px-5 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-colors cursor-pointer"
                 >
                   <Save className="h-3.5 w-3.5" />
                   <span>
@@ -670,7 +670,7 @@ export default function AdminBlogClient({
                       }));
                     }}
                     placeholder="e.g. Best Time to Trek Everest Base Camp in Nepal: Month-by-Month Guide"
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                    className="w-full rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2.5 text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
                   />
                 </div>
 
@@ -687,7 +687,7 @@ export default function AdminBlogClient({
                       setForm((prev) => ({ ...prev, slug: e.target.value }));
                     }}
                     placeholder="best-time-to-trek-everest-base-camp"
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-mono text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                    className="w-full rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2.5 text-sm font-mono text-[#1e1915] focus:border-[#208048] focus:outline-none"
                   />
                 </div>
 
@@ -710,7 +710,7 @@ export default function AdminBlogClient({
                         }));
                       }
                     }}
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                    className="w-full rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2.5 text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
                   >
                     {BLOG_CATEGORIES.map((cat) => (
                       <option key={cat} value={cat}>
@@ -736,7 +736,7 @@ export default function AdminBlogClient({
                     setForm((prev) => ({ ...prev, subtitle: e.target.value }))
                   }
                   placeholder="Optional concise tagline shown beneath the headline."
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                  className="w-full rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2.5 text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
                 />
               </div>
 
@@ -752,15 +752,15 @@ export default function AdminBlogClient({
                     setForm((prev) => ({ ...prev, excerpt: e.target.value }))
                   }
                   placeholder="Short editorial preview displayed on the journal listing card..."
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                  className="w-full rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2 text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
                 />
               </div>
 
               {/* Optional Main Cover Image Card */}
-              <div className="rounded-2xl border border-slate-200 bg-[#f8fafc] p-4 space-y-3">
+              <div className="rounded-2xl border border-[#cde4d6] bg-[#f6fbf8] p-4 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#1c1917]">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#1e1915]">
                       Main Cover Image{" "}
                       <span className="ml-1 rounded-full bg-slate-200/80 px-2 py-0.5 text-[10px] font-semibold text-[#57534d]">
                         Optional
@@ -777,7 +777,7 @@ export default function AdminBlogClient({
                       <input
                         ref={coverInputRef}
                         type="file"
-                        accept="image/jpeg,image/png,image/webp"
+                        accept="image/jpeg,image/png,image/webp,image/avif"
                         onChange={handleCoverUpload}
                         className="hidden"
                       />
@@ -785,7 +785,7 @@ export default function AdminBlogClient({
                         type="button"
                         disabled={uploadingImage}
                         onClick={() => coverInputRef.current?.click()}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white hover:border-[#3f6e15] hover:text-[#3f6e15] px-3 py-1.5 text-xs font-semibold text-[#1c1917] transition-colors cursor-pointer disabled:opacity-60"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#cde4d6] bg-white hover:border-[#208048] hover:text-[#208048] px-3 py-1.5 text-xs font-semibold text-[#1e1915] transition-colors cursor-pointer disabled:opacity-60"
                       >
                         <Upload className="h-3.5 w-3.5" />
                         <span>
@@ -822,7 +822,7 @@ export default function AdminBlogClient({
                         setForm((prev) => ({ ...prev, image: e.target.value }))
                       }
                       placeholder="Leave blank or paste /api/uploads/blog/..."
-                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-mono text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                      className="w-full rounded-xl border border-[#cde4d6] bg-white px-3 py-2 text-xs font-mono text-[#1e1915] focus:border-[#208048] focus:outline-none"
                     />
                   </div>
 
@@ -845,7 +845,7 @@ export default function AdminBlogClient({
                           }));
                         }
                       }}
-                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                      className="w-full rounded-xl border border-[#cde4d6] bg-white px-3 py-2 text-xs text-[#1e1915] focus:border-[#208048] focus:outline-none"
                     >
                       <option value="">None / Custom URL...</option>
                       {HERO_IMAGE_PRESETS.map((preset) => (
@@ -858,7 +858,7 @@ export default function AdminBlogClient({
                 </div>
 
                 {form.image.trim() ? (
-                  <div className="relative h-44 w-full overflow-hidden rounded-xl border border-slate-200 bg-white">
+                  <div className="relative h-44 w-full overflow-hidden rounded-xl border border-[#cde4d6] bg-white">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={form.image.trim()}
@@ -893,7 +893,7 @@ export default function AdminBlogClient({
                         authorName: e.target.value,
                       }))
                     }
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                    className="w-full rounded-xl border border-[#cde4d6] bg-white px-3 py-2 text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -910,7 +910,7 @@ export default function AdminBlogClient({
                         authorRole: e.target.value,
                       }))
                     }
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                    className="w-full rounded-xl border border-[#cde4d6] bg-white px-3 py-2 text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -925,14 +925,14 @@ export default function AdminBlogClient({
                       setForm((prev) => ({ ...prev, tagsText: e.target.value }))
                     }
                     placeholder="Everest, Seasons, Permits"
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                    className="w-full rounded-xl border border-[#cde4d6] bg-white px-3 py-2 text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
                   />
                 </div>
               </div>
 
               {/* SEO Metadata Panel */}
-              <div className="rounded-2xl border border-[#3f6e15]/25 bg-[#f8f7f4] p-4 space-y-3.5">
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#3f6e15]">
+              <div className="rounded-2xl border border-[#208048]/25 bg-[#f6fbf8] p-4 space-y-3.5">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#208048]">
                   Blog SEO Optimization &amp; Search Snippet
                 </p>
 
@@ -952,7 +952,7 @@ export default function AdminBlogClient({
                         }))
                       }
                       placeholder="e.g. everest base camp trek season"
-                      className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                      className="w-full rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2 text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
                     />
                   </div>
 
@@ -971,7 +971,7 @@ export default function AdminBlogClient({
                         }))
                       }
                       placeholder="everest trek, nepal spring trek, khumbu weather"
-                      className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                      className="w-full rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2 text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -996,7 +996,7 @@ export default function AdminBlogClient({
                       }))
                     }
                     placeholder="Best Time to Trek Everest Base Camp | Complete Season Guide"
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                    className="w-full rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2 text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
                   />
                 </div>
 
@@ -1020,7 +1020,7 @@ export default function AdminBlogClient({
                       }))
                     }
                     placeholder="Plan your Everest Base Camp trek with exact temperature charts, crowd levels, Lukla flight windows, and packing checklists."
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                    className="w-full rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2 text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
                   />
                 </div>
 
@@ -1040,7 +1040,7 @@ export default function AdminBlogClient({
                         }))
                       }
                       placeholder="Defaults to main cover image or site OG"
-                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-mono text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                      className="w-full rounded-xl border border-[#cde4d6] bg-white px-3 py-2 text-xs font-mono text-[#1e1915] focus:border-[#208048] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -1057,15 +1057,15 @@ export default function AdminBlogClient({
                           canonicalUrl: e.target.value,
                         }))
                       }
-                      placeholder="https://brothersholidays.com/journal/..."
-                      className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-mono text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                      placeholder="https://mundumtravels.com/journal/..."
+                      className="w-full rounded-xl border border-[#cde4d6] bg-white px-3 py-2 text-xs font-mono text-[#1e1915] focus:border-[#208048] focus:outline-none"
                     />
                   </div>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-6 pt-1">
-                <label className="inline-flex items-center gap-2.5 text-sm font-medium text-[#1c1917] cursor-pointer">
+                <label className="inline-flex items-center gap-2.5 text-sm font-medium text-[#1e1915] cursor-pointer">
                   <input
                     type="checkbox"
                     disabled={!canWrite}
@@ -1076,12 +1076,12 @@ export default function AdminBlogClient({
                         isPublished: e.target.checked,
                       }))
                     }
-                    className="h-4 w-4 rounded border-slate-300 text-[#3f6e15] focus:ring-[#3f6e15]"
+                    className="h-4 w-4 rounded border-slate-300 text-[#208048] focus:ring-[#208048]"
                   />
                   <span>Published on public Journal</span>
                 </label>
 
-                <label className="inline-flex items-center gap-2.5 text-sm font-medium text-[#1c1917] cursor-pointer">
+                <label className="inline-flex items-center gap-2.5 text-sm font-medium text-[#1e1915] cursor-pointer">
                   <input
                     type="checkbox"
                     disabled={!canWrite}
@@ -1092,15 +1092,15 @@ export default function AdminBlogClient({
                         isFeatured: e.target.checked,
                       }))
                     }
-                    className="h-4 w-4 rounded border-slate-300 text-[#3f6e15] focus:ring-[#3f6e15]"
+                    className="h-4 w-4 rounded border-slate-300 text-[#208048] focus:ring-[#208048]"
                   />
                   <span className="inline-flex items-center gap-1">
-                    <Sparkles className="h-3.5 w-3.5 text-[#3f6e15]" />
+                    <Sparkles className="h-3.5 w-3.5 text-[#208048]" />
                     Featured Story
                   </span>
                 </label>
 
-                <label className="inline-flex items-center gap-2 text-sm font-medium text-[#1c1917]">
+                <label className="inline-flex items-center gap-2 text-sm font-medium text-[#1e1915]">
                   <span>Display Order</span>
                   <input
                     type="number"
@@ -1113,7 +1113,7 @@ export default function AdminBlogClient({
                         sortOrder: Number(e.target.value),
                       }))
                     }
-                    className="w-20 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-sm font-semibold text-[#1c1917] tabular-nums focus:border-[#3f6e15] focus:outline-none"
+                    className="w-20 rounded-lg border border-[#cde4d6] bg-white px-2.5 py-1 text-sm font-semibold text-[#1e1915] tabular-nums focus:border-[#208048] focus:outline-none"
                   />
                   <span className="text-xs text-[#57534d]">
                     (1 = Main Blog)
@@ -1138,7 +1138,7 @@ export default function AdminBlogClient({
           {/* Full-Width Google Docs Rich Content Editor */}
           <div className="pt-2 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <label className="text-[11px] font-bold uppercase tracking-wider text-[#3f6e15]">
+              <label className="text-[11px] font-bold uppercase tracking-wider text-[#208048]">
                 Article Body (Google Docs Structure)
               </label>
               <span className="text-xs text-[#57534d]">
@@ -1159,10 +1159,10 @@ export default function AdminBlogClient({
         </form>
 
         {/* Blog Directory */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs space-y-5">
+        <div className="rounded-2xl border border-[#cde4d6] bg-white p-5 sm:p-7 shadow-xs space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
             <div>
-              <h2 className="font-heading text-xl font-bold text-[#1c1917]">
+              <h2 className="font-heading text-xl font-bold text-[#1e1915]">
                 Blog Posts Directory ({posts.length})
               </h2>
               <p className="text-xs text-[#57534d]">
@@ -1179,11 +1179,11 @@ export default function AdminBlogClient({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search title, keyword..."
-                  className="rounded-full border border-slate-200 bg-[#f8fafc] pl-8 pr-3.5 py-1.5 text-xs text-[#1c1917] focus:border-[#3f6e15] focus:bg-white focus:outline-none w-52"
+                  className="rounded-full border border-[#cde4d6] bg-[#f6fbf8] pl-8 pr-3.5 py-1.5 text-xs text-[#1e1915] focus:border-[#208048] focus:bg-white focus:outline-none w-52"
                 />
               </div>
 
-              <div className="inline-flex rounded-full border border-slate-200 bg-[#f8fafc] p-0.5 text-xs">
+              <div className="inline-flex rounded-full border border-[#cde4d6] bg-[#f6fbf8] p-0.5 text-xs">
                 {(["all", "published", "drafts"] as const).map((tab) => (
                   <button
                     key={tab}
@@ -1191,8 +1191,8 @@ export default function AdminBlogClient({
                     onClick={() => setStatusFilter(tab)}
                     className={`rounded-full px-3 py-1 font-semibold capitalize transition-colors cursor-pointer ${
                       statusFilter === tab
-                        ? "bg-[#3f6e15] text-white"
-                        : "text-[#57534d] hover:text-[#1c1917]"
+                        ? "bg-[#208048] text-white"
+                        : "text-[#57534d] hover:text-[#1e1915]"
                     }`}
                   >
                     {tab}
@@ -1203,8 +1203,8 @@ export default function AdminBlogClient({
           </div>
 
           {filteredPosts.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-slate-300 bg-[#f8fafc] p-8 text-center space-y-2">
-              <p className="text-sm font-semibold text-[#1c1917]">
+            <div className="rounded-xl border border-dashed border-slate-300 bg-[#f6fbf8] p-8 text-center space-y-2">
+              <p className="text-sm font-semibold text-[#1e1915]">
                 {posts.length === 0
                   ? "No blog articles created yet"
                   : "No matching blog articles found"}
@@ -1241,8 +1241,8 @@ export default function AdminBlogClient({
                     key={post.id}
                     className={`rounded-xl border p-4 transition-all flex flex-col justify-between gap-4 ${
                       editingId === post.id
-                        ? "border-[#3f6e15] bg-[#3f6e15]/[0.03] ring-1 ring-[#3f6e15]/20"
-                        : "border-slate-200 bg-[#f8fafc]/60 hover:bg-white"
+                        ? "border-[#208048] bg-[#208048]/[0.03] ring-1 ring-[#208048]/20"
+                        : "border-[#cde4d6] bg-[#f6fbf8]/60 hover:bg-white"
                     }`}
                   >
                     <div className="flex items-start gap-3.5 min-w-0">
@@ -1251,10 +1251,10 @@ export default function AdminBlogClient({
                         <img
                           src={post.image}
                           alt={post.title}
-                          className="h-16 w-20 shrink-0 rounded-lg object-cover border border-slate-200"
+                          className="h-16 w-20 shrink-0 rounded-lg object-cover border border-[#cde4d6]"
                         />
                       ) : (
-                        <div className="h-16 w-20 shrink-0 rounded-lg border border-slate-200 bg-gradient-to-br from-[#3f6e15]/10 to-slate-100 grid place-items-center text-[#3f6e15]">
+                        <div className="h-16 w-20 shrink-0 rounded-lg border border-[#cde4d6] bg-gradient-to-br from-[#208048]/10 to-slate-100 grid place-items-center text-[#208048]">
                           <FileText className="h-5 w-5" />
                         </div>
                       )}
@@ -1265,7 +1265,7 @@ export default function AdminBlogClient({
                             className={`rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tabular-nums ${
                               isMainLead
                                 ? "border-amber-300 bg-amber-50 text-amber-800"
-                                : "border-slate-200 bg-white text-[#57534d]"
+                                : "border-[#cde4d6] bg-white text-[#57534d]"
                             }`}
                           >
                             #{globalIndex + 1}
@@ -1275,7 +1275,7 @@ export default function AdminBlogClient({
                             className={`rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase ${
                               post.isPublished
                                 ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                                : "border-slate-200 bg-slate-100 text-slate-600"
+                                : "border-[#cde4d6] bg-slate-100 text-slate-600"
                             }`}
                           >
                             {post.isPublished ? "Published" : "Draft"}
@@ -1289,21 +1289,21 @@ export default function AdminBlogClient({
                             · {post.category} · {post.readingTimeMin} min
                           </span>
                         </div>
-                        <h3 className="font-heading text-base font-bold text-[#1c1917] leading-snug line-clamp-2">
+                        <h3 className="font-heading text-base font-bold text-[#1e1915] leading-snug line-clamp-2">
                           {post.title}
                         </h3>
-                        <p className="text-[11px] font-mono text-[#3f6e15] truncate">
+                        <p className="text-[11px] font-mono text-[#208048] truncate">
                           /journal/{post.slug}
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200/70">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#cde4d6]/70">
                       <Link
                         href={`/journal/${post.slug}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#3f6e15] hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#208048] hover:underline"
                       >
                         <span>View Live</span>
                         <ArrowUpRight className="h-3.5 w-3.5" />
@@ -1329,7 +1329,7 @@ export default function AdminBlogClient({
                             onClick={() => handleMovePost(post.id, -1)}
                             title="Move up"
                             aria-label={`Move ${post.title} up`}
-                            className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white hover:border-[#3f6e15] hover:text-[#3f6e15] p-1.5 text-xs text-[#1c1917] transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                            className="inline-flex items-center justify-center rounded-lg border border-[#cde4d6] bg-white hover:border-[#208048] hover:text-[#208048] p-1.5 text-xs text-[#1e1915] transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                           >
                             <ArrowUp className="h-3.5 w-3.5" />
                           </button>
@@ -1343,14 +1343,14 @@ export default function AdminBlogClient({
                             onClick={() => handleMovePost(post.id, 1)}
                             title="Move down"
                             aria-label={`Move ${post.title} down`}
-                            className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white hover:border-[#3f6e15] hover:text-[#3f6e15] p-1.5 text-xs text-[#1c1917] transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                            className="inline-flex items-center justify-center rounded-lg border border-[#cde4d6] bg-white hover:border-[#208048] hover:text-[#208048] p-1.5 text-xs text-[#1e1915] transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                           >
                             <ArrowDown className="h-3.5 w-3.5" />
                           </button>
                           <button
                             type="button"
                             onClick={() => startEdit(post)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white hover:border-[#3f6e15] hover:text-[#3f6e15] px-2.5 py-1.5 text-xs font-semibold text-[#1c1917] transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1 rounded-lg border border-[#cde4d6] bg-white hover:border-[#208048] hover:text-[#208048] px-2.5 py-1.5 text-xs font-semibold text-[#1e1915] transition-colors cursor-pointer"
                           >
                             <Edit3 className="h-3.5 w-3.5" />
                             <span>Edit</span>

@@ -143,7 +143,7 @@ async function CountryLandingContent({
                 : description,
           },
           {
-            question: `How do I book a ${country.name} trek or tour with Brothers Holidays Adventure?`,
+            question: `How do I book a ${country.name} trek or tour with Mundum Travels?`,
             answer: `You can book any ${country.name} departure directly with our Kathmandu operations team using a 20% advance deposit, with lifetime trip credit flexibility and the remaining 80% payable on arrival.`,
           },
         ])}
@@ -178,7 +178,7 @@ export default function CountryLandingPage({
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#f8fafc] flex items-center justify-center font-mono text-sm text-[#3f6e15]">
+        <div className="min-h-screen bg-[#eaf6ef] flex items-center justify-center font-heading font-semibold text-sm text-[#208048]">
           Loading Country Expeditions…
         </div>
       }

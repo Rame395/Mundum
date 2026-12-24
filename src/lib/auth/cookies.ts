@@ -9,30 +9,30 @@ export function isHttpsProduction(): boolean {
 }
 
 export function getAdminCookieName(): string {
-  return isHttpsProduction() ? "__Host-bha_admin_session" : "bha_admin_session";
+  return isHttpsProduction() ? "__Host-mt_admin_session" : "mt_admin_session";
 }
 
 export function getCustomerCookieName(): string {
   return isHttpsProduction()
-    ? "__Host-bha_customer_session"
-    : "bha_customer_session";
+    ? "__Host-mt_customer_session"
+    : "mt_customer_session";
 }
 
-export const OAUTH_STATE_COOKIE = "bha_oauth_state";
-export const CSRF_COOKIE = "bha_csrf";
+export const OAUTH_STATE_COOKIE = "mt_oauth_state";
+export const CSRF_COOKIE = "mt_csrf";
 export const ADMIN_TRUSTED_DEVICE_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
 
 export function getAdminTrustedDeviceCookieName(): string {
   return isHttpsProduction()
-    ? "__Host-bha_admin_trusted_device"
-    : "bha_admin_trusted_device";
+    ? "__Host-mt_admin_trusted_device"
+    : "mt_admin_trusted_device";
 }
 
 export async function getAdminTrustedDeviceCookie(): Promise<string | null> {
   const store = await cookies();
   return (
-    store.get("__Host-bha_admin_trusted_device")?.value ??
-    store.get("bha_admin_trusted_device")?.value ??
+    store.get("__Host-mt_admin_trusted_device")?.value ??
+    store.get("mt_admin_trusted_device")?.value ??
     null
   );
 }
@@ -56,8 +56,8 @@ export async function clearAdminTrustedDeviceCookie(): Promise<void> {
   const store = await cookies();
   const secure = isHttpsProduction();
   for (const name of [
-    "__Host-bha_admin_trusted_device",
-    "bha_admin_trusted_device",
+    "__Host-mt_admin_trusted_device",
+    "mt_admin_trusted_device",
   ]) {
     store.set(name, "", {
       httpOnly: true,
@@ -72,8 +72,8 @@ export async function clearAdminTrustedDeviceCookie(): Promise<void> {
 export async function getAdminSessionCookie(): Promise<string | null> {
   const store = await cookies();
   return (
-    store.get("__Host-bha_admin_session")?.value ??
-    store.get("bha_admin_session")?.value ??
+    store.get("__Host-mt_admin_session")?.value ??
+    store.get("mt_admin_session")?.value ??
     null
   );
 }
@@ -96,7 +96,7 @@ export async function setAdminSessionCookie(
 export async function clearAdminSessionCookie(): Promise<void> {
   const store = await cookies();
   const secure = isHttpsProduction();
-  for (const name of ["__Host-bha_admin_session", "bha_admin_session"]) {
+  for (const name of ["__Host-mt_admin_session", "mt_admin_session"]) {
     store.set(name, "", {
       httpOnly: true,
       secure: name.startsWith("__Host-") ? true : secure,
@@ -110,8 +110,8 @@ export async function clearAdminSessionCookie(): Promise<void> {
 export async function getCustomerSessionCookie(): Promise<string | null> {
   const store = await cookies();
   return (
-    store.get("__Host-bha_customer_session")?.value ??
-    store.get("bha_customer_session")?.value ??
+    store.get("__Host-mt_customer_session")?.value ??
+    store.get("mt_customer_session")?.value ??
     null
   );
 }
@@ -134,7 +134,7 @@ export async function setCustomerSessionCookie(
 export async function clearCustomerSessionCookie(): Promise<void> {
   const store = await cookies();
   const secure = isHttpsProduction();
-  for (const name of ["__Host-bha_customer_session", "bha_customer_session"]) {
+  for (const name of ["__Host-mt_customer_session", "mt_customer_session"]) {
     store.set(name, "", {
       httpOnly: true,
       secure: name.startsWith("__Host-") ? true : secure,

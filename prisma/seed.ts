@@ -21,7 +21,7 @@ const FEATURED_SLUGS = [
 
 function buildTripMetaTitle(name: string, days: number, country: string): string {
   const countryCap = country.charAt(0).toUpperCase() + country.slice(1);
-  return `${name} (${days} ${days === 1 ? "Day" : "Days"}) | ${countryCap} — BROTHERS Holidays Adventure`;
+  return `${name} (${days} ${days === 1 ? "Day" : "Days"}) | ${countryCap} — Mundum Travels`;
 }
 
 function buildTripMetaDescription(tagline: string, overview: string, maxAltitude: number): string {
@@ -42,7 +42,8 @@ function buildTripKeywords(
     `${name} cost`,
     area,
     `${country} trekking`,
-    "BROTHERS Holidays Adventure",
+    "Mundum Travels",
+    "Mundum Travel",
     ...categories,
   ]);
   if (region) kws.add(`${region} region trek`);
@@ -53,14 +54,12 @@ const PAGE_SEO_DEFAULTS = [
   {
     routePath: "/",
     pageLabel: "Homepage",
-    metaTitle: "Brother Holidays | Nepal Trekking & Himalayan Expeditions — BROTHERS Holidays Adventure",
+    metaTitle: "Mundum Travels | Nepal Trekking & Himalayan Expeditions",
     metaDescription:
       "An alpine editorial journal and luxury trekking outfitter in Kathmandu, Nepal. Explore Everest, Annapurna, Manaslu, Langtang, Tibet, and Bhutan with certified Sherpa leads.",
     metaKeywords: [
-      "Brother Holiday",
-      "Brother Holidays",
-      "Brothers Holidays",
-      "BROTHERS Holidays Adventure",
+      "Mundum Travels",
+      "Mundum Travel",
       "Himalayan trekking",
       "Nepal expeditions",
       "Everest Base Camp Trek",
@@ -128,11 +127,12 @@ const PAGE_SEO_DEFAULTS = [
   {
     routePath: "/about",
     pageLabel: "About Us",
-    metaTitle: "About BROTHERS Holidays Adventure — Kathmandu Mountain Guides",
+    metaTitle: "About Mundum Travels — Kathmandu Mountain Guides",
     metaDescription:
       "Founded in Thamel, Kathmandu by Himalayan mountain guides. Certified by NTB, TAAN, and NMA with strict 1:6 guide ratios and ethical Sherpa crew standards.",
     metaKeywords: [
-      "BROTHERS Holidays Adventure",
+      "Mundum Travels",
+      "Mundum Travel",
       "Kathmandu trekking agency",
       "Certified Sherpa guides",
       "TAAN registered Nepal trekking",
@@ -144,7 +144,7 @@ const PAGE_SEO_DEFAULTS = [
     pageLabel: "Our Expedition Process",
     metaTitle: "Our 5-Stage Expedition Methodology & Safety Protocol",
     metaDescription:
-      "How BROTHERS Holidays Adventure plans permits, acclimatization schedules, pulse-oximetry monitoring, satellite communications, and helicopter rescue underwriting.",
+      "How Mundum Travels plans permits, acclimatization schedules, pulse-oximetry monitoring, satellite communications, and helicopter rescue underwriting.",
     metaKeywords: [
       "Himalayan trekking safety",
       "Nepal trekking permits process",
@@ -172,7 +172,7 @@ const PAGE_SEO_DEFAULTS = [
     metaDescription:
       "Speak directly with our Kathmandu expedition planners for custom itineraries, restricted area permits, private guiding, and real-time trail conditions.",
     metaKeywords: [
-      "Contact BROTHERS Holidays Adventure",
+      "Contact Mundum Travels",
       "Kathmandu trekking office",
       "Custom Nepal trek quote",
     ],
@@ -191,14 +191,14 @@ async function main() {
     parallelism: 1,
   });
   await prisma.adminUser.upsert({
-    where: { email: "admin@brothersholidays.com" },
+    where: { email: "admin@mundumtravels.com" },
     update: {
       name: "Super Admin",
       role: AdminRole.SUPER_ADMIN,
       isActive: true,
     },
     create: {
-      email: "admin@brothersholidays.com",
+      email: "admin@mundumtravels.com",
       name: "Super Admin",
       passwordHash: adminPasswordHash,
       role: AdminRole.SUPER_ADMIN,
@@ -529,7 +529,7 @@ async function main() {
         peakY: t.elevationPoints.peakCoords.y,
         sortOrder: i + 1,
         isPublished: true,
-        metaTitle: `${t.name} (${t.duration} Days) | Route Survey — BROTHERS Holidays`,
+        metaTitle: `${t.name} (${t.duration} Days) | Route Survey — Mundum Travels`,
         metaDescription: t.description,
       },
     });
@@ -647,9 +647,9 @@ async function main() {
         readingTimeMin: 6,
         isPublished: true,
         isFeatured: i === 0,
-        metaTitle: `${story.title} | Alpine Field Journal — BROTHERS Holidays Adventure`,
+        metaTitle: `${story.title} | Alpine Field Journal — Mundum Travels`,
         metaDescription: story.description,
-        metaKeywords: [story.title, story.badge, "Nepal Field Dispatch", "BROTHERS Holidays Adventure"],
+        metaKeywords: [story.title, story.badge, "Nepal Field Dispatch", "Mundum Travels"],
         ogImage: story.image,
       },
     });
@@ -696,9 +696,9 @@ async function main() {
     update: {},
     create: {
       id: "default",
-      siteName: "BROTHERS Holidays Adventure",
+      siteName: "Mundum Travels",
       tagline: "Himalayan Field Journal & Premium Expeditions",
-      contactEmail: "info@brothersholidays.com",
+      contactEmail: "info@mundumtravels.com",
       contactPhone: "+977-1-4700000",
       whatsappNumber: "+9779800000000",
       officeAddress: "Thamel, Kathmandu 44600, Nepal",
@@ -706,7 +706,7 @@ async function main() {
       defaultCurrency: "USD",
       usdExchangeRate: 135.0,
       announcementActive: false,
-      defaultMetaTitle: "Brother Holidays | Nepal Trekking & Himalayan Expeditions — BROTHERS Holidays Adventure",
+      defaultMetaTitle: "Mundum Travels | Nepal Trekking & Himalayan Expeditions",
       defaultMetaDescription:
         "An alpine editorial journal of routes across Nepal, mapped with absolute elevation, topographic precision, and zero commercial filler.",
       defaultOgImage: "/images/trips/hero-ama-dablam.jpg",
@@ -734,6 +734,51 @@ async function main() {
     });
   }
 
+  // 9. Seed HeroSlide defaults only when table is empty
+  const existingHeroCount = await prisma.heroSlide.count();
+  if (existingHeroCount === 0) {
+    await prisma.heroSlide.createMany({
+      data: [
+        {
+          title: "Ama Dablam Expedition",
+          altitude: "6,812 M",
+          imageUrl: "/images/trips/hero-ama-dablam.jpg",
+          linkUrl: "/destinations/ama-dablam-expedition",
+          ctaLabel: "Explore now",
+          sortOrder: 1,
+          isPublished: true,
+        },
+        {
+          title: "Island Peak Climbing",
+          altitude: "6,189 M",
+          imageUrl: "/images/booking/climbers-rope-ridge.jpg",
+          linkUrl: "/destinations/island-peak-climbing",
+          ctaLabel: "Explore now",
+          sortOrder: 2,
+          isPublished: true,
+        },
+        {
+          title: "EBC & Gokyo Heli Return",
+          altitude: "5,644 M",
+          imageUrl: "/images/trips/gokyo.jpg",
+          linkUrl: "/destinations/everest-base-camp-trek-helicopter-return",
+          ctaLabel: "Explore now",
+          sortOrder: 3,
+          isPublished: true,
+        },
+        {
+          title: "Manaslu Circuit Trek",
+          altitude: "5,106 M",
+          imageUrl: "/images/trips/manaslu.jpg",
+          linkUrl: "/destinations/manaslu-circuit-trek",
+          ctaLabel: "Explore now",
+          sortOrder: 4,
+          isPublished: true,
+        },
+      ],
+    });
+  }
+
   const [
     tripsCount,
     countriesCount,
@@ -748,6 +793,7 @@ async function main() {
     settingsCount,
     pageSeoCount,
     adminCount,
+    heroSlideCount,
   ] = await Promise.all([
     prisma.trip.count(),
     prisma.destinationCountry.count(),
@@ -762,10 +808,12 @@ async function main() {
     prisma.siteSetting.count(),
     prisma.pageSeo.count(),
     prisma.adminUser.count(),
+    prisma.heroSlide.count(),
   ]);
 
   console.log("Seed completed successfully:");
   console.log(`- AdminUser: ${adminCount}`);
+  console.log(`- HeroSlide: ${heroSlideCount}`);
   console.log(`- DestinationCountry: ${countriesCount}`);
   console.log(`- TripCategory: ${categoriesCount}`);
   console.log(`- DestinationRegion: ${regionsCount}`);

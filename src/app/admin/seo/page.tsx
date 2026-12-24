@@ -203,7 +203,7 @@ export default function AdminSeoPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-[#f8fafc] font-sans text-sm font-medium text-[#3f6e15]">
+        <div className="min-h-screen flex items-center justify-center bg-[#f6fbf8] font-sans text-sm font-medium text-[#208048]">
           Loading SEO &amp; Search Command Center...
         </div>
       }

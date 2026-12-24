@@ -10,14 +10,14 @@ import { buildBreadcrumbJsonLd } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How Brothers Holidays Adventure collects, protects, and uses traveller personal and passport information solely for permits, mountain flights, and trek operations.",
+    "How Mundum Travels collects, protects, and uses traveller personal and passport information solely for permits, mountain flights, and trek operations.",
 };
 
 const POLICY_SECTIONS = [
   {
     title: "1. Information We Collect",
     body: [
-      "When you inquire, create an account, or book a trek with Brothers Holidays Adventure Pvt. Ltd., we collect only the details necessary to plan your trip: your name, email address, phone/WhatsApp number, travel dates, dietary or medical notes relevant to mountain safety, and group size.",
+      "When you inquire, create an account, or book a trek with Mundum Travels Pvt. Ltd., we collect only the details necessary to plan your trip: your name, email address, phone/WhatsApp number, travel dates, dietary or medical notes relevant to mountain safety, and group size.",
       "Once a trip is confirmed, Nepal government permit offices (TAAN/TIMS, Department of National Parks, Department of Immigration, and Nepal Mountaineering Association) legally require a digital passport copy, passport-sized photograph, nationality, and emergency contact details.",
     ],
   },
@@ -49,7 +49,7 @@ const POLICY_SECTIONS = [
   {
     title: "6. Your Rights & Data Requests",
     body: [
-      "You may access, export, update, or permanently delete your account data anytime from your account dashboard or by emailing our Kathmandu desk directly at info@brothersholidays.com.",
+      "You may access, export, update, or permanently delete your account data anytime from your account dashboard or by emailing our Kathmandu desk directly at info@mundumtravels.com.",
     ],
   },
 ];
@@ -69,10 +69,10 @@ export default function PrivacyPolicyPage() {
         <CompanyPageHero
           eyebrow="Company · Data Protection"
           title="Privacy Policy"
-          subtitle="We respect your privacy. Here is exactly what information Brothers Holidays Adventure collects for Himalayan trek logistics and how we safeguard it."
+          subtitle="We respect your privacy. Here is exactly what information Mundum Travels collects for Himalayan trek logistics and how we safeguard it."
           imageSrc="/images/trips/foothills.jpg"
           imageAlt="Forested Himalayan foothills rising toward snow peaks in Nepal"
-          metaNote="Last updated: November 2026 · Contact: info@brothersholidays.com"
+          metaNote="Last updated: November 2026 · Contact: info@mundumtravels.com"
         />
 
         <div className="relative w-full overflow-hidden bg-white py-12 sm:py-16">

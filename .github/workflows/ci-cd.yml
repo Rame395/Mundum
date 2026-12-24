@@ -26,7 +26,7 @@ jobs:
         env:
           POSTGRES_USER: postgres
           POSTGRES_PASSWORD: password
-          POSTGRES_DB: brothers_holidays_test
+          POSTGRES_DB: mundum_travels_test
         ports:
           - 5432:5432
         options: >-
@@ -54,7 +54,7 @@ jobs:
       - name: Push Schema to Test Database
         run: npm run db:push
         env:
-          DATABASE_URL: "postgresql://postgres:password@localhost:5432/brothers_holidays_test?schema=public"
+          DATABASE_URL: "postgresql://postgres:password@localhost:5432/mundum_travels_test?schema=public"
 
       - name: Typecheck (TypeScript & Imports Check)
         run: npm run typecheck
@@ -65,8 +65,8 @@ jobs:
       - name: Test Production Build Compilation
         run: npm run build
         env:
-          DATABASE_URL: "postgresql://postgres:password@localhost:5432/brothers_holidays_test?schema=public"
-          NEXT_PUBLIC_SITE_URL: "https://brothersholidays.com"
+          DATABASE_URL: "postgresql://postgres:password@localhost:5432/mundum_travels_test?schema=public"
+          NEXT_PUBLIC_SITE_URL: "https://mundumtravels.com"
           ADMIN_SESSION_SECRET: "ci-build-test-secret-minimum-64-characters-long-0000000000000000"
           AUTH_ENCRYPTION_KEY: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
 
@@ -83,8 +83,8 @@ jobs:
       - name: Deploy & Zero-Downtime Reload via SSH
         uses: appleboy/ssh-action@v1.0.3
         env:
-          APP_DIR: ${{ vars.VPS_APP_DIR || '/home/brotherholidays' }}
-          PM2_APP_NAME: ${{ vars.VPS_PM2_APP || 'brotherholidays' }}
+          APP_DIR: ${{ vars.VPS_APP_DIR || '/home/mundumtravels' }}
+          PM2_APP_NAME: ${{ vars.VPS_PM2_APP || 'mundumtravels' }}
           APP_PORT: ${{ vars.VPS_APP_PORT || '3000' }}
         with:
           host: ${{ secrets.VPS_HOST }}
@@ -128,7 +128,7 @@ jobs:
             echo "Running live healthcheck verification on port $APP_PORT..."
             sleep 3
             if curl -f -s -I "http://127.0.0.1:${APP_PORT}/" | grep -q -E "200|308|307"; then
-              echo "Health check PASSED! BROTHERS Holidays Adventure is online and healthy."
+              echo "Health check PASSED! Mundum Travels is online and healthy."
             else
               echo "Health check FAILED! Application did not start properly."
               pm2 logs "$PM2_APP_NAME" --lines 25 --nostream

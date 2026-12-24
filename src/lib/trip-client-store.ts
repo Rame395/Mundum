@@ -2,11 +2,11 @@
 
 import { useMemo, useSyncExternalStore } from "react";
 
-export const SAVED_TRIPS_STORAGE_KEY = "bha_saved_trips";
-export const SAVED_TRIPS_EVENT = "bha-saved-trips-change";
+export const SAVED_TRIPS_STORAGE_KEY = "mt_saved_trips";
+export const SAVED_TRIPS_EVENT = "mt-saved-trips-change";
 
-export const COMPARE_TRIPS_STORAGE_KEY = "bha_compare_trips";
-export const COMPARE_TRIPS_EVENT = "bha-compare-trips-change";
+export const COMPARE_TRIPS_STORAGE_KEY = "mt_compare_trips";
+export const COMPARE_TRIPS_EVENT = "mt-compare-trips-change";
 export const MAX_COMPARE_TRIPS = 4;
 
 function subscribeKey(eventName: string) {

@@ -27,13 +27,13 @@ export default async function ContactPage() {
         data={buildFaqJsonLd([
           {
             question:
-              "How quickly does Brothers Holidays Adventure respond to trip inquiries?",
+              "How quickly does Mundum Travels respond to trip inquiries?",
             answer:
               "Our Kathmandu operations planners respond directly via email and WhatsApp within 24 hours with route availability, custom itinerary options, and transparent USD pricing.",
           },
           {
             question:
-              "Where is the Brothers Holidays Adventure office located?",
+              "Where is the Mundum Travels office located?",
             answer:
               "Our main operations office is in Thamel, Kathmandu 44600, Nepal, open Sunday through Friday from 9:00 AM to 6:00 PM NPT.",
           },

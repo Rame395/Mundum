@@ -5,7 +5,7 @@ const ALL_COMPANY_LINKS = [
   { label: "Our Team", href: "/our-team" },
   { label: "Our Vision", href: "/our-vision" },
   { label: "Legal Documents", href: "/legal-documents" },
-  { label: "Why Brothers Holidays", href: "/why-brothers-holidays" },
+  { label: "Why Mundum Travels", href: "/why-mundum-travels" },
   { label: "Responsible Travel", href: "/responsible-travel" },
   { label: "Terms and Conditions", href: "/terms-and-conditions" },
   { label: "Payment Procedure", href: "/payment-procedure" },

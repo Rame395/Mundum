@@ -552,15 +552,15 @@ export function TripVoiceoverPlayer({
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <div className="inline-flex max-w-full flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3 rounded-[14px] border border-[#dcd6ca] bg-[#f5f4ef] px-3.5 py-2.5 shadow-[0_1px_2px_rgba(17,24,39,0.05)]">
+      <div className="inline-flex max-w-full flex-wrap sm:flex-nowrap items-center gap-2.5 sm:gap-3 rounded-[14px] border border-[#cde4d6] bg-[#f6fbf8] px-3.5 py-2.5 shadow-[0_1px_2px_rgba(27,86,74,0.05)]">
         <button
           type="button"
           onClick={handleTogglePlay}
           aria-label={isPlaying ? "Pause audio guide" : "Play audio guide"}
           className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-white shadow-xs transition-all cursor-pointer active:scale-95 ${
             isPlaying
-              ? "bg-[#315710] hover:bg-[#1f3a09] ring-2 ring-[#3f6e15]/30"
-              : "bg-[#3f6e15] hover:bg-[#315710]"
+              ? "bg-[#1b564a] hover:bg-[#13382c] ring-2 ring-[#208048]/30"
+              : "bg-[#208048] hover:bg-[#165e36]"
           }`}
         >
           {isPlaying ? (
@@ -593,10 +593,10 @@ export function TripVoiceoverPlayer({
                   style={{ height: `${heightPct}%` }}
                   className={`block w-[2.5px] rounded-full transition-colors duration-200 ${
                     isHead
-                      ? "bg-[#558b1f] scale-y-110"
+                      ? "bg-[#d4943a] scale-y-110"
                       : isPast
-                      ? "bg-[#3f6e15]"
-                      : "bg-[#c5bfb3] group-hover:bg-[#3f6e15]/60"
+                      ? "bg-[#208048]"
+                      : "bg-[#b7d6c3] group-hover:bg-[#208048]/60"
                   }`}
                 />
               </button>
@@ -614,7 +614,7 @@ export function TripVoiceoverPlayer({
           type="button"
           onClick={handleCycleSpeed}
           aria-label={`Playback speed ${speed}x`}
-          className="rounded-[8px] border border-[#d6d0c4] bg-white hover:border-[#3f6e15]/50 hover:text-[#3f6e15] px-2.5 py-1 text-[11px] font-bold text-[#111827] tabular-nums transition-colors cursor-pointer"
+          className="rounded-[8px] border border-[#cde4d6] bg-white hover:border-[#208048]/50 hover:text-[#208048] px-2.5 py-1 text-[11px] font-bold text-[#1e1915] tabular-nums transition-colors cursor-pointer"
         >
           {speed}x
         </button>
@@ -632,7 +632,7 @@ export function TripVoiceoverPlayer({
       </div>
 
       <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1f2937]">
-        <Volume2 className="h-3.5 w-3.5 text-[#3f6e15] shrink-0" />
+        <Volume2 className="h-3.5 w-3.5 text-[#208048] shrink-0" />
         <span>
           {isPlaying
             ? `Playing · ${currentSectionName}`

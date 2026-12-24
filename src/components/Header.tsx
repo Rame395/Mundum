@@ -28,7 +28,7 @@ export default function Header({
     pathname === "/gallery" ||
     pathname === "/our-vision" ||
     pathname === "/legal-documents" ||
-    pathname === "/why-brothers-holidays" ||
+    pathname === "/why-mundum-travels" ||
     pathname === "/responsible-travel" ||
     pathname === "/terms-and-conditions" ||
     pathname === "/payment-procedure" ||
@@ -47,7 +47,7 @@ export default function Header({
       </Suspense>
       {/* Spacer for non-hero content pages so fixed navbar never overlaps top headings */}
       {!isHeroPage && (
-        <div className="h-[70px] sm:h-[74px] w-full shrink-0" aria-hidden="true" />
+        <div className="h-[75px] lg:h-[81px] w-full shrink-0" aria-hidden="true" />
       )}
     </>
   );

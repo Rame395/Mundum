@@ -126,7 +126,7 @@ export async function POST(request: Request) {
     const seasonMonths =
       d.seasonMonths.length > 0 ? d.seasonMonths : [3, 4, 5, 10, 11];
 
-    const defaultMetaTitle = `${d.name} (${d.days} ${d.days === 1 ? "Day" : "Days"}) | BROTHERS Holidays Adventure`;
+    const defaultMetaTitle = `${d.name} (${d.days} ${d.days === 1 ? "Day" : "Days"}) | Mundum Travels`;
     const defaultMetaDescription = `${d.tagline} Max altitude ${d.maxAltitude.toLocaleString("en-US")}m.`.slice(
       0,
       160

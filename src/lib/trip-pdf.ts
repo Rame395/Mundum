@@ -70,7 +70,7 @@ function formatStageLabel(day: string, unit: string): string {
 export async function downloadTripPdf(trip: TripDTO): Promise<void> {
   const [{ jsPDF: JsPdfCtor }, logoAsset] = await Promise.all([
     import("jspdf"),
-    loadLogoDataUrl("/images/brothers_logo_navbar.png"),
+    loadLogoDataUrl("/images/mundum_logo_navbar.png"),
   ]);
 
   const doc: jsPDF = new JsPdfCtor({
@@ -172,7 +172,7 @@ export async function downloadTripPdf(trip: TripDTO): Promise<void> {
     doc.setFontSize(8);
     doc.setTextColor(203, 213, 225);
     doc.text(
-      "Thamel, Kathmandu, Nepal | info@brothersholidays.com",
+      "Thamel, Kathmandu, Nepal | info@mundumtravels.com",
       marginX + targetW + 5,
       17.5
     );
@@ -180,7 +180,7 @@ export async function downloadTripPdf(trip: TripDTO): Promise<void> {
     doc.setFont("helvetica", "bold");
     doc.setFontSize(13);
     doc.setTextColor(255, 255, 255);
-    doc.text("BROTHERS HOLIDAYS ADVENTURE", marginX, 13);
+    doc.text("MUNDUM TRAVELS", marginX, 13);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8.5);
     doc.setTextColor(255, 169, 130);
@@ -415,7 +415,7 @@ export async function downloadTripPdf(trip: TripDTO): Promise<void> {
     doc.setFontSize(7.8);
     doc.setTextColor(120, 113, 108);
     doc.text(
-      "Brothers Holidays Adventure | Thamel, Kathmandu, Nepal | info@brothersholidays.com",
+      "Mundum Travels | Thamel, Kathmandu, Nepal | info@mundumtravels.com",
       marginX,
       pageHeight - 8.5
     );

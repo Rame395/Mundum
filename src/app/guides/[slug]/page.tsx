@@ -2,11 +2,22 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import { ArrowLeft, Calendar, Clock, MapPin } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Calendar,
+  Clock,
+  Compass,
+  ListChecks,
+  MapPin,
+} from "lucide-react";
 import { TripCard } from "@/components/destinations/TripCard";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { SafeImage } from "@/components/site/SafeImage";
 import { getPublishedTrips, getSiteSettings } from "@/lib/data";
 import { sanitizeRichHtml } from "@/lib/html-sanitize";
+import { normalizeImageSrc } from "@/lib/image-src";
 import prisma from "@/lib/prisma";
 import { absoluteUrl, buildBreadcrumbJsonLd } from "@/lib/seo";
 import { matchTravelGuideForDayTitle } from "@/lib/travel-guides";
@@ -17,6 +28,53 @@ function estimateReadingMinutes(html: string): number {
   const plain = html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
   const words = plain ? plain.split(" ").length : 0;
   return Math.max(2, Math.round(words / 200));
+}
+
+function slugifyHeading(text: string): string {
+  return (
+    text
+      .toLowerCase()
+      .replace(/[^a-z0-9\s-]/g, "")
+      .trim()
+      .replace(/\s+/g, "-") || "section"
+  );
+}
+
+/**
+ * Adds deterministic `id` anchors to <h2> and <h3> elements so the sticky guide TOC
+ * can jump smoothly without mutating visible wording.
+ */
+function injectHeadingAnchors(html: string): {
+  htmlWithIds: string;
+  headings: Array<{ id: string; text: string; level: 2 | 3 }>;
+} {
+  const headings: Array<{ id: string; text: string; level: 2 | 3 }> = [];
+  const used = new Map<string, number>();
+
+  const htmlWithIds = html.replace(
+    /<h([23])([^>]*)>([\s\S]*?)<\/h\1>/gi,
+    (_full, levelStr: string, attrs: string, inner: string) => {
+      const level = levelStr === "2" ? 2 : 3;
+      const plainText = inner.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+      if (!plainText) return `<h${level}${attrs}>${inner}</h${level}>`;
+
+      const existingIdMatch = attrs.match(/\bid=["']([^"']+)["']/i);
+      let id = existingIdMatch ? existingIdMatch[1] : slugifyHeading(plainText);
+      const count = used.get(id) ?? 0;
+      used.set(id, count + 1);
+      if (count > 0 && !existingIdMatch) {
+        id = `${id}-${count + 1}`;
+      }
+
+      headings.push({ id, text: plainText, level });
+      if (existingIdMatch) {
+        return `<h${level}${attrs}>${inner}</h${level}>`;
+      }
+      return `<h${level}${attrs} id="${id}" class="scroll-mt-28">${inner}</h${level}>`;
+    }
+  );
+
+  return { htmlWithIds, headings };
 }
 
 export async function generateMetadata({
@@ -78,9 +136,22 @@ export default async function TravelGuidePage({
   await connection();
   const { slug } = await params;
 
-  const [guide, allTrips, settings] = await Promise.all([
+  const [guide, allTrips, otherGuides, settings] = await Promise.all([
     prisma.travelGuide.findUnique({ where: { slug } }),
     getPublishedTrips(),
+    prisma.travelGuide.findMany({
+      where: { isPublished: true, slug: { not: slug } },
+      orderBy: { updatedAt: "desc" },
+      take: 3,
+      select: {
+        id: true,
+        slug: true,
+        title: true,
+        subtitle: true,
+        location: true,
+        heroImage: true,
+      },
+    }),
     getSiteSettings(),
   ]);
 
@@ -89,6 +160,7 @@ export default async function TravelGuidePage({
   }
 
   const safeHtml = sanitizeRichHtml(guide.content);
+  const { htmlWithIds, headings } = injectHeadingAnchors(safeHtml);
   const readMins = estimateReadingMinutes(safeHtml);
   const guidePath = `/guides/${guide.slug}`;
 
@@ -132,127 +204,245 @@ export default async function TravelGuidePage({
       />
       <JsonLd data={articleJsonLd} />
 
-      <div className="min-h-screen bg-[#faf9f7] text-[#1c1917]">
-        <article className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-6 pb-16 space-y-8">
-          {/* Breadcrumb + Back Link */}
-          <div className="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-[#57534d]">
-            <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2">
-              <Link href="/" className="hover:text-[#3f6e15] transition-colors">
-                Home
-              </Link>
-              <span className="text-stone-300">/</span>
+      <div className="min-h-screen bg-white text-[#1e1915]">
+        {/* Top Breadcrumb & Title Header with fixed-navbar clearance */}
+        <section className="bg-[#f6fbf8] border-b border-[#cde4d6] pt-24 sm:pt-28 pb-10">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-[#4a423a]">
+              <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2">
+                <Link href="/" className="hover:text-[#208048] transition-colors">
+                  Home
+                </Link>
+                <span className="text-[#cde4d6]">/</span>
+                <Link
+                  href="/guides"
+                  className="hover:text-[#208048] transition-colors"
+                >
+                  Travel Guides
+                </Link>
+                <span className="text-[#cde4d6]">/</span>
+                <span className="text-[#1b564a] font-semibold truncate max-w-[240px] sm:max-w-md">
+                  {guide.location}
+                </span>
+              </nav>
+
               <Link
                 href="/guides"
-                className="hover:text-[#3f6e15] transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#cde4d6] bg-white hover:border-[#208048] px-3.5 py-1.5 text-xs font-semibold text-[#1b564a] transition-colors"
               >
-                Travel Guides
+                <ArrowLeft className="h-3.5 w-3.5" />
+                <span>All Travel Guides</span>
               </Link>
-              <span className="text-stone-300">/</span>
-              <span className="text-[#3f6e15] font-semibold truncate max-w-[240px] sm:max-w-md">
-                {guide.location}
-              </span>
-            </nav>
+            </div>
 
-            <Link
-              href="/destinations"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#3f6e15] hover:text-[#315710] transition-colors"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Browse All Treks</span>
-            </Link>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-7 space-y-4">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eaf6ef] border border-[#cde4d6] px-3 py-1 text-[#1b564a]">
+                    <MapPin className="h-3.5 w-3.5 text-[#d4943a]" />
+                    <span>{guide.location}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#cde4d6] px-3 py-1 text-[#4a423a]">
+                    <Clock className="h-3.5 w-3.5 text-[#208048]" />
+                    <span>{readMins} min read</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fdf6eb] border border-[#e7cfa8] px-3 py-1 text-[#9a6315]">
+                    <Calendar className="h-3.5 w-3.5 text-[#d4943a]" />
+                    <span>
+                      Updated{" "}
+                      {guide.updatedAt.toLocaleDateString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        year: "numeric",
+                      })}
+                    </span>
+                  </span>
+                </div>
+
+                <h1 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#1e1915] leading-[1.12] tracking-tight">
+                  {guide.title}
+                </h1>
+
+                {guide.subtitle && (
+                  <p className="text-sm sm:text-base text-[#4a423a] leading-relaxed">
+                    {guide.subtitle}
+                  </p>
+                )}
+              </div>
+
+              {guide.heroImage && (
+                <div className="lg:col-span-5 relative aspect-[16/10] w-full overflow-hidden rounded-[18px] border border-[#cde4d6] bg-white shadow-sm">
+                  <SafeImage
+                    src={normalizeImageSrc(guide.heroImage, "/images/trips/kathmandu.jpg")}
+                    alt={guide.title}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 480px"
+                    className="object-cover"
+                  />
+                </div>
+              )}
+            </div>
           </div>
+        </section>
 
-          {/* Guide Header */}
-          <header className="space-y-4">
-            <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#3f6e15]/10 border border-[#3f6e15]/20 px-3 py-1 text-[#3f6e15]">
-                <MapPin className="h-3.5 w-3.5 text-[#3f6e15]" />
-                <span>{guide.location}</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-stone-200 px-3 py-1 text-[#57534d]">
-                <Clock className="h-3.5 w-3.5 text-[#3f6e15]" />
-                <span>{readMins} min read</span>
-              </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-stone-200 px-3 py-1 text-[#57534d]">
-                <Calendar className="h-3.5 w-3.5 text-[#3f6e15]" />
-                <span>
-                  Updated{" "}
-                  {guide.updatedAt.toLocaleDateString("en-US", {
-                    month: "short",
-                    day: "numeric",
-                    year: "numeric",
-                  })}
-                </span>
-              </span>
-            </div>
-
-            <h1 className="font-heading text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#1c1917] leading-[1.1] tracking-tight">
-              {guide.title}
-            </h1>
-
-            {guide.subtitle && (
-              <p className="text-base sm:text-lg text-[#57534d] leading-relaxed">
-                {guide.subtitle}
-              </p>
-            )}
-          </header>
-
-          {/* Hero Photograph */}
-          {guide.heroImage && (
-            <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={guide.heroImage}
-                alt={guide.title}
-                className="w-full max-h-[420px] object-cover"
-              />
-            </div>
-          )}
-
-          {/* Sanitized Rich Guide Content */}
-          <div className="rounded-2xl border border-stone-200/85 bg-white p-6 sm:p-10 shadow-[0_2px_16px_-4px_rgba(28,25,23,0.06)]">
-            {safeHtml ? (
+        {/* Main Content + Sticky Sidebar TOC */}
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <article className="lg:col-span-8 rounded-[18px] border border-[#cde4d6] bg-white p-6 sm:p-10 shadow-[0_6px_24px_-18px_rgba(19,56,44,0.18)]">
+            {htmlWithIds ? (
               <div
                 className="region-seo-prose"
-                dangerouslySetInnerHTML={{ __html: safeHtml }}
+                dangerouslySetInnerHTML={{ __html: htmlWithIds }}
               />
             ) : (
-              <p className="text-sm text-[#57534d]">
+              <p className="text-sm text-[#4a423a]">
                 Our editorial team is finalizing detailed trail notes for{" "}
                 {guide.location}. Contact our Kathmandu leads for customized
                 trip planning.
               </p>
             )}
-          </div>
-        </article>
+          </article>
+
+          <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
+            {headings.length > 0 && (
+              <div className="rounded-[16px] border border-[#cde4d6] bg-[#f6fbf8] p-5 space-y-3">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#1b564a]">
+                  <ListChecks className="h-4 w-4 text-[#208048]" />
+                  <span>Inside This Guide</span>
+                </div>
+                <nav aria-label="Table of contents" className="space-y-1.5">
+                  {headings.slice(0, 12).map((h) => (
+                    <a
+                      key={h.id}
+                      href={`#${h.id}`}
+                      className={`block rounded-lg px-2.5 py-1.5 text-xs leading-snug transition-colors hover:bg-white hover:text-[#208048] ${
+                        h.level === 2
+                          ? "font-semibold text-[#1e1915]"
+                          : "pl-5 text-[#4a423a]"
+                      }`}
+                    >
+                      {h.text}
+                    </a>
+                  ))}
+                </nav>
+              </div>
+            )}
+
+            <div className="rounded-[16px] border border-[#e7cfa8] bg-[#fdf6eb] p-5 space-y-3">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#9a6315]">
+                <Compass className="h-3.5 w-3.5 text-[#d4943a]" />
+                <span>Plan With Local Leads</span>
+              </span>
+              <h2 className="font-heading text-lg font-bold text-[#1e1915]">
+                Visiting {guide.location}?
+              </h2>
+              <p className="text-xs text-[#4a423a] leading-relaxed">
+                Ask our Kathmandu team about permits, best seasonal windows, or
+                customizing a private itinerary through {guide.location}.
+              </p>
+              <div className="flex flex-wrap gap-2 pt-1">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#208048] hover:bg-[#1b564a] px-4 py-2 text-xs font-bold text-white transition-colors"
+                >
+                  <span>Ask an Expert</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+                <Link
+                  href="/booking-policy"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#e7cfa8] bg-white hover:bg-[#eaf6ef] px-4 py-2 text-xs font-semibold text-[#1e1915] transition-colors"
+                >
+                  <span>Booking Policy</span>
+                </Link>
+              </div>
+            </div>
+          </aside>
+        </div>
 
         {/* Related Trips Visiting This Stop */}
         {relatedTrips.length > 0 && (
-          <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-14 border-t border-stone-200">
-            <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#3f6e15]">
-                  Guided Departures
-                </p>
-                <h2 className="mt-1 font-heading text-2xl sm:text-3xl font-bold text-[#3f6e15] tracking-tight">
-                  {matchingTrips.length > 0
-                    ? `Explore Treks Visiting ${guide.location}`
-                    : "Explore Popular Himalayan Journeys"}
-                </h2>
+          <section className="bg-[#f6fbf8] border-t border-[#cde4d6] py-14">
+            <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-8">
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#b3751e]">
+                    Guided Departures
+                  </p>
+                  <h2 className="mt-1 font-heading text-2xl sm:text-3xl font-bold text-[#1e1915] tracking-tight">
+                    {matchingTrips.length > 0
+                      ? `Explore Treks Visiting ${guide.location}`
+                      : "Explore Popular Himalayan Journeys"}
+                  </h2>
+                </div>
+
+                <Link
+                  href="/destinations"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#208048] hover:text-[#1b564a] transition-colors"
+                >
+                  <span>View All Trips</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
               </div>
 
-              <Link
-                href="/destinations"
-                className="text-xs sm:text-sm font-semibold text-[#3f6e15] hover:text-[#315710] transition-colors"
-              >
-                View All Trips ↗
-              </Link>
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {relatedTrips.map((trip, i) => (
+                  <TripCard key={trip.slug} trip={trip} index={i} />
+                ))}
+              </div>
             </div>
+          </section>
+        )}
 
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {relatedTrips.map((trip, i) => (
-                <TripCard key={trip.slug} trip={trip} index={i} />
-              ))}
+        {/* More Travel Guides */}
+        {otherGuides.length > 0 && (
+          <section className="bg-white border-t border-[#cde4d6] py-14">
+            <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-6">
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#208048]">
+                    Trail Encyclopaedia
+                  </p>
+                  <h2 className="font-heading text-2xl font-bold text-[#1e1915] mt-0.5">
+                    More Himalayan Travel Guides
+                  </h2>
+                </div>
+                <Link
+                  href="/guides"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#208048] hover:underline"
+                >
+                  <span>All Guides</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+
+              <div className="grid gap-5 sm:grid-cols-3">
+                {otherGuides.map((og) => (
+                  <Link
+                    key={og.id}
+                    href={`/guides/${og.slug}`}
+                    className="group rounded-[16px] border border-[#cde4d6] bg-[#f6fbf8] hover:bg-white hover:border-[#208048] p-4 flex items-start gap-3.5 transition-all"
+                  >
+                    <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-[10px] border border-[#cde4d6] bg-white">
+                      <SafeImage
+                        src={normalizeImageSrc(og.heroImage, "/images/trips/kathmandu.jpg")}
+                        alt={og.title}
+                        fill
+                        sizes="80px"
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="min-w-0 space-y-1">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#b3751e]">
+                        <BookOpen className="h-3 w-3" />
+                        {og.location}
+                      </span>
+                      <h3 className="font-heading text-sm font-bold text-[#1e1915] group-hover:text-[#208048] line-clamp-2 leading-snug">
+                        {og.title}
+                      </h3>
+                    </div>
+                  </Link>
+                ))}
+              </div>
             </div>
           </section>
         )}

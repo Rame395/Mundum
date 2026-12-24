@@ -13,7 +13,7 @@ export interface UtmParams {
   utmCampaign?: string;
 }
 
-const UTM_STORAGE_KEY = "bha_utm_params";
+const UTM_STORAGE_KEY = "mt_utm_params";
 
 export function captureUtmParams(): void {
   if (typeof window === "undefined") return;

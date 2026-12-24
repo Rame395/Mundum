@@ -56,8 +56,8 @@ function getDifficultyLevel(difficulty: string): {
   if (d.includes("moderate")) {
     return {
       bars: 2,
-      barClass: "bg-[#3f6e15]",
-      pillClass: "border-[#3f6e15]/25 bg-[#3f6e15]/10 text-[#3f6e15]",
+      barClass: "bg-[#208048]",
+      pillClass: "border-[#208048]/25 bg-[#208048]/10 text-[#208048]",
     };
   }
   if (d.includes("strenuous") || d.includes("extreme")) {
@@ -187,13 +187,13 @@ export function TripCompareModal({
         {/* Top Accent Strip */}
         <div
           aria-hidden="true"
-          className="h-[3px] w-full bg-gradient-to-r from-[#3f6e15] via-[#558b1f] to-[#8bc34a]"
+          className="h-[3px] w-full bg-gradient-to-r from-[#208048] via-[#d4943a] to-[#ecc077]"
         />
 
         {/* Editorial Header */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200/80 bg-[#faf8f4] px-4 py-3.5 sm:px-7 sm:py-4">
           <div className="flex items-center gap-3">
-            <span className="grid h-9 w-9 sm:h-10 sm:w-10 shrink-0 place-items-center rounded-[12px] bg-[#3f6e15] text-white shadow-xs">
+            <span className="grid h-9 w-9 sm:h-10 sm:w-10 shrink-0 place-items-center rounded-[12px] bg-[#208048] text-white shadow-xs">
               <Scale className="h-4 w-4 sm:h-4.5 sm:w-4.5" />
             </span>
             <div>
@@ -204,7 +204,7 @@ export function TripCompareModal({
                 >
                   Compare Expeditions
                 </h2>
-                <span className="rounded-full border border-[#3f6e15]/25 bg-[#3f6e15]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#3f6e15] tabular-nums">
+                <span className="rounded-full border border-[#208048]/25 bg-[#208048]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#208048] tabular-nums">
                   {selectedTrips.length} of {MAX_COMPARE_TRIPS}
                 </span>
               </div>
@@ -218,7 +218,7 @@ export function TripCompareModal({
             <Link
               href="/compare"
               onClick={onClose}
-              className="hidden sm:inline-flex items-center gap-1 rounded-full border border-[#3f6e15]/25 bg-[#f4f8ee] px-3 py-1.5 text-xs font-semibold text-[#2d520e] hover:border-[#3f6e15] hover:bg-[#3f6e15] hover:text-white transition-colors"
+              className="hidden sm:inline-flex items-center gap-1 rounded-full border border-[#208048]/25 bg-[#eaf6ef] px-3 py-1.5 text-xs font-semibold text-[#1b564a] hover:border-[#208048] hover:bg-[#208048] hover:text-white transition-colors"
             >
               <span>Full Page</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -241,7 +241,7 @@ export function TripCompareModal({
               type="button"
               onClick={onClose}
               aria-label="Close comparison modal"
-              className="grid h-9 w-9 place-items-center rounded-full border border-stone-200 bg-white text-[#111827] hover:bg-[#3f6e15] hover:border-[#3f6e15] hover:text-white transition-colors cursor-pointer"
+              className="grid h-9 w-9 place-items-center rounded-full border border-stone-200 bg-white text-[#111827] hover:bg-[#208048] hover:border-[#208048] hover:text-white transition-colors cursor-pointer"
             >
               <X className="h-4.5 w-4.5" />
             </button>
@@ -256,7 +256,7 @@ export function TripCompareModal({
           <div className="md:hidden space-y-4 pb-2">
             {/* Manage & Switch Trips when > 2 selected */}
             {selectedTrips.length > 2 && (
-              <div className="rounded-[14px] border border-stone-200 bg-[#faf9f6] p-3 space-y-2.5">
+              <div className="rounded-[14px] border border-stone-200 bg-[#f6fbf8] p-3 space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#374151]">
                     Switch Pair to Compare
@@ -300,7 +300,7 @@ export function TripCompareModal({
 
             {/* Mobile Quick-Add / Search Trek Panel */}
             {showMobilePicker && canAddSlot && (
-              <div className="rounded-[16px] border border-[#3f6e15]/25 bg-[#faf9f6] p-3.5 space-y-2.5">
+              <div className="rounded-[16px] border border-[#208048]/25 bg-[#f6fbf8] p-3.5 space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <div>
                     <p className="text-xs font-bold text-[#111827]">
@@ -332,7 +332,7 @@ export function TripCompareModal({
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search treks or regions..."
                     aria-label="Search trips to add on mobile"
-                    className="w-full rounded-[10px] border border-stone-200 bg-white pl-8.5 pr-8 py-2 text-xs text-[#111827] placeholder:text-stone-400 focus:border-[#3f6e15] focus:outline-none"
+                    className="w-full rounded-[10px] border border-stone-200 bg-white pl-8.5 pr-8 py-2 text-xs text-[#111827] placeholder:text-stone-400 focus:border-[#208048] focus:outline-none"
                   />
                   {searchQuery && (
                     <button
@@ -384,7 +384,7 @@ export function TripCompareModal({
                             · {formatPriceUsd(cand.price, cand.priceUsd)}
                           </p>
                         </div>
-                        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#3f6e15]/10 text-[#3f6e15]">
+                        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#208048]/10 text-[#208048]">
                           <Plus className="h-4 w-4" />
                         </span>
                       </button>
@@ -403,9 +403,9 @@ export function TripCompareModal({
                       key="mobile-empty-slot"
                       type="button"
                       onClick={() => setMobilePickerOpen(true)}
-                      className="flex min-h-[175px] flex-col items-center justify-center gap-2 rounded-[14px] border-2 border-dashed border-stone-300 bg-[#faf9f6] p-3 text-center"
+                      className="flex min-h-[175px] flex-col items-center justify-center gap-2 rounded-[14px] border-2 border-dashed border-stone-300 bg-[#f6fbf8] p-3 text-center"
                     >
-                      <span className="grid h-9 w-9 place-items-center rounded-full bg-[#3f6e15]/10 text-[#3f6e15]">
+                      <span className="grid h-9 w-9 place-items-center rounded-full bg-[#208048]/10 text-[#208048]">
                         <Plus className="h-4.5 w-4.5" />
                       </span>
                       <span className="text-xs font-bold text-[#111827]">
@@ -440,7 +440,7 @@ export function TripCompareModal({
 
                       <div className="absolute left-2 top-2 flex flex-wrap gap-1">
                         {isCurrent && (
-                          <span className="rounded-full bg-[#3f6e15] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
+                          <span className="rounded-full bg-[#208048] px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
                             Current
                           </span>
                         )}
@@ -471,7 +471,7 @@ export function TripCompareModal({
                       <h3 className="font-heading text-[13px] font-bold text-[#111827] leading-snug line-clamp-2 min-h-[34px]">
                         {item.name}
                       </h3>
-                      <p className="text-sm font-bold text-[#3f6e15] tabular-nums">
+                      <p className="text-sm font-bold text-[#208048] tabular-nums">
                         {formatPriceUsd(item.price, item.priceUsd)}
                         <span className="text-[10px] font-normal text-[#374151]">
                           {" "}
@@ -488,9 +488,9 @@ export function TripCompareModal({
             {mobileLeftTrip && (
               <div className="space-y-2">
                 {/* Duration & Altitude */}
-                <div className="rounded-[12px] border border-stone-200/80 bg-[#faf9f6] p-3 space-y-2">
+                <div className="rounded-[12px] border border-stone-200/80 bg-[#f6fbf8] p-3 space-y-2">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-[#374151] flex items-center gap-1.5">
-                    <Clock className="h-3 w-3 text-[#3f6e15]" />
+                    <Clock className="h-3 w-3 text-[#208048]" />
                     <span>Duration</span>
                   </p>
                   <div className="grid grid-cols-2 gap-2.5 text-xs">
@@ -499,7 +499,7 @@ export function TripCompareModal({
                         <div key={`mdays-${i}`} className="font-semibold text-[#111827] tabular-nums">
                           {item.days} {item.days === 1 ? "Day" : "Days"}
                           {showWinnerBadges && item.days === metrics.shortestDays && (
-                            <span className="ml-1.5 rounded-full bg-[#3f6e15]/10 px-1.5 py-0.5 text-[9px] font-bold text-[#3f6e15]">
+                            <span className="ml-1.5 rounded-full bg-[#208048]/10 px-1.5 py-0.5 text-[9px] font-bold text-[#208048]">
                               Shortest
                             </span>
                           )}
@@ -513,7 +513,7 @@ export function TripCompareModal({
 
                 <div className="rounded-[12px] border border-stone-200/80 bg-white p-3 space-y-2">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-[#374151] flex items-center gap-1.5">
-                    <Mountain className="h-3 w-3 text-[#3f6e15]" />
+                    <Mountain className="h-3 w-3 text-[#208048]" />
                     <span>Max Altitude</span>
                   </p>
                   <div className="grid grid-cols-2 gap-2.5 text-xs">
@@ -547,7 +547,7 @@ export function TripCompareModal({
                                 : "Lowland"}
                             </span>
                             {isPeak && (
-                              <span className="rounded-full bg-[#e9f5dc] px-1.5 py-0.5 text-[9px] font-bold text-[#315710]">
+                              <span className="rounded-full bg-[#eaf6ef] px-1.5 py-0.5 text-[9px] font-bold text-[#165e36]">
                                 Highest
                               </span>
                             )}
@@ -556,7 +556,7 @@ export function TripCompareModal({
                             <div
                               style={{ width: `${barPct}%` }}
                               className={`h-full rounded-full ${
-                                isPeak ? "bg-[#315710]" : "bg-[#3f6e15]"
+                                isPeak ? "bg-[#165e36]" : "bg-[#208048]"
                               }`}
                             />
                           </div>
@@ -567,9 +567,9 @@ export function TripCompareModal({
                 </div>
 
                 {/* Difficulty */}
-                <div className="rounded-[12px] border border-stone-200/80 bg-[#faf9f6] p-3 space-y-2">
+                <div className="rounded-[12px] border border-stone-200/80 bg-[#f6fbf8] p-3 space-y-2">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-[#374151] flex items-center gap-1.5">
-                    <Gauge className="h-3 w-3 text-[#3f6e15]" />
+                    <Gauge className="h-3 w-3 text-[#208048]" />
                     <span>Difficulty</span>
                   </p>
                   <div className="grid grid-cols-2 gap-2.5">
@@ -634,9 +634,9 @@ export function TripCompareModal({
                 </div>
 
                 {/* Route & Stay */}
-                <div className="rounded-[12px] border border-stone-200/80 bg-[#faf9f6] p-3 space-y-2">
+                <div className="rounded-[12px] border border-stone-200/80 bg-[#f6fbf8] p-3 space-y-2">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-[#374151] flex items-center gap-1.5">
-                    <MapPin className="h-3 w-3 text-[#3f6e15]" />
+                    <MapPin className="h-3 w-3 text-[#208048]" />
                     <span>Route &amp; Accommodation</span>
                   </p>
                   <div className="grid grid-cols-2 gap-2.5 text-[11px] text-[#292524]">
@@ -666,7 +666,7 @@ export function TripCompareModal({
                 {/* Top Highlights */}
                 <div className="rounded-[12px] border border-stone-200/80 bg-white p-3 space-y-2">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-[#374151] flex items-center gap-1.5">
-                    <Sparkles className="h-3 w-3 text-[#3f6e15]" />
+                    <Sparkles className="h-3 w-3 text-[#208048]" />
                     <span>Highlights</span>
                   </p>
                   <div className="grid grid-cols-2 gap-2.5 text-[11px] text-[#44403c]">
@@ -675,7 +675,7 @@ export function TripCompareModal({
                         <ul key={`mhl-${i}`} className="space-y-1">
                           {item.highlights.slice(0, 2).map((h, hIdx) => (
                             <li key={hIdx} className="flex items-start gap-1">
-                              <Check className="mt-0.5 h-3 w-3 shrink-0 text-[#3f6e15]" />
+                              <Check className="mt-0.5 h-3 w-3 shrink-0 text-[#208048]" />
                               <span className="line-clamp-2 leading-snug">
                                 {h}
                               </span>
@@ -709,7 +709,7 @@ export function TripCompareModal({
                           key={`mcta-${i}`}
                           href={`/destinations/${item.slug}`}
                           onClick={onClose}
-                          className="inline-flex w-full items-center justify-center gap-1 rounded-[10px] bg-[#3f6e15] px-3 py-2 text-xs font-semibold text-white"
+                          className="inline-flex w-full items-center justify-center gap-1 rounded-[10px] bg-[#208048] px-3 py-2 text-xs font-semibold text-white"
                         >
                           <span>View Trip</span>
                           <ArrowUpRight className="h-3.5 w-3.5" />
@@ -725,7 +725,7 @@ export function TripCompareModal({
                   <button
                     type="button"
                     onClick={() => setMobilePickerOpen(true)}
-                    className="mt-1 flex w-full items-center justify-center gap-1.5 rounded-full border border-[#3f6e15]/30 bg-[#faf9f6] py-2.5 text-xs font-semibold text-[#3f6e15]"
+                    className="mt-1 flex w-full items-center justify-center gap-1.5 rounded-full border border-[#208048]/30 bg-[#f6fbf8] py-2.5 text-xs font-semibold text-[#208048]"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>
@@ -746,8 +746,8 @@ export function TripCompareModal({
                 <tr>
                   {/* Sticky Spec Header Cell */}
                   <th className="sticky left-0 z-20 w-[145px] sm:w-[175px] bg-white align-bottom pb-4 pr-2">
-                    <div className="rounded-[12px] border border-stone-200/80 bg-[#faf9f6] p-3.5 space-y-1.5">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#3f6e15]">
+                    <div className="rounded-[12px] border border-stone-200/80 bg-[#f6fbf8] p-3.5 space-y-1.5">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#208048]">
                         Comparison Guide
                       </p>
                       <p className="text-xs font-semibold text-[#111827] leading-snug">
@@ -769,7 +769,7 @@ export function TripCompareModal({
                         key={item.slug}
                         className="w-[245px] sm:w-[265px] align-top pb-4"
                       >
-                        <div className="group relative overflow-hidden rounded-[16px] border border-stone-200/90 bg-white shadow-xs hover:border-[#3f6e15]/40 transition-colors">
+                        <div className="group relative overflow-hidden rounded-[16px] border border-stone-200/90 bg-white shadow-xs hover:border-[#208048]/40 transition-colors">
                           <div className="relative aspect-[16/10] w-full overflow-hidden bg-stone-900">
                             <Image
                               src={item.image}
@@ -782,7 +782,7 @@ export function TripCompareModal({
 
                             <div className="absolute left-2.5 top-2.5 flex flex-wrap gap-1.5">
                               {isCurrent && (
-                                <span className="rounded-full bg-[#3f6e15] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-xs">
+                                <span className="rounded-full bg-[#208048] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-xs">
                                   Current
                                 </span>
                               )}
@@ -807,7 +807,7 @@ export function TripCompareModal({
 
                             <div className="absolute inset-x-3 bottom-2.5 flex items-end justify-between gap-2 text-white">
                               <span className="inline-flex items-center gap-1 text-[11px] font-medium text-white/90 truncate">
-                                <MapPin className="h-3 w-3 text-[#a3cf75] shrink-0" />
+                                <MapPin className="h-3 w-3 text-[#ecc077] shrink-0" />
                                 <span className="truncate">{item.area}</span>
                               </span>
                             </div>
@@ -821,7 +821,7 @@ export function TripCompareModal({
                               <span className="text-[11px] font-medium text-[#374151]">
                                 From
                               </span>
-                              <span className="text-base font-bold text-[#3f6e15] tabular-nums">
+                              <span className="text-base font-bold text-[#208048] tabular-nums">
                                 {formatPriceUsd(item.price, item.priceUsd)}
                               </span>
                             </div>
@@ -834,7 +834,7 @@ export function TripCompareModal({
                   {/* Interactive Quick-Add Column Slot */}
                   {canAddSlot && (
                     <th className="w-[260px] sm:w-[285px] align-top pb-4 font-normal">
-                      <div className="flex h-full min-h-[240px] flex-col rounded-[16px] border-2 border-dashed border-stone-300 bg-[#faf9f6] p-3.5">
+                      <div className="flex h-full min-h-[240px] flex-col rounded-[16px] border-2 border-dashed border-stone-300 bg-[#f6fbf8] p-3.5">
                         <div className="flex items-center justify-between gap-2 pb-2">
                           <span className="text-xs font-bold text-[#111827]">
                             + Add Expedition
@@ -852,7 +852,7 @@ export function TripCompareModal({
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder="Search treks or regions..."
                             aria-label="Search trips to add to comparison"
-                            className="w-full rounded-[10px] border border-stone-200 bg-white pl-8 pr-7 py-1.5 text-xs text-[#111827] placeholder:text-stone-400 focus:border-[#3f6e15] focus:outline-none"
+                            className="w-full rounded-[10px] border border-stone-200 bg-white pl-8 pr-7 py-1.5 text-xs text-[#111827] placeholder:text-stone-400 focus:border-[#208048] focus:outline-none"
                           />
                           {searchQuery && (
                             <button
@@ -880,7 +880,7 @@ export function TripCompareModal({
                                   addCompareTripSlug(cand.slug);
                                   setSearchQuery("");
                                 }}
-                                className="flex w-full items-center gap-2.5 rounded-[10px] border border-stone-200/80 bg-white p-1.5 text-left hover:border-[#3f6e15] hover:bg-[#3f6e15]/[0.03] transition-colors cursor-pointer group"
+                                className="flex w-full items-center gap-2.5 rounded-[10px] border border-stone-200/80 bg-white p-1.5 text-left hover:border-[#208048] hover:bg-[#208048]/[0.03] transition-colors cursor-pointer group"
                               >
                                 <div className="relative h-9 w-11 shrink-0 overflow-hidden rounded-[7px] bg-stone-200">
                                   <Image
@@ -892,7 +892,7 @@ export function TripCompareModal({
                                   />
                                 </div>
                                 <div className="min-w-0 flex-1">
-                                  <p className="truncate text-xs font-semibold text-[#111827] group-hover:text-[#3f6e15]">
+                                  <p className="truncate text-xs font-semibold text-[#111827] group-hover:text-[#208048]">
                                     {cand.name}
                                   </p>
                                   <p className="truncate text-[10px] text-[#374151] tabular-nums">
@@ -903,7 +903,7 @@ export function TripCompareModal({
                                     · {formatPriceUsd(cand.price, cand.priceUsd)}
                                   </p>
                                 </div>
-                                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-stone-100 text-[#3f6e15] group-hover:bg-[#3f6e15] group-hover:text-white transition-colors">
+                                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-stone-100 text-[#208048] group-hover:bg-[#208048] group-hover:text-white transition-colors">
                                   <Plus className="h-3.5 w-3.5" />
                                 </span>
                               </button>
@@ -918,10 +918,10 @@ export function TripCompareModal({
 
               <tbody className="text-sm">
                 {/* 1. Tariff / Price */}
-                <tr className="bg-[#faf9f6]">
-                  <td className="sticky left-0 z-10 bg-[#faf9f6] border-t border-stone-200/70 px-3 py-3.5 text-[11px] font-bold uppercase tracking-wider text-[#374151] align-middle rounded-l-[10px]">
+                <tr className="bg-[#f6fbf8]">
+                  <td className="sticky left-0 z-10 bg-[#f6fbf8] border-t border-stone-200/70 px-3 py-3.5 text-[11px] font-bold uppercase tracking-wider text-[#374151] align-middle rounded-l-[10px]">
                     <span className="inline-flex items-center gap-1.5">
-                      <Wallet className="h-3.5 w-3.5 text-[#3f6e15]" />
+                      <Wallet className="h-3.5 w-3.5 text-[#208048]" />
                       <span>Tariff (USD)</span>
                     </span>
                   </td>
@@ -955,7 +955,7 @@ export function TripCompareModal({
                       rowSpan={10}
                       className="border-t border-stone-200/70 px-3 py-4 align-top"
                     >
-                      <div className="rounded-[12px] border border-stone-200/70 bg-[#faf9f6] p-4 text-center space-y-2">
+                      <div className="rounded-[12px] border border-stone-200/70 bg-[#f6fbf8] p-4 text-center space-y-2">
                         <Scale className="mx-auto h-5 w-5 text-stone-400" />
                         <p className="text-xs font-semibold text-[#111827]">
                           Pick a route above to add another column
@@ -972,7 +972,7 @@ export function TripCompareModal({
                 <tr className="bg-white">
                   <td className="sticky left-0 z-10 bg-white border-t border-stone-200/70 px-3 py-3.5 text-[11px] font-bold uppercase tracking-wider text-[#374151] align-middle">
                     <span className="inline-flex items-center gap-1.5">
-                      <Clock className="h-3.5 w-3.5 text-[#3f6e15]" />
+                      <Clock className="h-3.5 w-3.5 text-[#208048]" />
                       <span>Duration</span>
                     </span>
                   </td>
@@ -989,7 +989,7 @@ export function TripCompareModal({
                             {item.days} {item.days === 1 ? "Day" : "Days"}
                           </span>
                           {isShortest && (
-                            <span className="rounded-full bg-stone-100 border border-stone-200 px-2 py-0.5 text-[10px] font-semibold text-[#3f6e15]">
+                            <span className="rounded-full bg-stone-100 border border-stone-200 px-2 py-0.5 text-[10px] font-semibold text-[#208048]">
                               Shortest
                             </span>
                           )}
@@ -1000,10 +1000,10 @@ export function TripCompareModal({
                 </tr>
 
                 {/* 3. Max Altitude + Visual Elevation Bar */}
-                <tr className="bg-[#faf9f6]">
-                  <td className="sticky left-0 z-10 bg-[#faf9f6] border-t border-stone-200/70 px-3 py-3.5 text-[11px] font-bold uppercase tracking-wider text-[#374151] align-middle rounded-l-[10px]">
+                <tr className="bg-[#f6fbf8]">
+                  <td className="sticky left-0 z-10 bg-[#f6fbf8] border-t border-stone-200/70 px-3 py-3.5 text-[11px] font-bold uppercase tracking-wider text-[#374151] align-middle rounded-l-[10px]">
                     <span className="inline-flex items-center gap-1.5">
-                      <Mountain className="h-3.5 w-3.5 text-[#3f6e15]" />
+                      <Mountain className="h-3.5 w-3.5 text-[#208048]" />
                       <span>Max Altitude</span>
                     </span>
                   </td>
@@ -1034,7 +1034,7 @@ export function TripCompareModal({
                                 : "Lowland"}
                             </span>
                             {isPeak && (
-                              <span className="rounded-full bg-[#e9f5dc] px-2 py-0.5 text-[10px] font-bold text-[#315710]">
+                              <span className="rounded-full bg-[#eaf6ef] px-2 py-0.5 text-[10px] font-bold text-[#165e36]">
                                 Highest
                               </span>
                             )}
@@ -1043,7 +1043,7 @@ export function TripCompareModal({
                             <div
                               style={{ width: `${barPct}%` }}
                               className={`h-full rounded-full transition-all duration-500 ${
-                                isPeak ? "bg-[#315710]" : "bg-[#3f6e15]"
+                                isPeak ? "bg-[#165e36]" : "bg-[#208048]"
                               }`}
                             />
                           </div>
@@ -1057,7 +1057,7 @@ export function TripCompareModal({
                 <tr className="bg-white">
                   <td className="sticky left-0 z-10 bg-white border-t border-stone-200/70 px-3 py-3.5 text-[11px] font-bold uppercase tracking-wider text-[#374151] align-middle">
                     <span className="inline-flex items-center gap-1.5">
-                      <Gauge className="h-3.5 w-3.5 text-[#3f6e15]" />
+                      <Gauge className="h-3.5 w-3.5 text-[#208048]" />
                       <span>Difficulty</span>
                     </span>
                   </td>
@@ -1096,8 +1096,8 @@ export function TripCompareModal({
                 </tr>
 
                 {/* 5. Best Seasons */}
-                <tr className="bg-[#faf9f6]">
-                  <td className="sticky left-0 z-10 bg-[#faf9f6] border-t border-stone-200/70 px-3 py-3.5 text-[11px] font-bold uppercase tracking-wider text-[#374151] align-middle rounded-l-[10px]">
+                <tr className="bg-[#f6fbf8]">
+                  <td className="sticky left-0 z-10 bg-[#f6fbf8] border-t border-stone-200/70 px-3 py-3.5 text-[11px] font-bold uppercase tracking-wider text-[#374151] align-middle rounded-l-[10px]">
                     <span className="inline-flex items-center gap-1.5">
                       <Sun className="h-3.5 w-3.5 text-amber-600" />
                       <span>Best Seasons</span>
@@ -1117,7 +1117,7 @@ export function TripCompareModal({
                 <tr className="bg-white">
                   <td className="sticky left-0 z-10 bg-white border-t border-stone-200/70 px-3 py-3.5 text-[11px] font-bold uppercase tracking-wider text-[#374151] align-middle">
                     <span className="inline-flex items-center gap-1.5">
-                      <Users className="h-3.5 w-3.5 text-[#3f6e15]" />
+                      <Users className="h-3.5 w-3.5 text-[#208048]" />
                       <span>Group Cap</span>
                     </span>
                   </td>
@@ -1132,10 +1132,10 @@ export function TripCompareModal({
                 </tr>
 
                 {/* 7. Route */}
-                <tr className="bg-[#faf9f6]">
-                  <td className="sticky left-0 z-10 bg-[#faf9f6] border-t border-stone-200/70 px-3 py-3.5 text-[11px] font-bold uppercase tracking-wider text-[#374151] align-middle rounded-l-[10px]">
+                <tr className="bg-[#f6fbf8]">
+                  <td className="sticky left-0 z-10 bg-[#f6fbf8] border-t border-stone-200/70 px-3 py-3.5 text-[11px] font-bold uppercase tracking-wider text-[#374151] align-middle rounded-l-[10px]">
                     <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="h-3.5 w-3.5 text-[#3f6e15]" />
+                      <MapPin className="h-3.5 w-3.5 text-[#208048]" />
                       <span>Start &amp; End</span>
                     </span>
                   </td>
@@ -1156,7 +1156,7 @@ export function TripCompareModal({
                 <tr className="bg-white">
                   <td className="sticky left-0 z-10 bg-white border-t border-stone-200/70 px-3 py-3.5 text-[11px] font-bold uppercase tracking-wider text-[#374151] align-top">
                     <span className="inline-flex items-center gap-1.5">
-                      <BedDouble className="h-3.5 w-3.5 text-[#3f6e15]" />
+                      <BedDouble className="h-3.5 w-3.5 text-[#208048]" />
                       <span>Lodging &amp; Meals</span>
                     </span>
                   </td>
@@ -1186,10 +1186,10 @@ export function TripCompareModal({
                 </tr>
 
                 {/* 9. Highlights */}
-                <tr className="bg-[#faf9f6]">
-                  <td className="sticky left-0 z-10 bg-[#faf9f6] border-t border-stone-200/70 px-3 py-3.5 text-[11px] font-bold uppercase tracking-wider text-[#374151] align-top rounded-l-[10px]">
+                <tr className="bg-[#f6fbf8]">
+                  <td className="sticky left-0 z-10 bg-[#f6fbf8] border-t border-stone-200/70 px-3 py-3.5 text-[11px] font-bold uppercase tracking-wider text-[#374151] align-top rounded-l-[10px]">
                     <span className="inline-flex items-center gap-1.5">
-                      <Sparkles className="h-3.5 w-3.5 text-[#3f6e15]" />
+                      <Sparkles className="h-3.5 w-3.5 text-[#208048]" />
                       <span>Highlights</span>
                     </span>
                   </td>
@@ -1202,7 +1202,7 @@ export function TripCompareModal({
                         <ul className="space-y-1.5 text-xs text-[#44403c]">
                           {item.highlights.slice(0, 3).map((h, i) => (
                             <li key={i} className="flex items-start gap-1.5">
-                              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#3f6e15]" />
+                              <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#208048]" />
                               <span className="line-clamp-2 leading-relaxed">
                                 {h}
                               </span>
@@ -1236,7 +1236,7 @@ export function TripCompareModal({
                         <Link
                           href={`/destinations/${item.slug}`}
                           onClick={onClose}
-                          className="inline-flex w-full items-center justify-center gap-1.5 rounded-[10px] bg-[#3f6e15] px-3.5 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-[#315710] transition-colors"
+                          className="inline-flex w-full items-center justify-center gap-1.5 rounded-[10px] bg-[#208048] px-3.5 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-[#165e36] transition-colors"
                         >
                           <span>View Full Itinerary</span>
                           <ArrowUpRight className="h-3.5 w-3.5" />

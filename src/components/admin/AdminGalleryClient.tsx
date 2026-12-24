@@ -382,7 +382,7 @@ export default function AdminGalleryClient({
           <Link
             href="/gallery"
             target="_blank"
-            className="inline-flex items-center gap-1.5 rounded-[4px] border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-[#3f6e15] hover:text-[#3f6e15] transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-[4px] border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-[#208048] hover:text-[#208048] transition-colors"
           >
             <span>View Live Gallery</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -391,7 +391,7 @@ export default function AdminGalleryClient({
             <button
               type="button"
               onClick={openCreateForm}
-              className="inline-flex items-center gap-2 rounded-[4px] bg-[#3f6e15] hover:bg-[#315710] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-[4px] bg-[#208048] hover:bg-[#1b564a] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               <span>Add Photo Details</span>
@@ -421,10 +421,10 @@ export default function AdminGalleryClient({
 
       {/* Quick Bulk Uploader Card */}
       {canWrite && (
-        <div className="mb-6 rounded-[4px] border border-slate-200 bg-white p-5 shadow-xs space-y-4">
+        <div className="mb-6 rounded-[4px] border border-[#cde4d6] bg-white p-5 shadow-xs space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="text-sm font-bold text-[#1c1917] uppercase tracking-wider">
+              <h2 className="text-sm font-bold text-[#1e1915] uppercase tracking-wider">
                 Quick Multi-Photo Upload
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -439,7 +439,7 @@ export default function AdminGalleryClient({
                 <select
                   value={bulkCategory}
                   onChange={(e) => setBulkCategory(e.target.value)}
-                  className="rounded-[3px] border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-[#1c1917]"
+                  className="rounded-[3px] border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-[#1e1915]"
                 >
                   {categories.map((cat) => (
                     <option key={cat} value={cat}>
@@ -457,7 +457,7 @@ export default function AdminGalleryClient({
                   value={bulkLocation}
                   onChange={(e) => setBulkLocation(e.target.value)}
                   placeholder="e.g. Khumbu, Nepal"
-                  className="rounded-[3px] border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-[#1c1917]"
+                  className="rounded-[3px] border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-[#1e1915]"
                 />
               </div>
             </div>
@@ -466,25 +466,25 @@ export default function AdminGalleryClient({
           <label
             className={`flex flex-col items-center justify-center rounded-[4px] border-2 border-dashed px-4 py-7 text-center transition-colors ${
               bulkUploading
-                ? "border-[#3f6e15]/40 bg-[#f4f8ee] cursor-wait"
-                : "border-slate-300 bg-[#f8fafc] hover:border-[#3f6e15] hover:bg-[#f4f8ee]/50 cursor-pointer"
+                ? "border-[#208048]/40 bg-[#f4f8ee] cursor-wait"
+                : "border-slate-300 bg-[#f6fbf8] hover:border-[#208048] hover:bg-[#f4f8ee]/50 cursor-pointer"
             }`}
           >
             <input
               ref={bulkInputRef}
               type="file"
               multiple
-              accept="image/jpeg,image/png,image/webp"
+              accept="image/jpeg,image/png,image/webp,image/avif"
               disabled={bulkUploading}
               onChange={(e) => void handleBulkUpload(e.target.files)}
               className="hidden"
             />
             {bulkUploading ? (
-              <Loader2 className="h-6 w-6 animate-spin text-[#3f6e15]" />
+              <Loader2 className="h-6 w-6 animate-spin text-[#208048]" />
             ) : (
-              <UploadCloud className="h-6 w-6 text-[#3f6e15]" />
+              <UploadCloud className="h-6 w-6 text-[#208048]" />
             )}
-            <p className="mt-2 text-sm font-semibold text-[#1c1917]">
+            <p className="mt-2 text-sm font-semibold text-[#1e1915]">
               {bulkUploading
                 ? "Uploading and saving photos..."
                 : "Click to upload multiple gallery photos"}
@@ -500,10 +500,10 @@ export default function AdminGalleryClient({
       {formOpen && (
         <form
           onSubmit={handleSubmit}
-          className="mb-6 rounded-[4px] border border-slate-200 bg-white p-6 shadow-xs space-y-4"
+          className="mb-6 rounded-[4px] border border-[#cde4d6] bg-white p-6 shadow-xs space-y-4"
         >
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h2 className="font-heading text-lg font-bold text-[#1c1917]">
+            <h2 className="font-heading text-lg font-bold text-[#1e1915]">
               {editingId ? "Edit Gallery Photo" : "Add Gallery Photo"}
             </h2>
             <button
@@ -526,7 +526,7 @@ export default function AdminGalleryClient({
                 value={form.title}
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
                 placeholder="e.g. Ama Dablam Sunrise from Pangboche"
-                className="w-full rounded-[3px] border border-slate-300 px-3 py-2 text-sm focus:border-[#3f6e15] focus:outline-none"
+                className="w-full rounded-[3px] border border-slate-300 px-3 py-2 text-sm focus:border-[#208048] focus:outline-none"
               />
             </div>
 
@@ -537,7 +537,7 @@ export default function AdminGalleryClient({
               <select
                 value={form.category}
                 onChange={(e) => setForm({ ...form, category: e.target.value })}
-                className="w-full rounded-[3px] border border-slate-300 px-3 py-2 text-sm bg-white focus:border-[#3f6e15] focus:outline-none"
+                className="w-full rounded-[3px] border border-slate-300 px-3 py-2 text-sm bg-white focus:border-[#208048] focus:outline-none"
               >
                 {categories.map((cat) => (
                   <option key={cat} value={cat}>
@@ -556,7 +556,7 @@ export default function AdminGalleryClient({
                 value={form.location}
                 onChange={(e) => setForm({ ...form, location: e.target.value })}
                 placeholder="e.g. Everest Region · 5,364 m"
-                className="w-full rounded-[3px] border border-slate-300 px-3 py-2 text-sm focus:border-[#3f6e15] focus:outline-none"
+                className="w-full rounded-[3px] border border-slate-300 px-3 py-2 text-sm focus:border-[#208048] focus:outline-none"
               />
             </div>
 
@@ -573,7 +573,7 @@ export default function AdminGalleryClient({
                     sortOrder: parseInt(e.target.value, 10) || 0,
                   })
                 }
-                className="w-full rounded-[3px] border border-slate-300 px-3 py-2 text-sm focus:border-[#3f6e15] focus:outline-none"
+                className="w-full rounded-[3px] border border-slate-300 px-3 py-2 text-sm focus:border-[#208048] focus:outline-none"
               />
             </div>
           </div>
@@ -592,7 +592,7 @@ export default function AdminGalleryClient({
                 <span>{uploading ? "Uploading..." : "Upload Photo"}</span>
                 <input
                   type="file"
-                  accept="image/jpeg,image/png,image/webp"
+                  accept="image/jpeg,image/png,image/webp,image/avif"
                   onChange={(e) =>
                     void handleSingleImageUpload(e.target.files?.[0] ?? null)
                   }
@@ -605,7 +605,7 @@ export default function AdminGalleryClient({
                 value={form.imageUrl}
                 onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
                 placeholder="/api/uploads/gallery/... or /images/..."
-                className="flex-1 min-w-[220px] rounded-[3px] border border-slate-300 px-3 py-2 text-sm font-mono focus:border-[#3f6e15] focus:outline-none"
+                className="flex-1 min-w-[220px] rounded-[3px] border border-slate-300 px-3 py-2 text-sm font-mono focus:border-[#208048] focus:outline-none"
               />
             </div>
             {form.imageUrl && (
@@ -614,7 +614,7 @@ export default function AdminGalleryClient({
                 <img
                   src={form.imageUrl}
                   alt="Preview"
-                  className="h-20 w-28 rounded-[3px] object-cover border border-slate-200"
+                  className="h-20 w-28 rounded-[3px] object-cover border border-[#cde4d6]"
                 />
               </div>
             )}
@@ -629,7 +629,7 @@ export default function AdminGalleryClient({
               value={form.caption}
               onChange={(e) => setForm({ ...form, caption: e.target.value })}
               placeholder="Short trail note or expedition moment shown in the lightbox..."
-              className="w-full rounded-[3px] border border-slate-300 px-3 py-2 text-sm focus:border-[#3f6e15] focus:outline-none"
+              className="w-full rounded-[3px] border border-slate-300 px-3 py-2 text-sm focus:border-[#208048] focus:outline-none"
             />
           </div>
 
@@ -641,7 +641,7 @@ export default function AdminGalleryClient({
                 onChange={(e) =>
                   setForm({ ...form, isPublished: e.target.checked })
                 }
-                className="h-4 w-4 rounded border-slate-300 text-[#3f6e15] focus:ring-[#3f6e15]"
+                className="h-4 w-4 rounded border-slate-300 text-[#208048] focus:ring-[#208048]"
               />
               <span>Visible on /gallery</span>
             </label>
@@ -657,7 +657,7 @@ export default function AdminGalleryClient({
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-1.5 rounded-[3px] bg-[#3f6e15] hover:bg-[#315710] px-5 py-2 text-xs font-semibold text-white cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-[3px] bg-[#208048] hover:bg-[#1b564a] px-5 py-2 text-xs font-semibold text-white cursor-pointer disabled:opacity-50"
               >
                 {saving ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -679,8 +679,8 @@ export default function AdminGalleryClient({
             onClick={() => setFilterCat("ALL")}
             className={`rounded-[3px] border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
               filterCat === "ALL"
-                ? "border-[#3f6e15] bg-[#3f6e15] text-white"
-                : "border-slate-300 bg-white text-slate-700 hover:border-[#3f6e15]"
+                ? "border-[#208048] bg-[#208048] text-white"
+                : "border-slate-300 bg-white text-slate-700 hover:border-[#208048]"
             }`}
           >
             All ({items.length})
@@ -695,8 +695,8 @@ export default function AdminGalleryClient({
                 onClick={() => setFilterCat(cat)}
                 className={`rounded-[3px] border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                   filterCat === cat
-                    ? "border-[#3f6e15] bg-[#3f6e15] text-white"
-                    : "border-slate-300 bg-white text-slate-700 hover:border-[#3f6e15]"
+                    ? "border-[#208048] bg-[#208048] text-white"
+                    : "border-slate-300 bg-white text-slate-700 hover:border-[#208048]"
                 }`}
               >
                 {cat} ({count})
@@ -724,7 +724,7 @@ export default function AdminGalleryClient({
               key={item.id}
               className={`rounded-[4px] border bg-white overflow-hidden shadow-xs flex flex-col ${
                 item.isPublished
-                  ? "border-slate-200"
+                  ? "border-[#cde4d6]"
                   : "border-amber-200 bg-amber-50/30 opacity-75"
               }`}
             >
@@ -747,12 +747,12 @@ export default function AdminGalleryClient({
 
               <div className="p-3.5 flex-1 flex flex-col justify-between gap-3">
                 <div>
-                  <h3 className="font-semibold text-sm text-[#1c1917] line-clamp-1">
+                  <h3 className="font-semibold text-sm text-[#1e1915] line-clamp-1">
                     {item.title}
                   </h3>
                   {item.location && (
                     <p className="mt-1 flex items-center gap-1 text-xs text-slate-500 truncate">
-                      <MapPin className="h-3 w-3 text-[#3f6e15] shrink-0" />
+                      <MapPin className="h-3 w-3 text-[#208048] shrink-0" />
                       <span>{item.location}</span>
                     </p>
                   )}
@@ -769,7 +769,7 @@ export default function AdminGalleryClient({
                       type="button"
                       disabled={busyId === item.id}
                       onClick={() => openEditForm(item)}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 hover:text-[#3f6e15] cursor-pointer"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 hover:text-[#208048] cursor-pointer"
                     >
                       <Edit3 className="h-3.5 w-3.5" />
                       <span>Edit</span>

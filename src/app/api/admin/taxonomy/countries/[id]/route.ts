@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import prisma from "@/lib/prisma";
+import { normalizeImageSrc } from "@/lib/image-src";
 import { requireAdminApi } from "@/lib/auth/guards";
 import { revalidatePublicCatalog, slugify } from "@/lib/admin-cache";
 
@@ -71,7 +72,9 @@ export async function PATCH(
           ...(d.name !== undefined ? { name: d.name } : {}),
           ...(d.slug !== undefined ? { slug: nextSlug } : {}),
           ...(d.blurb !== undefined ? { blurb: d.blurb } : {}),
-          ...(d.heroImage !== undefined ? { heroImage: d.heroImage } : {}),
+          ...(d.heroImage !== undefined
+            ? { heroImage: normalizeImageSrc(d.heroImage) }
+            : {}),
           ...(d.sortOrder !== undefined ? { sortOrder: d.sortOrder } : {}),
           ...(d.isActive !== undefined ? { isActive: d.isActive } : {}),
         },

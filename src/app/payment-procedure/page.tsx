@@ -10,7 +10,7 @@ import { buildBreadcrumbJsonLd, buildFaqJsonLd } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Payment Procedure & Details",
   description:
-    "How to pay your 20% advance deposit and Kathmandu arrival balance for Brothers Holidays Adventure treks, tours, and expeditions.",
+    "How to pay your 20% advance deposit and Kathmandu arrival balance for Mundum Travels treks, tours, and expeditions.",
 };
 
 const STEPS = [
@@ -37,7 +37,7 @@ const PAYMENT_METHODS = [
     title: "International Bank Wire (SWIFT)",
     subtitle: "Recommended for advance deposits & group bookings",
     details: [
-      "Beneficiary: Brothers Holidays Adventure Pvt. Ltd.",
+      "Beneficiary: Mundum Travels Pvt. Ltd.",
       "Currency: US Dollars (USD)",
       "Processing Time: 2–4 international business days",
       "Please send your wire receipt copy so we can log your booking immediately before funds clear.",
@@ -79,7 +79,7 @@ export default function PaymentProcedurePage() {
         data={buildFaqJsonLd([
           {
             question:
-              "How do I pay for a trek or tour with Brothers Holidays Adventure?",
+              "How do I pay for a trek or tour with Mundum Travels?",
             answer:
               "You pay a 20% advance deposit via wire transfer or verified payment link to confirm your booking, and settle the remaining 80% balance upon arrival at our Thamel office in Kathmandu.",
           },

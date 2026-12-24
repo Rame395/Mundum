@@ -28,8 +28,8 @@ import {
   WildlifeSafariIcon,
 } from "./CategoryIcons";
 
-const SAVED_STORAGE_KEY = "bha_saved_trips";
-const SAVED_EVENT_NAME = "bha-saved-trips-change";
+const SAVED_STORAGE_KEY = "mt_saved_trips";
+const SAVED_EVENT_NAME = "mt-saved-trips-change";
 
 function subscribeSavedTrips(callback: () => void) {
   window.addEventListener(SAVED_EVENT_NAME, callback);

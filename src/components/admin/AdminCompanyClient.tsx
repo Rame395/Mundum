@@ -248,15 +248,15 @@ export default function AdminCompanyClient({
         )}
 
         {/* Organization & LocalBusiness SEO Readiness Score */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs space-y-4">
+        <section className="rounded-2xl border border-[#cde4d6] bg-white p-5 sm:p-6 shadow-xs space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#3f6e15]/10 text-[#3f6e15]">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#208048]/10 text-[#208048]">
                 <ShieldCheck className="h-4.5 w-4.5" />
               </span>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="font-heading text-lg sm:text-xl font-bold text-[#1c1917]">
+                  <h2 className="font-heading text-lg sm:text-xl font-bold text-[#1e1915]">
                     Organization &amp; LocalBusiness SEO Readiness
                   </h2>
                   <span
@@ -274,7 +274,7 @@ export default function AdminCompanyClient({
 
             <Link
               href="/admin/seo"
-              className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-[#f8fafc] hover:border-[#3f6e15] hover:text-[#3f6e15] px-3.5 py-1.5 text-xs font-semibold text-[#1c1917] transition-colors"
+              className="inline-flex items-center gap-1 rounded-full border border-[#cde4d6] bg-[#f6fbf8] hover:border-[#208048] hover:text-[#208048] px-3.5 py-1.5 text-xs font-semibold text-[#1e1915] transition-colors"
             >
               <span>Meta Titles &amp; Analytics</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -310,14 +310,14 @@ export default function AdminCompanyClient({
         </section>
 
         {/* Section 1: Company Identity & Licensing */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs space-y-5">
+        <section className="rounded-2xl border border-[#cde4d6] bg-white p-5 sm:p-7 shadow-xs space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div className="flex items-center gap-2.5">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#3f6e15]/10 text-[#3f6e15]">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#208048]/10 text-[#208048]">
                 <Building2 className="h-4.5 w-4.5" />
               </span>
               <div>
-                <h2 className="font-heading text-xl font-bold text-[#1c1917]">
+                <h2 className="font-heading text-xl font-bold text-[#1e1915]">
                   Company Identity &amp; Licensing
                 </h2>
                 <p className="text-xs text-[#57534d]">
@@ -331,7 +331,7 @@ export default function AdminCompanyClient({
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#3f6e15] hover:bg-[#315710] disabled:opacity-60 px-5 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#208048] hover:bg-[#1b564a] disabled:opacity-60 px-5 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-colors cursor-pointer"
               >
                 <Save className="h-3.5 w-3.5" />
                 <span>{saving ? "Saving..." : "Save All Changes"}</span>
@@ -352,7 +352,7 @@ export default function AdminCompanyClient({
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, siteName: e.target.value }))
                 }
-                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                className="w-full rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2.5 text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
               />
             </div>
 
@@ -372,7 +372,7 @@ export default function AdminCompanyClient({
                   }))
                 }
                 placeholder="Govt. Regd. 58177/068/069 · TAAN · NMA · NTB"
-                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                className="w-full rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2.5 text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
               />
             </div>
 
@@ -388,7 +388,7 @@ export default function AdminCompanyClient({
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, tagline: e.target.value }))
                 }
-                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                className="w-full rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2.5 text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
               />
             </div>
 
@@ -407,20 +407,20 @@ export default function AdminCompanyClient({
                     footerDescription: e.target.value,
                   }))
                 }
-                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                className="w-full rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2.5 text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
               />
             </div>
           </div>
         </section>
 
         {/* Section 2: Head Office & Direct Contact */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs space-y-5">
+        <section className="rounded-2xl border border-[#cde4d6] bg-white p-5 sm:p-7 shadow-xs space-y-5">
           <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#3f6e15]/10 text-[#3f6e15]">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#208048]/10 text-[#208048]">
               <MapPin className="h-4.5 w-4.5" />
             </span>
             <div>
-              <h2 className="font-heading text-xl font-bold text-[#1c1917]">
+              <h2 className="font-heading text-xl font-bold text-[#1e1915]">
                 Kathmandu Head Office &amp; Contact Details
               </h2>
               <p className="text-xs text-[#57534d]">
@@ -446,7 +446,7 @@ export default function AdminCompanyClient({
                     officeAddress: e.target.value,
                   }))
                 }
-                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                className="w-full rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2.5 text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
               />
             </div>
 
@@ -463,7 +463,7 @@ export default function AdminCompanyClient({
                   setForm((prev) => ({ ...prev, officeHours: e.target.value }))
                 }
                 placeholder="Sun–Fri · 9 AM – 6 PM NPT"
-                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                className="w-full rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2.5 text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
               />
             </div>
 
@@ -484,7 +484,7 @@ export default function AdminCompanyClient({
                       contactEmail: e.target.value,
                     }))
                   }
-                  className="w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3.5 py-2.5 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                  className="w-full rounded-xl border border-[#cde4d6] bg-white pl-10 pr-3.5 py-2.5 text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
                 />
               </div>
             </div>
@@ -506,7 +506,7 @@ export default function AdminCompanyClient({
                       contactPhone: e.target.value,
                     }))
                   }
-                  className="w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3.5 py-2.5 text-sm font-mono text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                  className="w-full rounded-xl border border-[#cde4d6] bg-white pl-10 pr-3.5 py-2.5 text-sm font-mono text-[#1e1915] focus:border-[#208048] focus:outline-none"
                 />
               </div>
             </div>
@@ -530,7 +530,7 @@ export default function AdminCompanyClient({
                       }))
                     }
                     placeholder="+9779800000000"
-                    className="w-full rounded-xl border border-slate-200 bg-white pl-10 pr-3.5 py-2.5 text-sm font-mono text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                    className="w-full rounded-xl border border-[#cde4d6] bg-white pl-10 pr-3.5 py-2.5 text-sm font-mono text-[#1e1915] focus:border-[#208048] focus:outline-none"
                   />
                 </div>
                 {primaryWaHref && (
@@ -550,13 +550,13 @@ export default function AdminCompanyClient({
         </section>
 
         {/* Section 3: All Social Media Channels */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs space-y-5">
+        <section className="rounded-2xl border border-[#cde4d6] bg-white p-5 sm:p-7 shadow-xs space-y-5">
           <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#3f6e15]/10 text-[#3f6e15]">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#208048]/10 text-[#208048]">
               <Share2 className="h-4.5 w-4.5" />
             </span>
             <div>
-              <h2 className="font-heading text-xl font-bold text-[#1c1917]">
+              <h2 className="font-heading text-xl font-bold text-[#1e1915]">
                 Social Media Links
               </h2>
               <p className="text-xs text-[#57534d]">
@@ -571,22 +571,22 @@ export default function AdminCompanyClient({
               {
                 key: "facebookUrl" as const,
                 label: "Facebook Page URL",
-                placeholder: "https://facebook.com/brothersholidaysadventure",
+                placeholder: "https://facebook.com/mundumtravels",
               },
               {
                 key: "instagramUrl" as const,
                 label: "Instagram Profile URL",
-                placeholder: "https://instagram.com/brothersholidaysadventure",
+                placeholder: "https://instagram.com/mundumtravels",
               },
               {
                 key: "tiktokUrl" as const,
                 label: "TikTok Profile URL",
-                placeholder: "https://www.tiktok.com/@brothersholidays",
+                placeholder: "https://www.tiktok.com/@mundumtravels",
               },
               {
                 key: "youtubeUrl" as const,
                 label: "YouTube Channel URL",
-                placeholder: "https://youtube.com/@brothersholidays",
+                placeholder: "https://youtube.com/@mundumtravels",
               },
               {
                 key: "tripadvisorUrl" as const,
@@ -606,7 +606,7 @@ export default function AdminCompanyClient({
                         href={val.trim()}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-[#3f6e15] hover:underline"
+                        className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-[#208048] hover:underline"
                       >
                         <span>Open</span>
                         <ArrowUpRight className="h-3 w-3" />
@@ -624,7 +624,7 @@ export default function AdminCompanyClient({
                       }))
                     }
                     placeholder={field.placeholder}
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-mono text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                    className="w-full rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2.5 text-sm font-mono text-[#1e1915] focus:border-[#208048] focus:outline-none"
                   />
                 </div>
               );
@@ -638,20 +638,20 @@ export default function AdminCompanyClient({
                 type="text"
                 readOnly
                 value={primaryWaHref || "Enter Primary WhatsApp Number above"}
-                className="w-full rounded-xl border border-slate-200 bg-[#f8fafc] px-3.5 py-2.5 text-sm font-mono text-[#57534d]"
+                className="w-full rounded-xl border border-[#cde4d6] bg-[#f6fbf8] px-3.5 py-2.5 text-sm font-mono text-[#57534d]"
               />
             </div>
           </div>
         </section>
 
         {/* Section 4: Global Representative Desks & Announcement */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs space-y-5">
+        <section className="rounded-2xl border border-[#cde4d6] bg-white p-5 sm:p-7 shadow-xs space-y-5">
           <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-slate-100 text-[#1c1917]">
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-slate-100 text-[#1e1915]">
               <Globe className="h-4.5 w-4.5" />
             </span>
             <div>
-              <h2 className="font-heading text-xl font-bold text-[#1c1917]">
+              <h2 className="font-heading text-xl font-bold text-[#1e1915]">
                 Global WhatsApp Desks &amp; Seasonal Banner
               </h2>
               <p className="text-xs text-[#57534d]">
@@ -677,7 +677,7 @@ export default function AdminCompanyClient({
                   }))
                 }
                 placeholder="+61 426 378 149"
-                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-mono text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                className="w-full rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2.5 text-sm font-mono text-[#1e1915] focus:border-[#208048] focus:outline-none"
               />
             </div>
 
@@ -696,20 +696,20 @@ export default function AdminCompanyClient({
                   }))
                 }
                 placeholder="+81 80 4107 0813"
-                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-mono text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                className="w-full rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2.5 text-sm font-mono text-[#1e1915] focus:border-[#208048] focus:outline-none"
               />
             </div>
 
-            <div className="md:col-span-2 rounded-xl border border-slate-200 bg-[#f8fafc] p-4 space-y-3">
+            <div className="md:col-span-2 rounded-xl border border-[#cde4d6] bg-[#f6fbf8] p-4 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Megaphone className="h-4 w-4 text-[#3f6e15]" />
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#1c1917]">
+                  <Megaphone className="h-4 w-4 text-[#208048]" />
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#1e1915]">
                     Optional Site-wide Announcement Notice
                   </span>
                 </div>
 
-                <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#1c1917] cursor-pointer">
+                <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#1e1915] cursor-pointer">
                   <input
                     type="checkbox"
                     disabled={!canWrite}
@@ -720,7 +720,7 @@ export default function AdminCompanyClient({
                         announcementActive: e.target.checked,
                       }))
                     }
-                    className="h-4 w-4 rounded border-slate-300 text-[#3f6e15] focus:ring-[#3f6e15]"
+                    className="h-4 w-4 rounded border-slate-300 text-[#208048] focus:ring-[#208048]"
                   />
                   <span>Active</span>
                 </label>
@@ -737,7 +737,7 @@ export default function AdminCompanyClient({
                   }))
                 }
                 placeholder="e.g. Spring 2027 Everest & Manaslu Fixed Departures Now Open"
-                className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                className="w-full rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2 text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
               />
             </div>
           </div>
@@ -747,7 +747,7 @@ export default function AdminCompanyClient({
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 rounded-full bg-[#3f6e15] hover:bg-[#315710] disabled:opacity-60 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#208048] hover:bg-[#1b564a] disabled:opacity-60 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-colors cursor-pointer"
               >
                 <Save className="h-3.5 w-3.5" />
                 <span>

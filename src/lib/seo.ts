@@ -10,7 +10,7 @@ import type {
 
 export function getSiteUrl(): string {
   const raw =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://brothersholidays.com";
+    process.env.NEXT_PUBLIC_SITE_URL || "https://mundumtravels.com";
   return raw.replace(/\/+$/, "");
 }
 
@@ -42,7 +42,7 @@ const DEFAULT_ROBOTS: NonNullable<Metadata["robots"]> = {
 
 function formatNextTitle(title: string, siteName: string): Metadata["title"] {
   if (
-    /brothers\s+holidays/i.test(title) ||
+    /mundum\s+travels?/i.test(title) ||
     title.toLowerCase().includes(siteName.toLowerCase())
   ) {
     return { absolute: title };
@@ -74,7 +74,8 @@ export async function buildPageMetadata(
       : fallback?.keywords || [
           "Himalayan trekking",
           "Nepal expeditions",
-          "BROTHERS Holidays Adventure",
+          "Mundum Travels",
+          "Mundum Travel",
         ];
   const ogImage = absoluteUrl(
     seo?.ogImage || fallback?.ogImage || settings.defaultOgImage
@@ -269,14 +270,12 @@ export function buildOrganizationJsonLd(settings: SiteSettingDTO) {
     "@type": ["TravelAgency", "LocalBusiness"],
     name: settings.siteName,
     alternateName: [
-      "Brother Holiday",
-      "Brother Holidays",
-      "Brothers Holidays",
-      "BROTHERS Holidays Adventure",
+      "Mundum Travels",
+      "Mundum Travel",
     ],
     description: settings.defaultMetaDescription,
     url: getSiteUrl(),
-    logo: absoluteUrl("/images/brothers_holidays_adventure_logo_8k.png"),
+    logo: absoluteUrl("/images/mundum_travels_logo.png"),
     image: absoluteUrl(settings.defaultOgImage),
     telephone: settings.contactPhone,
     email: settings.contactEmail,
@@ -399,10 +398,8 @@ export function buildWebSiteJsonLd(settings: SiteSettingDTO) {
     "@type": "WebSite",
     name: settings.siteName,
     alternateName: [
-      "Brother Holiday",
-      "Brother Holidays",
-      "Brothers Holidays",
-      "BROTHERS Holidays Adventure",
+      "Mundum Travels",
+      "Mundum Travel",
     ],
     url: getSiteUrl(),
     potentialAction: {
@@ -642,7 +639,7 @@ export function buildArticleJsonLd(
       name: settings.siteName,
       logo: {
         "@type": "ImageObject",
-        url: absoluteUrl("/images/brothers_holidays_adventure_logo_8k.png"),
+        url: absoluteUrl("/images/mundum_travels_logo.png"),
       },
     },
   };

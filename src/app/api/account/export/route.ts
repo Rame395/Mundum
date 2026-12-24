@@ -88,7 +88,7 @@ export async function GET(request: Request) {
 
   const payload = {
     exportedAt: new Date().toISOString(),
-    provider: "BROTHERS Holidays Adventure",
+    provider: "Mundum Travels",
     profile,
     bookings,
     inquiries,
@@ -100,7 +100,7 @@ export async function GET(request: Request) {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Content-Disposition":
-        'attachment; filename="brothers-holidays-account-data.json"',
+        'attachment; filename="mundum-travels-account-data.json"',
       "Cache-Control": "no-store, max-age=0",
     },
   });

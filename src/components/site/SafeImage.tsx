@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { normalizeImageSrc } from "@/lib/image-src";
 
 function isOptimizableNextSrc(src: string): boolean {
   return (
@@ -30,12 +31,14 @@ export function SafeImage({
   className?: string;
   onError?: () => void;
 }) {
-  if (isOptimizableNextSrc(src)) {
-    const isUploaded = src.startsWith("/api/uploads/");
+  const resolvedSrc = normalizeImageSrc(src);
+
+  if (isOptimizableNextSrc(resolvedSrc)) {
+    const isUploaded = resolvedSrc.startsWith("/api/uploads/");
     if (fill) {
       return (
         <Image
-          src={src}
+          src={resolvedSrc}
           alt={alt}
           fill
           sizes={sizes ?? "100vw"}
@@ -48,7 +51,7 @@ export function SafeImage({
     }
     return (
       <Image
-        src={src}
+        src={resolvedSrc}
         alt={alt}
         width={width ?? 800}
         height={height ?? 600}
@@ -64,7 +67,7 @@ export function SafeImage({
   return (
     /* eslint-disable-next-line @next/next/no-img-element */
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       width={fill ? undefined : width}
       height={fill ? undefined : height}

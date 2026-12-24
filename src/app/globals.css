@@ -2,64 +2,73 @@
 
 @theme {
   --color-on-error: #ffffff;
-  --color-on-background: #111827;
-  --color-tertiary-fixed: #e9f5dc;
-  --color-surface-container-low: #f8f7f4;
-  --color-tertiary-container: #315710;
-  --color-primary-fixed: #e9f5dc;
-  --color-surface-variant: #ebe8e0;
-  --color-secondary-container: #ebe8e0;
-  --color-on-surface: #111827;
+  --color-on-background: #1e1915;
+  --color-tertiary-fixed: #edf5f3;
+  --color-surface-container-low: #eaf6ef;
+  --color-tertiary-container: #134037;
+  --color-primary-fixed: #eaf6ef;
+  --color-surface-variant: #d5ecde;
+  --color-secondary-container: #d5ecde;
+  --color-on-surface: #1e1915;
   --color-error-container: #ffdad6;
   --color-outline: #57534d;
-  --color-surface-container-highest: #e2ddd3;
-  --color-on-primary-fixed-variant: #3f6e15;
+  --color-surface-container-highest: #c4e2d0;
+  --color-on-primary-fixed-variant: #b3751e;
   --color-surface-container-lowest: #ffffff;
-  --color-primary: #3f6e15;
-  --color-primary-light: #558b1f;
-  --color-primary-dark: #315710;
-  --color-primary-muted: #3f6e1526;
+  --color-primary: #d4943a;
+  --color-primary-light: #e2a558;
+  --color-primary-dark: #b3751e;
+  --color-primary-muted: #d4943a26;
   --color-on-tertiary: #ffffff;
-  --color-on-surface-variant: #374151;
-  --color-outline-variant: #e7e3dc;
+  --color-on-surface-variant: #4a423a;
+  --color-outline-variant: #cde4d6;
   --color-surface-bright: #ffffff;
-  --color-inverse-on-surface: #faf9f6;
-  --color-surface-container: #f3f1eb;
-  --color-on-tertiary-fixed-variant: #315710;
-  --color-surface-tint: #3f6e15;
-  --color-secondary-fixed-dim: #d6d0c4;
-  --color-primary-container: #315710;
-  --color-on-secondary-container: #374151;
-  --color-on-primary-fixed: #1b3209;
-  --color-on-secondary-fixed-variant: #374151;
-  --color-primary-fixed-dim: #a3cf75;
-  --color-accent: #3f6e15;
-  --color-accent-hover: #315710;
-  --color-accent-soft: #558b1f;
-  --color-tertiary: #3f6e15;
-  --color-on-tertiary-container: #e9f5dc;
-  --color-on-secondary-fixed: #111827;
-  --color-surface-dim: #ebe8e0;
-  --color-secondary-fixed: #ebe8e0;
-  --color-secondary: #374151;
+  --color-inverse-on-surface: #eaf6ef;
+  --color-surface-container: #e0f2e7;
+  --color-on-tertiary-fixed-variant: #1b564a;
+  --color-surface-tint: #d4943a;
+  --color-secondary-fixed-dim: #b8d7c5;
+  --color-primary-container: #b3751e;
+  --color-on-secondary-container: #4a423a;
+  --color-on-primary-fixed: #5c3004;
+  --color-on-secondary-fixed-variant: #4a423a;
+  --color-primary-fixed-dim: #ecc077;
+  --color-accent: #d4943a;
+  --color-accent-hover: #b3751e;
+  --color-accent-soft: #e2a558;
+  --color-tertiary: #1b564a;
+  --color-on-tertiary-container: #edf5f3;
+  --color-on-secondary-fixed: #1e1915;
+  --color-surface-dim: #d5ecde;
+  --color-secondary-fixed: #d5ecde;
+  --color-secondary: #4a423a;
   --color-surface: #ffffff;
-  --color-on-tertiary-fixed: #1b3209;
-  --color-tertiary-fixed-dim: #a3cf75;
-  --color-inverse-surface: #071526;
-  --color-on-primary-container: #e9f5dc;
+  --color-on-tertiary-fixed: #092e19;
+  --color-tertiary-fixed-dim: #7ad4a0;
+  --color-inverse-surface: #0d2418;
+  --color-on-primary-container: #eaf6ef;
   --color-on-secondary: #ffffff;
   --color-on-error-container: #93000a;
-  --color-surface-container-high: #ebe8e0;
-  --color-inverse-primary: #8bc34a;
+  --color-surface-container-high: #d5ecde;
+  --color-inverse-primary: #ecc077;
   --color-background: #ffffff;
   --color-error: #ba1a1a;
   --color-on-primary: #ffffff;
-  --color-gold: #3f6e15;
-  --color-gold-soft: #558b1f;
+  --color-gold: #d4943a;
+  --color-gold-soft: #e2a558;
   --color-paper: #ffffff;
-  --color-paper-foreground: #111827;
-  --color-paper-muted: #374151;
-  --color-ink: #111827;
+  --color-paper-foreground: #1e1915;
+  --color-paper-muted: #4a423a;
+  --color-ink: #1e1915;
+  --color-brand-gold: #d4943a;
+  --color-brand-gold-hover: #b3751e;
+  --color-brand-gold-soft: #eaf6ef;
+  --color-brand-emerald: #1b564a;
+  --color-brand-emerald-hover: #134037;
+  --color-brand-emerald-soft: #edf5f3;
+  --color-brand-sandstone: #eaf6ef;
+  --color-brand-umber: #1e1915;
+  --color-brand-pine-dark: #0d2418;
 
   --spacing-margin: 2.5rem;
   --spacing-margin-mobile: 1.25rem;
@@ -76,10 +85,10 @@
   --radius-xl: 3rem;
   --radius-full: 9999px;
 
-  --font-heading: var(--font-heading), "Oswald", "Bebas Neue", "DIN Condensed", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: var(--font-heading), "Oswald", "Bebas Neue", "DIN Condensed", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: var(--font-heading), "Oswald", "Bebas Neue", "DIN Condensed", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: var(--font-sans), "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: var(--font-montserrat), "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-montserrat), "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: var(--font-montserrat), "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: var(--font-poppins), "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -91,13 +100,13 @@
   body {
     overscroll-behavior: none;
     background-color: #ffffff;
-    color: #1c1917;
-    font-family: var(--font-sans), "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #1e1915;
+    font-family: var(--font-poppins), "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading), "Oswald", "Bebas Neue", "DIN Condensed", -apple-system, sans-serif;
-    font-weight: 600;
-    letter-spacing: 0.02em;
+    font-family: var(--font-montserrat), "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.015em;
   }
   main > :first-child {
     margin-top: 0 !important;
@@ -205,8 +214,8 @@
 .font-headline-sm,
 .font-heading,
 .font-serif {
-  font-family: var(--font-heading), "Oswald", "Bebas Neue", "DIN Condensed", -apple-system, sans-serif;
-  letter-spacing: 0.02em;
+  font-family: var(--font-montserrat), "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.015em;
 }
 
 .font-body-lg,
@@ -500,8 +509,8 @@
 }
 
 .font-display {
-  font-family: var(--font-heading), "Oswald", "Bebas Neue", "DIN Condensed", -apple-system, sans-serif;
-  letter-spacing: 0.02em;
+  font-family: var(--font-montserrat), "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.02em;
 }
 
 /* ────────── Alpine Atmosphere & Misty Edge Blending ────────── */
@@ -594,8 +603,8 @@
 .region-seo-prose h3,
 .region-seo-prose h4 {
   color: #1c1917;
-  font-family: var(--font-heading), "Oswald", sans-serif;
-  letter-spacing: 0.015em;
+  font-family: var(--font-montserrat), "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.01em;
   line-height: 1.25;
 }
 
@@ -604,8 +613,8 @@
   margin-bottom: 0.75rem;
   font-size: 1.65rem;
   font-weight: 700;
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid #cde4d6;
 }
 
 .region-seo-prose h3 {
@@ -613,7 +622,7 @@
   margin-bottom: 0.5rem;
   font-size: 1.28rem;
   font-weight: 600;
-  color: #3f6e15;
+  color: #1b564a;
 }
 
 .region-seo-prose h4 {
@@ -645,30 +654,30 @@
 }
 
 .region-seo-prose a {
-  color: #3f6e15;
-  font-weight: 500;
+  color: #208048;
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .region-seo-prose a:hover {
-  color: #315710;
+  color: #1b564a;
 }
 
 .region-seo-prose blockquote {
   margin: 1.25rem 0;
-  border-left: 4px solid #3f6e15;
-  background-color: #faf9f6;
-  padding: 0.9rem 1.2rem;
+  border-left: 4px solid #d4943a;
+  background-color: #eaf6ef;
+  padding: 0.95rem 1.2rem;
   border-radius: 0 0.75rem 0.75rem 0;
-  color: #1c1917;
+  color: #1e1915;
   font-style: italic;
 }
 
 .region-seo-prose hr {
   margin: 1.75rem 0;
   border: 0;
-  border-top: 1px solid #e7e3dc;
+  border-top: 1px solid #cde4d6;
 }
 
 .region-seo-prose figure,
@@ -681,7 +690,7 @@
 .region-seo-prose figcaption {
   margin-top: 0.45rem;
   font-size: 0.78rem;
-  color: #64748b;
+  color: #6b6258;
   text-align: center;
 }
 
@@ -692,34 +701,73 @@
   font-size: 0.88rem;
   overflow: hidden;
   border-radius: 0.75rem;
-  border: 1px solid #e2e8f0;
+  border: 1px solid #cde4d6;
 }
 
 .region-seo-prose th,
 .region-seo-prose td {
-  border: 1px solid #e2e8f0;
+  border: 1px solid #cde4d6;
   padding: 0.65rem 0.85rem;
   text-align: left;
 }
 
 .region-seo-prose th {
-  background-color: #f8fafc;
-  color: #1c1917;
+  background-color: #eaf6ef;
+  color: #1b564a;
   font-weight: 600;
 }
 
-/* ────────── Admin Portal Crisp Rectangular UI Tokens ────────── */
+/* ────────── Admin Portal Mundum Editorial Workspace Tokens ────────── */
 .admin-portal {
-  --radius-sm: 2px;
-  --radius-md: 3px;
-  --radius-lg: 4px;
-  --radius-xl: 4px;
-  --radius-2xl: 6px;
-  --radius-3xl: 8px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+  --radius-3xl: 22px;
 }
 
 .admin-portal input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
 .admin-portal select,
 .admin-portal textarea {
-  border-radius: 3px !important;
+  border-radius: 10px;
+}
+
+/* ────────── Hero Editorial Reveal & Auto-Advance Timer ────────── */
+@keyframes hero-reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-top-timer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-hero-reveal {
+  animation: hero-reveal-up 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-timer {
+  transform-origin: left;
+  animation: hero-top-timer 5s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-reveal,
+  .animate-hero-timer {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

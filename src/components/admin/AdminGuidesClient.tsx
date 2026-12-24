@@ -313,7 +313,7 @@ export default function AdminGuidesClient({
           <button
             type="button"
             onClick={startNew}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#3f6e15] hover:bg-[#315710] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#208048] hover:bg-[#1b564a] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>New Guide</span>
@@ -348,20 +348,20 @@ export default function AdminGuidesClient({
         {/* Guide Editor Form + Live SEO Meter */}
         <form
           onSubmit={handleSave}
-          className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs space-y-6"
+          className="rounded-2xl border border-[#cde4d6] bg-white p-5 sm:p-7 shadow-xs space-y-6"
         >
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div className="flex items-center gap-2.5">
-              <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#3f6e15]/10 text-[#3f6e15]">
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#208048]/10 text-[#208048]">
                 <BookOpen className="h-4.5 w-4.5" />
               </span>
               <div>
-                <h2 className="font-heading text-xl font-bold text-[#1c1917]">
+                <h2 className="font-heading text-xl font-bold text-[#1e1915]">
                   {editingId ? "Edit Travel Guide" : "Create New Travel Guide"}
                 </h2>
                 <p className="text-xs text-[#57534d]">
                   Live preview:{" "}
-                  <span className="font-mono text-[#3f6e15]">
+                  <span className="font-mono text-[#208048]">
                     /guides/{effectiveSlug || "your-guide-slug"}
                   </span>
                 </p>
@@ -374,7 +374,7 @@ export default function AdminGuidesClient({
                   href={`/guides/${effectiveSlug}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-[#f8fafc] hover:border-[#3f6e15] hover:text-[#3f6e15] px-3.5 py-2 text-xs font-semibold text-[#1c1917] transition-colors"
+                  className="inline-flex items-center gap-1 rounded-full border border-[#cde4d6] bg-[#f6fbf8] hover:border-[#208048] hover:text-[#208048] px-3.5 py-2 text-xs font-semibold text-[#1e1915] transition-colors"
                 >
                   <span>Preview Live</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -385,7 +385,7 @@ export default function AdminGuidesClient({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#3f6e15] hover:bg-[#315710] disabled:opacity-60 px-5 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#208048] hover:bg-[#1b564a] disabled:opacity-60 px-5 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-xs transition-colors cursor-pointer"
                 >
                   <Save className="h-3.5 w-3.5" />
                   <span>
@@ -424,7 +424,7 @@ export default function AdminGuidesClient({
                       }));
                     }}
                     placeholder="e.g. Kathmandu, Nepal: Complete Travel Guide to Attractions, Culture & Things to Do"
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                    className="w-full rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2.5 text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
                   />
                 </div>
 
@@ -441,7 +441,7 @@ export default function AdminGuidesClient({
                       setForm((prev) => ({ ...prev, slug: e.target.value }));
                     }}
                     placeholder="kathmandu-nepal-travel-guide"
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-mono text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                    className="w-full rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2.5 text-sm font-mono text-[#1e1915] focus:border-[#208048] focus:outline-none"
                   />
                 </div>
 
@@ -457,7 +457,7 @@ export default function AdminGuidesClient({
                       setForm((prev) => ({ ...prev, location: e.target.value }))
                     }
                     placeholder="Kathmandu, Nepal"
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                    className="w-full rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2.5 text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
                   />
                 </div>
               </div>
@@ -474,7 +474,7 @@ export default function AdminGuidesClient({
                     setForm((prev) => ({ ...prev, subtitle: e.target.value }))
                   }
                   placeholder="Ancient stupas, mountain gear prep, heritage squares, and pre-trek rituals in Nepal's capital."
-                  className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                  className="w-full rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2.5 text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
                 />
               </div>
 
@@ -494,7 +494,7 @@ export default function AdminGuidesClient({
                       }))
                     }
                     placeholder="/images/trips/kathmandu.jpg"
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-mono text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                    className="w-full rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2.5 text-sm font-mono text-[#1e1915] focus:border-[#208048] focus:outline-none"
                   />
                 </div>
 
@@ -517,7 +517,7 @@ export default function AdminGuidesClient({
                         }));
                       }
                     }}
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                    className="w-full rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2.5 text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
                   >
                     <option value="">Custom path / URL...</option>
                     {HERO_IMAGE_PRESETS.map((preset) => (
@@ -530,8 +530,8 @@ export default function AdminGuidesClient({
               </div>
 
               {/* SEO Metadata Panel */}
-              <div className="rounded-2xl border border-[#3f6e15]/25 bg-[#f8f7f4] p-4 space-y-3.5">
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#3f6e15]">
+              <div className="rounded-2xl border border-[#208048]/25 bg-[#f6fbf8] p-4 space-y-3.5">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#208048]">
                   Guide SEO Metadata
                 </p>
 
@@ -550,7 +550,7 @@ export default function AdminGuidesClient({
                       }))
                     }
                     placeholder="e.g. Kathmandu travel guide"
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                    className="w-full rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2 text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
                   />
                 </div>
 
@@ -574,7 +574,7 @@ export default function AdminGuidesClient({
                       }))
                     }
                     placeholder="Kathmandu Travel Guide: Top Things to Do Before Your Trek"
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                    className="w-full rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2 text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
                   />
                 </div>
 
@@ -598,12 +598,12 @@ export default function AdminGuidesClient({
                       }))
                     }
                     placeholder="Explore Kathmandu's UNESCO temples, Thamel gear shops, local cuisine, and acclimatization tips before heading to Everest or Annapurna."
-                    className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-[#1c1917] focus:border-[#3f6e15] focus:outline-none"
+                    className="w-full rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2 text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
                   />
                 </div>
               </div>
 
-              <label className="inline-flex items-center gap-2.5 text-sm font-medium text-[#1c1917] cursor-pointer">
+              <label className="inline-flex items-center gap-2.5 text-sm font-medium text-[#1e1915] cursor-pointer">
                 <input
                   type="checkbox"
                   disabled={!canWrite}
@@ -614,7 +614,7 @@ export default function AdminGuidesClient({
                       isPublished: e.target.checked,
                     }))
                   }
-                  className="h-4 w-4 rounded border-slate-300 text-[#3f6e15] focus:ring-[#3f6e15]"
+                  className="h-4 w-4 rounded border-slate-300 text-[#208048] focus:ring-[#208048]"
                 />
                 <span>Published &amp; available to attach in itinerary days</span>
               </label>
@@ -636,7 +636,7 @@ export default function AdminGuidesClient({
           {/* Full-Width Google Docs Rich Content Editor */}
           <div className="pt-2 space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-[11px] font-bold uppercase tracking-wider text-[#3f6e15]">
+              <label className="text-[11px] font-bold uppercase tracking-wider text-[#208048]">
                 Guide Article Body (Google Docs Editor)
               </label>
               <span className="text-xs text-[#57534d]">
@@ -656,10 +656,10 @@ export default function AdminGuidesClient({
         </form>
 
         {/* Saved Travel Guides Directory */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs space-y-5">
+        <div className="rounded-2xl border border-[#cde4d6] bg-white p-5 sm:p-7 shadow-xs space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
-              <h2 className="font-heading text-xl font-bold text-[#1c1917]">
+              <h2 className="font-heading text-xl font-bold text-[#1e1915]">
                 Published &amp; Draft Travel Guides ({guides.length})
               </h2>
               <p className="text-xs text-[#57534d]">
@@ -670,8 +670,8 @@ export default function AdminGuidesClient({
           </div>
 
           {guides.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-slate-300 bg-[#f8fafc] p-8 text-center space-y-2">
-              <p className="text-sm font-semibold text-[#1c1917]">
+            <div className="rounded-xl border border-dashed border-slate-300 bg-[#f6fbf8] p-8 text-center space-y-2">
+              <p className="text-sm font-semibold text-[#1e1915]">
                 No travel guides created yet
               </p>
               <p className="text-xs text-[#57534d]">
@@ -704,8 +704,8 @@ export default function AdminGuidesClient({
                     key={g.id}
                     className={`rounded-xl border p-4 transition-all flex flex-col justify-between gap-4 ${
                       editingId === g.id
-                        ? "border-[#3f6e15] bg-[#3f6e15]/[0.03] ring-1 ring-[#3f6e15]/20"
-                        : "border-slate-200 bg-[#f8fafc]/60 hover:bg-white"
+                        ? "border-[#208048] bg-[#208048]/[0.03] ring-1 ring-[#208048]/20"
+                        : "border-[#cde4d6] bg-[#f6fbf8]/60 hover:bg-white"
                     }`}
                   >
                     <div className="flex items-start gap-3.5 min-w-0">
@@ -713,7 +713,7 @@ export default function AdminGuidesClient({
                       <img
                         src={g.heroImage || "/images/trips/kathmandu.jpg"}
                         alt={g.title}
-                        className="h-16 w-20 shrink-0 rounded-lg object-cover border border-slate-200"
+                        className="h-16 w-20 shrink-0 rounded-lg object-cover border border-[#cde4d6]"
                       />
                       <div className="min-w-0 flex-1 space-y-1">
                         <div className="flex flex-wrap items-center gap-1.5">
@@ -721,7 +721,7 @@ export default function AdminGuidesClient({
                             className={`rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase ${
                               g.isPublished
                                 ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                                : "border-slate-200 bg-slate-100 text-slate-600"
+                                : "border-[#cde4d6] bg-slate-100 text-slate-600"
                             }`}
                           >
                             {g.isPublished ? "Published" : "Draft"}
@@ -735,21 +735,21 @@ export default function AdminGuidesClient({
                             · {g.location}
                           </span>
                         </div>
-                        <h3 className="font-heading text-base font-bold text-[#1c1917] leading-snug line-clamp-2">
+                        <h3 className="font-heading text-base font-bold text-[#1e1915] leading-snug line-clamp-2">
                           {g.title}
                         </h3>
-                        <p className="text-[11px] font-mono text-[#3f6e15] truncate">
+                        <p className="text-[11px] font-mono text-[#208048] truncate">
                           /guides/{g.slug}
                         </p>
                       </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200/70">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#cde4d6]/70">
                       <Link
                         href={`/guides/${g.slug}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#3f6e15] hover:underline"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#208048] hover:underline"
                       >
                         <span>View Live</span>
                         <ArrowUpRight className="h-3.5 w-3.5" />
@@ -760,7 +760,7 @@ export default function AdminGuidesClient({
                           <button
                             type="button"
                             onClick={() => startEdit(g)}
-                            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white hover:border-[#3f6e15] hover:text-[#3f6e15] px-2.5 py-1.5 text-xs font-semibold text-[#1c1917] transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1 rounded-lg border border-[#cde4d6] bg-white hover:border-[#208048] hover:text-[#208048] px-2.5 py-1.5 text-xs font-semibold text-[#1e1915] transition-colors cursor-pointer"
                           >
                             <Edit3 className="h-3.5 w-3.5" />
                             <span>Edit</span>

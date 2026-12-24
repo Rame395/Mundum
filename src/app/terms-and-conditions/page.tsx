@@ -10,7 +10,7 @@ import { buildBreadcrumbJsonLd } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Terms and Conditions",
   description:
-    "Booking contract terms, deposits, cancellations, domestic mountain flight delays, travel insurance requirements, and trekker responsibilities with Brothers Holidays Adventure.",
+    "Booking contract terms, deposits, cancellations, domestic mountain flight delays, travel insurance requirements, and trekker responsibilities with Mundum Travels.",
 };
 
 const SECTIONS = [
@@ -18,7 +18,7 @@ const SECTIONS = [
     id: "booking-contract",
     title: "1. Booking & Advance Deposit",
     paragraphs: [
-      "A booking with Brothers Holidays Adventure Pvt. Ltd. is confirmed once we receive a completed reservation request alongside a 20% advance deposit per traveller (or higher advance where third-party airline tickets, Bhutan/Tibet permits, or helicopter charters require upfront settlement).",
+      "A booking with Mundum Travels Pvt. Ltd. is confirmed once we receive a completed reservation request alongside a 20% advance deposit per traveller (or higher advance where third-party airline tickets, Bhutan/Tibet permits, or helicopter charters require upfront settlement).",
       "Upon confirmation, we reserve trekking permits, Kathmandu accommodation, domestic mountain flights, and licensed crew allocations on your selected departure dates.",
     ],
   },
@@ -74,7 +74,7 @@ const SECTIONS = [
     id: "governing-law",
     title: "8. Governing Law",
     paragraphs: [
-      "All services operated by Brothers Holidays Adventure Pvt. Ltd. (Govt. Regd. 58177/068/069, Thamel, Kathmandu) are governed by the tourism and civil laws of Nepal.",
+      "All services operated by Mundum Travels Pvt. Ltd. (Govt. Regd. 58177/068/069, Thamel, Kathmandu) are governed by the tourism and civil laws of Nepal.",
     ],
   },
 ];
@@ -94,10 +94,10 @@ export default function TermsAndConditionsPage() {
         <CompanyPageHero
           eyebrow="Company · Booking Agreement"
           title="Terms and Conditions"
-          subtitle="Clear, plain-language booking terms for all treks, tours, and mountaineering departures operated by Brothers Holidays Adventure Pvt. Ltd. in Nepal, Tibet, and Bhutan."
+          subtitle="Clear, plain-language booking terms for all treks, tours, and mountaineering departures operated by Mundum Travels Pvt. Ltd. in Nepal, Tibet, and Bhutan."
           imageSrc="/images/trips/gokyo.jpg"
           imageAlt="Turquoise Gokyo lakes and glacial ridges in the Everest region"
-          metaNote="Last updated: November 2026 · Brothers Holidays Adventure Pvt. Ltd., Thamel, Kathmandu"
+          metaNote="Last updated: November 2026 · Mundum Travels Pvt. Ltd., Thamel, Kathmandu"
         />
 
         <div className="relative w-full overflow-hidden bg-white py-12 sm:py-16">

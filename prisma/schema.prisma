@@ -423,7 +423,7 @@ model JournalPost {
   content          String     @db.Text @default("")
   image            String     @default("")
   authorId         String?
-  authorName       String     @default("Brothers Field Team")
+  authorName       String     @default("Mundum Field Team")
   authorRole       String     @default("Senior Alpine Lead")
   category         String     @default("Field Dispatch")
   tags             String[]   @default([])
@@ -631,9 +631,9 @@ model NewsletterSubscriber {
 
 model SiteSetting {
   id                     String   @id @default("default")
-  siteName               String   @default("BROTHERS Holidays Adventure")
+  siteName               String   @default("Mundum Travels")
   tagline                String   @default("Himalayan Field Journal & Premium Expeditions")
-  contactEmail           String   @default("info@brothersholidays.com")
+  contactEmail           String   @default("info@mundumtravels.com")
   contactPhone           String   @default("+977-1-4700000")
   whatsappNumber         String   @default("+9779800000000")
   officeAddress          String   @default("Thamel, Kathmandu 44600, Nepal")
@@ -660,7 +660,7 @@ model SiteSetting {
   facebookPixelId        String?
 
   // Default Global SEO
-  defaultMetaTitle       String   @default("BROTHERS Holidays Adventure — Himalayan Field Journal & Premium Expeditions")
+  defaultMetaTitle       String   @default("Mundum Travels — Himalayan Field Journal & Nepal Trekking Expeditions")
   defaultMetaDescription String   @default("An alpine editorial journal of routes across Nepal, mapped with absolute elevation, topographic precision, and zero commercial filler.") @db.Text
   defaultOgImage         String   @default("/images/trips/hero-ama-dablam.jpg")
 
@@ -890,4 +890,33 @@ model UrlRedirect {
   updatedAt  DateTime @updatedAt
 
   @@index([isActive])
+}
+
+model HeroSlide {
+  id          String   @id @default(cuid())
+  title       String
+  subtitle    String   @default("")
+  duration    String   @default("")
+  altitude    String   @default("")
+  imageUrl    String
+  linkUrl     String   @default("/destinations")
+  ctaLabel    String   @default("Explore now")
+  sortOrder   Int      @default(0)
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isPublished, sortOrder])
+}
+
+model HomeFaq {
+  id          String   @id @default(cuid())
+  question    String
+  answer      String   @db.Text
+  sortOrder   Int      @default(0)
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([isPublished, sortOrder])
 }

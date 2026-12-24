@@ -1,12 +1,12 @@
-# BROTHERS Holidays Adventure — Premium Himalayan Expeditions & Field Journal
+# Mundum Travels — Premium Himalayan Expeditions & Field Journal
 
-> Production-grade, high-performance web platform for **BROTHERS Holidays Adventure** (Est. Kathmandu, Nepal). Engineered with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, and Three.js procedural WebGL terrain rendering.
+> Production-grade, high-performance web platform for **Mundum Travels** (Est. Kathmandu, Nepal). Engineered with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, and Three.js procedural WebGL terrain rendering.
 
 ---
 
 ## 🏔️ Brand Overview
 
-**BROTHERS Holidays Adventure** is an elite Himalayan expedition and high-altitude trekking outfitter based in Kathmandu, Nepal. The platform serves as their digital flagship, integrating topographic survey profiles, live elevation telemetry, an interactive booking engine, comprehensive route cartography, and an editorial alpine journal.
+**Mundum Travels** is an elite Himalayan expedition and high-altitude trekking outfitter based in Kathmandu, Nepal. The platform serves as their digital flagship, integrating topographic survey profiles, live elevation telemetry, an interactive booking engine, comprehensive route cartography, and an editorial alpine journal.
 
 ---
 
@@ -30,8 +30,8 @@ kharka-trekking/
 ├── public/
 │   ├── images/
 │   │   ├── trips/                     # 16 High-resolution expedition destination assets
-│   │   ├── brothers_holidays_adventure_logo_8k.png # Official 8K master logo
-│   │   ├── brothers_logo_navbar.png   # Optimized transparent navbar & footer logo
+│   │   ├── mundum_travels_logo.png    # Official Mundum Travels master logo
+│   │   ├── mundum_logo_navbar.png     # Optimized transparent dark-surface logo
 │   │   ├── cta-himalaya-bg.jpg        # Newsletter & banner mountain backdrop
 │   │   ├── footer-bg-himalaya.jpg     # Animated footer mountain backdrop
 │   │   ├── himalaya-poster.jpg        # Video fallback poster
@@ -129,4 +129,4 @@ npm start
 ---
 
 ## 📜 License & Ownership
-© 2026 Brothers Holidays Adventure Pvt. Ltd. All rights reserved.
+© 2026 Mundum Travels Pvt. Ltd. All rights reserved.

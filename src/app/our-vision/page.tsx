@@ -10,7 +10,7 @@ import { buildBreadcrumbJsonLd } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Our Vision",
   description:
-    "How Brothers Holidays Adventure leads responsible, Sherpa-guided Himalayan treks and expeditions out of Kathmandu with fair porter welfare and transparent pricing.",
+    "How Mundum Travels leads responsible, Sherpa-guided Himalayan treks and expeditions out of Kathmandu with fair porter welfare and transparent pricing.",
 };
 
 const PILLARS = [

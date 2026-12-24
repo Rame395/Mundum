@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import prisma from "@/lib/prisma";
+import { normalizeImageSrc } from "@/lib/image-src";
 import { requireAdminApi } from "@/lib/auth/guards";
 import { revalidatePublicCatalog, slugify } from "@/lib/admin-cache";
 
@@ -52,7 +53,7 @@ export async function POST(request: Request) {
         name: d.name,
         slug: normalizedSlug,
         blurb: d.blurb,
-        heroImage: d.heroImage,
+        heroImage: normalizeImageSrc(d.heroImage),
         sortOrder: d.sortOrder,
         isActive: d.isActive,
       },

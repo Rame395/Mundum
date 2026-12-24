@@ -1,11 +1,11 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  ArrowRight,
   ArrowUp,
   Clock,
   Mail,
@@ -15,7 +15,6 @@ import {
 } from "lucide-react";
 import type { SiteSettingDTO } from "@/lib/types";
 import { ScrollReveal } from "@/components/motion/ScrollReveal";
-import FooterAlpineParallax from "@/components/site/FooterAlpineParallax";
 
 function FacebookColorLogo() {
   return (
@@ -109,19 +108,28 @@ function TripAdvisorColorLogo() {
 
 export default function Footer({ settings }: { settings?: SiteSettingDTO }) {
   const pathname = usePathname();
-  const footerRef = useRef<HTMLElement>(null);
 
-  const contactEmail = settings?.contactEmail || "info@brothersholidays.com";
-  const contactPhone = settings?.contactPhone || "+977-1-4700000";
-  const whatsappNumber = settings?.whatsappNumber || "+9779800000000";
+  const nepalAddress =
+    !settings?.officeAddress ||
+    settings.officeAddress === "Thamel, Kathmandu 44600, Nepal"
+      ? "Nil Saraswoti Marg, Gairidhara, Kathmandu"
+      : settings.officeAddress;
+  const nepalPhone =
+    !settings?.contactPhone || settings.contactPhone === "+977-1-4700000"
+      ? "+977 985 113 7860"
+      : settings.contactPhone;
+  const contactEmail =
+    !settings?.contactEmail || settings.contactEmail === "info@mundumtravels.com"
+      ? "info@ommundumtreks.com"
+      : settings.contactEmail;
+  const indiaPhone = "+91 987 306 6433";
+  const whatsappNumber = settings?.whatsappNumber || "+9779851137860";
   const whatsappDigits = whatsappNumber.replace(/[^\d]/g, "");
   const whatsappUrl = whatsappDigits ? `https://wa.me/${whatsappDigits}` : "";
-  const officeAddress =
-    settings?.officeAddress || "Thamel, Kathmandu 44600, Nepal";
   const officeHours = settings?.officeHours || "Sun–Fri · 9 AM – 6 PM NPT";
   const footerDescription =
     settings?.footerDescription ||
-    "Kathmandu-based trekking and mountaineering outfitter leading small groups across Nepal, Tibet, and Bhutan with local Sherpa leadership.";
+    "Kathmandu-based trekking and mountaineering outfitter leading small groups across Nepal, Tibet, and Bhutan with trusted local leadership.";
   const registrationNo =
     settings?.registrationNo || "Govt. Regd. 58177/068/069 · TAAN · NMA · NTB";
   const facebookUrl = settings?.facebookUrl?.trim() || "https://facebook.com";
@@ -164,171 +172,322 @@ export default function Footer({ settings }: { settings?: SiteSettingDTO }) {
   }
 
   return (
-    <footer
-      ref={footerRef}
-      className="relative w-full overflow-hidden bg-[#142136] text-white text-sm"
-    >
-      {/* Animated Himalayan Trekkers Panoramic Divider */}
-      <FooterAlpineParallax containerRef={footerRef} />
+    <footer className="relative w-full overflow-hidden bg-[#071525] text-white text-sm">
+      {/* Top Signature Brand Accent Hairline */}
+      <div
+        aria-hidden="true"
+        className="relative z-20 h-[3px] w-full bg-gradient-to-r from-[#1b564a] via-[#d4943a] to-[#1b564a]"
+      />
 
-      {/* 1. Balanced 4-Column Footer Grid */}
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-7 sm:pt-8 pb-8 sm:pb-9">
-        <ScrollReveal distance={22}>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-x-8 gap-y-7">
-            {/* Col 1: Brand & Colorful Official Social Media Icons */}
-            <div className="sm:col-span-2 lg:col-span-4 space-y-3.5 lg:pr-6">
-              <Link
-                href="/"
-                className="inline-block"
-                aria-label="BROTHERS Holidays Adventure Home"
-              >
-                <Image
-                  src="/images/brothers_logo_navbar.png"
-                  alt="BROTHERS Holidays Adventure"
-                  width={160}
-                  height={44}
-                  sizes="160px"
-                  className="h-11 w-auto object-contain"
-                />
-              </Link>
-              <p className="text-slate-300 text-[13px] leading-relaxed max-w-sm">
-                {footerDescription}
-              </p>
-              <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
-                {socialLinks.map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={s.label}
-                    title={s.label}
-                    className="inline-flex rounded-full transition-transform duration-200 hover:-translate-y-1 hover:scale-110 active:scale-95"
-                  >
-                    {s.logo}
-                  </a>
-                ))}
-              </div>
-            </div>
+      {/* Right-Anchored Illustrated Moonlit Trekker Backdrop */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-[54%] z-0 overflow-hidden"
+      >
+        <Image
+          src="/images/footer-hiker-moon.avif"
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 54vw, 100vw"
+          className="object-cover object-[62%_26%] opacity-40 lg:opacity-90"
+        />
+        {/* Seamless blend from deep midnight left canvas into the artwork */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(90deg, #071525 0%, rgba(7,21,37,0.88) 22%, rgba(7,21,37,0.22) 60%, rgba(7,21,37,0.32) 100%)",
+          }}
+        />
+        <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#071525]/85 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#050f1b] via-[#071525]/55 to-transparent" />
+      </div>
 
-            {/* Col 2: Kathmandu Office */}
-            <div className="lg:col-span-3 lg:border-l lg:border-white/10 lg:pl-7 space-y-2.5">
-              <div className="flex items-center gap-2 text-white">
-                <MapPin className="w-4 h-4 text-[#a3cf75]" aria-hidden="true" />
-                <h4 className="text-xs font-bold uppercase tracking-[0.16em]">
-                  Kathmandu Office
-                </h4>
-              </div>
-              <div className="space-y-2 text-slate-300 text-[13px]">
-                <p className="leading-snug font-medium text-white">
-                  {officeAddress}
-                </p>
-                <p className="tabular-nums">
-                  <a
-                    href={`tel:${contactPhone.replace(/[^+\d]/g, "")}`}
-                    className="inline-flex items-center gap-2 hover:text-[#a3cf75] transition-colors"
+      {/* Main Footer Content (Left & Center Columns + Open Showcase on Right) */}
+      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20">
+        <ScrollReveal distance={20}>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-stretch">
+            {/* Left 8 Columns: Brand, Quick Links, Office Contact */}
+            <div className="lg:col-span-8 space-y-10">
+              {/* Top Brand Row + Trip CTA Pill on Tablet/Mobile */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-8 border-b border-white/10">
+                <div className="space-y-4 max-w-md">
+                  <Link
+                    href="/"
+                    className="group inline-flex items-center gap-3"
+                    aria-label="Mundum Travels Home"
                   >
-                    <Phone className="w-3.5 h-3.5 text-[#34E0A1]" aria-hidden="true" />
-                    <span>{contactPhone}</span>
-                  </a>
-                </p>
-                <p>
-                  <a
-                    href={`mailto:${contactEmail}`}
-                    className="inline-flex items-center gap-2 hover:text-[#a3cf75] transition-colors"
-                  >
-                    <Mail className="w-3.5 h-3.5 text-[#34E0A1]" aria-hidden="true" />
-                    <span>{contactEmail}</span>
-                  </a>
-                </p>
-                <p className="inline-flex items-center gap-2 text-xs text-slate-400">
-                  <Clock className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
-                  <span>{officeHours}</span>
-                </p>
-              </div>
-            </div>
-
-            {/* Col 3: Popular Treks */}
-            <div className="lg:col-span-2 lg:border-l lg:border-white/10 lg:pl-7 space-y-2.5">
-              <h4 className="text-xs font-bold uppercase tracking-[0.16em] text-white">
-                Popular Treks
-              </h4>
-              <ul className="space-y-2 text-slate-300 text-[13px]">
-                {[
-                  {
-                    name: "Everest Base Camp",
-                    href: "/destinations/everest-base-camp-trek",
-                  },
-                  {
-                    name: "Annapurna Circuit",
-                    href: "/destinations/annapurna-circuit-trek",
-                  },
-                  {
-                    name: "Langtang Valley",
-                    href: "/destinations/langtang-valley-trek",
-                  },
-                  {
-                    name: "Manaslu Circuit",
-                    href: "/destinations/manaslu-circuit-trek",
-                  },
-                  {
-                    name: "EBC Heli Return",
-                    href: "/destinations/everest-base-camp-trek-helicopter-return",
-                  },
-                ].map((trek) => (
-                  <li key={trek.href}>
-                    <Link
-                      href={trek.href}
-                      className="group inline-flex items-center gap-1.5 hover:text-white transition-colors"
-                    >
-                      <span className="h-1 w-1 rounded-full bg-[#a3cf75] opacity-0 group-hover:opacity-100 transition-opacity" />
-                      <span className="transition-transform duration-200 group-hover:translate-x-0.5">
-                        {trek.name}
+                    <Image
+                      src="/images/mundum_mark.png"
+                      alt=""
+                      width={60}
+                      height={44}
+                      className="h-11 w-auto object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
+                    />
+                    <span className="flex flex-col leading-none">
+                      <span className="font-heading font-extrabold uppercase text-[20px] tracking-[0.02em] text-white">
+                        Mundum <span className="text-[#d4943a]">Travels</span>
                       </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+                      <span className="mt-1 text-[12px] font-semibold tracking-[0.04em] text-[#ecc077]">
+                        मुन्दुम ट्राभल्स
+                      </span>
+                    </span>
+                  </Link>
+
+                  <p className="text-slate-300/90 text-[13.5px] leading-relaxed">
+                    {footerDescription}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                  {socialLinks.map((s) => (
+                    <a
+                      key={s.label}
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={s.label}
+                      title={s.label}
+                      className="inline-flex rounded-full transition-transform duration-200 hover:-translate-y-1 hover:scale-110 active:scale-95"
+                    >
+                      {s.logo}
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              {/* Structured 3-Column Links & Kathmandu Office */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-8">
+                {/* Popular Treks */}
+                <div className="space-y-3.5">
+                  <h4 className="font-heading text-xs font-bold uppercase tracking-[0.18em] text-[#ecc077]">
+                    Popular Treks
+                  </h4>
+                  <ul className="space-y-2.5 text-slate-300 text-[13.5px]">
+                    {[
+                      {
+                        name: "Everest Base Camp",
+                        href: "/destinations/everest-base-camp-trek",
+                      },
+                      {
+                        name: "Annapurna Circuit",
+                        href: "/destinations/annapurna-circuit-trek",
+                      },
+                      {
+                        name: "Langtang Valley",
+                        href: "/destinations/langtang-valley-trek",
+                      },
+                      {
+                        name: "Manaslu Circuit",
+                        href: "/destinations/manaslu-circuit-trek",
+                      },
+                      {
+                        name: "EBC Heli Return",
+                        href: "/destinations/everest-base-camp-trek-helicopter-return",
+                      },
+                    ].map((trek) => (
+                      <li key={trek.href}>
+                        <Link
+                          href={trek.href}
+                          className="group inline-flex items-center gap-2 hover:text-white transition-colors"
+                        >
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#d4943a] opacity-0 group-hover:opacity-100 transition-opacity" />
+                          <span className="transition-transform duration-200 group-hover:translate-x-0.5">
+                            {trek.name}
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Explore */}
+                <div className="space-y-3.5">
+                  <h4 className="font-heading text-xs font-bold uppercase tracking-[0.18em] text-[#ecc077]">
+                    Explore
+                  </h4>
+                  <ul className="space-y-2.5 text-slate-300 text-[13.5px]">
+                    {[
+                      { name: "About Us", href: "/about" },
+                      { name: "All Destinations", href: "/destinations" },
+                      { name: "Travel Guides", href: "/guides" },
+                      { name: "Field Journal", href: "/journal" },
+                      { name: "Booking Policy", href: "/booking-policy" },
+                      { name: "Legal Documents", href: "/legal-documents" },
+                    ].map((link) => (
+                      <li key={link.href}>
+                        <Link
+                          href={link.href}
+                          className="group inline-flex items-center gap-2 hover:text-white transition-colors"
+                        >
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#34d399] opacity-0 group-hover:opacity-100 transition-opacity" />
+                          <span className="transition-transform duration-200 group-hover:translate-x-0.5">
+                            {link.name}
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Get In Touch — Nepal HQ & India Office */}
+                <div className="space-y-4">
+                  <h4 className="font-heading text-lg font-bold text-white tracking-tight">
+                    Get In Touch
+                  </h4>
+
+                  {/* Nepal HQ */}
+                  <div className="space-y-2 text-slate-200 text-[13px]">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#ecc077]">
+                      NEPAL HQ — KATHMANDU
+                    </p>
+                    <p className="inline-flex items-start gap-2.5 leading-snug">
+                      <MapPin
+                        className="w-4 h-4 text-[#d4943a] mt-0.5 shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>{nepalAddress}</span>
+                    </p>
+                    <p className="tabular-nums">
+                      <a
+                        href={`tel:${nepalPhone.replace(/[^+\d]/g, "")}`}
+                        className="inline-flex items-center gap-2.5 hover:text-[#ecc077] transition-colors"
+                      >
+                        <Phone
+                          className="w-4 h-4 text-[#d4943a] shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>{nepalPhone}</span>
+                      </a>
+                    </p>
+                    <p>
+                      <a
+                        href={`mailto:${contactEmail}`}
+                        className="inline-flex items-center gap-2.5 hover:text-[#ecc077] transition-colors break-all"
+                      >
+                        <Mail
+                          className="w-4 h-4 text-[#d4943a] shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>{contactEmail}</span>
+                      </a>
+                    </p>
+                  </div>
+
+                  {/* India Office */}
+                  <div className="space-y-2 pt-1 text-slate-200 text-[13px]">
+                    <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#ecc077]">
+                      <span className="text-[10px] font-extrabold text-white/80">
+                        IN
+                      </span>
+                      <span>INDIA OFFICE — NEW DELHI</span>
+                    </p>
+                    <p className="tabular-nums">
+                      <a
+                        href={`tel:${indiaPhone.replace(/[^+\d]/g, "")}`}
+                        className="inline-flex items-center gap-2.5 hover:text-[#ecc077] transition-colors"
+                      >
+                        <Phone
+                          className="w-4 h-4 text-[#d4943a] shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>{indiaPhone}</span>
+                      </a>
+                    </p>
+                    <p className="inline-flex items-center gap-2.5 text-xs text-slate-400 pt-0.5">
+                      <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" aria-hidden="true" />
+                      <span>{officeHours}</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* We Accept Payment Methods */}
+              <div className="pt-2 space-y-2.5">
+                <p className="font-heading text-[11px] font-bold uppercase tracking-[0.18em] text-[#ecc077]">
+                  We Accept
+                </p>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {/* VISA */}
+                  <span
+                    aria-label="Visa"
+                    className="inline-flex h-8 w-[52px] items-center justify-center rounded-[5px] bg-white shadow-xs"
+                  >
+                    <span className="font-heading text-[13px] font-black italic tracking-tight text-[#1434CB]">
+                      VISA
+                    </span>
+                  </span>
+
+                  {/* AMEX */}
+                  <span
+                    aria-label="American Express"
+                    className="inline-flex h-8 w-[52px] items-center justify-center rounded-[5px] bg-[#006FCF] shadow-xs"
+                  >
+                    <span className="font-heading text-[10px] font-extrabold tracking-wide text-white">
+                      AMEX
+                    </span>
+                  </span>
+
+                  {/* Mastercard */}
+                  <span
+                    aria-label="Mastercard"
+                    className="inline-flex h-8 w-[52px] items-center justify-center rounded-[5px] bg-[#1c2638] ring-1 ring-white/10 shadow-xs"
+                  >
+                    <svg viewBox="0 0 36 22" className="h-5 w-8" aria-hidden="true">
+                      <circle cx="13" cy="11" r="7.5" fill="#EB001B" />
+                      <circle cx="23" cy="11" r="7.5" fill="#F79E1B" fillOpacity="0.92" />
+                    </svg>
+                  </span>
+
+                  {/* UnionPay */}
+                  <span
+                    aria-label="UnionPay"
+                    className="inline-flex h-8 w-[54px] flex-col items-center justify-center rounded-[5px] shadow-xs"
+                    style={{
+                      background:
+                        "linear-gradient(120deg, #00447C 0%, #00447C 46%, #D71E28 54%, #D71E28 100%)",
+                    }}
+                  >
+                    <span className="text-[8.5px] font-extrabold italic leading-none text-white tracking-tight">
+                      UnionPay
+                    </span>
+                    <span className="mt-0.5 h-[2px] w-6 rounded-full bg-[#007B84]" />
+                  </span>
+                </div>
+              </div>
             </div>
 
-            {/* Col 4: Explore (Clean 2-Column Sub-Grid) */}
-            <div className="lg:col-span-3 lg:border-l lg:border-white/10 lg:pl-7 space-y-2.5">
-              <h4 className="text-xs font-bold uppercase tracking-[0.16em] text-white">
-                Explore
-              </h4>
-              <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-slate-300 text-[13px]">
-                {[
-                  { name: "About Us", href: "/about" },
-                  { name: "All Destinations", href: "/destinations" },
-                  { name: "Travel Guides", href: "/guides" },
-                  { name: "Field Journal", href: "/journal" },
-                  { name: "Booking Policy", href: "/booking-policy" },
-                  { name: "Legal Documents", href: "/legal-documents" },
-                  { name: "Contact Us", href: "/contact" },
-                ].map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="group inline-flex items-center gap-1.5 hover:text-white transition-colors"
-                    >
-                      <span className="h-1 w-1 rounded-full bg-[#34E0A1] opacity-0 group-hover:opacity-100 transition-opacity" />
-                      <span className="transition-transform duration-200 group-hover:translate-x-0.5">
-                        {link.name}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+            {/* Right 4 Columns: Open Visual Showcase + Floating Frosted Plan-Trip Card */}
+            <div className="lg:col-span-4 flex flex-col justify-end lg:items-end">
+              <div className="w-full max-w-[340px] rounded-[16px] border border-white/15 bg-[#071525]/70 backdrop-blur-md p-6 shadow-[0_24px_48px_-16px_rgba(0,0,0,0.65)] space-y-4">
+                <span className="inline-flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#ecc077]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#d4943a]" />
+                  2026 / 2027 Departures
+                </span>
+                <h3 className="font-heading font-bold text-white text-[20px] leading-snug">
+                  Ready to plan your Himalayan expedition?
+                </h3>
+                <p className="text-[13px] text-slate-300 leading-relaxed">
+                  Speak directly with our Kathmandu route specialists for custom dates, permits, and private guiding.
+                </p>
+                <Link
+                  href="/contact"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-[10px] bg-[#d4943a] hover:bg-[#b3751e] px-5 py-3 text-[13px] font-semibold text-white shadow-[0_10px_24px_-8px_rgba(212,148,58,0.45)] transition-all"
+                >
+                  <span>Plan Your Trip</span>
+                  <ArrowRight className="h-4 w-4 shrink-0" />
+                </Link>
+              </div>
             </div>
           </div>
         </ScrollReveal>
       </div>
 
-      {/* 2. Crisp Bottom Licensing & Back-to-Top Strip */}
-      <div className="relative z-10 border-t border-white/10 bg-[#0f1a2c]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-3.5 pb-16 sm:py-3.5 flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left text-xs text-slate-300">
-          <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#34E0A1]/15 border border-[#34E0A1]/30 px-3 py-1 text-[11px] font-semibold text-[#34E0A1]">
+      {/* Bottom Licensing & Copyright Strip */}
+      <div className="relative z-10 border-t border-white/10 bg-[#050f1b]/95 backdrop-blur-sm">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-4 pb-16 sm:py-4 flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left text-xs text-slate-300">
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1b564a]/40 border border-[#34d399]/35 px-3 py-1 text-[11px] font-semibold text-[#34d399]">
               <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
               Licensed Nepal Operator
             </span>
@@ -336,16 +495,16 @@ export default function Footer({ settings }: { settings?: SiteSettingDTO }) {
             <span>TAAN · NMA · NTB Registered · Direct Booking</span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-4 lg:pr-14">
             <p>
-              © 2026 {settings?.siteName || "BROTHERS Holidays Adventure"} ·{" "}
+              © 2026 {settings?.siteName || "Mundum Travels"} ·{" "}
               {registrationNo}
             </p>
             <button
               type="button"
               onClick={scrollToTop}
               aria-label="Back to top"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 hover:bg-[#3f6e15] hover:border-[#3f6e15] text-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 hover:bg-[#d4943a] hover:border-[#d4943a] text-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider transition-all cursor-pointer"
             >
               <span>Top</span>
               <ArrowUp className="w-3 h-3" aria-hidden="true" />

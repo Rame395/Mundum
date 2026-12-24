@@ -18,6 +18,7 @@ import {
 import type { JournalPostDTO } from "@/lib/types";
 import { trackNewsletterSignup } from "@/lib/analytics";
 import { SafeImage } from "@/components/site/SafeImage";
+import { normalizeImageSrc } from "@/lib/image-src";
 
 function formatPublishedDate(iso: string): string {
   try {
@@ -34,7 +35,7 @@ function formatPublishedDate(iso: string): string {
 
 function getAuthorInitials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return "BH";
+  if (parts.length === 0) return "MT";
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
@@ -56,23 +57,15 @@ function BlogCoverInner({
 
   if (!src.trim() || failed) {
     return (
-      <div className="relative h-full w-full overflow-hidden bg-gradient-to-br from-[#1b3209] via-[#2b4d12] to-[#0f172a] flex flex-col items-center justify-center p-6 text-center select-none">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-15"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 20% 20%, rgba(255,255,255,0.22) 1px, transparent 1px)",
-            backgroundSize: "22px 22px",
-          }}
-        />
+      <div className="relative h-full w-full overflow-hidden bg-gradient-to-br from-[#13382c] via-[#1b564a] to-[#0f2920] flex flex-col items-center justify-center p-6 text-center select-none">
         <Mountain
-          className="h-10 w-10 text-white/30 mb-3 transition-transform duration-700 group-hover:scale-110"
+          className="h-10 w-10 text-[#ecc077]/60 mb-3 transition-transform duration-700 group-hover:scale-110"
           aria-hidden="true"
         />
-        <span className="font-heading text-lg sm:text-xl font-bold uppercase tracking-wider text-white/80">
+        <span className="font-heading text-lg sm:text-xl font-bold uppercase tracking-wider text-white/85">
           {category}
         </span>
-        <span className="mt-1 text-xs font-medium text-white/55">
+        <span className="mt-1 text-xs font-medium text-[#ecc077]">
           {readingTimeMin} min read
         </span>
       </div>
@@ -81,7 +74,7 @@ function BlogCoverInner({
 
   return (
     <SafeImage
-      src={src}
+      src={normalizeImageSrc(src, "/images/trips/hero-ama-dablam.jpg")}
       alt={alt}
       fill
       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -102,84 +95,37 @@ function BlogCoverMedia(props: {
   return <BlogCoverInner key={props.src} {...props} />;
 }
 
-function RevealCard({
-  children,
-  delayMs = 0,
-  className = "",
-}: {
-  children: React.ReactNode;
-  delayMs?: number;
-  className?: string;
-}) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined") {
-      const id = requestAnimationFrame(() => setVisible(true));
-      return () => cancelAnimationFrame(id);
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            observer.disconnect();
-            break;
-          }
-        }
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      style={{ transitionDelay: `${Math.min(delayMs, 240)}ms` }}
-      className={`blog-reveal ${visible ? "blog-reveal-visible" : ""} ${className}`}
-    >
-      {children}
-    </div>
-  );
-}
-
 const SPO2_LEVELS = [
   {
     altitude: "1,400m · Kathmandu",
     spo2: "98% SpO₂",
     percent: 98,
-    note: "Sea-level baseline · Normal lung arterial flow",
-    gradient: "linear-gradient(90deg, #3f6e15, #558b1f)",
-    tone: "text-[#3f6e15]",
+    note: "Sea-level baseline",
+    gradient: "linear-gradient(90deg, #208048, #34a866)",
+    tone: "text-[#208048]",
   },
   {
     altitude: "3,440m · Namche Bazaar",
     spo2: "88% – 92% SpO₂",
     percent: 90,
-    note: "Active adaptation · Compulsory acclimatization rest day",
-    gradient: "linear-gradient(90deg, #3f6e15, #d97706)",
-    tone: "text-[#3f6e15]",
+    note: "Compulsory rest stop",
+    gradient: "linear-gradient(90deg, #208048, #d4943a)",
+    tone: "text-[#1b564a]",
   },
   {
     altitude: "4,410m · Dingboche",
     spo2: "80% – 85% SpO₂",
     percent: 82,
-    note: "Hypobaric transition · Second acclimatization staging",
-    gradient: "linear-gradient(90deg, #d97706, #b45309)",
-    tone: "text-amber-700",
+    note: "Second acclimatization stage",
+    gradient: "linear-gradient(90deg, #d4943a, #b3751e)",
+    tone: "text-[#9a6315]",
   },
   {
     altitude: "5,164m · Gorak Shep",
     spo2: "75% – 80% SpO₂",
     percent: 77,
-    note: "Extreme threshold · Gamow bag & supplemental O₂ standby",
-    gradient: "linear-gradient(90deg, #b45309, #b91c1c)",
+    note: "Gamow bag & O₂ standby",
+    gradient: "linear-gradient(90deg, #b3751e, #b91c1c)",
     tone: "text-[#b91c1c]",
   },
 ];
@@ -212,37 +158,38 @@ function AltitudeSpo2MeterCard() {
   return (
     <div
       ref={ref}
-      className="rounded-2xl border border-stone-200/90 bg-white p-6 sm:p-7 shadow-xs space-y-5"
+      id="physiology-guide"
+      className="scroll-mt-28 rounded-[18px] border border-[#cde4d6] bg-[#f6fbf8] p-5 space-y-4"
     >
-      <div className="flex items-start justify-between gap-4 border-b border-stone-100 pb-4">
+      <div className="flex items-start justify-between gap-3 border-b border-[#cde4d6] pb-3.5">
         <div>
-          <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#3f6e15]">
-            Field Telemetry Guide
+          <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#b3751e]">
+            Field Telemetry
           </span>
-          <h3 className="font-heading text-2xl font-bold text-[#111827] mt-0.5">
+          <h3 className="font-heading text-lg font-bold text-[#1e1915] mt-0.5">
             Altitude vs. O₂ Saturation
           </h3>
         </div>
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#3f6e15]/10 text-[#3f6e15]">
-          <Activity className="h-5 w-5" aria-hidden="true" />
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white border border-[#cde4d6] text-[#208048]">
+          <Activity className="h-4.5 w-4.5" aria-hidden="true" />
         </span>
       </div>
 
-      <div className="space-y-3.5">
+      <div className="space-y-3">
         {SPO2_LEVELS.map((row, idx) => (
           <div
             key={row.altitude}
-            className="rounded-xl border border-stone-100 bg-[#f8fafc] p-3.5 space-y-2"
+            className="rounded-xl border border-[#cde4d6]/75 bg-white p-3 space-y-1.5"
           >
-            <div className="flex items-center justify-between gap-2 text-sm">
-              <span className="font-semibold text-[#111827]">
+            <div className="flex items-center justify-between gap-2 text-xs">
+              <span className="font-semibold text-[#1e1915]">
                 {row.altitude}
               </span>
               <span className={`font-bold tabular-nums ${row.tone}`}>
                 {row.spo2}
               </span>
             </div>
-            <div className="h-2 w-full overflow-hidden rounded-full bg-stone-200/80">
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#eaf6ef]">
               <div
                 className="h-full rounded-full transition-all duration-1000 ease-out"
                 style={{
@@ -252,16 +199,16 @@ function AltitudeSpo2MeterCard() {
                 }}
               />
             </div>
-            <p className="text-[11px] font-medium text-[#374151]">{row.note}</p>
+            <p className="text-[10.5px] font-medium text-[#6b6258]">{row.note}</p>
           </div>
         ))}
       </div>
 
       <Link
         href="/contact"
-        className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#3f6e15] hover:bg-[#315710] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors shadow-xs"
+        className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#208048] hover:bg-[#1b564a] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors"
       >
-        <span>Consult Our Mountain Operations Team</span>
+        <span>Consult Field Operations</span>
         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
       </Link>
     </div>
@@ -282,9 +229,7 @@ export function JournalClient({ stories }: { stories: JournalPostDTO[] }) {
   useEffect(() => {
     if (!activeStory) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setActiveStory(null);
-      }
+      if (e.key === "Escape") setActiveStory(null);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -364,310 +309,222 @@ export function JournalClient({ stories }: { stories: JournalPostDTO[] }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#faf9f7] text-[#111827] flex flex-col w-full">
-      {/* 1. Cinematic Editorial Hero */}
-      <section className="relative overflow-hidden bg-[#15280d] text-white">
+    <div className="min-h-screen bg-white text-[#1e1915] flex flex-col w-full">
+      {/* 1. Full-Clarity Panoramic Mountain Hero (Photo at 100% Clarity) */}
+      <section className="relative min-h-[420px] sm:min-h-[480px] flex flex-col justify-end overflow-hidden bg-[#13382c] text-white">
         <Image
           src="/images/trips/hero-ama-dablam.jpg"
-          alt="Himalayan peaks at golden hour"
+          alt="Ama Dablam and Khumbu ridges at golden hour"
           fill
           priority
           sizes="100vw"
-          className="object-cover opacity-35"
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(125deg, rgba(13,28,8,0.94) 0%, rgba(21,40,13,0.86) 52%, rgba(28,25,23,0.92) 100%)",
-          }}
+          className="object-cover object-center"
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 sm:pt-20 sm:pb-24">
-          <div className="max-w-3xl space-y-5 animate-blog-fade-up">
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/10 backdrop-blur-md px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#a3cf75]">
-              <span className="h-2 w-2 rounded-full bg-[#8bc34a] animate-pulse" />
-              <span>Alpine Field Journal · Himalayan Dispatches</span>
+        {/* Subtle Top Navbar Scrim */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/45 to-transparent"
+        />
+
+        {/* Bottom Text Legibility Scrim — keeps upper mountain sky crisp & vivid */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-black/82 via-black/45 to-transparent"
+        />
+
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-28 pb-10 sm:pb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="max-w-3xl space-y-3.5">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex flex-wrap items-center gap-2 text-xs text-white/85 drop-shadow"
+            >
+              <Link href="/" className="hover:text-[#ecc077] transition-colors">
+                Home
+              </Link>
+              <span className="text-white/45">/</span>
+              <span className="font-semibold text-[#ecc077]">
+                Field Journal &amp; Blog
+              </span>
+            </nav>
+
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/45 backdrop-blur-xs px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#ecc077]">
+              <span className="h-2 w-2 rounded-full bg-[#ecc077] animate-pulse" />
+              <span>Mundum Field Journal · Himalayan Dispatches</span>
             </div>
 
-            <h1 className="font-heading text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-tight leading-[1.05] text-white">
+            <h1 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight leading-[1.06] text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.65)]">
               Stories, Trail Reports &amp;{" "}
-              <span className="text-[#a3cf75]">Mountain Wisdom</span>
+              <span className="text-[#ecc077]">Mountain Wisdom</span>
             </h1>
 
-            <p className="text-sm sm:text-base text-white/80 max-w-2xl leading-relaxed">
-              Practical Himalayan route intelligence, acclimatization medicine,
-              seasonal pass briefings, and unfiltered field dispatches written
-              by our Kathmandu Sherpa leads and trekking guides.
+            <p className="text-sm sm:text-base text-white/90 max-w-2xl leading-relaxed drop-shadow">
+              Route intelligence, acclimatization medicine, seasonal pass
+              briefings, and dispatches written by our Kathmandu Sherpa leads.
             </p>
+          </div>
 
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs font-medium text-white/75">
-              <span className="inline-flex items-center gap-1.5">
-                <BookOpen className="h-4 w-4 text-[#a3cf75]" />
-                {stories.length}{" "}
-                {stories.length === 1 ? "Published Article" : "Published Articles"}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Sparkles className="h-4 w-4 text-[#a3cf75]" />
-                Sherpa &amp; Expedition Lead Authored
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Mountain className="h-4 w-4 text-[#a3cf75]" />
-                Nepal · Tibet · Bhutan
-              </span>
-            </div>
+          <div className="flex flex-wrap items-center gap-3 text-xs font-semibold text-white/90 shrink-0">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-black/45 backdrop-blur-xs border border-white/20 px-3.5 py-1.5">
+              <BookOpen className="h-3.5 w-3.5 text-[#ecc077]" />
+              {stories.length}{" "}
+              {stories.length === 1 ? "Article" : "Articles"}
+            </span>
+            <a
+              href="#physiology-guide"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#d4943a] hover:bg-[#b3751e] px-4 py-1.5 text-white transition-colors"
+            >
+              <Activity className="h-3.5 w-3.5" />
+              <span>Altitude Telemetry</span>
+            </a>
           </div>
         </div>
       </section>
 
-      {/* 2. Floating Filter & Search Toolbar */}
-      <div className="relative z-20 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 -mt-8">
-        <div className="rounded-2xl border border-stone-200/90 bg-white p-3.5 sm:p-4 shadow-lg shadow-stone-900/5 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
-          {/* Category Pills */}
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setSelectedCategory("All")}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
-                selectedCategory === "All"
-                  ? "bg-[#3f6e15] text-white shadow-xs"
-                  : "bg-[#f1f5f9] text-[#475569] hover:bg-stone-200/80 hover:text-[#111827]"
-              }`}
-            >
-              All ({stories.length})
-            </button>
-            {categoryCounts.map((cat) => (
-              <button
-                key={cat.name}
-                type="button"
-                onClick={() => setSelectedCategory(cat.name)}
-                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
-                  selectedCategory === cat.name
-                    ? "bg-[#3f6e15] text-white shadow-xs"
-                    : "bg-[#f1f5f9] text-[#475569] hover:bg-stone-200/80 hover:text-[#111827]"
-                }`}
-              >
-                {cat.name} ({cat.count})
-              </button>
-            ))}
-            <a
-              href="#physiology-guide"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#3f6e15]/25 bg-[#3f6e15]/[0.06] hover:bg-[#3f6e15]/12 px-3.5 py-1.5 text-xs font-semibold text-[#3f6e15] transition-colors"
-            >
-              <Activity className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Altitude Guide</span>
-            </a>
-          </div>
-
-          {/* Search Input */}
-          <div className="relative w-full lg:w-72 shrink-0">
-            <Search
-              className="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search articles, trails, tags..."
-              className="w-full rounded-full border border-stone-200 bg-[#f8fafc] pl-10 pr-9 py-2 text-xs sm:text-sm text-[#111827] placeholder:text-slate-400 focus:border-[#3f6e15] focus:bg-white focus:outline-none transition-colors"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery("")}
-                aria-label="Clear article search"
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#111827] cursor-pointer"
-              >
-                <X className="h-3.5 w-3.5" />
-              </button>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* Main Content Container */}
-      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16 lg:space-y-24">
-        {/* 3. Featured Cover Story Spotlight */}
-        {featuredStory && (
-          <section aria-label="Featured Article">
-            <RevealCard>
-              <article className="group relative rounded-2xl overflow-hidden bg-white border border-stone-200/90 shadow-sm hover:shadow-xl transition-all duration-500">
-                <div className="grid grid-cols-1 lg:grid-cols-12">
-                  {/* Left Visual Column */}
-                  <div className="lg:col-span-7 relative min-h-[280px] sm:min-h-[340px] lg:min-h-[450px] overflow-hidden">
-                    <BlogCoverMedia
-                      src={featuredStory.image}
-                      alt={featuredStory.title}
-                      category={featuredStory.category}
-                      readingTimeMin={featuredStory.readingTimeMin}
-                      priority
-                    />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/15" />
-
-                    <div className="absolute top-5 left-5 flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#3f6e15] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm">
-                        <Sparkles className="h-3 w-3" aria-hidden="true" />
-                        Featured Story
-                      </span>
-                      <span className="rounded-full bg-white/90 backdrop-blur-md px-3 py-1 text-[11px] font-semibold text-[#111827] shadow-xs">
-                        {featuredStory.category}
-                      </span>
-                    </div>
+      {/* 2. Magazine Broadsheet Layout (8-col Editorial Stream + 4-col Sticky Utility Rail) */}
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left 8 Columns: Cover Story + 2-Column Editorial Feed */}
+          <div className="lg:col-span-8 space-y-10 min-w-0">
+            {featuredStory && (
+              <article className="group rounded-[20px] overflow-hidden bg-white border border-[#cde4d6] shadow-sm hover:border-[#208048] hover:shadow-xl transition-all duration-300">
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#eaf6ef]">
+                  <BlogCoverMedia
+                    src={featuredStory.image}
+                    alt={featuredStory.title}
+                    category={featuredStory.category}
+                    readingTimeMin={featuredStory.readingTimeMin}
+                    priority
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
+                  <div className="absolute top-4 left-4 flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#d4943a] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-sm">
+                      <Sparkles className="h-3 w-3" aria-hidden="true" />
+                      Lead Dispatch
+                    </span>
+                    <span className="rounded-full bg-white/95 backdrop-blur-md px-3 py-1 text-[11px] font-semibold text-[#1b564a]">
+                      {featuredStory.category}
+                    </span>
                   </div>
+                  <div className="absolute bottom-4 left-5 right-5 flex flex-wrap items-center gap-3 text-xs font-medium text-white/90">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Calendar className="h-3.5 w-3.5 text-[#ecc077]" />
+                      {formatPublishedDate(featuredStory.publishedAt)}
+                    </span>
+                    <span>·</span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Clock className="h-3.5 w-3.5 text-[#ecc077]" />
+                      {featuredStory.readingTimeMin} min read
+                    </span>
+                  </div>
+                </div>
 
-                  {/* Right Editorial Content */}
-                  <div className="lg:col-span-5 p-7 sm:p-9 lg:p-10 flex flex-col justify-between gap-6">
-                    <div className="space-y-4">
-                      <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-[#374151]">
-                        <span className="inline-flex items-center gap-1.5">
-                          <Calendar
-                            className="h-3.5 w-3.5 text-[#3f6e15]"
-                            aria-hidden="true"
-                          />
-                          {formatPublishedDate(featuredStory.publishedAt)}
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span className="inline-flex items-center gap-1.5">
-                          <Clock
-                            className="h-3.5 w-3.5 text-[#3f6e15]"
-                            aria-hidden="true"
-                          />
-                          {featuredStory.readingTimeMin} min read
-                        </span>
+                <div className="p-6 sm:p-8 space-y-4">
+                  <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1e1915] group-hover:text-[#208048] transition-colors leading-[1.16]">
+                    <Link href={`/journal/${featuredStory.slug}`}>
+                      {featuredStory.title}
+                    </Link>
+                  </h2>
+
+                  {featuredStory.subtitle && (
+                    <p className="text-sm sm:text-base font-medium italic text-[#4a423a]">
+                      {featuredStory.subtitle}
+                    </p>
+                  )}
+
+                  <p className="text-sm text-[#4a423a] leading-relaxed line-clamp-3">
+                    {featuredStory.excerpt || featuredStory.description}
+                  </p>
+
+                  <div className="pt-4 border-t border-[#eaf6ef] flex flex-wrap items-center justify-between gap-4">
+                    <div className="flex items-center gap-2.5">
+                      <div className="h-9 w-9 shrink-0 rounded-full bg-[#eaf6ef] border border-[#cde4d6] text-[#208048] font-heading font-bold text-xs grid place-items-center">
+                        {getAuthorInitials(featuredStory.authorName)}
                       </div>
-
-                      <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#111827] group-hover:text-[#3f6e15] transition-colors leading-[1.08]">
-                        <Link href={`/journal/${featuredStory.slug}`}>
-                          {featuredStory.title}
-                        </Link>
-                      </h2>
-
-                      {featuredStory.subtitle && (
-                        <p className="text-sm sm:text-base font-medium italic text-[#374151] leading-relaxed">
-                          {featuredStory.subtitle}
+                      <div>
+                        <p className="text-xs font-bold text-[#1e1915]">
+                          {featuredStory.authorName}
                         </p>
-                      )}
-
-                      <p className="text-sm text-[#374151] leading-relaxed line-clamp-3">
-                        {featuredStory.excerpt || featuredStory.description}
-                      </p>
-
-                      {featuredStory.tags.length > 0 && (
-                        <div className="flex flex-wrap gap-1.5 pt-1">
-                          {featuredStory.tags.slice(0, 3).map((tag) => (
-                            <span
-                              key={tag}
-                              className="rounded-full bg-[#faf9f6] border border-stone-200/70 px-2.5 py-0.5 text-[11px] font-medium text-[#475569]"
-                            >
-                              #{tag}
-                            </span>
-                          ))}
-                        </div>
-                      )}
+                        <p className="text-[11px] text-[#6b6258]">
+                          {featuredStory.authorRole}
+                        </p>
+                      </div>
                     </div>
 
-                    <div className="pt-5 border-t border-stone-100 space-y-5">
-                      <div className="flex items-center gap-3">
-                        <div className="h-9 w-9 shrink-0 rounded-full bg-[#3f6e15]/12 text-[#3f6e15] font-heading font-bold text-sm grid place-items-center">
-                          {getAuthorInitials(featuredStory.authorName)}
-                        </div>
-                        <div className="min-w-0">
-                          <p className="text-xs font-bold text-[#111827] truncate">
-                            {featuredStory.authorName}
-                          </p>
-                          <p className="text-[11px] text-[#374151] truncate">
-                            {featuredStory.authorRole}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-2.5">
-                        <Link
-                          href={`/journal/${featuredStory.slug}`}
-                          className="inline-flex items-center gap-2 rounded-full bg-[#3f6e15] hover:bg-[#315710] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-all shadow-xs hover:shadow-md active:scale-95"
-                        >
-                          <span>Read Full Story</span>
-                          <ArrowRight
-                            className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
-                            aria-hidden="true"
-                          />
-                        </Link>
-                        <button
-                          type="button"
-                          onClick={() => setActiveStory(featuredStory)}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-[#faf9f6] hover:border-[#3f6e15]/40 hover:text-[#3f6e15] px-4 py-2.5 text-xs font-semibold text-[#111827] transition-colors cursor-pointer"
-                        >
-                          <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Quick Preview</span>
-                        </button>
-                      </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setActiveStory(featuredStory)}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-[#cde4d6] bg-[#f6fbf8] hover:border-[#208048] px-4 py-2 text-xs font-semibold text-[#1b564a] transition-colors cursor-pointer"
+                      >
+                        <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Preview</span>
+                      </button>
+                      <Link
+                        href={`/journal/${featuredStory.slug}`}
+                        className="inline-flex items-center gap-2 rounded-full bg-[#208048] hover:bg-[#1b564a] px-5 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors"
+                      >
+                        <span>Read Story</span>
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
                     </div>
                   </div>
                 </div>
               </article>
-            </RevealCard>
-          </section>
-        )}
+            )}
 
-        {/* 4. Editorial Grid */}
-        <section aria-label="Field Journal Articles" className="space-y-8">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-stone-200/80 pb-4">
-            <div>
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#3f6e15]">
-                {selectedCategory === "All" && !searchQuery.trim()
-                  ? "Latest Dispatches"
-                  : "Filtered Articles"}
-              </span>
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#111827] mt-0.5">
-                {selectedCategory === "All"
-                  ? "All Field Notes & Trail Guides"
-                  : `${selectedCategory} Articles`}
-              </h2>
+            {/* Editorial Articles Header */}
+            <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#cde4d6] pb-3.5">
+              <div>
+                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#b3751e]">
+                  {selectedCategory === "All" && !searchQuery.trim()
+                    ? "Latest Dispatches"
+                    : "Filtered Dispatches"}
+                </span>
+                <h2 className="font-heading text-2xl font-bold text-[#1e1915] mt-0.5">
+                  {selectedCategory === "All"
+                    ? "All Field Notes & Trail Reports"
+                    : `${selectedCategory} Dispatches`}
+                </h2>
+              </div>
+              <p className="text-xs font-semibold text-[#1b564a]">
+                Showing {filteredStories.length}{" "}
+                {filteredStories.length === 1 ? "article" : "articles"}
+              </p>
             </div>
-            <p className="text-xs font-medium text-[#374151]">
-              Showing {filteredStories.length}{" "}
-              {filteredStories.length === 1 ? "article" : "articles"}
-            </p>
-          </div>
 
-          {filteredStories.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-stone-300 bg-white p-12 text-center space-y-4">
-              <p className="font-heading text-2xl font-bold text-[#111827]">
-                No articles match your search
-              </p>
-              <p className="text-sm text-[#374151] max-w-md mx-auto">
-                Try another keyword or clear your category filter to view all
-                Himalayan expedition journals.
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedCategory("All");
-                  setSearchQuery("");
-                }}
-                className="inline-flex items-center gap-2 rounded-full bg-[#3f6e15] hover:bg-[#315710] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors cursor-pointer"
-              >
-                Clear Search &amp; Filters
-              </button>
-            </div>
-          ) : gridStories.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-              {gridStories.map((story, idx) => (
-                <RevealCard
-                  key={story.id}
-                  delayMs={(idx % 3) * 80}
-                  className="h-full"
+            {filteredStories.length === 0 ? (
+              <div className="rounded-[20px] border border-dashed border-[#cde4d6] bg-[#f6fbf8] p-12 text-center space-y-4">
+                <p className="font-heading text-2xl font-bold text-[#1e1915]">
+                  No articles match your search
+                </p>
+                <p className="text-sm text-[#4a423a] max-w-md mx-auto">
+                  Try another keyword or clear your category filter to view all
+                  Himalayan expedition journals.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory("All");
+                    setSearchQuery("");
+                  }}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#208048] hover:bg-[#1b564a] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors cursor-pointer"
                 >
+                  Clear Search &amp; Filters
+                </button>
+              </div>
+            ) : gridStories.length > 0 ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                {gridStories.map((story) => (
                   <article
+                    key={story.id}
                     id={story.slug}
-                    className="group h-full rounded-2xl bg-white border border-stone-200/85 shadow-2xs hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden"
+                    className="group rounded-[18px] bg-white border border-[#cde4d6] shadow-2xs hover:border-[#208048] hover:shadow-lg transition-all duration-300 flex flex-col justify-between overflow-hidden"
                   >
                     <div>
-                      {/* Card Image */}
                       <Link
                         href={`/journal/${story.slug}`}
-                        className="block relative aspect-[16/10] w-full overflow-hidden bg-stone-100"
+                        className="block relative aspect-[16/10] w-full overflow-hidden bg-[#eaf6ef]"
                       >
                         <BlogCoverMedia
                           src={story.image}
@@ -675,246 +532,179 @@ export function JournalClient({ stories }: { stories: JournalPostDTO[] }) {
                           category={story.category}
                           readingTimeMin={story.readingTimeMin}
                         />
-                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-70 group-hover:opacity-50 transition-opacity" />
-
-                        <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                          <span className="rounded-full bg-white/92 backdrop-blur-md px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#111827] shadow-xs">
+                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+                        <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                          <span className="rounded-full bg-white/95 backdrop-blur-md px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#1b564a]">
                             {story.category}
                           </span>
-                          <span className="rounded-full bg-[#1c1917]/75 backdrop-blur-md px-2.5 py-1 text-[10px] font-semibold text-white">
+                          <span className="rounded-full bg-[#13382c]/85 px-2.5 py-0.5 text-[10px] font-semibold text-white">
                             {story.readingTimeMin} min
                           </span>
                         </div>
                       </Link>
 
-                      {/* Card Body */}
-                      <div className="p-6 space-y-2.5">
-                        <div className="flex items-center gap-2 text-[11px] font-medium text-[#374151]">
+                      <div className="p-5 space-y-2">
+                        <div className="flex items-center gap-2 text-[11px] font-medium text-[#6b6258]">
                           <span>{formatPublishedDate(story.publishedAt)}</span>
-                          <span aria-hidden="true">·</span>
+                          <span>·</span>
                           <span className="truncate">{story.authorName}</span>
                         </div>
-
-                        <h3 className="font-heading text-xl sm:text-[22px] font-bold text-[#111827] group-hover:text-[#3f6e15] transition-colors leading-snug line-clamp-2">
+                        <h3 className="font-heading text-lg font-bold text-[#1e1915] group-hover:text-[#208048] transition-colors leading-snug line-clamp-2">
                           <Link href={`/journal/${story.slug}`}>
                             {story.title}
                           </Link>
                         </h3>
-
-                        <p className="text-xs sm:text-sm text-[#374151] leading-relaxed line-clamp-2">
+                        <p className="text-xs text-[#4a423a] leading-relaxed line-clamp-2">
                           {story.excerpt || story.subtitle || story.description}
                         </p>
                       </div>
                     </div>
 
-                    {/* Card Footer */}
-                    <div className="px-6 pb-5 pt-3 border-t border-stone-100 flex items-center justify-between gap-3">
+                    <div className="px-5 py-3.5 border-t border-[#eaf6ef] bg-[#f6fbf8]/60 flex items-center justify-between gap-3">
                       <Link
                         href={`/journal/${story.slug}`}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#3f6e15] group-hover:text-[#315710] transition-colors"
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#208048] group-hover:text-[#1b564a]"
                       >
                         <span>Read Article</span>
-                        <ArrowRight
-                          className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
-                          aria-hidden="true"
-                        />
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                       </Link>
-
                       <button
                         type="button"
                         onClick={() => setActiveStory(story)}
-                        className="inline-flex items-center gap-1 rounded-full bg-[#faf9f6] hover:bg-[#f1efe9] border border-stone-200/80 px-3 py-1 text-[11px] font-semibold text-[#475569] hover:text-[#111827] transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-full bg-white border border-[#cde4d6] hover:border-[#208048] px-3 py-1 text-[11px] font-semibold text-[#1b564a] cursor-pointer"
                       >
-                        <Eye className="h-3 w-3" aria-hidden="true" />
+                        <Eye className="h-3 w-3" />
                         <span>Preview</span>
                       </button>
                     </div>
                   </article>
-                </RevealCard>
-              ))}
-            </div>
-          ) : null}
-        </section>
-
-        {/* 5. High Altitude Physiology & Newsletter Monograph */}
-        <section
-          id="physiology-guide"
-          className="rounded-3xl border border-stone-200/90 bg-white p-6 sm:p-10 lg:p-14 shadow-xs space-y-10"
-        >
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-stone-200/80 pb-6">
-            <div className="space-y-2 max-w-2xl">
-              <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#3f6e15]">
-                Clinical Field Monograph
-              </span>
-              <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#111827] tracking-tight">
-                High Altitude Physiology &amp; Pacing Architecture
-              </h2>
-              <p className="text-sm sm:text-base text-[#374151] leading-relaxed">
-                Understanding hypobaric adaptation, fluid electrolyte
-                mechanics, and arterial SpO₂ profiles above 3,500 meters.
-              </p>
-            </div>
-
-            <div className="flex items-center gap-3.5 shrink-0">
-              <div className="text-left md:text-right">
-                <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                  Authoring Officer
-                </p>
-                <p className="text-sm font-bold text-[#111827]">
-                  Dr. Pemba T. Sherpa, MD
-                </p>
+                ))}
               </div>
-              <div className="h-11 w-11 rounded-full bg-[#3f6e15]/12 text-[#3f6e15] font-heading font-bold grid place-items-center">
-                PS
-              </div>
-            </div>
+            ) : null}
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-            {/* Left Essay + Protocols */}
-            <div className="lg:col-span-7 space-y-8">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div className="rounded-2xl bg-[#faf9f6] border border-stone-200/70 p-5 space-y-2.5">
-                  <div className="flex items-center gap-2.5">
-                    <span className="font-heading text-2xl font-bold text-[#3f6e15]/75 leading-none">
-                      01
-                    </span>
-                    <h3 className="font-heading text-xl font-bold text-[#111827]">
-                      Acclimatization Above Namche
-                    </h3>
-                  </div>
-                  <p className="text-sm text-[#374151] leading-relaxed">
-                    Ascending too fast bypasses critical adaptation above
-                    3,500m. Guides check resting heart rates each morning before
-                    camp departure so gradual hematocrit adjustments keep pace
-                    with elevation gain.
-                  </p>
-                </div>
-
-                <div className="rounded-2xl bg-[#faf9f6] border border-stone-200/70 p-5 space-y-2.5">
-                  <div className="flex items-center gap-2.5">
-                    <span className="font-heading text-2xl font-bold text-[#3f6e15]/75 leading-none">
-                      02
-                    </span>
-                    <h3 className="font-heading text-xl font-bold text-[#111827]">
-                      Fluid Dynamics &amp; Rhythm
-                    </h3>
-                  </div>
-                  <p className="text-sm text-[#374151] leading-relaxed">
-                    Dry glacial air accelerates respiratory moisture loss.
-                    Drinking four liters daily paired with a steady, unhurried
-                    uphill cadence protects cellular oxygen delivery across
-                    consecutive pass days.
-                  </p>
-                </div>
+          {/* Right 4 Columns: Sticky Editorial Sidebar Rail */}
+          <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
+            {/* Search & Topics Directory */}
+            <div className="rounded-[18px] border border-[#cde4d6] bg-white p-5 space-y-4 shadow-2xs">
+              <div className="relative">
+                <Search
+                  className="h-4 w-4 text-[#6b6258] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search articles, trails, tags..."
+                  className="w-full rounded-full border border-[#cde4d6] bg-[#f6fbf8] pl-10 pr-9 py-2.5 text-xs text-[#1e1915] placeholder:text-[#8c8175] focus:border-[#208048] focus:bg-white focus:outline-none"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    aria-label="Clear article search"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6b6258] hover:text-[#1e1915] cursor-pointer"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                )}
               </div>
 
-              <div className="space-y-3">
-                <h4 className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#3f6e15]">
-                  Three Non-Negotiable Alpine Protocols
-                </h4>
-
-                {[
-                  {
-                    n: "1",
-                    title:
-                      "Ascend no more than 500 meters sleeping altitude above 3,000m",
-                    desc: "Calculated camp-to-camp elevation gain, excluding daytime acclimatization ridge hikes.",
-                  },
-                  {
-                    n: "2",
-                    title:
-                      "Build one active rest day into every 1,000m elevation band",
-                    desc: "Climb high during mid-morning ridge walks and descend to sleep at your base village.",
-                  },
-                  {
-                    n: "3",
-                    title:
-                      "Pair treated mountain water with balanced electrolytes daily",
-                    desc: "Glacial meltwater lacks essential sodium, potassium, and magnesium salts.",
-                  },
-                ].map((item) => (
-                  <div
-                    key={item.n}
-                    className="flex items-start gap-4 rounded-xl border border-stone-200/75 bg-[#faf9f7] hover:bg-white hover:border-[#3f6e15]/30 p-4 transition-all"
+              <div className="space-y-1.5">
+                <p className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#6b6258] px-1">
+                  Topics Directory
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory("All")}
+                  className={`w-full flex items-center justify-between rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                    selectedCategory === "All"
+                      ? "bg-[#208048] text-white"
+                      : "bg-[#f6fbf8] text-[#1e1915] hover:bg-[#eaf6ef]"
+                  }`}
+                >
+                  <span>All Dispatches</span>
+                  <span className="tabular-nums opacity-85">{stories.length}</span>
+                </button>
+                {categoryCounts.map((cat) => (
+                  <button
+                    key={cat.name}
+                    type="button"
+                    onClick={() => setSelectedCategory(cat.name)}
+                    className={`w-full flex items-center justify-between rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                      selectedCategory === cat.name
+                        ? "bg-[#208048] text-white"
+                        : "bg-[#f6fbf8] text-[#4a423a] hover:bg-[#eaf6ef] hover:text-[#1b564a]"
+                    }`}
                   >
-                    <span className="h-7 w-7 shrink-0 rounded-full bg-[#3f6e15] text-white font-heading text-sm font-bold grid place-items-center">
-                      {item.n}
-                    </span>
-                    <div>
-                      <p className="text-sm font-semibold text-[#111827]">
-                        {item.title}
-                      </p>
-                      <p className="text-xs text-[#374151] mt-0.5 leading-relaxed">
-                        {item.desc}
-                      </p>
-                    </div>
-                  </div>
+                    <span className="truncate">{cat.name}</span>
+                    <span className="tabular-nums opacity-85">{cat.count}</span>
+                  </button>
                 ))}
               </div>
             </div>
 
-            {/* Right Animated SpO2 Card & Dark Newsletter Box */}
-            <div className="lg:col-span-5 space-y-6">
-              <AltitudeSpo2MeterCard />
+            {/* SpO2 Telemetry Guide */}
+            <AltitudeSpo2MeterCard />
 
-              <div className="rounded-2xl bg-[#182e0b] text-white p-6 sm:p-7 space-y-4 shadow-sm">
-                <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#a3cf75]">
-                  Field Journal Dispatch
-                </span>
-                <h4 className="font-heading text-2xl font-bold text-white leading-tight">
-                  Subscribe to Monthly Trail Chronicles
-                </h4>
-                <p className="text-xs sm:text-sm text-white/75 leading-relaxed">
-                  Receive Himalayan pass weather updates, trail advisories, and
-                  new trekking dispatches once a month.
-                </p>
+            {/* Newsletter Card */}
+            <div className="rounded-[18px] bg-[#13382c] text-white p-6 space-y-4 border border-[#1b564a]">
+              <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#ecc077]">
+                Monthly Trail Chronicles
+              </span>
+              <h3 className="font-heading text-xl font-bold leading-snug">
+                Seasonal Weather &amp; Pass Advisories
+              </h3>
+              <p className="text-xs text-white/80 leading-relaxed">
+                Receive monthly Himalayan trail reports and departure updates
+                from our Kathmandu desk.
+              </p>
 
-                {subscribeSuccess ? (
-                  <div className="rounded-xl bg-white/10 border border-white/15 px-4 py-3 text-xs font-semibold text-[#a3cf75]">
-                    ✓ You are subscribed to Brothers Field Chronicles.
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubscribe} className="space-y-3">
-                    <input
-                      aria-hidden="true"
-                      name="website"
-                      type="text"
-                      tabIndex={-1}
-                      autoComplete="off"
-                      value={website}
-                      onChange={(e) => setWebsite(e.target.value)}
-                      className="pointer-events-none absolute -left-[9999px] h-px w-px overflow-hidden opacity-0"
-                    />
-                    <input
-                      type="email"
-                      required
-                      placeholder="you@domain.com"
-                      value={subscriberEmail}
-                      onChange={(e) => setSubscriberEmail(e.target.value)}
-                      className="w-full rounded-full border border-white/20 bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-white/50 focus:border-[#a3cf75] focus:bg-white/15 focus:outline-none"
-                    />
-                    {subscribeError && (
-                      <p className="text-xs font-medium text-red-300">
-                        {subscribeError}
-                      </p>
-                    )}
-                    <button
-                      type="submit"
-                      disabled={submitting}
-                      className="w-full rounded-full bg-[#3f6e15] hover:bg-[#315710] py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors cursor-pointer disabled:opacity-60"
-                    >
-                      {submitting ? "Subscribing..." : "Subscribe"}
-                    </button>
-                  </form>
-                )}
-              </div>
+              {subscribeSuccess ? (
+                <div className="rounded-xl bg-white/10 border border-white/20 px-4 py-3 text-xs font-semibold text-[#ecc077]">
+                  ✓ You are subscribed to Mundum Field Chronicles.
+                </div>
+              ) : (
+                <form onSubmit={handleSubscribe} className="space-y-2.5">
+                  <input
+                    aria-hidden="true"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                    className="pointer-events-none absolute -left-[9999px] h-px w-px overflow-hidden opacity-0"
+                  />
+                  <input
+                    type="email"
+                    required
+                    placeholder="you@domain.com"
+                    value={subscriberEmail}
+                    onChange={(e) => setSubscriberEmail(e.target.value)}
+                    className="w-full rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs text-white placeholder:text-white/55 focus:border-[#ecc077] focus:outline-none"
+                  />
+                  {subscribeError && (
+                    <p className="text-xs font-medium text-red-300">
+                      {subscribeError}
+                    </p>
+                  )}
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="w-full rounded-full bg-[#d4943a] hover:bg-[#b3751e] py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors cursor-pointer disabled:opacity-60"
+                  >
+                    {submitting ? "Subscribing..." : "Subscribe"}
+                  </button>
+                </form>
+              )}
             </div>
-          </div>
-        </section>
+          </aside>
+        </div>
       </div>
 
-      {/* 6. Polished Quick-Preview Modal */}
+      {/* Quick-Preview Modal */}
       {activeStory && (
         <div
           role="dialog"
@@ -925,46 +715,46 @@ export function JournalClient({ stories }: { stories: JournalPostDTO[] }) {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="animate-blog-scale-in bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-5 relative max-h-[90vh] overflow-y-auto border border-stone-200"
+            className="animate-blog-scale-in bg-white rounded-[22px] max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-5 relative max-h-[90vh] overflow-y-auto border border-[#cde4d6]"
           >
             <button
               onClick={() => setActiveStory(null)}
               type="button"
               aria-label="Close article preview"
-              className="absolute top-5 right-5 w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-[#111827] transition-colors cursor-pointer"
+              className="absolute top-5 right-5 w-9 h-9 rounded-full bg-[#eaf6ef] hover:bg-[#cde4d6] flex items-center justify-center text-[#1b564a] transition-colors cursor-pointer"
             >
-              <X className="h-4.5 w-4.5 shrink-0" aria-hidden="true" />
+              <X className="h-4 w-4 shrink-0" aria-hidden="true" />
             </button>
 
             <div className="pr-10 space-y-2">
               <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                <span className="rounded-full bg-[#3f6e15]/10 px-2.5 py-0.5 text-[#3f6e15]">
+                <span className="rounded-full bg-[#eaf6ef] border border-[#cde4d6] px-2.5 py-0.5 text-[#1b564a]">
                   {activeStory.category}
                 </span>
-                <span className="text-[#374151]">
+                <span className="text-[#4a423a]">
                   {formatPublishedDate(activeStory.publishedAt)}
                 </span>
-                <span aria-hidden="true" className="text-stone-300">
+                <span aria-hidden="true" className="text-[#cde4d6]">
                   ·
                 </span>
-                <span className="text-[#374151]">
+                <span className="text-[#4a423a]">
                   {activeStory.readingTimeMin} min read
                 </span>
               </div>
 
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#111827] leading-tight">
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1e1915] leading-tight">
                 {activeStory.title}
               </h2>
 
               {activeStory.subtitle && (
-                <p className="text-sm sm:text-base italic text-[#374151]">
+                <p className="text-sm sm:text-base italic text-[#4a423a]">
                   {activeStory.subtitle}
                 </p>
               )}
             </div>
 
             {activeStory.image?.trim() && (
-              <div className="h-56 sm:h-64 rounded-2xl overflow-hidden border border-stone-200">
+              <div className="relative h-56 sm:h-64 rounded-[16px] overflow-hidden border border-[#cde4d6]">
                 <BlogCoverMedia
                   src={activeStory.image}
                   alt={activeStory.title}
@@ -974,43 +764,14 @@ export function JournalClient({ stories }: { stories: JournalPostDTO[] }) {
               </div>
             )}
 
-            <p className="text-sm sm:text-base text-[#44403c] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#4a423a] leading-relaxed">
               {activeStory.excerpt || activeStory.description}
             </p>
 
-            <div className="flex items-center justify-between gap-4 rounded-xl bg-[#f8fafc] border border-stone-100 p-3.5">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className="h-8 w-8 shrink-0 rounded-full bg-[#3f6e15]/12 text-[#3f6e15] font-heading text-xs font-bold grid place-items-center">
-                  {getAuthorInitials(activeStory.authorName)}
-                </div>
-                <div className="min-w-0">
-                  <p className="text-xs font-bold text-[#111827] truncate">
-                    {activeStory.authorName}
-                  </p>
-                  <p className="text-[11px] text-[#374151] truncate">
-                    {activeStory.authorRole}
-                  </p>
-                </div>
-              </div>
-
-              {activeStory.tags.length > 0 && (
-                <div className="hidden sm:flex items-center gap-1.5">
-                  {activeStory.tags.slice(0, 2).map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full bg-white border border-stone-200 px-2.5 py-0.5 text-[10px] font-medium text-[#374151]"
-                    >
-                      #{tag}
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-stone-100">
+            <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-[#eaf6ef]">
               <Link
                 href={`/journal/${activeStory.slug}`}
-                className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#3f6e15] hover:bg-[#315710] py-3 px-6 text-xs font-bold uppercase tracking-wider text-white transition-colors shadow-xs"
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#208048] hover:bg-[#1b564a] py-3 px-6 text-xs font-bold uppercase tracking-wider text-white transition-colors shadow-xs"
               >
                 <span>Open Full Article</span>
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1018,7 +779,7 @@ export function JournalClient({ stories }: { stories: JournalPostDTO[] }) {
               <button
                 onClick={() => setActiveStory(null)}
                 type="button"
-                className="rounded-full border border-stone-200 bg-white hover:bg-stone-50 px-5 py-3 text-xs font-semibold text-[#111827] transition-colors cursor-pointer"
+                className="rounded-full border border-[#cde4d6] bg-white hover:bg-[#f6fbf8] px-5 py-3 text-xs font-semibold text-[#1e1915] transition-colors cursor-pointer"
               >
                 Close
               </button>

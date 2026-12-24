@@ -5,7 +5,7 @@ import { generateRandomHex } from "@/lib/auth/crypto";
 
 export async function GET() {
   const store = await cookies();
-  const existing = store.get("bha_csrf")?.value;
+  const existing = store.get("mt_csrf")?.value;
   const token = existing || generateRandomHex(32);
 
   const response = NextResponse.json(
@@ -14,7 +14,7 @@ export async function GET() {
   );
 
   if (!existing) {
-    response.cookies.set("bha_csrf", token, {
+    response.cookies.set("mt_csrf", token, {
       httpOnly: false,
       secure: isHttpsProduction(),
       sameSite: "lax",

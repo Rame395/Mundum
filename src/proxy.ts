@@ -16,15 +16,15 @@ function generateRandomHex(byteLength = 32): string {
 
 function hasAdminCookie(request: NextRequest): boolean {
   return (
-    request.cookies.has("__Host-bha_admin_session") ||
-    request.cookies.has("bha_admin_session")
+    request.cookies.has("__Host-mt_admin_session") ||
+    request.cookies.has("mt_admin_session")
   );
 }
 
 function hasCustomerCookie(request: NextRequest): boolean {
   return (
-    request.cookies.has("__Host-bha_customer_session") ||
-    request.cookies.has("bha_customer_session")
+    request.cookies.has("__Host-mt_customer_session") ||
+    request.cookies.has("mt_customer_session")
   );
 }
 
@@ -66,10 +66,10 @@ function applyCsrfCookieIfMissing(
   ) {
     return;
   }
-  if (request.cookies.get("bha_csrf")?.value) {
+  if (request.cookies.get("mt_csrf")?.value) {
     return;
   }
-  response.cookies.set("bha_csrf", generateRandomHex(32), {
+  response.cookies.set("mt_csrf", generateRandomHex(32), {
     httpOnly: false,
     secure: isHttpsProductionRequest(request),
     sameSite: "lax",

@@ -13,7 +13,7 @@ export function TrekkingCanvasArt() {
       >
         <defs>
           <pattern
-            id="bha-topo-pattern"
+            id="mt-topo-pattern"
             width="360"
             height="360"
             patternUnits="userSpaceOnUse"
@@ -33,7 +33,7 @@ export function TrekkingCanvasArt() {
             </g>
           </pattern>
         </defs>
-        <rect width="100%" height="100%" fill="url(#bha-topo-pattern)" />
+        <rect width="100%" height="100%" fill="url(#mt-topo-pattern)" />
       </svg>
 
       {/* 2. Upper Horizon: Painted Himalayan Peaks Artwork Blended Into Warm Canvas */}

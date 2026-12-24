@@ -78,3 +78,13 @@ export function revalidateGallery(): void {
   revalidateTag("gallery", { expire: 0 });
   revalidatePath("/gallery");
 }
+
+export function revalidateHeroSlides(): void {
+  revalidateTag("hero-slides", { expire: 0 });
+  revalidatePath("/");
+}
+
+export function revalidateHomeFaqs(): void {
+  revalidateTag("home-faqs", { expire: 0 });
+  revalidatePath("/");
+}

@@ -91,7 +91,7 @@ export default function CustomerLoginClient() {
         return;
       }
 
-      window.dispatchEvent(new Event("bha-auth-changed"));
+      window.dispatchEvent(new Event("mt-auth-changed"));
       router.push(json.redirectTo || "/account");
       router.refresh();
     } catch {

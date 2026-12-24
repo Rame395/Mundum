@@ -145,14 +145,14 @@ export default function AccountPortalClient({
 
   async function handleLogout() {
     await authFetch("/api/auth/logout", { method: "POST" });
-    window.dispatchEvent(new Event("bha-auth-changed"));
+    window.dispatchEvent(new Event("mt-auth-changed"));
     router.push("/login");
     router.refresh();
   }
 
   async function handleLogoutAll() {
     await authFetch("/api/auth/logout-all", { method: "POST" });
-    window.dispatchEvent(new Event("bha-auth-changed"));
+    window.dispatchEvent(new Event("mt-auth-changed"));
     router.push("/login");
     router.refresh();
   }
@@ -185,7 +185,7 @@ export default function AccountPortalClient({
         return;
       }
       setCustomer(json.customer);
-      window.dispatchEvent(new Event("bha-auth-changed"));
+      window.dispatchEvent(new Event("mt-auth-changed"));
       setProfileMsg({ type: "ok", text: "Profile details updated." });
     } catch {
       setProfileMsg({ type: "err", text: "Network error updating profile." });
@@ -347,7 +347,7 @@ export default function AccountPortalClient({
     };
     if (res.ok && json.ok) {
       if (json.revokedCurrent) {
-        window.dispatchEvent(new Event("bha-auth-changed"));
+        window.dispatchEvent(new Event("mt-auth-changed"));
         router.push("/login");
         router.refresh();
       } else {
@@ -373,7 +373,7 @@ export default function AccountPortalClient({
         setDeleteError(json.error || "Unable to delete account.");
         return;
       }
-      window.dispatchEvent(new Event("bha-auth-changed"));
+      window.dispatchEvent(new Event("mt-auth-changed"));
       router.push("/");
       router.refresh();
     } catch {
