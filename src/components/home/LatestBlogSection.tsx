@@ -62,6 +62,12 @@ export default function LatestBlogSection({
     featuredPost.subtitle ||
     ""
   ).trim();
+  const featuredCategory = featuredTags[0] || "Expedition Guide";
+  const featuredReadTime =
+    featuredPost.readingTimeMin > 0
+      ? `${featuredPost.readingTimeMin} min read`
+      : "5 min read";
+  const featuredAuthor = featuredPost.authorName?.trim() || "Mundum Field Team";
 
   return (
     <section
@@ -91,14 +97,14 @@ export default function LatestBlogSection({
           </div>
         </ScrollReveal>
 
-        {/* Row 1: Featured Spotlight Article (Image Left + Editorial Copy Right) */}
+        {/* Row 1: Featured Spotlight Article */}
         <ScrollReveal direction="up" distance={20} className="mt-7 sm:mt-12">
           <Link
             href={`/journal/${featuredPost.slug}`}
-            className="group grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 lg:gap-10 items-center rounded-[18px] sm:rounded-[20px] bg-white border border-[#cde4d6] hover:border-[#d4943a] p-3.5 sm:p-6 shadow-[0_16px_40px_-22px_rgba(30,25,21,0.18)] hover:shadow-[0_22px_48px_-20px_rgba(20,94,53,0.2)] transition-all duration-300"
+            className="group grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-10 items-center overflow-hidden rounded-[18px] sm:rounded-[20px] bg-white border border-[#cde4d6] hover:border-[#d4943a] lg:p-6 shadow-[0_14px_34px_-20px_rgba(30,25,21,0.18)] hover:shadow-[0_22px_48px_-20px_rgba(20,94,53,0.2)] transition-all duration-300"
           >
-            {/* Left Featured Photograph */}
-            <div className="lg:col-span-6 relative aspect-[16/9] sm:aspect-[16/11] w-full overflow-hidden rounded-[12px] sm:rounded-[14px] bg-[#1e1915]">
+            {/* Featured Photograph (edge-to-edge top on mobile, framed split on desktop) */}
+            <div className="lg:col-span-6 relative aspect-[16/10] sm:aspect-[16/11] w-full overflow-hidden lg:rounded-[14px] bg-[#1e1915]">
               <SafeImage
                 src={featuredPost.image}
                 alt={featuredPost.title}
@@ -108,58 +114,108 @@ export default function LatestBlogSection({
               />
             </div>
 
-            {/* Right Featured Copy */}
-            <div className="lg:col-span-6 flex flex-col justify-center px-1 sm:px-2 py-1">
-              <div className="flex flex-wrap items-center gap-2">
-                {featuredTags[0] && (
-                  <span className="rounded-[6px] bg-[#eaf6ef] border border-[#ecc077]/50 px-2.5 py-1 text-[11px] font-semibold text-[#b3751e]">
-                    {featuredTags[0]}
-                  </span>
-                )}
-                {featuredTags[1] && (
-                  <span className="rounded-[6px] bg-[#edf5f3] border border-[#1b564a]/15 px-2.5 py-1 text-[11px] font-semibold text-[#1b564a]">
-                    {featuredTags[1]}
-                  </span>
-                )}
+            {/* Featured Copy */}
+            <div className="lg:col-span-6 flex flex-col justify-center p-4 sm:p-6 lg:px-2 lg:py-1">
+              <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[12px] sm:text-[13px] text-[#6b6258] leading-snug">
+                <span className="font-semibold text-[#208048]">
+                  {featuredCategory}
+                </span>
+                <span aria-hidden="true">·</span>
+                <span>By {featuredAuthor}</span>
                 {featuredDate && (
-                  <span className="text-[12px] font-medium text-[#6b6258] ml-1">
-                    {featuredDate}
-                  </span>
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span>{featuredDate}</span>
+                  </>
                 )}
+                <span aria-hidden="true">·</span>
+                <span>{featuredReadTime}</span>
               </div>
 
-              <h3 className="mt-3 sm:mt-4 font-heading font-extrabold text-[19px] sm:text-[28px] lg:text-[31px] text-[#1e1915] group-hover:text-[#1b564a] leading-[1.2] tracking-[-0.015em] transition-colors">
+              <h3 className="mt-2.5 sm:mt-3.5 font-heading font-extrabold text-[19px] sm:text-[26px] lg:text-[30px] text-[#1e1915] group-hover:text-[#1b564a] leading-[1.24] tracking-[-0.015em] transition-colors">
                 {featuredPost.title}
               </h3>
 
-              {featuredPost.subtitle?.trim() && (
-                <p className="mt-2 sm:mt-3 text-[13.5px] sm:text-[15px] font-medium text-[#1e1915]/85 leading-relaxed line-clamp-2 sm:line-clamp-none">
-                  {featuredPost.subtitle}
+              {(featuredSummary || featuredPost.subtitle?.trim()) && (
+                <p className="mt-2 sm:mt-3 text-[13.5px] sm:text-[14.5px] leading-[1.6] text-[#4a423a] line-clamp-2 sm:line-clamp-3">
+                  {featuredSummary || featuredPost.subtitle}
                 </p>
               )}
 
-              {featuredSummary && (
-                <p className="mt-2 text-[13px] sm:text-[14.5px] leading-[1.65] text-[#4a423a] line-clamp-2 sm:line-clamp-3">
-                  {featuredSummary}
-                </p>
-              )}
-
-              <div className="mt-4 sm:mt-6">
-                <span className="inline-flex items-center gap-1.5 text-[13px] sm:text-[13.5px] font-bold text-[#1e1915] group-hover:text-[#d4943a] transition-colors">
-                  <span>Read Article</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#d4943a] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <div className="mt-4 pt-3.5 border-t border-[#dfeee5] flex items-center justify-between gap-3">
+                <span className="text-[13.5px] font-semibold text-[#1e1915] group-hover:text-[#208048] transition-colors">
+                  Read article
                 </span>
+                <ArrowRight className="h-4 w-4 text-[#4a423a] group-hover:text-[#d4943a] group-hover:translate-x-1 transition-all duration-300" />
               </div>
             </div>
           </Link>
         </ScrollReveal>
 
-        {/* Row 2: Horizontal Swipe Strip on Mobile + 3-Column Supporting Article Grid on md+ */}
+        {/* Row 2 Mobile: Compact Horizontal List Cards matching compact stacked feed */}
+        {gridPosts.length > 0 && (
+          <div className="mt-3.5 flex flex-col gap-3 md:hidden">
+            {gridPosts.map((post) => {
+              const tags = getPostTags(post);
+              const categoryLabel = tags[0] || "Trekking Guide";
+              const dateLabel = formatShortDateUTC(
+                post.publishedAt || post.updatedAt
+              );
+              const readTimeLabel =
+                post.readingTimeMin > 0
+                  ? `${post.readingTimeMin} min read`
+                  : "5 min read";
+              const authorLabel = post.authorName?.trim() || "Mundum Field Team";
+
+              return (
+                <Link
+                  key={`mobile-${post.id}`}
+                  href={`/journal/${post.slug}`}
+                  className="group flex items-center gap-3.5 rounded-[16px] bg-white border border-[#cde4d6] hover:border-[#d4943a] p-3 shadow-[0_8px_22px_-16px_rgba(30,25,21,0.16)] transition-colors"
+                >
+                  <div className="relative h-[88px] w-[96px] shrink-0 overflow-hidden rounded-[12px] bg-[#1e1915]">
+                    <SafeImage
+                      src={post.image}
+                      alt={post.title}
+                      fill
+                      sizes="110px"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[11.5px] leading-tight truncate text-[#6b6258]">
+                      <span className="font-semibold text-[#208048]">
+                        {categoryLabel}
+                      </span>
+                      {dateLabel && (
+                        <>
+                          <span aria-hidden="true"> · </span>
+                          <span>{dateLabel}</span>
+                        </>
+                      )}
+                    </p>
+
+                    <h3 className="mt-1 font-heading font-bold text-[15px] leading-[1.3] text-[#1e1915] group-hover:text-[#1b564a] line-clamp-2 transition-colors">
+                      {post.title}
+                    </h3>
+
+                    <p className="mt-1.5 text-[11.5px] text-[#6b6258] truncate">
+                      By {authorLabel} · {readTimeLabel}
+                    </p>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Row 2 Desktop: 3-Column Supporting Article Grid */}
         {gridPosts.length > 0 && (
           <ScrollReveal
             direction="up"
             distance={20}
-            className="mt-5 sm:mt-8 flex md:grid md:grid-cols-3 gap-4 sm:gap-6 lg:gap-7 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-2 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 no-scrollbar"
+            className="hidden md:grid md:grid-cols-3 gap-6 lg:gap-7 mt-8"
           >
             {gridPosts.map((post) => {
               const tags = getPostTags(post);
@@ -174,10 +230,7 @@ export default function LatestBlogSection({
               ).trim();
 
               return (
-                <div
-                  key={post.id}
-                  className="w-[78vw] max-w-[305px] shrink-0 snap-start md:w-auto md:max-w-none h-full"
-                >
+                <div key={post.id} className="h-full">
                   <Link
                     href={`/journal/${post.slug}`}
                     className="group h-full flex flex-col overflow-hidden rounded-[18px] bg-white border border-[#cde4d6] hover:border-[#d4943a] shadow-[0_12px_30px_-18px_rgba(30,25,21,0.16)] hover:shadow-[0_20px_40px_-18px_rgba(20,94,53,0.2)] transition-all duration-300"

@@ -806,23 +806,24 @@ export function TripDetailView({
         className="bg-white pt-20 sm:pt-24 pb-4"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-5 lg:px-8 space-y-3.5">
-          {/* 3-Panel Split Gallery Row */}
-          <div className="relative grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-2.5">
+          {/* 3-Panel Split Gallery Row on sm+ / Horizontal Swipe Row on mobile */}
+          <div className="relative flex overflow-x-auto snap-x snap-mandatory gap-2.5 -mx-4 px-4 pb-1 no-scrollbar sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-12 sm:gap-2.5">
             {topTriptychPhotos.map((src, idx) => {
               const colClass =
                 topTriptychPhotos.length === 1
-                  ? "sm:col-span-12"
+                  ? "w-full sm:w-auto sm:col-span-12"
                   : topTriptychPhotos.length === 2
                   ? idx === 0
-                    ? "sm:col-span-7"
-                    : "sm:col-span-5"
+                    ? "w-[84vw] shrink-0 snap-start sm:w-auto sm:col-span-7"
+                    : "w-[84vw] shrink-0 snap-start sm:w-auto sm:col-span-5"
                   : idx === 0
-                  ? "sm:col-span-5"
+                  ? "w-[84vw] shrink-0 snap-start sm:w-auto sm:col-span-5"
                   : idx === 1
-                  ? "sm:col-span-3"
-                  : "sm:col-span-4";
+                  ? "w-[84vw] shrink-0 snap-start sm:w-auto sm:col-span-3"
+                  : "w-[84vw] shrink-0 snap-start sm:w-auto sm:col-span-4";
               const isLastAndMore =
                 idx === topTriptychPhotos.length - 1 && allPhotos.length > 3;
+              const isFirstAndMobileMore = idx === 0 && allPhotos.length > 1;
 
               return (
                 <button
@@ -830,19 +831,25 @@ export function TripDetailView({
                   type="button"
                   onClick={() => setLightboxIndex(idx)}
                   aria-label={`Open ${trip.name} photo ${idx + 1}`}
-                  className={`${colClass} relative h-[220px] sm:h-[340px] lg:h-[400px] overflow-hidden rounded-[8px] bg-[#13382c] group cursor-pointer focus:outline-none`}
+                  className={`${colClass} relative h-[225px] sm:h-[340px] lg:h-[400px] overflow-hidden rounded-[10px] sm:rounded-[8px] bg-[#13382c] group cursor-pointer focus:outline-none`}
                 >
                   <Image
                     src={src}
                     alt={`${trip.name} showcase ${idx + 1}`}
                     fill
                     priority={idx === 0}
-                    sizes="(max-width: 640px) 100vw, 45vw"
+                    sizes="(max-width: 640px) 86vw, 45vw"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+                  {isFirstAndMobileMore && (
+                    <span className="sm:hidden absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/70 backdrop-blur-xs border border-white/20 px-3 py-1 text-[11px] font-semibold text-white">
+                      <Camera className="h-3 w-3 text-[#ecc077]" />
+                      <span>1 / {allPhotos.length} Photos</span>
+                    </span>
+                  )}
                   {isLastAndMore && (
-                    <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/70 backdrop-blur-xs border border-white/20 px-3.5 py-1.5 text-xs font-semibold text-white">
+                    <span className="hidden sm:inline-flex absolute bottom-3 right-3 items-center gap-1.5 rounded-full bg-black/70 backdrop-blur-xs border border-white/20 px-3.5 py-1.5 text-xs font-semibold text-white">
                       <Camera className="h-3.5 w-3.5 text-[#ecc077]" />
                       <span>+{allPhotos.length - 3} Photos</span>
                     </span>
@@ -1637,22 +1644,22 @@ export function TripDetailView({
                   )}
                 </div>
 
-                {/* 4-Col Thumbnail Grid */}
+                {/* Thumbnail Strip on mobile / 4-Col Thumbnail Grid on sm+ */}
                 {allPhotos.length > 1 && (
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  <div className="flex overflow-x-auto snap-x snap-mandatory gap-2.5 no-scrollbar sm:overflow-visible sm:grid sm:grid-cols-4 sm:gap-3">
                     {allPhotos.map((src, idx) => (
                       <button
                         key={`gallery-grid-${src}-${idx}`}
                         type="button"
                         onClick={() => setLightboxIndex(idx)}
                         aria-label={`View ${trip.name} photo ${idx + 1}`}
-                        className="group relative aspect-[4/3] overflow-hidden rounded-[10px] border border-[#dfeee5] bg-[#13382c] cursor-pointer focus:outline-none"
+                        className="group relative w-[42vw] max-w-[168px] shrink-0 snap-start sm:w-auto sm:max-w-none aspect-[4/3] overflow-hidden rounded-[10px] border border-[#dfeee5] bg-[#13382c] cursor-pointer focus:outline-none"
                       >
                         <Image
                           src={src}
                           alt={`${trip.name} gallery photo ${idx + 1}`}
                           fill
-                          sizes="(max-width: 640px) 50vw, 220px"
+                          sizes="(max-width: 640px) 44vw, 220px"
                           className="object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                       </button>

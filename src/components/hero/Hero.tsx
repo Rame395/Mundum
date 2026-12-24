@@ -399,7 +399,7 @@ export function Hero({ slides, initialIndex = 0, trustStats }: HeroProps) {
           else goPrev();
         }
       }}
-      className="relative w-full min-h-[88dvh] sm:min-h-[94dvh] lg:min-h-[100dvh] flex flex-col justify-end overflow-hidden bg-[#0d2418]"
+      className="relative w-full min-h-[82dvh] sm:min-h-[90dvh] lg:min-h-[100dvh] flex flex-col justify-end overflow-hidden bg-[#0d2418]"
     >
       <p
         className="sr-only"
@@ -503,7 +503,7 @@ export function Hero({ slides, initialIndex = 0, trustStats }: HeroProps) {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-[26%] z-20 pointer-events-none bg-gradient-to-t from-black/45 via-black/10 to-transparent"
+        className="absolute inset-x-0 bottom-0 h-[42%] sm:h-[28%] z-20 pointer-events-none bg-gradient-to-t from-black/75 via-black/30 to-transparent sm:from-black/45 sm:via-black/10"
       />
       <div
         aria-hidden="true"
@@ -512,25 +512,25 @@ export function Hero({ slides, initialIndex = 0, trustStats }: HeroProps) {
 
       {/* Foreground */}
       <div className="relative z-30 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-20 sm:pt-24 pb-5 sm:pb-9 lg:pb-10">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-7 lg:gap-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-7 lg:gap-10">
           {/* Text column: one left edge, clear vertical rhythm */}
           <div className="min-w-0 w-full max-w-[640px]">
             <div key={displayIndex} className="flex flex-col items-start">
               <div
                 aria-hidden="true"
-                className="w-10 h-[3px] rounded-full bg-[#ecc077] mb-3 sm:mb-4 animate-hero-reveal"
+                className="w-9 sm:w-10 h-[3px] rounded-full bg-[#ecc077] mb-2.5 sm:mb-4 animate-hero-reveal"
                 style={{ animationDelay: "0ms" }}
               />
 
               {keyMetrics.length > 0 && (
                 <div
-                  className="mb-2 sm:mb-3 flex flex-wrap items-center gap-x-2.5 sm:gap-x-3 gap-y-1 text-[11.5px] sm:text-[13.5px] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] leading-none text-[#ecc077] drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)] animate-hero-reveal"
+                  className="mb-2 sm:mb-3 flex flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-1 text-[11px] sm:text-[13.5px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.14em] leading-none text-[#ecc077] drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)] animate-hero-reveal"
                   style={{ animationDelay: "40ms" }}
                 >
                   {keyMetrics.map((metric, idx) => (
                     <span
                       key={`${metric}-${idx}`}
-                      className="inline-flex items-center gap-2.5 sm:gap-3"
+                      className="inline-flex items-center gap-2 sm:gap-3"
                     >
                       {idx > 0 && (
                         <span
@@ -545,7 +545,7 @@ export function Hero({ slides, initialIndex = 0, trustStats }: HeroProps) {
               )}
 
               <h1
-                className="font-heading font-extrabold uppercase text-white text-[clamp(1.75rem,3.7vw,3.5rem)] leading-[1.05] tracking-[-0.015em] text-balance drop-shadow-[0_4px_24px_rgba(0,0,0,0.5)] animate-hero-reveal"
+                className="font-heading font-extrabold uppercase text-white text-[clamp(1.65rem,3.7vw,3.5rem)] leading-[1.06] tracking-[-0.015em] text-balance drop-shadow-[0_4px_24px_rgba(0,0,0,0.5)] animate-hero-reveal"
                 style={{ animationDelay: "80ms" }}
               >
                 {displaySlide.title}
@@ -553,7 +553,7 @@ export function Hero({ slides, initialIndex = 0, trustStats }: HeroProps) {
 
               {displaySlide.subtitle?.trim() && (
                 <p
-                  className="mt-2.5 sm:mt-4 max-w-[52ch] text-[13.5px] sm:text-[16px] leading-[1.55] text-white/95 line-clamp-2 drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] animate-hero-reveal"
+                  className="mt-2 sm:mt-4 max-w-[52ch] text-[13px] sm:text-[16px] leading-[1.55] text-white/95 line-clamp-2 drop-shadow-[0_2px_12px_rgba(0,0,0,0.6)] animate-hero-reveal"
                   style={{ animationDelay: "120ms" }}
                 >
                   {displaySlide.subtitle}
@@ -561,72 +561,72 @@ export function Hero({ slides, initialIndex = 0, trustStats }: HeroProps) {
               )}
 
               <div
-                className="mt-4 sm:mt-6 flex flex-wrap items-center gap-2.5 sm:gap-3 animate-hero-reveal"
+                className="mt-4 sm:mt-6 w-full sm:w-auto grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 animate-hero-reveal"
                 style={{ animationDelay: "160ms" }}
               >
                 <Link
                   href={primaryHref}
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#c48428] hover:bg-[#a86d1a] px-5 sm:px-7 py-2.5 sm:py-3.5 text-[13px] sm:text-[14px] font-semibold text-white shadow-[0_10px_26px_rgba(196,132,40,0.4)] transition-colors active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-[#c48428] hover:bg-[#a86d1a] w-full sm:w-auto px-3.5 sm:px-7 py-2.5 sm:py-3.5 text-[12.5px] sm:text-[14px] font-semibold text-white whitespace-nowrap shadow-[0_10px_26px_rgba(196,132,40,0.4)] transition-colors active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
-                  <span>{primaryCtaLabel}</span>
+                  <span className="truncate">{primaryCtaLabel}</span>
                   <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
                 </Link>
 
                 <Link
                   href={customizeHref}
-                  className="inline-flex items-center justify-center rounded-full border border-white/55 bg-white/15 hover:bg-white/25 px-5 sm:px-7 py-2.5 sm:py-3.5 text-[13px] sm:text-[14px] font-semibold text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="inline-flex items-center justify-center rounded-full border border-white/55 bg-white/15 hover:bg-white/25 w-full sm:w-auto px-3.5 sm:px-7 py-2.5 sm:py-3.5 text-[12.5px] sm:text-[14px] font-semibold text-white whitespace-nowrap transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   Customize Trip
                 </Link>
               </div>
             </div>
 
-            {/* Trust bar: compact on mobile, pill on desktop */}
-            <div className="mt-4 sm:mt-7 bg-black/45 border border-white/15 rounded-xl sm:rounded-full px-3 sm:px-4 py-1.5 sm:py-2 inline-flex flex-wrap items-center gap-x-2.5 sm:gap-x-3.5 gap-y-1 text-white">
+            {/* Trust bar: compact bar on mobile, pill on desktop */}
+            <div className="mt-4 sm:mt-7 bg-black/50 backdrop-blur-xs border border-white/15 rounded-xl sm:rounded-full px-3 sm:px-4 py-2 w-full sm:w-auto inline-flex flex-wrap items-center justify-between sm:justify-start gap-x-2.5 sm:gap-x-3.5 gap-y-1.5 text-white">
               {trustStats?.tripadvisorUrl ? (
                 <a
                   href={trustStats.tripadvisorUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${ratingLabel} (opens in a new tab)`}
-                  className="inline-flex items-center gap-2 hover:opacity-90 transition-opacity"
+                  className="inline-flex items-center gap-1.5 sm:gap-2 hover:opacity-90 transition-opacity text-[11.5px] sm:text-[13px]"
                 >
                   {trustInner}
                 </a>
               ) : (
-                <span className="inline-flex items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 sm:gap-2 text-[11.5px] sm:text-[13px]">
                   {trustInner}
                 </span>
               )}
 
-              <span aria-hidden="true" className="h-3.5 w-px bg-white/25" />
+              <span aria-hidden="true" className="hidden sm:block h-3.5 w-px bg-white/25" />
 
               <Link
                 href="/#client-reviews"
-                className="inline-flex items-center gap-2 hover:opacity-90 transition-opacity"
+                className="inline-flex items-center gap-1.5 sm:gap-2 hover:opacity-90 transition-opacity"
               >
                 <GoogleGlyph />
-                <span className="text-[12px] sm:text-[13px] font-medium tracking-tight text-white">
+                <span className="text-[11.5px] sm:text-[13px] font-medium tracking-tight text-white">
                   Google 4.9 (389)
                 </span>
               </Link>
 
-              <span aria-hidden="true" className="h-3.5 w-px bg-white/25" />
+              <span aria-hidden="true" className="hidden sm:block h-3.5 w-px bg-white/25" />
 
-              <span className="inline-flex items-center gap-1.5 text-[12px] sm:text-[13px] font-medium text-white">
+              <span className="inline-flex items-center gap-1.5 text-[11.5px] sm:text-[13px] font-medium text-white">
                 <ShieldCheck
                   aria-hidden="true"
-                  className="h-4 w-4 text-[#34d399] shrink-0"
+                  className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#34d399] shrink-0"
                 />
                 <span>TAAN · NTB Licensed</span>
               </span>
             </div>
           </div>
 
-          {/* Right column: controls + taller upcoming cards */}
+          {/* Right column: controls + taller upcoming cards (cards hidden on mobile) */}
           {queuedIndices.length > 0 && (
             <div className="w-full lg:w-auto lg:mr-14 shrink-0">
-              <div className="mb-3 flex items-center justify-between gap-3">
+              <div className="mb-0 lg:mb-3 flex items-center justify-between gap-3">
                 <p
                   className="text-[12px] font-medium tabular-nums text-white/90 drop-shadow-[0_1px_6px_rgba(0,0,0,0.8)]"
                   aria-hidden="true"
@@ -673,7 +673,7 @@ export function Hero({ slides, initialIndex = 0, trustStats }: HeroProps) {
               <div
                 role="group"
                 aria-label="Upcoming expeditions"
-                className="flex items-end gap-2.5 sm:gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar py-1"
+                className="hidden lg:flex items-end gap-3 overflow-x-auto snap-x snap-mandatory no-scrollbar py-1"
               >
                 {queuedIndices.map((slideIdx) => {
                   const slide = slides[slideIdx];

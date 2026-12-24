@@ -323,13 +323,13 @@ export default function ClientReviewsSection({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className={`w-full sm:w-auto shrink-0 ${tripadvisorUrl ? "grid grid-cols-2 sm:flex" : "flex"} items-center gap-2.5 sm:gap-3`}>
               <button
                 type="button"
                 onClick={() => setReviewModalOpen(true)}
-                className="inline-flex items-center gap-2 rounded-[10px] border border-[#cde4d6] bg-white hover:border-[#d4943a] hover:text-[#1b564a] px-4 py-2.5 text-[13px] font-semibold text-[#1e1915] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-[10px] border border-[#cde4d6] bg-white hover:border-[#d4943a] hover:text-[#1b564a] px-3 sm:px-4 py-2.5 text-[12.5px] sm:text-[13px] font-semibold text-[#1e1915] transition-colors cursor-pointer whitespace-nowrap"
               >
-                <PenLine className="h-3.5 w-3.5 text-[#d4943a]" />
+                <PenLine className="h-3.5 w-3.5 text-[#d4943a] shrink-0" />
                 <span>Write a Review</span>
               </button>
 
@@ -338,10 +338,10 @@ export default function ClientReviewsSection({
                   href={tripadvisorUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#cde4d6] bg-[#eaf6ef] hover:border-[#1b564a] px-4 py-2.5 text-[13px] font-semibold text-[#1e1915] hover:text-[#1b564a] transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-[10px] border border-[#cde4d6] bg-[#eaf6ef] hover:border-[#1b564a] px-3 sm:px-4 py-2.5 text-[12.5px] sm:text-[13px] font-semibold text-[#1e1915] hover:text-[#1b564a] transition-colors whitespace-nowrap"
                 >
                   <span>View All Reviews</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
                 </a>
               )}
             </div>
@@ -349,10 +349,10 @@ export default function ClientReviewsSection({
         </ScrollReveal>
 
         {/* Overlapping 2-Column Showcase */}
-        <div className="mt-7 sm:mt-11 grid grid-cols-1 lg:grid-cols-12 items-start lg:items-center gap-5 lg:gap-0">
+        <div className="mt-7 sm:mt-11 grid grid-cols-1 lg:grid-cols-12 items-start lg:items-center gap-0 lg:gap-0">
           {/* Left: Authentic Mundum Travels Group Photograph */}
           <ScrollReveal direction="up" distance={22} className="lg:col-span-6">
-            <div className="relative aspect-[16/10] sm:aspect-[6/5] w-full overflow-hidden rounded-[16px] border border-[#cde4d6] bg-[#0d2418] shadow-[0_22px_50px_-20px_rgba(13,36,24,0.3)]">
+            <div className="relative aspect-[16/10] sm:aspect-[6/5] w-full overflow-hidden rounded-[14px] sm:rounded-[16px] border border-[#cde4d6] bg-[#0d2418] shadow-[0_22px_50px_-20px_rgba(13,36,24,0.3)]">
               <SafeImage
                 src={photoSrc}
                 alt={currentReview.tripName || "Mundum Travels expedition group"}
@@ -363,7 +363,7 @@ export default function ClientReviewsSection({
                 }`}
               />
               {currentReview.tripName && (
-                <span className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-[#0d2418]/85 backdrop-blur-md border border-white/25 px-3.5 py-1.5 text-[11.5px] font-semibold text-white selection:bg-[#d4943a] selection:text-white shadow-sm">
+                <span className="absolute top-3 left-3 sm:top-4 sm:left-4 inline-flex items-center gap-2 rounded-full bg-[#0d2418]/85 backdrop-blur-md border border-white/25 px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-[11.5px] font-semibold text-white selection:bg-[#d4943a] selection:text-white shadow-sm">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#d4943a] shrink-0" />
                   <span className="text-white">{currentReview.tripName}</span>
                 </span>
@@ -372,28 +372,28 @@ export default function ClientReviewsSection({
           </ScrollReveal>
 
           {/* Right: Platform Trust Summary + Overlapping Review Card + Controls */}
-          <div className="lg:col-span-6 lg:-ml-10 relative z-10 flex flex-col gap-5">
-            {/* Platform Ratings Summary Strip (from Mundum Travels verified totals) */}
-            <div className="lg:pl-14 flex flex-wrap items-center gap-x-5 gap-y-3">
+          <div className="lg:col-span-6 lg:-ml-10 relative z-10 flex flex-col gap-4 sm:gap-5">
+            {/* Platform Ratings Summary Strip (below controls on mobile, top on desktop) */}
+            <div className="order-3 lg:order-1 lg:pl-14 grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2 sm:gap-x-5 sm:gap-y-3 rounded-[12px] sm:rounded-none bg-white/85 sm:bg-transparent border border-[#cde4d6] sm:border-0 px-2.5 py-2.5 sm:p-0">
               {/* TripAdvisor */}
-              <div className="flex flex-col">
-                <div className="flex items-center gap-1.5">
-                  <TripAdvisorMark className="w-4 h-4" />
-                  <span className="font-heading font-bold text-[13.5px] text-[#1e1915]">
+              <div className="flex flex-col min-w-0">
+                <div className="flex items-center gap-1 sm:gap-1.5">
+                  <TripAdvisorMark className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                  <span className="font-heading font-bold text-[11.5px] sm:text-[13.5px] text-[#1e1915] truncate">
                     TripAdvisor
                   </span>
                 </div>
-                <div className="mt-1 flex items-center gap-2">
+                <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                   <span className="flex items-center gap-0.5" aria-hidden="true">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <span
                         key={i}
-                        className="h-2.5 w-2.5 rounded-full bg-[#34E0A1]"
+                        className="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-[#34E0A1]"
                       />
                     ))}
                   </span>
-                  <span className="text-[11.5px] font-medium text-[#4a423a] tabular-nums">
-                    <strong className="text-[#1e1915]">5.0</strong> · 142 reviews
+                  <span className="text-[10.5px] sm:text-[11.5px] font-medium text-[#4a423a] tabular-nums">
+                    <strong className="text-[#1e1915]">5.0</strong> · 142<span className="hidden sm:inline"> reviews</span>
                   </span>
                 </div>
               </div>
@@ -404,24 +404,24 @@ export default function ClientReviewsSection({
               />
 
               {/* Google Reviews */}
-              <div className="flex flex-col">
-                <div className="flex items-center gap-1.5">
-                  <GoogleMark className="w-4 h-4" />
-                  <span className="font-heading font-bold text-[13.5px] text-[#1e1915]">
+              <div className="flex flex-col min-w-0">
+                <div className="flex items-center gap-1 sm:gap-1.5">
+                  <GoogleMark className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                  <span className="font-heading font-bold text-[11.5px] sm:text-[13.5px] text-[#1e1915] truncate">
                     Google
                   </span>
                 </div>
-                <div className="mt-1 flex items-center gap-2">
+                <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                   <span className="flex items-center gap-0.5" aria-hidden="true">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star
                         key={i}
-                        className="h-3 w-3 fill-[#d4943a] text-[#d4943a]"
+                        className="h-2.5 w-2.5 sm:h-3 sm:w-3 fill-[#d4943a] text-[#d4943a]"
                       />
                     ))}
                   </span>
-                  <span className="text-[11.5px] font-medium text-[#4a423a] tabular-nums">
-                    <strong className="text-[#1e1915]">4.9</strong> · 389 reviews
+                  <span className="text-[10.5px] sm:text-[11.5px] font-medium text-[#4a423a] tabular-nums">
+                    <strong className="text-[#1e1915]">4.9</strong> · 389<span className="hidden sm:inline"> reviews</span>
                   </span>
                 </div>
               </div>
@@ -432,31 +432,31 @@ export default function ClientReviewsSection({
               />
 
               {/* Facebook Reviews */}
-              <div className="flex flex-col">
-                <div className="flex items-center gap-1.5">
-                  <FacebookMark className="w-4 h-4" />
-                  <span className="font-heading font-bold text-[13.5px] text-[#1e1915]">
+              <div className="flex flex-col min-w-0">
+                <div className="flex items-center gap-1 sm:gap-1.5">
+                  <FacebookMark className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                  <span className="font-heading font-bold text-[11.5px] sm:text-[13.5px] text-[#1e1915] truncate">
                     Facebook
                   </span>
                 </div>
-                <div className="mt-1 flex items-center gap-2">
+                <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                   <span className="flex items-center gap-0.5" aria-hidden="true">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star
                         key={i}
-                        className="h-3 w-3 fill-[#d4943a] text-[#d4943a]"
+                        className="h-2.5 w-2.5 sm:h-3 sm:w-3 fill-[#d4943a] text-[#d4943a]"
                       />
                     ))}
                   </span>
-                  <span className="text-[11.5px] font-medium text-[#4a423a] tabular-nums">
-                    <strong className="text-[#1e1915]">4.8</strong> · 316 reviews
+                  <span className="text-[10.5px] sm:text-[11.5px] font-medium text-[#4a423a] tabular-nums">
+                    <strong className="text-[#1e1915]">4.8</strong> · 316<span className="hidden sm:inline"> reviews</span>
                   </span>
                 </div>
               </div>
             </div>
 
             {/* Overlapping White Review Card */}
-            <article className="rounded-[12px] bg-white border border-[#cde4d6] border-t-[3.5px] border-t-[#d4943a] p-6 sm:p-8 shadow-[0_24px_54px_-18px_rgba(30,25,21,0.2)]">
+            <article className="order-1 lg:order-2 -mt-7 mx-2 sm:mx-0 lg:mt-0 rounded-[12px] bg-white border border-[#cde4d6] border-t-[3.5px] border-t-[#d4943a] p-5 sm:p-8 shadow-[0_24px_54px_-18px_rgba(30,25,21,0.2)]">
               <div className="flex items-center justify-between gap-3">
                 <div
                   aria-label={`${currentReview.rating} out of 5 stars`}
@@ -511,7 +511,7 @@ export default function ClientReviewsSection({
             </article>
 
             {/* Author Info + Carousel Controls */}
-            <div className="lg:pl-14 flex items-center justify-between gap-4">
+            <div className="order-2 lg:order-3 lg:pl-14 flex items-center justify-between gap-3 px-2 sm:px-0">
               <div className="flex items-center gap-3.5 min-w-0">
                 <ReviewerAvatar
                   key={currentReview.avatarUrl || currentReview.id}
