@@ -76,7 +76,7 @@ async function syncPrioritySeoPackages() {
           priceTiers: jsonPriceTiers,
           badge: pkg.badge,
           isPublished: true,
-          isFeatured: pkg.seoPriority <= 12,
+          isFeatured: pkg.seoPriority <= 18,
           isTopTrek: pkg.seoPriority <= 8,
           featuredOrder: pkg.seoPriority,
           metaTitle: pkg.metaTitle,
@@ -221,7 +221,7 @@ async function syncPrioritySeoPackages() {
   }
 
   console.log(
-    `Done: ${createdCount} created, ${updatedCount} updated (total ${createdCount + updatedCount}/15).`
+    `Done: ${createdCount} created, ${updatedCount} updated (total ${createdCount + updatedCount}/${PRIORITY_SEO_PACKAGES.length}).`
   );
 }
 

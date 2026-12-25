@@ -54,14 +54,16 @@ const PAGE_SEO_DEFAULTS = [
   {
     routePath: "/",
     pageLabel: "Homepage",
-    metaTitle: "Mundum Travels | Nepal Trekking & Himalayan Expeditions",
+    metaTitle: "Mundum Travels | Nepal Trekking, Tours, Kailash Yatra & Bhutan",
     metaDescription:
-      "An alpine editorial journal and luxury trekking outfitter in Kathmandu, Nepal. Explore Everest, Annapurna, Manaslu, Langtang, Tibet, and Bhutan with certified Sherpa leads.",
+      "Mundum Travels is a premium Nepal-based travel and adventure company in Kathmandu offering Nepal Trekking, Nepal Tours, Kailash Mansarovar Yatra, and Bhutan journeys with trusted local experts.",
     metaKeywords: [
       "Mundum Travels",
       "Mundum Travel",
-      "Himalayan trekking",
-      "Nepal expeditions",
+      "Nepal trekking",
+      "Nepal Tours",
+      "Kailash Mansarovar Yatra",
+      "Bhutan Travel",
       "Everest Base Camp Trek",
       "Manaslu Circuit",
     ],
@@ -697,18 +699,19 @@ async function main() {
     create: {
       id: "default",
       siteName: "Mundum Travels",
-      tagline: "Himalayan Field Journal & Premium Expeditions",
-      contactEmail: "info@mundumtravels.com",
-      contactPhone: "+977-1-4700000",
-      whatsappNumber: "+9779800000000",
-      officeAddress: "Thamel, Kathmandu 44600, Nepal",
+      tagline: "Premium Nepal Travel, Trekking & Adventure Company",
+      contactEmail: "info@ommundumtreks.com",
+      contactPhone: "+977 9851137860",
+      whatsappNumber: "+9779851137860",
+      officeAddress: "Nil Saraswoti Marg, Gairidhara, Kathmandu, Nepal",
       registrationNo: "Govt. Regd. 58177/068/069 · TAAN · NMA · NTB",
       defaultCurrency: "USD",
       usdExchangeRate: 135.0,
       announcementActive: false,
-      defaultMetaTitle: "Mundum Travels | Nepal Trekking & Himalayan Expeditions",
+      defaultMetaTitle:
+        "Mundum Travels | Nepal Trekking, Tours, Kailash Yatra & Bhutan",
       defaultMetaDescription:
-        "An alpine editorial journal of routes across Nepal, mapped with absolute elevation, topographic precision, and zero commercial filler.",
+        "Mundum Travels is a premium Nepal-based travel and adventure company in Kathmandu offering Nepal Trekking, Nepal Tours, Kailash Mansarovar Yatra, and Bhutan journeys with trusted local experts.",
       defaultOgImage: "/images/trips/hero-ama-dablam.jpg",
     },
   });

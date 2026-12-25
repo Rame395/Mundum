@@ -200,6 +200,12 @@ export interface TripDTO {
   reviews: TripReviewDTO[];
 }
 
+export interface NavGuideDTO {
+  slug: string;
+  title: string;
+  location: string;
+}
+
 export interface NavTripDTO {
   slug: string;
   name: string;

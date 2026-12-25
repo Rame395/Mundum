@@ -10,7 +10,7 @@ import type {
 
 export function getSiteUrl(): string {
   const raw =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://mundumtravels.com";
+    process.env.NEXT_PUBLIC_SITE_URL || "https://ommundumtreks.com";
   return raw.replace(/\/+$/, "");
 }
 
@@ -134,17 +134,25 @@ export function buildTripMetadata(
     trip.canonicalUrl || absoluteUrl(`/destinations/${trip.slug}`);
   const ogImage = absoluteUrl(trip.ogImage || trip.image);
 
+  const keywordSet = Array.from(
+    new Set(
+      [
+        ...(trip.focusKeyword ? [trip.focusKeyword] : []),
+        ...(trip.metaKeywords ?? []),
+        trip.name,
+        trip.area,
+        `${trip.country} trekking`,
+        settings.siteName,
+      ]
+        .map((k) => k?.trim())
+        .filter((k): k is string => Boolean(k))
+    )
+  );
+
   return {
     title: formatNextTitle(title, settings.siteName),
     description,
-    keywords: trip.metaKeywords?.length
-      ? trip.metaKeywords
-      : [
-          trip.name,
-          trip.area,
-          `${trip.country} trekking`,
-          settings.siteName,
-        ],
+    keywords: keywordSet,
     alternates: { canonical },
     robots: DEFAULT_ROBOTS,
     openGraph: {
@@ -275,7 +283,7 @@ export function buildOrganizationJsonLd(settings: SiteSettingDTO) {
     ],
     description: settings.defaultMetaDescription,
     url: getSiteUrl(),
-    logo: absoluteUrl("/images/mundum_travels_logo.png"),
+    logo: absoluteUrl("/images/mundum_logo_official.png"),
     image: absoluteUrl(settings.defaultOgImage),
     telephone: settings.contactPhone,
     email: settings.contactEmail,
@@ -468,12 +476,27 @@ export function buildTouristTripJsonLd(
         )
       : nprToUsd(trip.price, trip.priceUsd);
 
+  const countryCodeMap: Record<string, string> = {
+    nepal: "NP",
+    tibet: "CN",
+    bhutan: "BT",
+    india: "IN",
+  };
+  const addressCountry = countryCodeMap[trip.country.toLowerCase()] ?? "NP";
+  const priceValidUntil = `${new Date().getFullYear() + 1}-12-31`;
+
   const offers = {
     "@type": "Offer",
     price: lowestUsdPrice,
     priceCurrency: "USD",
+    priceValidUntil,
     availability: "https://schema.org/InStock",
     url: bookUrl,
+    seller: {
+      "@type": "TravelAgency",
+      name: settings.siteName,
+      url: getSiteUrl(),
+    },
   };
 
   return {
@@ -485,6 +508,14 @@ export function buildTouristTripJsonLd(
     url: tripUrl,
     image: images,
     touristType: trip.categories,
+    touristDestination: {
+      "@type": "Place",
+      name: trip.area,
+      address: {
+        "@type": "PostalAddress",
+        addressCountry,
+      },
+    },
     ...(trip.metaKeywords?.length
       ? { keywords: trip.metaKeywords.join(", ") }
       : {}),
@@ -639,7 +670,7 @@ export function buildArticleJsonLd(
       name: settings.siteName,
       logo: {
         "@type": "ImageObject",
-        url: absoluteUrl("/images/mundum_travels_logo.png"),
+        url: absoluteUrl("/images/mundum_logo_official.png"),
       },
     },
   };

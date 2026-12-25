@@ -111,7 +111,9 @@ interface PackageSpec {
   permitIncludes: string[];
   whyChoose: string;
   difficulty: string;
+  bestTimeTitle?: string;
   bestTime: string;
+  accommodationTitle?: string;
   accommodation: string;
   foodMeals: string;
   transportation: string;
@@ -140,14 +142,14 @@ function toPriorityPackage(spec: PackageSpec): PrioritySeoPackage {
     },
     {
       id: "guide-best-time",
-      title: "Best Time to Trek",
+      title: spec.bestTimeTitle || "Best Time to Trek",
       content: spec.bestTime,
       style: "article",
       placement: "know_before_you_go",
     },
     {
       id: "guide-accommodation",
-      title: "Accommodation in Kathmandu & Teahouses",
+      title: spec.accommodationTitle || "Accommodation in Kathmandu & Teahouses",
       content: spec.accommodation,
       style: "article",
       placement: "know_before_you_go",
@@ -1659,6 +1661,754 @@ const RAW_SPECS: PackageSpec[] = [
         question: "Should I leave buffer days around Lukla flights?",
         answer:
           "Keeping 1 extra cushion day in Kathmandu before your international return flight is always smart insurance against mountain flight weather delays.",
+      },
+    ],
+  },
+
+  // 16. Kailash Mansarovar Yatra
+  {
+    seoPriority: 16,
+    slug: "kailash-mansarovar-yatra",
+    name: "Kailash Mansarovar Yatra",
+    badge: "Sacred Kailash Kora",
+    metaTitle:
+      "Kailash Mansarovar Yatra 2026/2027 (12 Days Overland from Kathmandu) | Mundum Travels",
+    metaDescription:
+      "Book Kailash Mansarovar Yatra 2026/2027 from Kathmandu. 12-day overland pilgrimage with Lake Mansarovar parikrama, Mount Kailash Kora over Dolma La (5,630 m), China Group Visa, Tibet permits, and Satvik veg meals.",
+    focusKeyword: "Kailash Mansarovar Yatra",
+    metaKeywords: [
+      "Kailash Mansarovar Yatra",
+      "Kailash Yatra from Kathmandu",
+      "Kailash Mansarovar Yatra 2026",
+      "Kailash Mansarovar Yatra cost",
+      "Mount Kailash Kora 5630m",
+      "Dolma La Pass Kailash",
+      "Lake Mansarovar overland yatra",
+      "Kailash Yatra via Kerung",
+      "Tibet Travel Permit China Group Visa",
+      "Kailash Yatra for Indian & NRI pilgrims",
+      "Saga Dawa Kailash Yatra",
+      "Mundum Travels Kailash",
+    ],
+    accommodationSummary:
+      "3-star hotel in Kathmandu plus best available guesthouses along Kerung, Saga, Mansarovar, and Kailash Kora stops",
+    mealsSummary:
+      "Freshly prepared pure vegetarian Satvik breakfast, lunch, and dinner by Nepali kitchen crew",
+    transportSummary:
+      "Private A/C coach Kathmandu–Kerung border and Tibetan tourist bus across Ngari plateau",
+    tagline:
+      "Sacred 12-day overland pilgrimage from Kathmandu to Lake Mansarovar and Mount Kailash Kora over Dolma La (5,630 m).",
+    overview:
+      "Our flagship 12-day Kailash Mansarovar Yatra travels overland from Kathmandu via the Kerung border across Tibet's vast Ngari plateau to Holy Lake Mansarovar (4,590 m) and Mount Kailash (6,638 m). Accompanied by our experienced Nepali Sherpa crew, kitchen team, and oxygen backup, pilgrims complete holy baths at Mansarovar and the 52 km Mount Kailash Parikrama crossing Dolma La Pass (5,630 m) past Dirapuk and Zutulphuk monasteries.",
+    itineraryIntro:
+      "Gradual 12-day overland acclimatization profile from Kathmandu (1,400 m) through Kerung (2,700 m), Saga (4,600 m), and Lake Mansarovar (4,590 m) before the 3-day Mount Kailash Kora.",
+    highlights: [
+      "Sacred dip & puja on the shores of Holy Lake Mansarovar (4,590 m)",
+      "3-day Mount Kailash Kora (Parikrama) over Dolma La Pass (5,630 m)",
+      "Close-up darshan of Mount Kailash North Face from Dirapuk Monastery",
+      "Seamless China Group Visa & Tibet Travel Permit handled in Kathmandu",
+      "Private Nepali kitchen crew serving hygienic pure-veg Satvik meals",
+    ],
+    priceUsd: 2450,
+    transportIncludes: [
+      "Tribhuvan International Airport pickup & drop-off in Kathmandu",
+      "Kathmandu–Kerung–Kathmandu private tourist transport",
+      "Permitted Tibetan luxury bus/van from Kerung to Saga, Mansarovar, and Darchen",
+    ],
+    permitIncludes: [
+      "China Group Visa arranged via Chinese Embassy in Kathmandu",
+      "Tibet Travel Permit, Alien's Travel Permit & Ngari Foreign Affairs Permit",
+      "Mount Kailash & Lake Mansarovar conservation and monastery entry fees",
+    ],
+    whyChoose:
+      "Mundum Travels operates fixed full-moon and Saga Dawa Kailash Mansarovar departures directly from Kathmandu with our own Sherpa coordinators, pure-veg Satvik cooks, pulse oximeters, portable oxygen cylinders, and reliable border permit processing.",
+    difficulty:
+      "Rated Challenging due to sustained high altitude above 4,500 m and the steep 5,630 m Dolma La Pass crossing on Kora Day 2 (approx. 22 km). Regular brisk walking and stair cardio 8 weeks prior is strongly advised; yak/pony & porter support can be hired locally on the Kora.",
+    bestTimeTitle: "Best Time for Kailash Mansarovar Yatra",
+    bestTime:
+      "May through September offers clear plateau skies, open Dolma La crossings, and vibrant full-moon / Saga Dawa pilgrimage dates (peak auspicious months: May, June, July, August, and September).",
+    accommodationTitle: "Hotels & Guesthouses Along the Yatra",
+    accommodation:
+      "Twin-sharing 3-star hotel in Kathmandu (3 nights), clean tourist hotels with private baths in Kerung and Saga, and simple shared mud-brick or guesthouse rooms at Mansarovar, Dirapuk, and Zutulphuk.",
+    foodMeals:
+      "Pure vegetarian, hygienic Satvik meals (dal-bhat, khichdi, roti, soup, tea, and warm water) freshly cooked by our travelling Nepali kitchen team—zero spice-heavy shortcuts.",
+    transportation:
+      "Direct overland route via Syabrubesi and Kerung border eliminates costly flight cancellations while offering a steady altitude gain up to the Tibetan plateau.",
+    permits:
+      "All pilgrims require a passport valid at least 6 months past return plus biometric China Group Visa issued in Kathmandu (3–4 working days prior to border crossing) along with Tibet Travel Permits—fully processed by Mundum Travels.",
+    altitudeSickness:
+      "Scheduled rest day in Kerung (2,700 m) before climbing to Saga (4,600 m), twice-daily SpO2 monitoring, emergency medical oxygen carried in every vehicle, and Darchen backup hotel for anyone skipping the Dolma La Kora.",
+    safety:
+      "Dual-layer safety with Tibetan guide, Nepali team leader, backup rescue jeeps to Darchen, satellite emergency link, and 24/7 Kathmandu operations desk.",
+    extraGear: [
+      "Thermal base layers rated to -10°C (Dolma La morning frost)",
+      "Broken-in waterproof trekking boots & windproof shell jacket",
+      "Small prayer-flag kit, sun hat, UV400 sunglasses, and high-SPF balm",
+    ],
+    faqs: [
+      {
+        question: "How much does Kailash Mansarovar Yatra from Kathmandu cost?",
+        answer:
+          "Our 12-day overland Kailash Mansarovar Yatra from Kathmandu starts around USD $2,450 per person in standard group departures (private/custom group rates decrease as group size increases), covering China Group Visa, Tibet permits, accommodation, overland transport, and pure-veg meals.",
+      },
+      {
+        question: "How are China Group Visa and Tibet Travel Permits arranged?",
+        answer:
+          "Mundum Travels handles the complete Tibet Travel Permit, Alien's Travel Permit, and China Group Visa in Kathmandu. Foreign & NRI passport holders normally arrive in Kathmandu 3–4 working days before the Kerung departure for biometric visa processing.",
+      },
+      {
+        question: "What if a pilgrim cannot complete the 3-day Mount Kailash Kora?",
+        answer:
+          "Skipping the Kora or turning back from Dirapuk after darshan of the North Face is completely supported. Pilgrims can rest comfortably at our hotel in Darchen (4,575 m) with hot veg meals until the Kora group returns.",
+      },
+      {
+        question: "Are ponies or porters available for Dolma La Pass?",
+        answer:
+          "Yes, riding ponies with local Tibetan handlers and personal porters can be booked at Darchen before starting Day 1 of the Parikrama at official fixed tariff rates.",
+      },
+      {
+        question: "What food is served during Kailash Mansarovar Yatra?",
+        answer:
+          "Our travelling Nepali kitchen team prepares freshly cooked pure vegetarian Satvik meals throughout Tibet, plus hot drinking water for your thermos every morning and evening.",
+      },
+      {
+        question: "Are there age limits for the Kailash Mansarovar Yatra?",
+        answer:
+          "Current Tibet authorities generally permit pilgrims aged 10 to 70 (over-70 travellers require prior medical fitness clearance and special approval depending on seasonal border rules).",
+      },
+      {
+        question: "When are the auspicious Full Moon & Saga Dawa dates?",
+        answer:
+          "Fixed overland departures run May through September timed around Saga Dawa Festival (May/June) and monthly Full Moon dates at Lake Mansarovar.",
+      },
+      {
+        question: "Can we upgrade part of the Kailash Yatra with a helicopter?",
+        answer:
+          "Yes—we also customize Simikot–Hilsa helicopter connections for groups wanting shorter road travel alongside our signature Kerung overland route.",
+      },
+    ],
+  },
+
+  // 17. Druk Path Trek Bhutan
+  {
+    seoPriority: 17,
+    slug: "druk-path-trek",
+    name: "Druk Path Trek",
+    badge: "Signature Bhutan Trek",
+    metaTitle: "Druk Path Trek Bhutan (8 Days Paro to Thimphu + Tiger's Nest) | Mundum Travels",
+    metaDescription:
+      "Book the classic 8-day Druk Path Trek in Bhutan connecting Paro and Thimphu across high alpine lakes (4,235 m). Includes Bhutan SDF ($100/night), visa, Tiger's Nest acclimatization hike, and full Bhutanese camp crew.",
+    focusKeyword: "Druk Path Trek Bhutan",
+    metaKeywords: [
+      "Druk Path Trek Bhutan",
+      "Bhutan trekking package",
+      "Druk Path Trek 8 days",
+      "Paro to Thimphu trek",
+      "Bhutan Sustainable Development Fee included",
+      "Jimilang Tsho trek Bhutan",
+      "Bhutan trekking from Nepal",
+      "Gangkar Puensum viewpoint trek",
+      "Tiger's Nest hike Bhutan",
+      "Mundum Travels Bhutan trek",
+    ],
+    accommodationSummary:
+      "Certified 3-star Bhutanese hotels in Paro/Thimphu plus supported alpine tented camps along the Druk Path",
+    mealsSummary:
+      "All-inclusive hot Bhutanese & continental meals in hotels and freshly cooked camp dining on trail",
+    transportSummary:
+      "Private Bhutanese chauffeur-driven vehicle transfers between Paro airport, trailheads, and Thimphu",
+    tagline:
+      "Bhutan's most celebrated high-altitude trek linking Paro and Thimphu past yak pastures, alpine lakes, and remote monasteries.",
+    overview:
+      "The 8-day Druk Path Trek is Bhutan's quintessential alpine crossing between the Paro and Thimphu valleys. Beginning with a warm-up acclimatization hike to Taktsang (Tiger's Nest Monastery), the trail climbs past Jele Dzong above 3,400 m across yak-herder ridgelines, sacred Jimilang Tsho trout lake, and Labana La Pass (4,235 m) overlooking Mount Gangkar Puensum—with your Bhutan visa and $100/night Sustainable Development Fee fully included.",
+    itineraryIntro:
+      "Seamless 8-day itinerary blending Tiger's Nest acclimatization in Paro with a 5-day alpine ridge camp trek ending in Thimphu.",
+    highlights: [
+      "Acclimatization hike to iconic Paro Taktsang (Tiger's Nest Monastery)",
+      "Panoramic views of Mount Jomolhari & Gangkar Puensum (7,570 m)",
+      "Camp beside sacred Jimilang Tsho & Simkotra high-altitude lakes",
+      "Visit medieval Jele Dzong & Phajoding cliffside monastery",
+      "Bhutan Visa ($40) and Sustainable Development Fee ($100/night) included",
+    ],
+    priceUsd: 2150,
+    transportIncludes: [
+      "Paro International Airport arrival & departure transfers",
+      "Private tourist vehicle support in Paro and Thimphu",
+      "Pack horses/yak logistics for luggage and camping equipment",
+    ],
+    permitIncludes: [
+      "Official Bhutan Tourist Visa processing & government clearance",
+      "Mandatory Bhutan Sustainable Development Fee (SDF) for every night",
+      "Druk Path trekking permits & Paro Taktsang / museum monument entries",
+    ],
+    whyChoose:
+      "Planning Bhutan through Kathmandu eliminates bureaucratic delays: Mundum Travels secures your Drukair/Bhutan Airlines coordination, Bhutanese licensed mountain guide, full kitchen/horseman camp team, and daily SDF compliance under one transparent price.",
+    difficulty:
+      "Rated Moderate: 4–6 hours of trekking daily across rolling conifer ridges between 3,400 m and 4,235 m (Labana La). No technical climbing required, suitable for fit walkers accustomed to multi-day trails.",
+    bestTime:
+      "Spring (March–May) showcases blooming Himalayan rhododendrons, while Autumn (September–November) delivers crisp blue skies and crystal-clear Gangkar Puensum panoramas.",
+    accommodationTitle: "Hotels in Paro/Thimphu & Alpine Camps",
+    accommodation:
+      "Certified 3-star traditional Bhutanese hotels in Paro and Thimphu, plus spacious weatherproof A-frame/dome sleeping tents, dining tent, and toilet tent with camp crew along the Druk Path.",
+    foodMeals:
+      "Full board throughout Bhutan—warm Bhutanese, Indian, and Continental dishes prepared in hotels and freshly cooked hot soups, curries, rice, and tea at camp.",
+    transportation:
+      "Direct Drukair or Bhutan Airlines flights connect Kathmandu (KTM) with Paro (PBH) in just 1 hour past Mount Everest, followed by private surface transfers throughout Bhutan.",
+    permits:
+      "Independent trekking without a licensed operator is prohibited in Bhutan. Mundum Travels secures your Bhutanese e-Visa, route permits, and mandatory Sustainable Development Fee ($100 USD/person/night for international guests) before departure.",
+    altitudeSickness:
+      "Day 2's guided hike to Tiger's Nest (3,120 m) gently primes your lungs before camping above 3,480 m, supported by calm daily pace and descent into Thimphu (2,330 m).",
+    safety:
+      "Led by certified Bhutanese trekking guides and horsemen carrying first-aid kits and reliable mobile/radio check-ins coordinated with our Kathmandu and Paro partner desks.",
+    extraGear: [
+      "3-season sleeping bag rated to -10°C & warm down layer for ridge camps",
+      "Waterproof gaiters & trekking poles for spring snow/mud patches",
+    ],
+    faqs: [
+      {
+        question: "Is the Bhutan Sustainable Development Fee (SDF) included?",
+        answer:
+          "Yes! Both the USD $100 per-night Bhutan Sustainable Development Fee (SDF) and the $40 Bhutan tourist visa fee are fully built into your package pricing—zero surprise government surcharges.",
+      },
+      {
+        question: "Can Indian citizens join the Druk Path Trek at lower SDF rates?",
+        answer:
+          "Yes—Indian passport/voter ID holders qualify for Bhutan's concessional INR SDF tariff (INR 1,200/night instead of USD $100/night). Contact our Kathmandu desk for adjusted Indian pilgrim/trekker quotes.",
+      },
+      {
+        question: "How do I get from Kathmandu to Paro, Bhutan?",
+        answer:
+          "Drukair and Bhutan Airlines operate scenic ~1-hour flights between Kathmandu (KTM) and Paro (PBH) offering left-window views of Everest, Lhotse, and Kangchenjunga. We can issue these airfares alongside your trek.",
+      },
+      {
+        question: "Do I have to carry my own camping gear on Druk Path Trek?",
+        answer:
+          "No—ponies and horsemen transport all tents, kitchen supplies, and your main duffel bag between camps so you carry only a light daypack.",
+      },
+      {
+        question: "When is the best month to trek Druk Path?",
+        answer:
+          "April–May (rhododendron bloom) and October–November (clear high mountain skies) are peak windows; March and September are quieter shoulder months.",
+      },
+      {
+        question: "Are solo travellers allowed to book Druk Path Trek?",
+        answer:
+          "Yes! We arrange private customized departures for 1+ trekkers on your chosen dates with no rigid minimum group size.",
+      },
+      {
+        question: "What currency and tipping etiquette apply in Bhutan?",
+        answer:
+          "Bhutanese Ngultrum (BTN) is pegged 1:1 with Indian Rupee (INR, notes up to INR 500 accepted widely). Tipping your guide, cook, and horsemen at the trek's end in Thimphu is appreciated.",
+      },
+    ],
+  },
+
+  // 18. Bhutan Highlights Tour
+  {
+    seoPriority: 18,
+    slug: "bhutan-highlights-tour",
+    name: "Bhutan Highlights Tour",
+    badge: "Best Cultural Bhutan",
+    metaTitle: "Bhutan Highlights Tour 6 Days (Paro, Thimphu, Punakha & Tiger's Nest) | Mundum Travels",
+    metaDescription:
+      "6-day Bhutan Tour Package visiting Paro, Thimphu, Dochula Pass (108 Chortens), Punakha Dzong, and Tiger's Nest Monastery. Bhutan Visa, SDF ($100/night), 3-star heritage hotels & private guide included.",
+    focusKeyword: "Bhutan Tour Package from Kathmandu",
+    metaKeywords: [
+      "Bhutan Tour Package from Kathmandu",
+      "Bhutan Highlights Tour 6 days",
+      "Tiger's Nest Monastery Bhutan tour",
+      "Paro Thimphu Punakha tour",
+      "Bhutan Visa and SDF included",
+      "Dochula Pass 108 Chortens",
+      "Punakha Dzong tour",
+      "Bhutan holiday package from Nepal",
+      "Best time to visit Bhutan",
+      "Mundum Travels Bhutan tour",
+    ],
+    accommodationSummary:
+      "Handpicked 3-star Bhutanese boutique & heritage hotels in Thimphu, Punakha, and Paro",
+    mealsSummary:
+      "Full board breakfast, lunch, and dinner featuring authentic Bhutanese Ema Datshi, red rice & Continental dishes",
+    transportSummary:
+      "Private chauffeur-driven SUV/van throughout Paro, Thimphu, and Punakha valleys",
+    tagline:
+      "Effortless 6-day cultural odyssey across Paro, Thimphu, Dochula Pass, Punakha Dzong, and iconic Tiger's Nest Monastery.",
+    overview:
+      "Designed for travellers seeking Bhutan's living monasteries, medieval fortresses, and sacred mountain passes without strenuous camping, this 6-day Bhutan Highlights Tour covers Thimphu's Buddha Dordenma, the 108 Chortens of Dochula Pass (3,100 m), riverside Punakha Dzong, and the breathtaking hike up to Paro Taktsang (Tiger's Nest Monastery).",
+    itineraryIntro:
+      "Smoothly paced 6-day cultural itinerary linking Bhutan's three classic western valleys from arrival to departure at Paro.",
+    highlights: [
+      "Guided hike up to cliffside Paro Taktsang (Tiger's Nest at 3,120 m)",
+      "Panoramic Himalayan views from Dochula Pass (3,100 m) & 108 Chortens",
+      "Explore majestic Punakha Dzong at the confluence of Mo & Pho Chhu rivers",
+      "Visit Buddha Dordenma, Tashichho Dzong & Thimphu artisan markets",
+      "Bhutan Visa, Sustainable Development Fee ($100/night) & monuments included",
+    ],
+    priceUsd: 1750,
+    transportIncludes: [
+      "Paro International Airport pickup & drop-off",
+      "Private A/C vehicle & driver across Paro, Thimphu, Dochula & Punakha",
+    ],
+    permitIncludes: [
+      "Bhutan Tourist Visa clearance & immigration processing",
+      "Mandatory Bhutan Sustainable Development Fee ($100/night)",
+      "All heritage monument, dzong, museum & Tiger's Nest entry permits",
+    ],
+    whyChoose:
+      "Combined seamlessly with your Nepal holiday or booked standalone, our Bhutan Highlights Tour removes every visa and SDF headache with vetted 3-star hotels, private English-speaking Bhutanese cultural guides, and priority Kathmandu flight coordination.",
+    difficulty:
+      "Rated Easy: scenic valley driving plus gentle village walks, with the optional 4–5 hour round-trip footpath climb to Tiger's Nest Monastery on Day 5 (ponies available to the midway cafeteria).",
+    bestTimeTitle: "Best Time to Visit Bhutan",
+    bestTime:
+      "March–May (spring festivals/Tshechu & lush valleys) and September–December (crisp winter sun, festive Paro/Thimphu Tshechus, clear Himalayan views across Dochula Pass).",
+    accommodationTitle: "Heritage & Boutique Hotels in Bhutan",
+    accommodation:
+      "Comfortable 3-star Bhutanese government-approved hotels (upgradable to 4-star/5-star luxury lodges on request) with private heated rooms across Thimphu, Punakha, and Paro.",
+    foodMeals:
+      "Three daily freshly prepared meals at heritage restaurants and hotel dining rooms, thoughtfully balancing Bhutanese specialties with mild Indian and International menus.",
+    transportation:
+      "1-hour scenic trans-Himalayan flight from Kathmandu to Paro (available as add-on), paired with dedicated private SUV/coach travel inside Bhutan.",
+    permits:
+      "Mundum Travels clears your Bhutan e-Visa and Sustainable Development Fee ahead of travel so your arrival at Paro Airport is completely seamless.",
+    altitudeSickness:
+      "Valleys sit comfortably between 1,200 m (Punakha) and 2,330 m (Thimphu), with brief stops at Dochula Pass (3,100 m) and Tiger's Nest (3,120 m)—virtually zero altitude risk.",
+    safety:
+      "Safe paved mountain highways with licensed Bhutanese drivers and local cultural guides backed by our Kathmandu + Paro 24/7 desks.",
+    faqs: [
+      {
+        question: "How far in advance should I book the Bhutan Highlights Tour?",
+        answer:
+          "At least 3–4 weeks ahead (6–8 weeks during Spring March–May and Autumn Oct–Nov Tshechu festival seasons) so Paro flight seats and Bhutan Visa approvals are locked in smoothly.",
+      },
+      {
+        question: "Can I add Tiger's Nest pony ride support?",
+        answer:
+          "Yes—you can hire a pony near the Paro Taktsang trailhead up to the midway Taktsang Cafeteria viewpoint, walking the final scenic stone steps to the monastery and back down.",
+      },
+      {
+        question: "Is Bhutan Visa & Sustainable Development Fee included?",
+        answer:
+          "Yes—both the $100/night Sustainable Development Fee (SDF) and $40 Visa fee are already included in our international USD package rate.",
+      },
+      {
+        question: "Are Kathmandu–Paro–Kathmandu flights included?",
+        answer:
+          "Because Drukair/Bhutan Airlines fares vary by booking date, flights are quoted separately at exact airline tariff—we issue tickets directly alongside your land package.",
+      },
+      {
+        question: "Can we combine this Bhutan tour with a Nepal Tour or Trek?",
+        answer:
+          "Yes! Most guests combine our 6-day Bhutan Highlights Tour with Kathmandu Valley Heritage, Chitwan Safari, or an Everest/Annapurna trek.",
+      },
+      {
+        question: "Can hotels be upgraded to 4-star or 5-star (Six Senses / Como / Amankora)?",
+        answer:
+          "Absolutely—let our Kathmandu specialists know and we can quote luxury 4-star or 5-star property upgrades across Paro, Thimphu, and Punakha.",
+      },
+    ],
+  },
+
+  // 19. Everest Base Camp Trek with Helicopter Return
+  {
+    seoPriority: 19,
+    slug: "everest-base-camp-trek-helicopter-return",
+    name: "Everest Base Camp Trek with Helicopter Return",
+    badge: "Luxury Fly-Out EBC",
+    metaTitle:
+      "Everest Base Camp Trek with Helicopter Return (11 Days) | Mundum Travels",
+    metaDescription:
+      "Trek up to Everest Base Camp (5,364 m) and Kala Patthar (5,545 m), then fly back by private/shared helicopter over Khumbu Glacier to Lukla & Kathmandu in 11 days.",
+    focusKeyword: "Everest Base Camp Trek with Helicopter Return",
+    metaKeywords: [
+      "Everest Base Camp Trek with Helicopter Return",
+      "EBC Heli Return 11 days",
+      "Luxury Everest Base Camp trek",
+      "Everest Base Camp helicopter fly out",
+      "Kala Patthar helicopter tour",
+      "Short Everest Base Camp trek",
+      "Sherpa guided EBC helicopter",
+    ],
+    accommodationSummary:
+      "3-star Kathmandu hotel plus best-available Khumbu teahouses & mountain lodges",
+    mealsSummary:
+      "Full board 3 daily trail meals plus welcome & farewell Kathmandu dinners",
+    transportSummary:
+      "Kathmandu–Lukla flight in + Gorakshep/Kala Patthar to Lukla & Kathmandu helicopter return",
+    tagline:
+      "Reach Everest Base Camp and Kala Patthar on foot, then soar over the Khumbu Icefall back to Kathmandu by helicopter.",
+    overview:
+      "Short on vacation days or eager to spare your knees the long descent? Our 11-day Everest Base Camp Trek with Helicopter Return follows the exact safe acclimatization ascent via Namche Bazaar, Tengboche, and Dingboche to Everest Base Camp (5,364 m) and Kala Patthar (5,545 m), before flying straight out from Gorakshep over Mount Everest's glaciers back to Lukla and Kathmandu.",
+    itineraryIntro:
+      "Full acclimatization ascent to 5,545 m combined with a dramatic 1-day helicopter fly-out saving 3–4 days of downhill walking.",
+    highlights: [
+      "Stand at Everest Base Camp (5,364 m) & Kala Patthar (5,545 m) summit ridge",
+      "Aerial helicopter return over Khumbu Icefall, Ama Dablam & Dudh Koshi gorge",
+      "Same unhurried Namche & Dingboche acclimatization stops as our 14-day trek",
+      "Saves 3 days of knee-jarring return descent",
+    ],
+    priceUsd: 2650,
+    transportIncludes: [
+      "Domestic flight Kathmandu/Ramechhap to Lukla (with airport transfers)",
+      "Helicopter return flight from Gorakshep to Lukla & Kathmandu",
+    ],
+    permitIncludes: [
+      "Sagarmatha National Park Entry Permit",
+      "Khumbu Pasang Lhamu Rural Municipality Fee",
+    ],
+    whyChoose:
+      "Mundum Travels keeps the ascent unhurried for genuine altitude safety while pairing reliable high-altitude helicopter operators so you enjoy aerial Khumbu panoramas and make international flights on schedule.",
+    difficulty:
+      "Rated Challenging on the ascent to 5,545 m, yet significantly kinder on knees and schedules thanks to zero repeat downhill days after Gorakshep.",
+    bestTime:
+      "March–May and late September–November offer crystal-clear flying conditions for both Lukla arrivals and high-altitude Gorakshep helicopter pickups.",
+    accommodation:
+      "Handpicked comfort lodges with attached baths where available in Lukla, Phakding, and Namche, plus warm cosy teahouses higher up.",
+    foodMeals:
+      "Full-board hot breakfasts, lunches, and dinners across Khumbu teahouses plus welcome dinner in Kathmandu.",
+    transportation:
+      "Morning mountain flight to Lukla followed by an unforgettable helicopter return straight out of Gorakshep (with optional private-charter upgrade).",
+    permits:
+      "Sagarmatha National Park Permit and Khumbu Rural Municipality Trekking Card arranged completely before departure.",
+    altitudeSickness:
+      "Includes both Namche (3,440 m) and Dingboche (4,410 m) acclimatization rest days plus Sherpa pulse-oximeter checks every evening.",
+    safety:
+      "CAA-certified alpine pilots paired with veteran Sherpa leaders and backup oxygen.",
+    faqs: [
+      {
+        question: "Where does the return helicopter pick us up?",
+        answer:
+          "After your morning Kala Patthar hike, our helicopter picks you up from the helipad at Gorakshep (5,164 m) and flies via Lukla back to Kathmandu (weight-balanced shuttles if >3 guests).",
+      },
+      {
+        question: "Do we still get full acclimatization days on the way up?",
+        answer:
+          "Yes—you get both acclimatization rest days in Namche Bazaar and Dingboche so your body adjusts safely before reaching Base Camp and Kala Patthar.",
+      },
+      {
+        question: "Can we upgrade the Gorakshep helicopter to a private charter?",
+        answer:
+          "Yes—shared shuttles are standard and private charters can be arranged for couples, families, or photographers.",
+      },
+      {
+        question: "What is the luggage weight limit for the helicopter flight?",
+        answer:
+          "Standard EBC trekking duffels + daypack fit up to ~15 kg per person total on shuttle flights (extra bags left safely at our Kathmandu office or Lukla).",
+      },
+      {
+        question: "What if mountain weather delays the helicopter at Gorakshep?",
+        answer:
+          "Your guide coordinates flexible afternoon/next-morning fly-outs or easy descent to Pheriche/Namche; keeping 1 buffer day in Kathmandu is always smart.",
+      },
+      {
+        question: "When is the best season for EBC Helicopter Return?",
+        answer:
+          "March–May and October–November provide calm morning visibility ideal for both trekking and high-altitude helicopter flight.",
+      },
+    ],
+  },
+
+  // 20. Island Peak Climbing
+  {
+    seoPriority: 20,
+    slug: "island-peak-climbing",
+    name: "Island Peak Climbing",
+    badge: "Best 6,000m Peak",
+    metaTitle:
+      "Island Peak Climbing 6,189m (Imja Tse) 16 Days | Mundum Travels",
+    metaDescription:
+      "Summit Island Peak (Imja Tse 6,189 m) combined with Everest Base Camp acclimatization in 16 days. NMA Climbing Permit, IFMGA/NMA Sherpa climbing guide, fixed ropes, crampons & high camp included.",
+    focusKeyword: "Island Peak Climbing Nepal",
+    metaKeywords: [
+      "Island Peak Climbing Nepal",
+      "Imja Tse 6189m expedition",
+      "Everest Base Camp and Island Peak",
+      "6000m peak climbing Nepal",
+      "Island Peak climbing cost and permit",
+      "NMA trekking peak climbing",
+      "Sherpa climbing guide Nepal",
+    ],
+    accommodationSummary:
+      "3-star Kathmandu hotel, Khumbu teahouses, and heated dining/tented Island Peak High Camp",
+    mealsSummary:
+      "Full board trail teahouse meals plus fresh hot high-altitude camp cuisine at Island Peak Base/High Camp",
+    transportSummary:
+      "Kathmandu–Lukla round-trip mountain flights & airport transfers",
+    tagline:
+      "Nepal's most iconic 6,189 m alpine summit pairing Everest Base Camp acclimatization with a dramatic fixed-rope headwall climb.",
+    overview:
+      "Rising prominently at 6,189 m above the Imja Glacier, Island Peak (Imja Tse) is the premier introductory 6,000-meter Himalayan summit in Nepal. Our 16-day itinerary acclimatizes cleanly along the Everest Base Camp route to Kala Patthar before establishing Chhukung training drills and Island Peak Base/High Camp for a pre-dawn glacial climb with IFMGA/NMA-certified Sherpa climbing guides.",
+    itineraryIntro:
+      "16-day climb combining Everest Base Camp acclimatization, glacier rope-training in Chhukung, and summit bid on Imja Tse (6,189 m).",
+    highlights: [
+      "Summit Imja Tse / Island Peak (6,189 m) overlooking Lhotse's sheer south face",
+      "Stand at Everest Base Camp (5,364 m) during route acclimatization",
+      "Hands-on fixed-line crampon, jumar & rappelling clinic before summit night",
+      "Dedicated NMA-certified Sherpa climbing guide & fixed glacier lines",
+    ],
+    priceUsd: 2490,
+    transportIncludes: [
+      "Round-trip Kathmandu/Ramechhap–Lukla flights & private airport transfers",
+    ],
+    permitIncludes: [
+      "Nepal Mountaineering Association (NMA) Island Peak Climbing Permit & Garbage Deposit",
+      "Sagarmatha National Park Entry Permit & Khumbu Municipality Fee",
+    ],
+    whyChoose:
+      "Your climb is led directly by Mundum Travels' NMA/IFMGA-certified Sherpa mountaineers who maintain strict rope safety, thorough pre-climb jumar training at Base Camp, and a reserved weather contingency day.",
+    difficulty:
+      "Rated Challenging / Alpine PD: solid endurance plus comfort wearing crampons, harness, ice axe, and ascending fixed ropes at 6,000 m+ after our full Base Camp briefing clinic.",
+    bestTime:
+      "Spring (April–May) and Autumn (October–November) yield stable snow conditions on the Imja Tse glacier headwall and crisp summit sunrises.",
+    accommodation:
+      "Comfortable Kathmandu 3-star hotel, warm teahouses throughout the Khumbu Valley, and insulated high-altitude expedition tents at Island Peak camp.",
+    foodMeals:
+      "Nutritious teahouse meals below Chhukung, transitioning to energy-rich high-camp soups, pasta, tea, and summit pack snacks prepared by our climbing cook.",
+    transportation:
+      "Round-trip flights to/from Lukla with Sherpa porters carrying camp & climbing hardware to Base Camp.",
+    permits:
+      "NMA Island Peak royalty permit, refundable garbage deposit clearance, Sagarmatha National Park Permit, and Khumbu card all handled in Kathmandu.",
+    altitudeSickness:
+      "Prior ascent to Everest Base Camp / Kala Patthar gives unbeatable natural acclimatization before moving onto glacier camps above 5,000 m.",
+    safety:
+      "Maximum 1:2 climbing guide-to-guest ratio on summit ridge, group climbing ropes, ice screws, snow bars, medical oxygen, and evacuation coordination.",
+    extraGear: [
+      "Mountaineering boots (B2/B3 rigid crampon-compatible — rentable in Kathmandu)",
+      "12-point steel crampons, climbing harness, helmet, ice axe, jumar & carabiners",
+      "-20°C expedition down jacket & summit mitts",
+    ],
+    faqs: [
+      {
+        question: "Do I need prior technical mountaineering experience for Island Peak?",
+        answer:
+          "Prior multi-day high-altitude trekking fitness is essential, while technical glacier skills (crampon walking, jumaring fixed lines, and abseiling) are taught hands-on by your Sherpa climbing guide at Base Camp before summit night.",
+      },
+      {
+        question: "Is the NMA Island Peak Climbing Permit included?",
+        answer:
+          "Yes—your NMA climbing permit royalty, compulsory garbage deposit, Sagarmatha National Park permit, and Khumbu fee are all included.",
+      },
+      {
+        question: "Can climbing boots and hardware be rented in Kathmandu or Chhukung?",
+        answer:
+          "Yes—technical mountaineering boots, crampons, harness, helmet, and ice axe are easily rented cleanly in Kathmandu (Thamel) or Chhukung with guide fitting checks.",
+      },
+      {
+        question: "Does this itinerary include Everest Base Camp too?",
+        answer:
+          "Yes—days up to Gorakshep / EBC acclimatize your red blood cells naturally so summit night on Island Peak feels far stronger.",
+      },
+      {
+        question: "How long does Island Peak summit push take?",
+        answer:
+          "Summit day starts around 1:00–2:00 AM from Base/High Camp and takes 9–12 hours round trip across glacier moraine, fixed snow headwall, and airy summit ridge.",
+      },
+      {
+        question: "What is the climbing guide ratio on summit night?",
+        answer:
+          "We maintain strict small climbing teams (max 1:2 guide-to-climber ratio above High Camp) for steady pace and safety on fixed ropes.",
+      },
+    ],
+  },
+
+  // 21. Mera Peak Climbing
+  {
+    seoPriority: 21,
+    slug: "mera-peak-climbing",
+    name: "Mera Peak Climbing",
+    badge: "Highest Trekking Peak 6,476m",
+    metaTitle:
+      "Mera Peak Climbing 6,476m (18 Days Hinku Valley) | Mundum Travels",
+    metaDescription:
+      "Climb Mera Peak (6,476 m), Nepal's highest trekking peak overlooking 5 of the world's six highest mountains (Everest, Lhotse, Makalu, Cho Oyu, Kangchenjunga) with NMA Sherpa climbing guides.",
+    focusKeyword: "Mera Peak Climbing Nepal",
+    metaKeywords: [
+      "Mera Peak Climbing Nepal",
+      "Mera Peak 6476m expedition",
+      "Highest trekking peak in Nepal",
+      "Hinku Valley Mera Peak",
+      "Mera Peak climbing cost & permit",
+      "Sherpa climbing guide Mera Peak",
+    ],
+    accommodationSummary:
+      "Kathmandu hotel, remote Hinku Valley teahouses, and Mera High Camp expedition tents (5,780 m)",
+    mealsSummary:
+      "Full board trail teahouse cuisine plus high-altitude hot camp meals at Khare & High Camp",
+    transportSummary:
+      "Kathmandu–Lukla flights + airport & trailhead transfers",
+    tagline:
+      "Stand atop 6,476 m overlooking Everest, Lhotse, Makalu, Cho Oyu, and Kangchenjunga in one 360-degree sunrise sweep.",
+    overview:
+      "At 6,476 m, Mera Peak is Nepal's highest permitted trekking peak—renowned for a gentler glacial slope angle than Island Peak while demanding true high-altitude endurance. Winding through the quiet forests and glacial valleys of Hinku via Zatrwa La Pass to Khare and Mera High Camp (5,780 m), our 18-day expedition delivers the grandest 8,000-meter mountain panorama in the Himalayas.",
+    itineraryIntro:
+      "Balanced 18-day route through uncrowded Hinku Valley with acclimatization nights in Kothe and Khare prior to High Camp and summit ascent.",
+    highlights: [
+      "Stand at 6,476 m with views of Everest, Lhotse, Cho Oyu, Makalu & Kangchenjunga",
+      "Quiet off-the-beaten-track trekking through Hinku Valley & Zatrwa La Pass",
+      "Pre-summit glacier practice session on Mera La glacier near Khare",
+      "Experienced NMA climbing guides, NMA permit & High Camp logistics included",
+    ],
+    priceUsd: 2590,
+    transportIncludes: [
+      "Kathmandu/Ramechhap–Lukla flights & private airport transfers",
+    ],
+    permitIncludes: [
+      "NMA Mera Peak Climbing Permit & Mandatory Garbage Deposit",
+      "Makalu Barun / Sagarmatha Buffer Permits & Khumbu Entry Card",
+    ],
+    whyChoose:
+      "Mundum Travels paces Hinku Valley carefully—giving proper rest days in Khare (5,045 m) and positioning High Camp (5,780 m) cleanly so summit success rates remain exceptionally high.",
+    difficulty:
+      "Rated Challenging / Alpine F+: technically gentler snow slopes than Island Peak, making endurance at nearly 6,500 m and disciplined cold-weather pacing the primary challenges.",
+    bestTime:
+      "April–May and October–November bring the calmest summit winds and clearest 360° five-8,000m views.",
+    accommodation:
+      "3-star Kathmandu hotel, peaceful Hinku Valley family teahouses, and four-season alpine tents at Mera High Camp.",
+    foodMeals:
+      "All three meals daily through Lukla, Tuli Kharka, Kothe, Tangnag, and Khare plus dedicated High Camp chef support.",
+    transportation:
+      "Morning mountain flights into and out of Lukla with full Sherpa crew and porters.",
+    permits:
+      "Full NMA Mera Peak climbing royalty permit, Makalu Barun National Park entry, and local area permits arranged.",
+    altitudeSickness:
+      "Gradual ascent through forest valleys plus two acclimatization/training days in Khare (5,045 m) minimize AMS before moving to High Camp.",
+    safety:
+      "Senior NMA Sherpa climbing guides equipped with rope team hardware, Gamow/oxygen backup, pulse oximeters, and satellite tracking.",
+    extraGear: [
+      "Double/high-altitude mountaineering boots & -25°C expedition down parka",
+      "Steel crampons, harness, glacier rope kit, snow gaiters & warm mitts",
+    ],
+    faqs: [
+      {
+        question: "Which is easier technically: Mera Peak or Island Peak?",
+        answer:
+          "Mera Peak (6,476 m) is higher in altitude but follows gentler glacial snow slopes; Island Peak (6,189 m) is lower but steeper and more technical with a vertical headwall climb.",
+      },
+      {
+        question: "Which peaks can you see from the Mera Peak summit?",
+        answer:
+          "On a clear morning you see five of the world's six highest 8,000-meter peaks at once: Mount Everest, Lhotse, Cho Oyu, Makalu, and Kangchenjunga.",
+      },
+      {
+        question: "Is NMA Mera Peak Climbing Permit included in the price?",
+        answer:
+          "Yes—your NMA climbing permit, garbage deposit, and Makalu Barun / Khumbu conservation permits are all included.",
+      },
+      {
+        question: "Do I need double mountaineering boots for Mera Peak?",
+        answer:
+          "At 6,476 m before dawn, insulated double mountaineering boots (or warm high-altitude single boots with thermal overboots) are strongly recommended to prevent cold toes.",
+      },
+      {
+        question: "What if snow storms block Zatrwa La Pass on return?",
+        answer:
+          "Our guides keep a contingency weather day and can also adjust return paths down lower Hinku ridges to ensure safe arrival back in Lukla.",
+      },
+      {
+        question: "What is the best time of year for Mera Peak Climbing?",
+        answer:
+          "Mid-April to May (Spring) and October to mid-November (Autumn) offer optimal cold/wind balance and crystal-clear visibility.",
+      },
+    ],
+  },
+
+  // 22. Lhasa Cultural Tour
+  {
+    seoPriority: 22,
+    slug: "lhasa-cultural-tour",
+    name: "Lhasa Cultural Tour",
+    badge: "Classic Tibet Flight Tour",
+    metaTitle:
+      "Lhasa Cultural Tour from Kathmandu 5 Days (Potala Palace & Jokhang) | Mundum Travels",
+    metaDescription:
+      "5-day Lhasa Tour from Kathmandu flying across the Himalayas past Mount Everest. Visit UNESCO Potala Palace, Jokhang Temple, Barkhor Street, Sera Monastery & Drepung with Tibet Travel Permit included.",
+    focusKeyword: "Lhasa Tour from Kathmandu",
+    metaKeywords: [
+      "Lhasa Tour from Kathmandu",
+      "Lhasa Cultural Tour 5 days",
+      "Potala Palace Tibet tour",
+      "Kathmandu to Lhasa tour",
+      "Tibet Travel Permit China Group Visa",
+      "Sera Monastery Jokhang Temple tour",
+      "Mundum Travels Tibet tour",
+    ],
+    accommodationSummary:
+      "4-star Tibetan boutique hotel in central Lhasa near Barkhor Old Quarter",
+    mealsSummary:
+      "Daily hotel breakfast included with flexible lunches/dinners at curated Lhasa restaurants",
+    transportSummary:
+      "Private Lhasa airport transfers & A/C tourist van for city sightseeing (Kathmandu–Lhasa flights quoted separately)",
+    tagline:
+      "Iconic 5-day Himalayan flight & cultural immersion into UNESCO-listed Potala Palace, Jokhang Temple, and ancient Lhasa monasteries.",
+    overview:
+      "Perfect for cultural explorers short on time, our 5-day Lhasa Cultural Tour pairs one of the world's grandest trans-Himalayan flights directly over Mount Everest with guided visits to Potala Palace, sacred Jokhang Temple, lively Barkhor kora circuit, Sera Monastery monk debates, and Norbulingka Summer Palace—backed by complete Tibet Travel Permit and China Group Visa support in Kathmandu.",
+    itineraryIntro:
+      "Leisurely 5-day Lhasa sanctuary program pacing Day 1 rest at 3,650 m ahead of comprehensive UNESCO monastery explorations.",
+    highlights: [
+      "Guided tour inside majestic UNESCO-listed Potala Palace",
+      "Walk the devotional Barkhor kora around sacred Jokhang Temple",
+      "Witness afternoon Buddhist philosophical monk debates at Sera Monastery",
+      "Tibet Travel Permit & Kathmandu China Group Visa handled completely",
+    ],
+    priceUsd: 1450,
+    transportIncludes: [
+      "Lhasa Gonggar Airport arrival & departure private transfers",
+      "Private air-conditioned sightseeing vehicle with Tibetan driver",
+    ],
+    permitIncludes: [
+      "Official Tibet Travel Permit & Potala Palace timed reservation tickets",
+      "China Group Visa processing assistance in Kathmandu",
+      "Jokhang Temple, Sera Monastery, Drepung & Norbulingka entry tickets",
+    ],
+    whyChoose:
+      "Operating Tibet programs out of Kathmandu for years, Mundum Travels coordinates timed Potala Palace entry slots, authentic Tibetan cultural guides, and seamless visa stamping at the Chinese Embassy in Kathmandu.",
+    difficulty:
+      "Rated Easy culturally: light walking with steps up inside Potala Palace and gentle Lhasa city strolls at 3,650 m.",
+    bestTimeTitle: "Best Time to Visit Lhasa",
+    bestTime:
+      "April through November offers bright sunny days across the Lhasa valley, while crisp winter months (December–February) bring peaceful pilgrimage crowds and lower hotel tariffs.",
+    accommodationTitle: "Boutique Hotels in Lhasa",
+    accommodation:
+      "4-star Tibetan-architecture hotels in Lhasa's historic core within easy walking distance of Barkhor Street.",
+    foodMeals:
+      "Hearty hotel breakfasts daily; your Tibetan guide recommends authentic local Lhasa momo kitchens, Nepalese, Indian, and continental dining options.",
+    transportation:
+      "Private A/C tourist vehicle in Tibet (Kathmandu–Lhasa flights or overland return options arranged cleanly to match your itinerary).",
+    permits:
+      "All foreign travellers entering Tibet from Kathmandu require a China Group Visa (issued in Kathmandu regardless of individual China visas) plus a pre-approved Tibet Travel Permit.",
+    altitudeSickness:
+      "Lhasa sits at 3,650 m—Day 1 is deliberately kept restful with warm fluids and zero strenuous climbing so guests adapt comfortably before Potala steps.",
+    safety:
+      "Warm hospitality with licensed bilingual Tibetan cultural guides and central oxygen-equipped hotels.",
+    faqs: [
+      {
+        question: "How many days before flying to Lhasa do I need to be in Kathmandu?",
+        answer:
+          "Typically 3–4 working days in Kathmandu are needed for original-passport biometric China Group Visa submission at the Chinese Embassy prior to flying to Lhasa.",
+      },
+      {
+        question: "Can I use an existing personal Chinese visa when flying from Kathmandu?",
+        answer:
+          "No—travellers entering Tibet via Nepal must enter on the special China Group Visa issued in Kathmandu (which overrides or requires group paperwork rather than an individual sticker visa).",
+      },
+      {
+        question: "Are Potala Palace tickets guaranteed?",
+        answer:
+          "Yes—because daily Potala entry tickets are strictly quota-controlled, booking 3+ weeks ahead allows us to lock in your official passport-linked entry slot.",
+      },
+      {
+        question: "Can this Lhasa tour extend overland to Everest Base Camp Tibet or Kailash?",
+        answer:
+          "Yes! Lhasa connects smoothly into Gyantse, Shigatse, Rongbuk (Tibet EBC), and overland to Kathmandu or Mount Kailash.",
+      },
+      {
+        question: "Is 3,650 m safe for older travellers?",
+        answer:
+          "With a relaxed rest afternoon on Day 1, light hydration, and central hotels offering oxygen-enriched rooms on request, most guests adapt smoothly.",
+      },
+      {
+        question: "What is the best time to book the Lhasa Cultural Tour?",
+        answer:
+          "April–June and September–November offer clear Everest aerial views on the flight and pleasant daytime temperatures across Lhasa.",
       },
     ],
   },

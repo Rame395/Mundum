@@ -17,6 +17,7 @@ import type {
   HomeFaqDTO,
   JournalPostDTO,
   LegalDocumentDTO,
+  NavGuideDTO,
   NavTripDTO,
   PageSeoDTO,
   SiteSettingDTO,
@@ -29,11 +30,11 @@ import type {
 const DEFAULT_SITE_SETTINGS: SiteSettingDTO = {
   id: "default",
   siteName: "Mundum Travels",
-  tagline: "Himalayan Field Journal & Premium Expeditions",
-  contactEmail: "info@mundumtravels.com",
-  contactPhone: "+977-1-4700000",
-  whatsappNumber: "+9779800000000",
-  officeAddress: "Thamel, Kathmandu 44600, Nepal",
+  tagline: "Premium Nepal Travel, Trekking & Adventure Company",
+  contactEmail: "info@ommundumtreks.com",
+  contactPhone: "+977 9851137860",
+  whatsappNumber: "+9779851137860",
+  officeAddress: "Nil Saraswoti Marg, Gairidhara, Kathmandu, Nepal",
   officeHours: "Sun–Fri · 9 AM – 6 PM NPT",
   footerDescription:
     "Kathmandu-based trekking and mountaineering outfitter leading small groups across Nepal, Tibet, and Bhutan with local Sherpa leadership.",
@@ -55,9 +56,9 @@ const DEFAULT_SITE_SETTINGS: SiteSettingDTO = {
   bingSiteVerification: null,
   facebookPixelId: null,
   defaultMetaTitle:
-    "Mundum Travels | Nepal Trekking & Himalayan Expeditions",
+    "Mundum Travels | Nepal Trekking, Tours, Kailash Yatra & Bhutan",
   defaultMetaDescription:
-    "Licensed Kathmandu Sherpa guides leading Everest Base Camp, Annapurna Circuit, Manaslu, Langtang, Tibet & Bhutan treks. Transparent pricing, acclimatization-first itineraries, and 24/7 mountain safety.",
+    "Mundum Travels is a premium Nepal-based travel and adventure company in Kathmandu offering Nepal Trekking, Nepal Tours, Kailash Mansarovar Yatra, and Bhutan journeys with trusted local experts.",
   defaultOgImage: "/images/trips/hero-ama-dablam.jpg",
 };
 
@@ -201,14 +202,48 @@ export async function getSiteSettingsDirect(): Promise<SiteSettingDTO> {
 
   if (!row) return DEFAULT_SITE_SETTINGS;
 
+  const contactEmail =
+    !row.contactEmail || row.contactEmail === "info@mundumtravels.com"
+      ? DEFAULT_SITE_SETTINGS.contactEmail
+      : row.contactEmail;
+  const contactPhone =
+    !row.contactPhone ||
+    row.contactPhone === "+977-1-4700000" ||
+    row.contactPhone === "+977 985 113 7860"
+      ? DEFAULT_SITE_SETTINGS.contactPhone
+      : row.contactPhone;
+  const whatsappNumber =
+    !row.whatsappNumber || row.whatsappNumber === "+9779800000000"
+      ? DEFAULT_SITE_SETTINGS.whatsappNumber
+      : row.whatsappNumber;
+  const officeAddress =
+    !row.officeAddress || row.officeAddress === "Thamel, Kathmandu 44600, Nepal"
+      ? DEFAULT_SITE_SETTINGS.officeAddress
+      : row.officeAddress;
+
+  const tagline =
+    !row.tagline || row.tagline === "Himalayan Field Journal & Premium Expeditions"
+      ? DEFAULT_SITE_SETTINGS.tagline
+      : row.tagline;
+  const defaultMetaTitle =
+    !row.defaultMetaTitle ||
+    row.defaultMetaTitle === "Mundum Travels | Nepal Trekking & Himalayan Expeditions"
+      ? DEFAULT_SITE_SETTINGS.defaultMetaTitle
+      : row.defaultMetaTitle;
+  const defaultMetaDescription =
+    !row.defaultMetaDescription ||
+    row.defaultMetaDescription.toLowerCase().includes("alpine editorial journal")
+      ? DEFAULT_SITE_SETTINGS.defaultMetaDescription
+      : row.defaultMetaDescription;
+
   return {
     id: row.id,
     siteName: row.siteName,
-    tagline: row.tagline,
-    contactEmail: row.contactEmail,
-    contactPhone: row.contactPhone,
-    whatsappNumber: row.whatsappNumber,
-    officeAddress: row.officeAddress ?? DEFAULT_SITE_SETTINGS.officeAddress,
+    tagline,
+    contactEmail,
+    contactPhone,
+    whatsappNumber,
+    officeAddress,
     officeHours: row.officeHours ?? DEFAULT_SITE_SETTINGS.officeHours,
     footerDescription:
       row.footerDescription ?? DEFAULT_SITE_SETTINGS.footerDescription,
@@ -230,8 +265,8 @@ export async function getSiteSettingsDirect(): Promise<SiteSettingDTO> {
     googleSiteVerification: row.googleSiteVerification,
     bingSiteVerification: row.bingSiteVerification,
     facebookPixelId: row.facebookPixelId,
-    defaultMetaTitle: row.defaultMetaTitle,
-    defaultMetaDescription: row.defaultMetaDescription,
+    defaultMetaTitle,
+    defaultMetaDescription,
     defaultOgImage: row.defaultOgImage,
   };
 }
@@ -255,14 +290,27 @@ export async function getPageSeo(routePath: string): Promise<PageSeoDTO | null> 
 
   if (!row) return null;
 
+  const isLegacyHomeSeo =
+    routePath === "/" &&
+    (row.metaDescription.toLowerCase().includes("alpine editorial journal") ||
+      row.metaTitle === "Mundum Travels | Nepal Trekking & Himalayan Expeditions");
+
   return {
     routePath: row.routePath,
     pageLabel: row.pageLabel,
-    metaTitle: row.metaTitle,
-    metaDescription: row.metaDescription,
+    metaTitle: isLegacyHomeSeo
+      ? DEFAULT_SITE_SETTINGS.defaultMetaTitle
+      : row.metaTitle,
+    metaDescription: isLegacyHomeSeo
+      ? DEFAULT_SITE_SETTINGS.defaultMetaDescription
+      : row.metaDescription,
     metaKeywords: row.metaKeywords,
-    ogTitle: row.ogTitle,
-    ogDescription: row.ogDescription,
+    ogTitle: isLegacyHomeSeo
+      ? DEFAULT_SITE_SETTINGS.defaultMetaTitle
+      : row.ogTitle,
+    ogDescription: isLegacyHomeSeo
+      ? DEFAULT_SITE_SETTINGS.defaultMetaDescription
+      : row.ogDescription,
     ogImage: row.ogImage,
     canonicalUrl: row.canonicalUrl,
     noIndex: row.noIndex,
@@ -478,6 +526,23 @@ export async function getNavTrips(): Promise<NavTripDTO[]> {
       maxAltitude: true,
       price: true,
       priceUsd: true,
+    },
+  });
+}
+
+export async function getNavGuides(): Promise<NavGuideDTO[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("guides");
+
+  return prisma.travelGuide.findMany({
+    where: { isPublished: true },
+    orderBy: { updatedAt: "desc" },
+    take: 6,
+    select: {
+      slug: true,
+      title: true,
+      location: true,
     },
   });
 }
