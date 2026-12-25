@@ -10,6 +10,7 @@ import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   getDestinationTaxonomy,
+  getNavGuides,
   getNavTrips,
   getSiteSettings,
 } from "@/lib/data";
@@ -48,12 +49,14 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description: settings.defaultMetaDescription,
     keywords: [
-      "Himalayan trekking",
-      "Nepal expeditions",
+      "Nepal trekking",
+      "Nepal Tours",
+      "Kailash Mansarovar Yatra",
+      "Bhutan Travel",
+      "Himalayan expeditions",
       "Everest Base Camp Trek",
       "Manaslu Circuit",
       "Langtang Valley",
-      "Alpine Field Journal",
       "Mundum Travels",
       "Mundum Travel",
     ],
@@ -99,10 +102,11 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const [settings, navTrips, taxonomy] = await Promise.all([
+  const [settings, navTrips, taxonomy, navGuides] = await Promise.all([
     getSiteSettings(),
     getNavTrips(),
     getDestinationTaxonomy(),
+    getNavGuides(),
   ]);
 
   return (
@@ -111,7 +115,7 @@ export default async function RootLayout({
       data-scroll-behavior="smooth"
       className={`${poppins.variable} ${montserrat.variable} scroll-smooth`}
     >
-      <body className="bg-white font-sans text-[#1e1915] antialiased selection:bg-[#d4943a]/25 min-h-screen flex flex-col">
+      <body className="bg-white font-sans text-[#1e1915] antialiased selection:bg-[#F47716]/25 min-h-screen flex flex-col">
         <JsonLd data={buildOrganizationJsonLd(settings)} />
         <JsonLd data={buildWebSiteJsonLd(settings)} />
         <Suspense fallback={null}>
@@ -131,7 +135,11 @@ export default async function RootLayout({
           <Header
             navTrips={navTrips}
             taxonomy={taxonomy}
+            navGuides={navGuides}
             contactPhone={settings.contactPhone}
+            contactEmail={settings.contactEmail}
+            officeAddress={settings.officeAddress}
+            tripadvisorUrl={settings.tripadvisorUrl}
           />
         </Suspense>
         <main className="w-full flex-1">{children}</main>

@@ -34,7 +34,7 @@ export function MundumSealTransition({
       aria-live="polite"
       aria-label={ariaLabel}
       onClick={interactive ? onDismiss : undefined}
-      className={`fixed inset-0 ${zIndexClass} select-none flex items-center justify-center overflow-hidden bg-[#eaf6ef] transition-opacity duration-300 ease-out ${
+      className={`fixed inset-0 ${zIndexClass} select-none flex items-center justify-center overflow-hidden bg-[#F4F9F6] transition-opacity duration-300 ease-out ${
         interactive ? "cursor-pointer" : "pointer-events-none"
       } ${fading ? "opacity-0 pointer-events-none" : "opacity-100"}`}
     >
@@ -67,25 +67,25 @@ export function MundumSealTransition({
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 50% 48%, rgba(212,148,58,0.11) 0%, rgba(20,94,53,0.04) 42%, transparent 72%)",
+            "radial-gradient(circle at 50% 48%, rgba(244,119,22,0.11) 0%, rgba(20,94,53,0.04) 42%, transparent 72%)",
         }}
       />
       <div
         aria-hidden="true"
-        className="mt-seal-ripple pointer-events-none absolute h-[340px] w-[340px] sm:h-[420px] sm:w-[420px] rounded-full border border-[#cde4d6]"
+        className="mt-seal-ripple pointer-events-none absolute h-[340px] w-[340px] sm:h-[420px] sm:w-[420px] rounded-full border border-[#DCE9E1]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute h-[480px] w-[480px] sm:h-[580px] sm:w-[580px] rounded-full border border-[#cde4d6]/55"
+        className="pointer-events-none absolute h-[480px] w-[480px] sm:h-[580px] sm:w-[580px] rounded-full border border-[#DCE9E1]/55"
       />
 
       {/* Top Brand Progress Thread */}
       <div
         aria-hidden="true"
-        className="absolute top-0 inset-x-0 h-[3px] bg-[#cde4d6]/70 overflow-hidden"
+        className="absolute top-0 inset-x-0 h-[3px] bg-[#DCE9E1]/70 overflow-hidden"
       >
         <div
-          className="h-full bg-gradient-to-r from-[#1b564a] via-[#d4943a] to-[#1b564a] transition-[width] duration-75 ease-out"
+          className="h-full bg-gradient-to-r from-[#138443] via-[#F47716] to-[#138443] transition-[width] duration-75 ease-out"
           style={{ width: `${clamped}%` }}
         />
       </div>
@@ -97,7 +97,7 @@ export function MundumSealTransition({
           <svg
             viewBox="0 0 180 180"
             aria-hidden="true"
-            className="mt-compass-ring absolute inset-0 h-full w-full text-[#1b564a]/35"
+            className="mt-compass-ring absolute inset-0 h-full w-full text-[#138443]/35"
           >
             <circle
               cx="90"
@@ -108,7 +108,7 @@ export function MundumSealTransition({
               strokeWidth="1"
               strokeDasharray="3 6"
             />
-            <line x1="90" y1="1" x2="90" y2="9" stroke="#d4943a" strokeWidth="1.8" strokeLinecap="round" />
+            <line x1="90" y1="1" x2="90" y2="9" stroke="#F47716" strokeWidth="1.8" strokeLinecap="round" />
             <line x1="90" y1="171" x2="90" y2="179" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
             <line x1="1" y1="90" x2="9" y2="90" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
             <line x1="171" y1="90" x2="179" y2="90" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
@@ -125,7 +125,7 @@ export function MundumSealTransition({
               cy="82"
               r={SEAL_RADIUS}
               fill="none"
-              stroke="#cde4d6"
+              stroke="#DCE9E1"
               strokeWidth="2.5"
             />
             <circle
@@ -133,7 +133,7 @@ export function MundumSealTransition({
               cy="82"
               r={SEAL_RADIUS}
               fill="none"
-              stroke="#d4943a"
+              stroke="#F47716"
               strokeWidth="3"
               strokeLinecap="round"
               strokeDasharray={SEAL_CIRCUMFERENCE}
@@ -142,7 +142,7 @@ export function MundumSealTransition({
           </svg>
 
           {/* Inner Pure Ivory Medallion Framing Lotus Emblem */}
-          <div className="relative z-10 flex h-[118px] w-[118px] sm:h-[128px] sm:w-[128px] items-center justify-center rounded-full bg-[#f7fcf9] border border-[#cde4d6] shadow-[0_14px_34px_-14px_rgba(20,94,53,0.22)]">
+          <div className="relative z-10 flex h-[118px] w-[118px] sm:h-[128px] sm:w-[128px] items-center justify-center rounded-full bg-[#F8FBF9] border border-[#DCE9E1] shadow-[0_14px_34px_-14px_rgba(20,94,53,0.22)]">
             <Image
               src="/images/mundum_mark.png"
               alt="Mundum Travels"
@@ -157,22 +157,22 @@ export function MundumSealTransition({
         {/* Brand Wordmark Lockup */}
         <div className="mt-6 flex flex-col items-center">
           <p className="font-heading font-extrabold uppercase text-[20px] sm:text-[23px] tracking-[0.06em] leading-none">
-            <span className="text-[#1b564a]">Mundum </span>
-            <span className="text-[#d4943a]">Travels</span>
+            <span className="text-[#138443]">Mundum </span>
+            <span className="text-[#F47716]">Travels</span>
           </p>
-          <p className="mt-1.5 text-[12px] sm:text-[13px] font-semibold text-[#b3751e] tracking-[0.04em]">
+          <p className="mt-1.5 text-[12px] sm:text-[13px] font-semibold text-[#C94E12] tracking-[0.04em]">
             मुन्दुम ट्राभल्स
           </p>
         </div>
 
         {/* Route / Loading Status Pill */}
-        <div className="mt-5 inline-flex items-center gap-3 rounded-full border border-[#cde4d6] bg-[#f7fcf9] px-4 py-1.5 shadow-[0_6px_18px_-10px_rgba(30,25,21,0.16)]">
-          <span className="h-2 w-2 rounded-full bg-[#1b564a]" />
+        <div className="mt-5 inline-flex items-center gap-3 rounded-full border border-[#DCE9E1] bg-[#F8FBF9] px-4 py-1.5 shadow-[0_6px_18px_-10px_rgba(30,25,21,0.16)]">
+          <span className="h-2 w-2 rounded-full bg-[#138443]" />
           <span className="text-[12px] sm:text-[13px] font-medium text-[#4a423a] max-w-[230px] truncate">
             {statusLabel}
           </span>
-          <span className="h-3.5 w-px bg-[#cde4d6]" />
-          <span className="font-heading text-[12px] font-bold text-[#d4943a] tabular-nums">
+          <span className="h-3.5 w-px bg-[#DCE9E1]" />
+          <span className="font-heading text-[12px] font-bold text-[#F47716] tabular-nums">
             {pct}%
           </span>
         </div>
@@ -185,7 +185,7 @@ export function MundumSealTransition({
             e.stopPropagation();
             onDismiss();
           }}
-          className="absolute bottom-6 right-6 z-20 rounded-full border border-[#cde4d6] bg-[#f7fcf9] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#4a423a] hover:border-[#d4943a] hover:text-[#1b564a] transition-colors sm:bottom-8 sm:right-10 cursor-pointer"
+          className="absolute bottom-6 right-6 z-20 rounded-full border border-[#DCE9E1] bg-[#F8FBF9] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#4a423a] hover:border-[#F47716] hover:text-[#138443] transition-colors sm:bottom-8 sm:right-10 cursor-pointer"
         >
           Skip
         </button>

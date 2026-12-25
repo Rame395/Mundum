@@ -12,8 +12,8 @@ function CloudLayerOneSvg({ gradientId }: { gradientId: string }) {
     >
       <defs>
         <linearGradient id={gradientId} x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#cfe0f2" stopOpacity="0.55" />
-          <stop offset="70%" stopColor="#ddeaf7" stopOpacity="0.35" />
+          <stop offset="0%" stopColor="#E8F2EC" stopOpacity="0.55" />
+          <stop offset="70%" stopColor="#F4F9F6" stopOpacity="0.35" />
           <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
         </linearGradient>
       </defs>
@@ -42,8 +42,8 @@ function CloudLayerTwoSvg({ gradientId }: { gradientId: string }) {
     >
       <defs>
         <linearGradient id={gradientId} x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stopColor="#ddeaf7" stopOpacity="0.6" />
-          <stop offset="75%" stopColor="#cfe0f2" stopOpacity="0.3" />
+          <stop offset="0%" stopColor="#F4F9F6" stopOpacity="0.6" />
+          <stop offset="75%" stopColor="#E8F2EC" stopOpacity="0.3" />
           <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
         </linearGradient>
       </defs>
@@ -138,12 +138,12 @@ export default function FooterAlpineParallax(props: {
         </div>
       </div>
 
-      {/* Crisp Bottom Join Into Deep Midnight Slate-Navy Footer (#142136) */}
+      {/* Crisp Bottom Join Into Deep Midnight Slate-Navy Footer (#072413) */}
       <div
         className="absolute inset-x-0 bottom-0 h-6 sm:h-8 pointer-events-none"
         style={{
           background:
-            "linear-gradient(to top, #142136 0%, #142136 22%, rgba(20,33,54,0) 100%)",
+            "linear-gradient(to top, #072413 0%, #072413 22%, rgba(20,33,54,0) 100%)",
         }}
       />
     </div>

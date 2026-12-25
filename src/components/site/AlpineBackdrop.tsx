@@ -37,7 +37,7 @@ export function AlpineBackdrop({
       <div
         aria-hidden="true"
         className={`absolute inset-0 z-10 pointer-events-none ${
-          isLight ? "bg-white/70" : "bg-[#071526]/35"
+          isLight ? "bg-white/70" : "bg-[#072413]/35"
         }`}
       />
 

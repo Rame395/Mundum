@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 
 export default function FloatingWhatsApp({
-  whatsappNumber = "+9779800000000",
+  whatsappNumber = "+9779851137860",
 }: {
   whatsappNumber?: string;
 }) {

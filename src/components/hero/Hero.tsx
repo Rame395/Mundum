@@ -61,14 +61,14 @@ function TripAdvisorGlyph() {
       fill="none"
     >
       <circle cx="12" cy="12" r="11" fill="#34E0A1" />
-      <circle cx="8.7" cy="12.5" r="2.6" fill="#0B1F16" />
-      <circle cx="15.3" cy="12.5" r="2.6" fill="#0B1F16" />
+      <circle cx="8.7" cy="12.5" r="2.6" fill="#072413" />
+      <circle cx="15.3" cy="12.5" r="2.6" fill="#072413" />
       <circle cx="8.7" cy="12.5" r="1.15" fill="#FFFFFF" />
       <circle cx="15.3" cy="12.5" r="1.15" fill="#FFFFFF" />
-      <path d="M12 13.8L10.7 16h2.6L12 13.8z" fill="#0B1F16" />
+      <path d="M12 13.8L10.7 16h2.6L12 13.8z" fill="#072413" />
       <path
         d="M7.2 8.9c1.5-.9 3.1-1.3 4.8-1.3s3.3.4 4.8 1.3"
-        stroke="#0B1F16"
+        stroke="#072413"
         strokeWidth="1.5"
         strokeLinecap="round"
       />
@@ -399,7 +399,7 @@ export function Hero({ slides, initialIndex = 0, trustStats }: HeroProps) {
           else goPrev();
         }
       }}
-      className="relative w-full min-h-[82dvh] sm:min-h-[90dvh] lg:min-h-[100dvh] flex flex-col justify-end overflow-hidden bg-[#0d2418]"
+      className="relative w-full min-h-[calc(88dvh-74px)] sm:min-h-[calc(92dvh-74px)] lg:min-h-[calc(100dvh-114px)] flex flex-col justify-end overflow-hidden bg-[#072413]"
     >
       <p
         className="sr-only"
@@ -409,16 +409,16 @@ export function Hero({ slides, initialIndex = 0, trustStats }: HeroProps) {
         {`Slide ${activeIndex + 1} of ${safeCount}: ${baseSlide.title}`}
       </p>
 
-      {/* Progress line. Its animation end triggers the next slide. */}
+      {/* Progress line along the bottom edge of the hero. */}
       {autoplayEnabled && (
         <div
           aria-hidden="true"
-          className="absolute top-0 inset-x-0 z-[60] h-[2.5px] bg-white/10 pointer-events-none"
+          className="absolute bottom-0 inset-x-0 z-40 h-[2.5px] bg-white/15 pointer-events-none"
         >
           <div
             key={`timer-${displayIndex}`}
             onAnimationEnd={goNext}
-            className="h-full w-full bg-[#d4943a] animate-hero-timer"
+            className="h-full w-full bg-[#F47716] animate-hero-timer"
             style={{
               animationDuration: `${AUTOPLAY_MS}ms`,
               animationPlayState: holdAutoplay ? "paused" : "running",
@@ -507,24 +507,24 @@ export function Hero({ slides, initialIndex = 0, trustStats }: HeroProps) {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-28 z-20 pointer-events-none bg-gradient-to-b from-black/30 to-transparent"
+        className="absolute inset-x-0 top-0 h-16 z-20 pointer-events-none bg-gradient-to-b from-black/15 to-transparent"
       />
 
       {/* Foreground */}
-      <div className="relative z-30 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-20 sm:pt-24 pb-5 sm:pb-9 lg:pb-10">
+      <div className="relative z-30 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-12 sm:pt-16 pb-5 sm:pb-9 lg:pb-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-7 lg:gap-10">
           {/* Text column: one left edge, clear vertical rhythm */}
           <div className="min-w-0 w-full max-w-[640px]">
             <div key={displayIndex} className="flex flex-col items-start">
               <div
                 aria-hidden="true"
-                className="w-9 sm:w-10 h-[3px] rounded-full bg-[#ecc077] mb-2.5 sm:mb-4 animate-hero-reveal"
+                className="w-9 sm:w-10 h-[3px] rounded-full bg-[#FDBA74] mb-2.5 sm:mb-4 animate-hero-reveal"
                 style={{ animationDelay: "0ms" }}
               />
 
               {keyMetrics.length > 0 && (
                 <div
-                  className="mb-2 sm:mb-3 flex flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-1 text-[11px] sm:text-[13.5px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.14em] leading-none text-[#ecc077] drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)] animate-hero-reveal"
+                  className="mb-2 sm:mb-3 flex flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-1 text-[11px] sm:text-[13.5px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.14em] leading-none text-[#FDBA74] drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)] animate-hero-reveal"
                   style={{ animationDelay: "40ms" }}
                 >
                   {keyMetrics.map((metric, idx) => (
@@ -566,7 +566,7 @@ export function Hero({ slides, initialIndex = 0, trustStats }: HeroProps) {
               >
                 <Link
                   href={primaryHref}
-                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-[#c48428] hover:bg-[#a86d1a] w-full sm:w-auto px-3.5 sm:px-7 py-2.5 sm:py-3.5 text-[12.5px] sm:text-[14px] font-semibold text-white whitespace-nowrap shadow-[0_10px_26px_rgba(196,132,40,0.4)] transition-colors active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-[#F47716] hover:bg-[#C94E12] w-full sm:w-auto px-3.5 sm:px-7 py-2.5 sm:py-3.5 text-[12.5px] sm:text-[14px] font-semibold text-white whitespace-nowrap shadow-[0_10px_26px_rgba(244,119,22,0.4)] transition-colors active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <span className="truncate">{primaryCtaLabel}</span>
                   <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0" />
@@ -718,7 +718,7 @@ export function Hero({ slides, initialIndex = 0, trustStats }: HeroProps) {
 
                       <div className="relative z-10 h-full flex flex-col justify-end p-3 sm:p-3.5">
                         {cardEyebrow && (
-                          <p className="text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#ecc077] drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)] mb-1">
+                          <p className="text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#FDBA74] drop-shadow-[0_1px_6px_rgba(0,0,0,0.9)] mb-1">
                             {cardEyebrow}
                           </p>
                         )}

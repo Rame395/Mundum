@@ -241,16 +241,16 @@ export function SearchModal({
     >
       <div
         ref={panelRef}
-        className="w-full max-w-[960px] max-h-[90dvh] sm:max-h-[85vh] flex flex-col overflow-hidden rounded-[18px] sm:rounded-[22px] border border-[#cde4d6] border-t-[4px] border-t-[#d4943a] bg-[#f7fcf9] shadow-[0_32px_90px_-24px_rgba(30,25,21,0.48)]"
+        className="w-full max-w-[960px] max-h-[90dvh] sm:max-h-[85vh] flex flex-col overflow-hidden rounded-[18px] sm:rounded-[22px] border border-[#DCE9E1] border-t-[4px] border-t-[#F47716] bg-[#F8FBF9] shadow-[0_32px_90px_-24px_rgba(30,25,21,0.48)]"
       >
         {/* Top Interactive Search Header */}
-        <div className="border-b border-[#cde4d6] bg-white px-3.5 sm:px-6 py-3.5 sm:py-4 space-y-3 shrink-0">
+        <div className="border-b border-[#DCE9E1] bg-white px-3.5 sm:px-6 py-3.5 sm:py-4 space-y-3 shrink-0">
           <div className="flex items-center gap-2.5 sm:gap-3">
             <label
               htmlFor="expedition-search-input"
-              className="flex-1 min-w-0 flex items-center gap-2.5 sm:gap-3 rounded-[13px] border-2 border-[#cde4d6] bg-[#eaf6ef] focus-within:border-[#d4943a] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#d4943a]/15 px-3 sm:px-4 py-2 sm:py-2.5 transition-all cursor-text"
+              className="flex-1 min-w-0 flex items-center gap-2.5 sm:gap-3 rounded-[13px] border-2 border-[#DCE9E1] bg-[#F4F9F6] focus-within:border-[#F47716] focus-within:bg-white focus-within:ring-4 focus-within:ring-[#F47716]/15 px-3 sm:px-4 py-2 sm:py-2.5 transition-all cursor-text"
             >
-              <Search className="h-4.5 w-4.5 shrink-0 text-[#d4943a] stroke-[2.2]" />
+              <Search className="h-4.5 w-4.5 shrink-0 text-[#F47716] stroke-[2.2]" />
               <input
                 id="expedition-search-input"
                 ref={inputRef}
@@ -271,7 +271,7 @@ export function SearchModal({
                     e.preventDefault();
                     resetAllFilters();
                   }}
-                  className="inline-flex items-center rounded-full bg-[#eaf6ef] hover:bg-[#d4943a] px-2.5 py-1 text-[11px] font-semibold text-[#b3751e] hover:text-white transition-colors cursor-pointer shrink-0"
+                  className="inline-flex items-center rounded-full bg-[#F4F9F6] hover:bg-[#F47716] px-2.5 py-1 text-[11px] font-semibold text-[#C94E12] hover:text-white transition-colors cursor-pointer shrink-0"
                 >
                   Clear
                 </button>
@@ -282,7 +282,7 @@ export function SearchModal({
               type="button"
               onClick={onClose}
               aria-label="Close expedition finder"
-              className="inline-flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border border-[#cde4d6] bg-[#eaf6ef] text-[#4a423a] hover:border-[#d4943a] hover:bg-[#d4943a] hover:text-white transition-colors cursor-pointer"
+              className="inline-flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border border-[#DCE9E1] bg-[#F4F9F6] text-[#4a423a] hover:border-[#F47716] hover:bg-[#F47716] hover:text-white transition-colors cursor-pointer"
             >
               <X className="h-4.5 w-4.5" />
             </button>
@@ -291,7 +291,7 @@ export function SearchModal({
           {/* Quick Duration Pills */}
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
             <span className="inline-flex items-center gap-1 text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-[#6b6258] shrink-0 mr-0.5">
-              <Calendar className="h-3 w-3 text-[#d4943a]" />
+              <Calendar className="h-3 w-3 text-[#F47716]" />
               Duration:
             </span>
             {DURATION_OPTIONS.map((opt) => {
@@ -307,8 +307,8 @@ export function SearchModal({
                   }}
                   className={`shrink-0 rounded-full px-3 py-1 text-[11.5px] font-semibold transition-all cursor-pointer ${
                     active
-                      ? "bg-[#d4943a] text-white shadow-xs"
-                      : "bg-[#eaf6ef] text-[#4a423a] border border-[#cde4d6] hover:border-[#d4943a] hover:text-[#1e1915]"
+                      ? "bg-[#F47716] text-white shadow-xs"
+                      : "bg-[#F4F9F6] text-[#4a423a] border border-[#DCE9E1] hover:border-[#F47716] hover:text-[#1e1915]"
                   }`}
                 >
                   {opt.label}
@@ -321,18 +321,18 @@ export function SearchModal({
         {/* Responsive Discovery Workspace: Unified Scroll on Mobile/Tablet, Split 2-Column on Desktop */}
         <div className="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden flex flex-col lg:grid lg:grid-cols-12">
           {/* Left Filter Sidebar (Horizontal Pills on Mobile/Tablet, Vertical Sidebar on Desktop) */}
-          <aside className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#cde4d6] bg-[#eaf6ef] p-3.5 sm:p-5 lg:overflow-y-auto space-y-4 sm:space-y-5 shrink-0">
+          <aside className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#DCE9E1] bg-[#F4F9F6] p-3.5 sm:p-5 lg:overflow-y-auto space-y-4 sm:space-y-5 shrink-0">
             {regionChips.length > 0 && (
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#1b564a]">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#138443]">
                     By Region
                   </p>
                   {selectedRegion && (
                     <Link
                       href={`/destinations/region/${selectedRegion}`}
                       onClick={onClose}
-                      className="text-[11px] font-semibold text-[#b3751e] hover:underline inline-flex items-center gap-1"
+                      className="text-[11px] font-semibold text-[#C94E12] hover:underline inline-flex items-center gap-1"
                     >
                       <span>Region page</span>
                       <ArrowRight className="h-3 w-3" />
@@ -356,8 +356,8 @@ export function SearchModal({
                         }}
                         className={`shrink-0 lg:shrink flex items-center justify-between gap-2 rounded-full lg:rounded-[10px] border px-3 py-1.5 lg:py-2 text-left text-[12px] lg:text-[12.5px] font-semibold transition-all cursor-pointer ${
                           active
-                            ? "border-[#d4943a] bg-[#d4943a] text-white shadow-xs"
-                            : "border-[#cde4d6] bg-white text-[#1e1915] hover:border-[#d4943a]/70"
+                            ? "border-[#F47716] bg-[#F47716] text-white shadow-xs"
+                            : "border-[#DCE9E1] bg-white text-[#1e1915] hover:border-[#F47716]/70"
                         }`}
                       >
                         <span className="truncate">{region.name}</span>
@@ -365,7 +365,7 @@ export function SearchModal({
                           className={`rounded-full px-2 py-0.5 text-[10.5px] font-bold tabular-nums ${
                             active
                               ? "bg-white/25 text-white"
-                              : "bg-[#eaf6ef] text-[#6b6258]"
+                              : "bg-[#F4F9F6] text-[#6b6258]"
                           }`}
                         >
                           {region.count}
@@ -379,7 +379,7 @@ export function SearchModal({
 
             {categoryChips.length > 0 && (
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#1b564a] mb-2">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#138443] mb-2">
                   By Experience
                 </p>
                 <div className="flex flex-nowrap lg:flex-wrap gap-1.5 overflow-x-auto no-scrollbar pb-0.5 lg:overflow-visible">
@@ -398,8 +398,8 @@ export function SearchModal({
                         }}
                         className={`shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11.5px] font-semibold transition-colors cursor-pointer ${
                           active
-                            ? "border-[#1b564a] bg-[#1b564a] text-white"
-                            : "border-[#cde4d6] bg-white text-[#4a423a] hover:border-[#d4943a] hover:text-[#1e1915]"
+                            ? "border-[#138443] bg-[#138443] text-white"
+                            : "border-[#DCE9E1] bg-white text-[#4a423a] hover:border-[#F47716] hover:text-[#1e1915]"
                         }`}
                       >
                         <span>{cat.name}</span>
@@ -419,10 +419,10 @@ export function SearchModal({
           </aside>
 
           {/* Right 2-Column Visual Trip Cards Showcase */}
-          <div className="lg:col-span-8 p-3.5 sm:p-5 lg:overflow-y-auto bg-[#f7fcf9]">
+          <div className="lg:col-span-8 p-3.5 sm:p-5 lg:overflow-y-auto bg-[#F8FBF9]">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
               <div className="inline-flex items-center gap-2">
-                <Sparkles className="h-3.5 w-3.5 text-[#d4943a]" />
+                <Sparkles className="h-3.5 w-3.5 text-[#F47716]" />
                 <p className="text-[11.5px] font-bold uppercase tracking-[0.15em] text-[#1e1915]">
                   {hasActiveFilters
                     ? `Matching Expeditions (${filteredTrips.length})`
@@ -433,7 +433,7 @@ export function SearchModal({
               <Link
                 href="/destinations"
                 onClick={onClose}
-                className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#b3751e] hover:text-[#1b564a] transition-colors"
+                className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#C94E12] hover:text-[#138443] transition-colors"
               >
                 <span>Explore all {trips.length} journeys</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -456,8 +456,8 @@ export function SearchModal({
                       onMouseEnter={() => setHighlightedIndex(idx)}
                       className={`group flex flex-col overflow-hidden rounded-[14px] border bg-white transition-all duration-200 ${
                         isHighlighted
-                          ? "border-[#d4943a] ring-2 ring-[#d4943a]/25 shadow-[0_14px_30px_-16px_rgba(212,148,58,0.35)]"
-                          : "border-[#cde4d6] hover:border-[#d4943a]"
+                          ? "border-[#F47716] ring-2 ring-[#F47716]/25 shadow-[0_14px_30px_-16px_rgba(244,119,22,0.35)]"
+                          : "border-[#DCE9E1] hover:border-[#F47716]"
                       }`}
                     >
                       {/* Card Image */}
@@ -475,7 +475,7 @@ export function SearchModal({
                         />
                         {trip.maxAltitude > 0 && (
                           <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-black/55 backdrop-blur-xs border border-white/20 px-2.5 py-0.5 text-[10.5px] font-semibold text-white tabular-nums">
-                            <Mountain className="h-3 w-3 text-[#ecc077]" />
+                            <Mountain className="h-3 w-3 text-[#FDBA74]" />
                             {trip.maxAltitude.toLocaleString("en-US")}m
                           </span>
                         )}
@@ -483,12 +483,12 @@ export function SearchModal({
 
                       {/* Card Details */}
                       <div className="p-3.5 flex flex-col flex-1">
-                        <p className="inline-flex items-center gap-1 text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#d4943a] truncate">
+                        <p className="inline-flex items-center gap-1 text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#F47716] truncate">
                           <MapPin className="h-3 w-3 shrink-0" />
                           <span className="truncate">{regionLabel}</span>
                         </p>
 
-                        <h3 className="mt-1 font-heading text-[14.5px] font-bold text-[#1e1915] group-hover:text-[#1b564a] leading-snug line-clamp-1 transition-colors">
+                        <h3 className="mt-1 font-heading text-[14.5px] font-bold text-[#1e1915] group-hover:text-[#138443] leading-snug line-clamp-1 transition-colors">
                           {trip.name}
                         </h3>
 
@@ -497,11 +497,11 @@ export function SearchModal({
                             {trip.days} {trip.days === 1 ? "Day" : "Days"}
                           </span>
 
-                          <span className="inline-flex items-center gap-1.5 font-heading font-bold text-[#1b564a] tabular-nums">
+                          <span className="inline-flex items-center gap-1.5 font-heading font-bold text-[#138443] tabular-nums">
                             <span>
                               {formatPriceUsd(trip.price, trip.priceUsd)}
                             </span>
-                            <ArrowRight className="h-3.5 w-3.5 text-[#d4943a] transition-transform group-hover:translate-x-0.5" />
+                            <ArrowRight className="h-3.5 w-3.5 text-[#F47716] transition-transform group-hover:translate-x-0.5" />
                           </span>
                         </div>
                       </div>
@@ -510,8 +510,8 @@ export function SearchModal({
                 })}
               </div>
             ) : (
-              <div className="py-12 px-4 text-center rounded-[16px] border border-dashed border-[#cde4d6] bg-[#eaf6ef]/60">
-                <Compass className="h-7 w-7 text-[#d4943a] mx-auto mb-2.5" />
+              <div className="py-12 px-4 text-center rounded-[16px] border border-dashed border-[#DCE9E1] bg-[#F4F9F6]/60">
+                <Compass className="h-7 w-7 text-[#F47716] mx-auto mb-2.5" />
                 <p className="font-heading text-[15px] font-bold text-[#1e1915]">
                   No expeditions match those filters
                 </p>
@@ -524,7 +524,7 @@ export function SearchModal({
                     <button
                       type="button"
                       onClick={resetAllFilters}
-                      className="rounded-full border border-[#cde4d6] bg-white hover:border-[#d4943a] px-4 py-1.5 text-[12px] font-semibold text-[#1e1915] cursor-pointer transition-colors"
+                      className="rounded-full border border-[#DCE9E1] bg-white hover:border-[#F47716] px-4 py-1.5 text-[12px] font-semibold text-[#1e1915] cursor-pointer transition-colors"
                     >
                       Reset Filters
                     </button>
@@ -532,7 +532,7 @@ export function SearchModal({
                   <Link
                     href="/destinations"
                     onClick={onClose}
-                    className="rounded-full bg-[#d4943a] hover:bg-[#b3751e] px-4 py-1.5 text-[12px] font-semibold text-white transition-colors"
+                    className="rounded-full bg-[#F47716] hover:bg-[#C94E12] px-4 py-1.5 text-[12px] font-semibold text-white transition-colors"
                   >
                     Browse All Trips
                   </Link>
@@ -543,22 +543,22 @@ export function SearchModal({
         </div>
 
         {/* Mundum Travels Footer */}
-        <div className="hidden sm:flex items-center justify-between border-t border-[#cde4d6] bg-[#eaf6ef] px-5 py-2.5 text-[11px] text-[#6b6258]">
+        <div className="hidden sm:flex items-center justify-between border-t border-[#DCE9E1] bg-[#F4F9F6] px-5 py-2.5 text-[11px] text-[#6b6258]">
           <div className="flex items-center gap-4">
             <span>
-              <kbd className="rounded border border-[#b8d7c5] bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#1e1915]">
+              <kbd className="rounded border border-[#DCE9E1] bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#1e1915]">
                 ↑↓
               </kbd>{" "}
               select
             </span>
             <span>
-              <kbd className="rounded border border-[#b8d7c5] bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#1e1915]">
+              <kbd className="rounded border border-[#DCE9E1] bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#1e1915]">
                 Enter
               </kbd>{" "}
               open trip
             </span>
             <span>
-              <kbd className="rounded border border-[#b8d7c5] bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#1e1915]">
+              <kbd className="rounded border border-[#DCE9E1] bg-white px-1.5 py-0.5 font-mono text-[10px] text-[#1e1915]">
                 Esc
               </kbd>{" "}
               close
