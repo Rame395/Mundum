@@ -42,17 +42,17 @@ export default function RegionSeoScoreMeter({
     analysis.score >= 80
       ? {
           stroke: "#059669",
-          badge: "bg-emerald-50 text-emerald-700 border-emerald-200",
+          badge: "bg-[#F4F9F6] text-[#138443] border-[#DCE9E1]",
         }
       : analysis.score >= 60
       ? {
-          stroke: "#d97706",
-          badge: "bg-amber-50 text-amber-800 border-amber-200",
+          stroke: "#F47716",
+          badge: "bg-[#FFF6EE] text-[#C94E12] border-[#FCD9B6]",
         }
       : analysis.score >= 35
       ? {
           stroke: "#b45309",
-          badge: "bg-amber-100/80 text-amber-900 border-amber-300",
+          badge: "bg-[#FFF6EE]/80 text-[#C94E12] border-[#FCD9B6]",
         }
       : {
           stroke: "#e11d48",
@@ -67,7 +67,7 @@ export default function RegionSeoScoreMeter({
     "Add a Meta Description to control how this region guide appears in Google search results.";
 
   return (
-    <div className="rounded-2xl border border-[#cde4d6] bg-white p-5 shadow-xs space-y-5">
+    <div className="rounded-2xl border border-[#DCE9E1] bg-white p-5 shadow-xs space-y-5">
       {/* Header + Gauge */}
       <div className="flex items-center justify-between gap-4 border-b border-slate-100 pb-4">
         <div className="flex items-center gap-4">
@@ -105,7 +105,7 @@ export default function RegionSeoScoreMeter({
           </div>
 
           <div className="space-y-1.5">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#208048]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#138443]">
               Live SEO Score Meter
             </p>
             <span
@@ -122,7 +122,7 @@ export default function RegionSeoScoreMeter({
 
       {/* Quick KPI Strip */}
       <div className="grid grid-cols-4 gap-2 text-center tabular-nums">
-        <div className="rounded-xl bg-[#f6fbf8] border border-[#cde4d6]/80 p-2">
+        <div className="rounded-xl bg-[#F8FBF9] border border-[#DCE9E1]/80 p-2">
           <div className="font-heading text-base font-bold text-[#1e1915]">
             {analysis.wordCount}
           </div>
@@ -130,7 +130,7 @@ export default function RegionSeoScoreMeter({
             Words
           </div>
         </div>
-        <div className="rounded-xl bg-[#f6fbf8] border border-[#cde4d6]/80 p-2">
+        <div className="rounded-xl bg-[#F8FBF9] border border-[#DCE9E1]/80 p-2">
           <div className="font-heading text-base font-bold text-[#1e1915]">
             {analysis.headingCount}
           </div>
@@ -138,7 +138,7 @@ export default function RegionSeoScoreMeter({
             H2/H3
           </div>
         </div>
-        <div className="rounded-xl bg-[#f6fbf8] border border-[#cde4d6]/80 p-2">
+        <div className="rounded-xl bg-[#F8FBF9] border border-[#DCE9E1]/80 p-2">
           <div className="font-heading text-base font-bold text-[#1e1915]">
             {analysis.keywordDensity}%
           </div>
@@ -146,7 +146,7 @@ export default function RegionSeoScoreMeter({
             Density
           </div>
         </div>
-        <div className="rounded-xl bg-[#f6fbf8] border border-[#cde4d6]/80 p-2">
+        <div className="rounded-xl bg-[#F8FBF9] border border-[#DCE9E1]/80 p-2">
           <div className="font-heading text-base font-bold text-[#1e1915]">
             {analysis.linkCount + analysis.imageCount}
           </div>
@@ -157,12 +157,12 @@ export default function RegionSeoScoreMeter({
       </div>
 
       {/* Google SERP Preview */}
-      <div className="rounded-xl border border-[#cde4d6] bg-[#f6fbf8] p-3.5 space-y-1">
+      <div className="rounded-xl border border-[#DCE9E1] bg-[#F8FBF9] p-3.5 space-y-1">
         <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-          <Search className="h-3 w-3 text-[#208048]" />
+          <Search className="h-3 w-3 text-[#138443]" />
           <span>Google Search Preview</span>
         </div>
-        <div className="flex items-center gap-1.5 text-[11px] text-emerald-700 truncate">
+        <div className="flex items-center gap-1.5 text-[11px] text-[#138443] truncate">
           <Globe className="h-3 w-3 shrink-0" />
           <span className="truncate">
             mundumtravels.com{urlPrefix}{slug || "slug"}
@@ -185,13 +185,13 @@ export default function RegionSeoScoreMeter({
           {analysis.checks.map((c) => (
             <div
               key={c.id}
-              className="flex items-start justify-between gap-2.5 rounded-xl border border-slate-100 bg-[#f6fbf8]/70 px-3 py-2 text-xs"
+              className="flex items-start justify-between gap-2.5 rounded-xl border border-slate-100 bg-[#F8FBF9]/70 px-3 py-2 text-xs"
             >
               <div className="flex items-start gap-2 min-w-0">
                 {c.status === "pass" ? (
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" />
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[#138443] mt-0.5" />
                 ) : c.status === "warn" ? (
-                  <AlertTriangle className="h-4 w-4 shrink-0 text-amber-500 mt-0.5" />
+                  <AlertTriangle className="h-4 w-4 shrink-0 text-[#F47716] mt-0.5" />
                 ) : (
                   <XCircle className="h-4 w-4 shrink-0 text-rose-500 mt-0.5" />
                 )}

@@ -259,7 +259,7 @@ export default function AdminFaqsClient({
             <button
               type="button"
               onClick={openCreateForm}
-              className="inline-flex items-center gap-1.5 bg-[#145e35] hover:bg-[#0d4727] text-white px-4 py-2 text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 bg-[#138443] hover:bg-[#0B3D20] text-white px-4 py-2 text-xs font-semibold cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Add FAQ</span>
@@ -273,7 +273,7 @@ export default function AdminFaqsClient({
           <div
             className={`px-4 py-3 text-sm font-medium border ${
               feedback.type === "ok"
-                ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+                ? "bg-[#F4F9F6] border-[#DCE9E1] text-[#138443]"
                 : "bg-red-50 border-red-200 text-red-700"
             }`}
           >
@@ -318,7 +318,7 @@ export default function AdminFaqsClient({
                     setForm((prev) => ({ ...prev, question: e.target.value }))
                   }
                   placeholder="e.g., What is the best time for trekking in Nepal?"
-                  className="w-full border border-stone-300 px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-[#145e35]"
+                  className="w-full border border-stone-300 px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-[#138443]"
                 />
               </div>
 
@@ -336,7 +336,7 @@ export default function AdminFaqsClient({
                     setForm((prev) => ({ ...prev, answer: e.target.value }))
                   }
                   placeholder="Write a clear, helpful answer covering seasons, permits, logistics, or safety…"
-                  className="w-full border border-stone-300 px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-[#145e35]"
+                  className="w-full border border-stone-300 px-3.5 py-2.5 text-sm text-stone-900 focus:outline-none focus:border-[#138443]"
                 />
               </div>
 
@@ -356,7 +356,7 @@ export default function AdminFaqsClient({
                         sortOrder: Number(e.target.value) || 0,
                       }))
                     }
-                    className="w-36 border border-stone-300 px-3 py-2 text-sm text-stone-900 focus:outline-none focus:border-[#145e35]"
+                    className="w-36 border border-stone-300 px-3 py-2 text-sm text-stone-900 focus:outline-none focus:border-[#138443]"
                   />
                 </div>
 
@@ -370,7 +370,7 @@ export default function AdminFaqsClient({
                         isPublished: e.target.checked,
                       }))
                     }
-                    className="h-4 w-4 accent-[#145e35]"
+                    className="h-4 w-4 accent-[#138443]"
                   />
                   <span className="text-sm font-medium text-stone-800">
                     Published on homepage
@@ -393,7 +393,7 @@ export default function AdminFaqsClient({
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex items-center gap-2 bg-[#e5881a] hover:bg-[#c8710e] disabled:opacity-60 text-white px-5 py-2 text-xs font-semibold cursor-pointer"
+                className="inline-flex items-center gap-2 bg-[#F47716] hover:bg-[#C94E12] disabled:opacity-60 text-white px-5 py-2 text-xs font-semibold cursor-pointer"
               >
                 {saving ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -431,7 +431,7 @@ export default function AdminFaqsClient({
                     <span
                       className={`px-2 py-0.5 text-[11px] font-semibold ${
                         item.isPublished
-                          ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                          ? "bg-[#F4F9F6] text-[#138443] border border-[#DCE9E1]"
                           : "bg-stone-100 text-stone-500 border border-stone-200"
                       }`}
                     >
@@ -477,7 +477,7 @@ export default function AdminFaqsClient({
                       className="p-2 border border-stone-200 text-stone-600 hover:bg-stone-50 cursor-pointer"
                     >
                       {item.isPublished ? (
-                        <Eye className="w-3.5 h-3.5 text-emerald-700" />
+                        <Eye className="w-3.5 h-3.5 text-[#138443]" />
                       ) : (
                         <EyeOff className="w-3.5 h-3.5 text-stone-400" />
                       )}

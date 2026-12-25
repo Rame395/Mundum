@@ -54,7 +54,7 @@ export default function CustomerResetClient() {
         </p>
         <Link
           href="/forgot-password"
-          className="inline-block text-xs font-semibold uppercase tracking-wider text-[#3f6e15] hover:underline"
+          className="inline-block text-xs font-semibold uppercase tracking-wider text-[#138443] hover:underline"
         >
           Request a New Reset Link
         </Link>
@@ -65,7 +65,7 @@ export default function CustomerResetClient() {
   if (done) {
     return (
       <div className="space-y-4 text-center py-4">
-        <CheckCircle2 className="h-10 w-10 text-emerald-600 mx-auto" />
+        <CheckCircle2 className="h-10 w-10 text-[#138443] mx-auto" />
         <h2 className="font-heading text-2xl font-bold text-[#1c1917]">Password Updated</h2>
         <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
           All previous sessions have been signed out. You can now sign in with your new password.
@@ -73,7 +73,7 @@ export default function CustomerResetClient() {
         <div className="pt-2">
           <Link
             href="/login"
-            className="inline-block rounded-xl bg-[#3f6e15] hover:bg-[#315710] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition shadow-sm"
+            className="inline-block rounded-xl bg-[#138443] hover:bg-[#0D5C2E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition shadow-sm"
           >
             Sign In
           </Link>
@@ -109,16 +109,16 @@ export default function CustomerResetClient() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="At least 12 characters"
-          className="w-full h-11 rounded-xl bg-[#faf9f7] border border-stone-200 px-4 text-sm text-[#1c1917] placeholder:text-stone-400 focus:bg-white focus:border-[#3f6e15] focus:ring-2 focus:ring-[#3f6e15]/20 focus:outline-none transition-all duration-200"
+          className="w-full h-11 rounded-xl bg-[#F9FAF9] border border-stone-200 px-4 text-sm text-[#1c1917] placeholder:text-stone-400 focus:bg-white focus:border-[#138443] focus:ring-2 focus:ring-[#138443]/20 focus:outline-none transition-all duration-200"
         />
         <div className="pt-1 space-y-1">
           <div className="h-1.5 w-full rounded-full bg-stone-200 overflow-hidden">
             <div
               className={`h-full transition-all duration-300 ${
                 strength.score >= 3
-                  ? "bg-emerald-500"
+                  ? "bg-[#138443]"
                   : strength.score === 2
-                  ? "bg-amber-500"
+                  ? "bg-[#F47716]"
                   : "bg-rose-500"
               }`}
               style={{ width: `${strength.score * 25}%` }}
@@ -144,14 +144,14 @@ export default function CustomerResetClient() {
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}
           placeholder="Repeat your password"
-          className="w-full h-11 rounded-xl bg-[#faf9f7] border border-stone-200 px-4 text-sm text-[#1c1917] placeholder:text-stone-400 focus:bg-white focus:border-[#3f6e15] focus:ring-2 focus:ring-[#3f6e15]/20 focus:outline-none transition-all duration-200"
+          className="w-full h-11 rounded-xl bg-[#F9FAF9] border border-stone-200 px-4 text-sm text-[#1c1917] placeholder:text-stone-400 focus:bg-white focus:border-[#138443] focus:ring-2 focus:ring-[#138443]/20 focus:outline-none transition-all duration-200"
         />
       </div>
 
       <button
         type="submit"
         disabled={submitting || !strength.meetsMinLength}
-        className="w-full h-12 flex items-center justify-center gap-2 rounded-xl bg-[#3f6e15] hover:bg-[#315710] text-white text-xs font-semibold uppercase tracking-[0.16em] transition-all duration-200 shadow-md shadow-[#3f6e15]/15 hover:shadow-[#3f6e15]/25 disabled:opacity-60 cursor-pointer active:scale-[0.99]"
+        className="w-full h-12 flex items-center justify-center gap-2 rounded-xl bg-[#138443] hover:bg-[#0D5C2E] text-white text-xs font-semibold uppercase tracking-[0.16em] transition-all duration-200 shadow-md shadow-[#138443]/15 hover:shadow-[#138443]/25 disabled:opacity-60 cursor-pointer active:scale-[0.99]"
       >
         <span>{submitting ? "Updating..." : "Save New Password"}</span>
       </button>

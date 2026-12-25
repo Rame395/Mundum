@@ -102,13 +102,13 @@ export default function VerifyEmailClient() {
   if (state === "verified") {
     return (
       <div className="space-y-4 text-center py-4">
-        <CheckCircle2 className="h-10 w-10 text-emerald-600 mx-auto" />
+        <CheckCircle2 className="h-10 w-10 text-[#138443] mx-auto" />
         <h2 className="font-heading text-2xl font-bold text-[#1c1917]">Account Activated</h2>
         <p className="text-xs sm:text-sm text-stone-600">{message}</p>
         <div className="pt-2">
           <Link
             href="/login"
-            className="inline-block rounded-xl bg-[#3f6e15] hover:bg-[#315710] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition shadow-sm"
+            className="inline-block rounded-xl bg-[#138443] hover:bg-[#0D5C2E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition shadow-sm"
           >
             Sign In to Your Account
           </Link>
@@ -120,7 +120,7 @@ export default function VerifyEmailClient() {
   return (
     <div className="space-y-5">
       <div className="text-center space-y-2">
-        <MailWarning className="h-9 w-9 text-amber-500 mx-auto" />
+        <MailWarning className="h-9 w-9 text-[#F47716] mx-auto" />
         <p className="text-xs sm:text-sm text-stone-600">
           {state === "error"
             ? message
@@ -135,12 +135,12 @@ export default function VerifyEmailClient() {
           placeholder="Your registration email"
           value={resendEmail}
           onChange={(e) => setResendEmail(e.target.value)}
-          className="w-full h-11 rounded-xl bg-[#faf9f7] border border-stone-200 px-4 text-sm text-[#1c1917] placeholder:text-stone-400 focus:bg-white focus:border-[#3f6e15] focus:ring-2 focus:ring-[#3f6e15]/20 focus:outline-none transition-all duration-200"
+          className="w-full h-11 rounded-xl bg-[#F9FAF9] border border-stone-200 px-4 text-sm text-[#1c1917] placeholder:text-stone-400 focus:bg-white focus:border-[#138443] focus:ring-2 focus:ring-[#138443]/20 focus:outline-none transition-all duration-200"
         />
         <button
           type="submit"
           disabled={resending}
-          className="w-full h-12 flex items-center justify-center gap-2 rounded-xl bg-[#3f6e15] hover:bg-[#315710] text-white text-xs font-semibold uppercase tracking-[0.16em] transition-all duration-200 shadow-md shadow-[#3f6e15]/15 hover:shadow-[#3f6e15]/25 disabled:opacity-60 cursor-pointer active:scale-[0.99]"
+          className="w-full h-12 flex items-center justify-center gap-2 rounded-xl bg-[#138443] hover:bg-[#0D5C2E] text-white text-xs font-semibold uppercase tracking-[0.16em] transition-all duration-200 shadow-md shadow-[#138443]/15 hover:shadow-[#138443]/25 disabled:opacity-60 cursor-pointer active:scale-[0.99]"
         >
           {resending ? "Sending..." : "Send Fresh Verification Email"}
         </button>

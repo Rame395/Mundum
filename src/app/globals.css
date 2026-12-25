@@ -3,72 +3,72 @@
 @theme {
   --color-on-error: #ffffff;
   --color-on-background: #1e1915;
-  --color-tertiary-fixed: #edf5f3;
-  --color-surface-container-low: #eaf6ef;
-  --color-tertiary-container: #134037;
-  --color-primary-fixed: #eaf6ef;
-  --color-surface-variant: #d5ecde;
-  --color-secondary-container: #d5ecde;
+  --color-tertiary-fixed: #F4F9F6;
+  --color-surface-container-low: #F4F9F6;
+  --color-tertiary-container: #0D5C2E;
+  --color-primary-fixed: #FFF5EC;
+  --color-surface-variant: #E8F0EC;
+  --color-secondary-container: #E8F0EC;
   --color-on-surface: #1e1915;
   --color-error-container: #ffdad6;
   --color-outline: #57534d;
-  --color-surface-container-highest: #c4e2d0;
-  --color-on-primary-fixed-variant: #b3751e;
+  --color-surface-container-highest: #DCE9E1;
+  --color-on-primary-fixed-variant: #C94E12;
   --color-surface-container-lowest: #ffffff;
-  --color-primary: #d4943a;
-  --color-primary-light: #e2a558;
-  --color-primary-dark: #b3751e;
-  --color-primary-muted: #d4943a26;
+  --color-primary: #F47716;
+  --color-primary-light: #FF9442;
+  --color-primary-dark: #C94E12;
+  --color-primary-muted: #F4771626;
   --color-on-tertiary: #ffffff;
   --color-on-surface-variant: #4a423a;
-  --color-outline-variant: #cde4d6;
+  --color-outline-variant: #DCE9E1;
   --color-surface-bright: #ffffff;
-  --color-inverse-on-surface: #eaf6ef;
-  --color-surface-container: #e0f2e7;
-  --color-on-tertiary-fixed-variant: #1b564a;
-  --color-surface-tint: #d4943a;
-  --color-secondary-fixed-dim: #b8d7c5;
-  --color-primary-container: #b3751e;
+  --color-inverse-on-surface: #F4F9F6;
+  --color-surface-container: #F2F7F4;
+  --color-on-tertiary-fixed-variant: #138443;
+  --color-surface-tint: #F47716;
+  --color-secondary-fixed-dim: #C7DDD0;
+  --color-primary-container: #C94E12;
   --color-on-secondary-container: #4a423a;
-  --color-on-primary-fixed: #5c3004;
+  --color-on-primary-fixed: #5c2204;
   --color-on-secondary-fixed-variant: #4a423a;
-  --color-primary-fixed-dim: #ecc077;
-  --color-accent: #d4943a;
-  --color-accent-hover: #b3751e;
-  --color-accent-soft: #e2a558;
-  --color-tertiary: #1b564a;
-  --color-on-tertiary-container: #edf5f3;
+  --color-primary-fixed-dim: #FDBA74;
+  --color-accent: #F47716;
+  --color-accent-hover: #C94E12;
+  --color-accent-soft: #FF9442;
+  --color-tertiary: #138443;
+  --color-on-tertiary-container: #F4F9F6;
   --color-on-secondary-fixed: #1e1915;
-  --color-surface-dim: #d5ecde;
-  --color-secondary-fixed: #d5ecde;
+  --color-surface-dim: #E8F0EC;
+  --color-secondary-fixed: #E8F0EC;
   --color-secondary: #4a423a;
   --color-surface: #ffffff;
-  --color-on-tertiary-fixed: #092e19;
+  --color-on-tertiary-fixed: #072413;
   --color-tertiary-fixed-dim: #7ad4a0;
-  --color-inverse-surface: #0d2418;
-  --color-on-primary-container: #eaf6ef;
+  --color-inverse-surface: #072413;
+  --color-on-primary-container: #FFF5EC;
   --color-on-secondary: #ffffff;
   --color-on-error-container: #93000a;
-  --color-surface-container-high: #d5ecde;
-  --color-inverse-primary: #ecc077;
+  --color-surface-container-high: #E8F0EC;
+  --color-inverse-primary: #FDBA74;
   --color-background: #ffffff;
   --color-error: #ba1a1a;
   --color-on-primary: #ffffff;
-  --color-gold: #d4943a;
-  --color-gold-soft: #e2a558;
+  --color-gold: #F47716;
+  --color-gold-soft: #FF9442;
   --color-paper: #ffffff;
   --color-paper-foreground: #1e1915;
   --color-paper-muted: #4a423a;
   --color-ink: #1e1915;
-  --color-brand-gold: #d4943a;
-  --color-brand-gold-hover: #b3751e;
-  --color-brand-gold-soft: #eaf6ef;
-  --color-brand-emerald: #1b564a;
-  --color-brand-emerald-hover: #134037;
-  --color-brand-emerald-soft: #edf5f3;
-  --color-brand-sandstone: #eaf6ef;
+  --color-brand-gold: #F47716;
+  --color-brand-gold-hover: #C94E12;
+  --color-brand-gold-soft: #FFF5EC;
+  --color-brand-emerald: #138443;
+  --color-brand-emerald-hover: #0D5C2E;
+  --color-brand-emerald-soft: #F2F9F4;
+  --color-brand-sandstone: #FFF9F4;
   --color-brand-umber: #1e1915;
-  --color-brand-pine-dark: #0d2418;
+  --color-brand-pine-dark: #072413;
 
   --spacing-margin: 2.5rem;
   --spacing-margin-mobile: 1.25rem;
@@ -292,14 +292,14 @@
 
 /* ────────── Himalayan Flight Design Utilities & Animations ────────── */
 .text-gold-gradient {
-  background-image: linear-gradient(120deg, #3f6e15, #558b1f 50%, #315710);
+  background-image: linear-gradient(120deg, #138443, #138443 50%, #0D5C2E);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .bg-gold-gradient {
-  background-image: linear-gradient(120deg, #3f6e15, #558b1f 55%, #315710);
+  background-image: linear-gradient(120deg, #138443, #138443 55%, #0D5C2E);
 }
 
 @keyframes rise {
@@ -614,7 +614,7 @@
   font-size: 1.65rem;
   font-weight: 700;
   padding-bottom: 0.45rem;
-  border-bottom: 1px solid #cde4d6;
+  border-bottom: 1px solid #DCE9E1;
 }
 
 .region-seo-prose h3 {
@@ -622,7 +622,7 @@
   margin-bottom: 0.5rem;
   font-size: 1.28rem;
   font-weight: 600;
-  color: #1b564a;
+  color: #138443;
 }
 
 .region-seo-prose h4 {
@@ -654,20 +654,20 @@
 }
 
 .region-seo-prose a {
-  color: #208048;
+  color: #138443;
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .region-seo-prose a:hover {
-  color: #1b564a;
+  color: #138443;
 }
 
 .region-seo-prose blockquote {
   margin: 1.25rem 0;
-  border-left: 4px solid #d4943a;
-  background-color: #eaf6ef;
+  border-left: 4px solid #F47716;
+  background-color: #F4F9F6;
   padding: 0.95rem 1.2rem;
   border-radius: 0 0.75rem 0.75rem 0;
   color: #1e1915;
@@ -677,7 +677,7 @@
 .region-seo-prose hr {
   margin: 1.75rem 0;
   border: 0;
-  border-top: 1px solid #cde4d6;
+  border-top: 1px solid #DCE9E1;
 }
 
 .region-seo-prose figure,
@@ -701,19 +701,19 @@
   font-size: 0.88rem;
   overflow: hidden;
   border-radius: 0.75rem;
-  border: 1px solid #cde4d6;
+  border: 1px solid #DCE9E1;
 }
 
 .region-seo-prose th,
 .region-seo-prose td {
-  border: 1px solid #cde4d6;
+  border: 1px solid #DCE9E1;
   padding: 0.65rem 0.85rem;
   text-align: left;
 }
 
 .region-seo-prose th {
-  background-color: #eaf6ef;
-  color: #1b564a;
+  background-color: #F4F9F6;
+  color: #138443;
   font-weight: 600;
 }
 
@@ -770,4 +770,26 @@
     opacity: 1 !important;
     transform: none !important;
   }
+}
+
+/* ────────── Hide Google Translate Default Chrome & Offset ────────── */
+.goog-te-banner-frame,
+iframe.goog-te-banner-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+}
+
+body {
+  top: 0px !important;
+  position: static !important;
+}
+
+.goog-text-highlight {
+  background-color: transparent !important;
+  box-shadow: none !important;
 }

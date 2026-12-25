@@ -358,16 +358,16 @@ export default function AdminHeroClient({
           <Link
             href="/"
             target="_blank"
-            className="inline-flex items-center gap-1.5 rounded-[8px] border border-[#e8dfd3] bg-white px-3.5 py-2 text-xs font-semibold text-[#1e1915] hover:border-[#145e35]/50 transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-[8px] border border-[#E2E8E4] bg-white px-3.5 py-2 text-xs font-semibold text-[#1e1915] hover:border-[#138443]/50 transition-colors"
           >
             <span>View Homepage</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-[#145e35]" />
+            <ArrowUpRight className="h-3.5 w-3.5 text-[#138443]" />
           </Link>
           {canWrite && (
             <button
               type="button"
               onClick={openCreateForm}
-              className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#e5881a] hover:bg-[#c8710e] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#F47716] hover:bg-[#C94E12] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors cursor-pointer"
             >
               <Plus className="h-4 w-4" />
               <span>Add Hero Slide</span>
@@ -381,7 +381,7 @@ export default function AdminHeroClient({
           <div
             className={`rounded-[10px] border px-4 py-3 text-sm font-medium flex items-center justify-between ${
               feedback.type === "ok"
-                ? "border-[#145e35]/30 bg-[#ebf6ef] text-[#145e35]"
+                ? "border-[#138443]/30 bg-[#F4F9F6] text-[#138443]"
                 : "border-rose-300 bg-rose-50 text-rose-800"
             }`}
           >
@@ -401,9 +401,9 @@ export default function AdminHeroClient({
         {formOpen && canWrite && (
           <form
             onSubmit={handleSave}
-            className="rounded-[14px] border border-[#e8dfd3] bg-white p-5 sm:p-6 shadow-xs space-y-5"
+            className="rounded-[14px] border border-[#E2E8E4] bg-white p-5 sm:p-6 shadow-xs space-y-5"
           >
-            <div className="flex items-center justify-between border-b border-[#f0e9df] pb-3.5">
+            <div className="flex items-center justify-between border-b border-[#E2E8E4] pb-3.5">
               <div>
                 <h2 className="font-heading text-lg font-bold text-[#1e1915]">
                   {editingId ? "Edit Hero Slide" : "Add New Hero Slide"}
@@ -418,7 +418,7 @@ export default function AdminHeroClient({
                   setFormOpen(false);
                   setEditingId(null);
                 }}
-                className="rounded-lg p-1.5 text-[#4a423a] hover:bg-[#faf6f0] cursor-pointer"
+                className="rounded-lg p-1.5 text-[#4a423a] hover:bg-[#F9FAF9] cursor-pointer"
                 aria-label="Close form"
               >
                 <X className="h-4 w-4" />
@@ -432,7 +432,7 @@ export default function AdminHeroClient({
                   Hero Background Image *
                 </label>
 
-                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[12px] border border-[#e8dfd3] bg-[#0d2418]">
+                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[12px] border border-[#E2E8E4] bg-[#072413]">
                   {form.imageUrl ? (
                     <>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -454,7 +454,7 @@ export default function AdminHeroClient({
                     </>
                   ) : (
                     <div className="flex h-full flex-col items-center justify-center gap-2 text-white/65 p-4 text-center">
-                      <ImageIcon className="h-8 w-8 text-[#e5881a]" />
+                      <ImageIcon className="h-8 w-8 text-[#F47716]" />
                       <span className="text-xs">
                         Upload a high-resolution mountain photo
                       </span>
@@ -479,7 +479,7 @@ export default function AdminHeroClient({
                     type="button"
                     disabled={uploading}
                     onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex items-center gap-2 rounded-[8px] bg-[#145e35] hover:bg-[#0d4727] px-4 py-2 text-xs font-semibold text-white disabled:opacity-60 cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-2 rounded-[8px] bg-[#138443] hover:bg-[#0B3D20] px-4 py-2 text-xs font-semibold text-white disabled:opacity-60 cursor-pointer transition-colors"
                   >
                     {uploading ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -499,7 +499,7 @@ export default function AdminHeroClient({
                     setForm((prev) => ({ ...prev, imageUrl: e.target.value }))
                   }
                   placeholder="/api/uploads/hero/... or /images/trips/..."
-                  className="w-full rounded-[8px] border border-[#e8dfd3] bg-[#faf6f0]/60 px-3 py-2 text-xs font-mono text-[#1e1915] focus:border-[#e5881a] focus:outline-none"
+                  className="w-full rounded-[8px] border border-[#E2E8E4] bg-[#F9FAF9]/60 px-3 py-2 text-xs font-mono text-[#1e1915] focus:border-[#F47716] focus:outline-none"
                 />
               </div>
 
@@ -517,7 +517,7 @@ export default function AdminHeroClient({
                       id="hero-trip-preset"
                       defaultValue=""
                       onChange={(e) => handleApplyTripPreset(e.target.value)}
-                      className="w-full rounded-[8px] border border-[#e8dfd3] bg-[#faf6f0] px-3 py-2 text-sm text-[#1e1915] focus:border-[#e5881a] focus:outline-none"
+                      className="w-full rounded-[8px] border border-[#E2E8E4] bg-[#F9FAF9] px-3 py-2 text-sm text-[#1e1915] focus:border-[#F47716] focus:outline-none"
                     >
                       <option value="">
                         Select a trip to auto-fill title, altitude & link...
@@ -549,7 +549,7 @@ export default function AdminHeroClient({
                         setForm((prev) => ({ ...prev, title: e.target.value }))
                       }
                       placeholder="e.g. Everest Base Camp Trek"
-                      className="w-full rounded-[8px] border border-[#e8dfd3] bg-white px-3.5 py-2.5 text-sm text-[#1e1915] focus:border-[#e5881a] focus:outline-none"
+                      className="w-full rounded-[8px] border border-[#E2E8E4] bg-white px-3.5 py-2.5 text-sm text-[#1e1915] focus:border-[#F47716] focus:outline-none"
                     />
                   </div>
 
@@ -572,7 +572,7 @@ export default function AdminHeroClient({
                         }))
                       }
                       placeholder="e.g. Walk beneath the world's highest peaks through Sherpa villages to Kala Patthar."
-                      className="w-full rounded-[8px] border border-[#e8dfd3] bg-white px-3.5 py-2.5 text-sm text-[#1e1915] focus:border-[#e5881a] focus:outline-none"
+                      className="w-full rounded-[8px] border border-[#E2E8E4] bg-white px-3.5 py-2.5 text-sm text-[#1e1915] focus:border-[#F47716] focus:outline-none"
                     />
                   </div>
 
@@ -595,7 +595,7 @@ export default function AdminHeroClient({
                         }))
                       }
                       placeholder="e.g. 14 Days"
-                      className="w-full rounded-[8px] border border-[#e8dfd3] bg-white px-3.5 py-2.5 text-sm text-[#1e1915] focus:border-[#e5881a] focus:outline-none"
+                      className="w-full rounded-[8px] border border-[#E2E8E4] bg-white px-3.5 py-2.5 text-sm text-[#1e1915] focus:border-[#F47716] focus:outline-none"
                     />
                   </div>
 
@@ -618,7 +618,7 @@ export default function AdminHeroClient({
                         }))
                       }
                       placeholder="e.g. 5,644 M"
-                      className="w-full rounded-[8px] border border-[#e8dfd3] bg-white px-3.5 py-2.5 text-sm text-[#1e1915] focus:border-[#e5881a] focus:outline-none"
+                      className="w-full rounded-[8px] border border-[#E2E8E4] bg-white px-3.5 py-2.5 text-sm text-[#1e1915] focus:border-[#F47716] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -643,7 +643,7 @@ export default function AdminHeroClient({
                         }))
                       }
                       placeholder="/destinations/everest-base-camp-trek"
-                      className="w-full rounded-[8px] border border-[#e8dfd3] bg-white px-3.5 py-2.5 text-sm font-mono text-[#1e1915] focus:border-[#e5881a] focus:outline-none"
+                      className="w-full rounded-[8px] border border-[#E2E8E4] bg-white px-3.5 py-2.5 text-sm font-mono text-[#1e1915] focus:border-[#F47716] focus:outline-none"
                     />
                   </div>
 
@@ -666,12 +666,12 @@ export default function AdminHeroClient({
                         }))
                       }
                       placeholder="Explore now"
-                      className="w-full rounded-[8px] border border-[#e8dfd3] bg-white px-3.5 py-2.5 text-sm text-[#1e1915] focus:border-[#e5881a] focus:outline-none"
+                      className="w-full rounded-[8px] border border-[#E2E8E4] bg-white px-3.5 py-2.5 text-sm text-[#1e1915] focus:border-[#F47716] focus:outline-none"
                     />
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[#f0e9df]">
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-[#E2E8E4]">
                   <div className="flex items-center gap-4">
                     <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#1e1915]">
                       <span>Order</span>
@@ -686,7 +686,7 @@ export default function AdminHeroClient({
                             sortOrder: Number(e.target.value) || 0,
                           }))
                         }
-                        className="w-20 rounded-[8px] border border-[#e8dfd3] px-2.5 py-1.5 text-sm text-[#1e1915] focus:border-[#e5881a] focus:outline-none"
+                        className="w-20 rounded-[8px] border border-[#E2E8E4] px-2.5 py-1.5 text-sm text-[#1e1915] focus:border-[#F47716] focus:outline-none"
                       />
                     </label>
 
@@ -700,7 +700,7 @@ export default function AdminHeroClient({
                             isPublished: e.target.checked,
                           }))
                         }
-                        className="h-4 w-4 accent-[#145e35] rounded"
+                        className="h-4 w-4 accent-[#138443] rounded"
                       />
                       <span>Show on Homepage</span>
                     </label>
@@ -713,14 +713,14 @@ export default function AdminHeroClient({
                         setFormOpen(false);
                         setEditingId(null);
                       }}
-                      className="rounded-[8px] border border-[#e8dfd3] px-4 py-2 text-xs font-semibold text-[#4a423a] hover:bg-[#faf6f0] cursor-pointer"
+                      className="rounded-[8px] border border-[#E2E8E4] px-4 py-2 text-xs font-semibold text-[#4a423a] hover:bg-[#F9FAF9] cursor-pointer"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
                       disabled={saving || uploading}
-                      className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#e5881a] hover:bg-[#c8710e] px-5 py-2 text-xs font-semibold text-white disabled:opacity-60 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#F47716] hover:bg-[#C94E12] px-5 py-2 text-xs font-semibold text-white disabled:opacity-60 cursor-pointer"
                     >
                       {saving ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -744,8 +744,8 @@ export default function AdminHeroClient({
 
         {/* Existing Slides List */}
         {items.length === 0 ? (
-          <div className="rounded-[14px] border border-dashed border-[#d6ccbe] bg-white p-12 text-center space-y-3">
-            <ImageIcon className="h-10 w-10 text-[#e5881a]/70 mx-auto" />
+          <div className="rounded-[14px] border border-dashed border-[#E2E8E4] bg-white p-12 text-center space-y-3">
+            <ImageIcon className="h-10 w-10 text-[#F47716]/70 mx-auto" />
             <h3 className="font-heading text-lg font-bold text-[#1e1915]">
               No Hero Slides Yet
             </h3>
@@ -756,7 +756,7 @@ export default function AdminHeroClient({
               <button
                 type="button"
                 onClick={openCreateForm}
-                className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#e5881a] hover:bg-[#c8710e] px-4 py-2 text-xs font-semibold text-white cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#F47716] hover:bg-[#C94E12] px-4 py-2 text-xs font-semibold text-white cursor-pointer"
               >
                 <Plus className="h-4 w-4" />
                 <span>Add First Hero Slide</span>
@@ -768,9 +768,9 @@ export default function AdminHeroClient({
             {items.map((item, idx) => (
               <article
                 key={item.id}
-                className="rounded-[14px] border border-[#e8dfd3] bg-white overflow-hidden shadow-2xs flex flex-col"
+                className="rounded-[14px] border border-[#E2E8E4] bg-white overflow-hidden shadow-2xs flex flex-col"
               >
-                <div className="relative aspect-[16/9] bg-[#0d2418] overflow-hidden">
+                <div className="relative aspect-[16/9] bg-[#072413] overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={item.imageUrl}
@@ -784,7 +784,7 @@ export default function AdminHeroClient({
                     <span
                       className={`inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold ${
                         item.isPublished
-                          ? "bg-[#ebf6ef] text-[#145e35]"
+                          ? "bg-[#F4F9F6] text-[#138443]"
                           : "bg-stone-200 text-stone-700"
                       }`}
                     >
@@ -800,7 +800,7 @@ export default function AdminHeroClient({
                         {item.title}
                       </h3>
                       {item.altitude && (
-                        <span className="text-xs font-semibold text-[#e5881a] shrink-0">
+                        <span className="text-xs font-semibold text-[#F47716] shrink-0">
                           {item.altitude}
                         </span>
                       )}
@@ -811,14 +811,14 @@ export default function AdminHeroClient({
                   </div>
 
                   {canWrite && (
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#f0e9df]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#E2E8E4]">
                       <div className="flex items-center gap-1.5">
                         <button
                           type="button"
                           disabled={busyId === item.id || idx === 0}
                           onClick={() => handleMoveOrder(idx, -1)}
                           title="Move earlier"
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[#e8dfd3] text-[#4a423a] hover:bg-[#faf6f0] disabled:opacity-40 cursor-pointer"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[#E2E8E4] text-[#4a423a] hover:bg-[#F9FAF9] disabled:opacity-40 cursor-pointer"
                         >
                           <ArrowUp className="h-3.5 w-3.5" />
                         </button>
@@ -829,7 +829,7 @@ export default function AdminHeroClient({
                           }
                           onClick={() => handleMoveOrder(idx, 1)}
                           title="Move later"
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[#e8dfd3] text-[#4a423a] hover:bg-[#faf6f0] disabled:opacity-40 cursor-pointer"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[#E2E8E4] text-[#4a423a] hover:bg-[#F9FAF9] disabled:opacity-40 cursor-pointer"
                         >
                           <ArrowDown className="h-3.5 w-3.5" />
                         </button>
@@ -840,7 +840,7 @@ export default function AdminHeroClient({
                           type="button"
                           disabled={busyId === item.id}
                           onClick={() => handleTogglePublished(item)}
-                          className="inline-flex items-center gap-1 rounded-[6px] border border-[#e8dfd3] px-2.5 py-1.5 text-xs font-medium text-[#4a423a] hover:bg-[#faf6f0] cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-[6px] border border-[#E2E8E4] px-2.5 py-1.5 text-xs font-medium text-[#4a423a] hover:bg-[#F9FAF9] cursor-pointer"
                         >
                           {item.isPublished ? (
                             <>
@@ -849,7 +849,7 @@ export default function AdminHeroClient({
                             </>
                           ) : (
                             <>
-                              <Eye className="h-3.5 w-3.5 text-[#145e35]" />
+                              <Eye className="h-3.5 w-3.5 text-[#138443]" />
                               <span>Publish</span>
                             </>
                           )}
@@ -858,7 +858,7 @@ export default function AdminHeroClient({
                         <button
                           type="button"
                           onClick={() => openEditForm(item)}
-                          className="inline-flex items-center gap-1 rounded-[6px] border border-[#e8dfd3] px-2.5 py-1.5 text-xs font-medium text-[#1e1915] hover:border-[#e5881a] cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-[6px] border border-[#E2E8E4] px-2.5 py-1.5 text-xs font-medium text-[#1e1915] hover:border-[#F47716] cursor-pointer"
                         >
                           <Edit3 className="h-3.5 w-3.5" />
                           <span>Edit</span>

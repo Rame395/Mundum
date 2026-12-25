@@ -100,13 +100,13 @@ export default function AdminMfaVerifyClient({
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-[#f6fbf8]">
+    <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-[#F8FBF9]">
       <div className="w-full max-w-md space-y-6">
         <div className="text-center space-y-2.5">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[14px] bg-[#13382c] text-[#ecc077] shadow-md">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[14px] bg-[#0B3D20] text-[#FFAD5C] shadow-md">
             <Mail className="h-6 w-6" />
           </div>
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#b3751e]">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#C94E12]">
             Email Verification
           </p>
           <h1 className="font-heading font-bold text-3xl text-[#1e1915] tracking-tight">
@@ -119,7 +119,7 @@ export default function AdminMfaVerifyClient({
           </p>
         </div>
 
-        <div className="rounded-[20px] border border-[#cde4d6] bg-white p-6 sm:p-8 shadow-[0_20px_50px_-24px_rgba(19,56,44,0.18)] space-y-5">
+        <div className="rounded-[20px] border border-[#DCE9E1] bg-white p-6 sm:p-8 shadow-[0_20px_50px_-24px_rgba(19,56,44,0.18)] space-y-5">
           {error && (
             <div
               role="alert"
@@ -132,9 +132,9 @@ export default function AdminMfaVerifyClient({
           {infoMessage && (
             <div
               role="status"
-              className="flex items-center gap-2 rounded-[10px] border border-[#cde4d6] bg-[#eaf6ef] px-4 py-3 text-sm text-[#1b564a]"
+              className="flex items-center gap-2 rounded-[10px] border border-[#DCE9E1] bg-[#F4F9F6] px-4 py-3 text-sm text-[#138443]"
             >
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#208048]" />
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#138443]" />
               <span>{infoMessage}</span>
             </div>
           )}
@@ -143,7 +143,7 @@ export default function AdminMfaVerifyClient({
             <div className="space-y-1.5">
               <label
                 htmlFor="admin-mfa-code"
-                className="block text-xs font-bold uppercase tracking-wider text-[#1b564a]"
+                className="block text-xs font-bold uppercase tracking-wider text-[#138443]"
               >
                 6-Digit Email Code
               </label>
@@ -159,7 +159,7 @@ export default function AdminMfaVerifyClient({
                   setCode(e.target.value.replace(/\D+/g, "").slice(0, 6))
                 }
                 placeholder="000000"
-                className="w-full rounded-[10px] border border-[#cde4d6] bg-[#f6fbf8] px-4 py-3 text-center font-mono text-2xl tracking-[0.4em] text-[#1e1915] placeholder:text-[#b4c9bc] transition-colors focus:border-[#208048] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#208048]/15"
+                className="w-full rounded-[10px] border border-[#DCE9E1] bg-[#F8FBF9] px-4 py-3 text-center font-mono text-2xl tracking-[0.4em] text-[#1e1915] placeholder:text-[#b4c9bc] transition-colors focus:border-[#138443] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#138443]/15"
               />
             </div>
 
@@ -172,7 +172,7 @@ export default function AdminMfaVerifyClient({
                 type="checkbox"
                 checked={rememberDevice}
                 onChange={(e) => setRememberDevice(e.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded-[4px] border-[#cde4d6] text-[#208048] accent-[#208048] focus:ring-[#208048]/30 cursor-pointer"
+                className="mt-0.5 h-4 w-4 rounded-[4px] border-[#DCE9E1] text-[#138443] accent-[#138443] focus:ring-[#138443]/30 cursor-pointer"
               />
               <span>
                 Remember this browser for 10 days (skip code next time)
@@ -182,18 +182,18 @@ export default function AdminMfaVerifyClient({
             <button
               type="submit"
               disabled={submitting || code.length !== 6}
-              className="w-full rounded-full bg-[#208048] hover:bg-[#1b564a] px-5 py-3 text-sm font-bold text-white transition-colors disabled:opacity-60 cursor-pointer shadow-sm"
+              className="w-full rounded-full bg-[#138443] hover:bg-[#0D5C2E] px-5 py-3 text-sm font-bold text-white transition-colors disabled:opacity-60 cursor-pointer shadow-sm"
             >
               {submitting ? "Verifying..." : "Verify & Sign In"}
             </button>
           </form>
 
-          <div className="flex items-center justify-between pt-3 border-t border-[#eaf6ef] text-xs">
+          <div className="flex items-center justify-between pt-3 border-t border-[#F4F9F6] text-xs">
             <button
               type="button"
               onClick={handleResend}
               disabled={resending || cooldown > 0}
-              className="inline-flex items-center gap-1.5 font-semibold text-[#208048] hover:text-[#1b564a] disabled:text-slate-400 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#138443] hover:text-[#0D5C2E] disabled:text-slate-400 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <RefreshCw
                 className={`h-3.5 w-3.5 ${resending ? "animate-spin" : ""}`}

@@ -20,7 +20,7 @@ export default function CustomerLoginPage() {
           New traveler?{" "}
           <Link
             href="/signup"
-            className="text-[#3f6e15] font-semibold hover:underline"
+            className="text-[#138443] font-semibold hover:underline"
           >
             Create your account →
           </Link>

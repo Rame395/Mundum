@@ -259,7 +259,7 @@ export default function AdminLegalDocumentsClient({
           <button
             type="button"
             onClick={openCreateForm}
-            className="inline-flex items-center gap-2 rounded-[10px] bg-[#208048] hover:bg-[#1b564a] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-[10px] bg-[#138443] hover:bg-[#0D5C2E] px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Add Certificate</span>
@@ -272,7 +272,7 @@ export default function AdminLegalDocumentsClient({
           <div
             className={`flex items-center justify-between gap-3 rounded-[12px] border px-4 py-3 text-sm font-medium ${
               feedback.type === "ok"
-                ? "border-emerald-200 bg-emerald-50 text-emerald-900"
+                ? "border-[#DCE9E1] bg-[#F4F9F6] text-[#138443]"
                 : "border-rose-200 bg-rose-50 text-rose-900"
             }`}
           >
@@ -318,7 +318,7 @@ export default function AdminLegalDocumentsClient({
                   Certificate Scan / Image *
                 </label>
 
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[12px] border-2 border-dashed border-stone-300 bg-[#faf9f6] flex items-center justify-center p-2">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[12px] border-2 border-dashed border-stone-300 bg-[#F9FAF9] flex items-center justify-center p-2">
                   {form.imageUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -337,11 +337,11 @@ export default function AdminLegalDocumentsClient({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <label className="inline-flex items-center gap-2 rounded-[10px] border border-stone-300 bg-white hover:border-[#208048] px-3.5 py-2 text-xs font-semibold text-[#111827] cursor-pointer transition-colors">
+                  <label className="inline-flex items-center gap-2 rounded-[10px] border border-stone-300 bg-white hover:border-[#138443] px-3.5 py-2 text-xs font-semibold text-[#111827] cursor-pointer transition-colors">
                     {uploading ? (
-                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#208048]" />
+                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#138443]" />
                     ) : (
-                      <Upload className="w-3.5 h-3.5 text-[#208048]" />
+                      <Upload className="w-3.5 h-3.5 text-[#138443]" />
                     )}
                     <span>
                       {uploading
@@ -367,7 +367,7 @@ export default function AdminLegalDocumentsClient({
                     onChange={(e) =>
                       setForm((prev) => ({ ...prev, imageUrl: e.target.value }))
                     }
-                    className="flex-1 min-w-[180px] rounded-[10px] border border-stone-200 px-3 py-2 text-xs text-[#111827] focus:border-[#208048] focus:outline-none"
+                    className="flex-1 min-w-[180px] rounded-[10px] border border-stone-200 px-3 py-2 text-xs text-[#111827] focus:border-[#138443] focus:outline-none"
                   />
                 </div>
               </div>
@@ -386,7 +386,7 @@ export default function AdminLegalDocumentsClient({
                     onChange={(e) =>
                       setForm((prev) => ({ ...prev, title: e.target.value }))
                     }
-                    className="w-full rounded-[10px] border border-stone-300 px-3.5 py-2.5 text-sm text-[#111827] focus:border-[#208048] focus:outline-none"
+                    className="w-full rounded-[10px] border border-stone-300 px-3.5 py-2.5 text-sm text-[#111827] focus:border-[#138443] focus:outline-none"
                   />
                 </div>
 
@@ -401,7 +401,7 @@ export default function AdminLegalDocumentsClient({
                     onChange={(e) =>
                       setForm((prev) => ({ ...prev, authority: e.target.value }))
                     }
-                    className="w-full rounded-[10px] border border-stone-300 px-3.5 py-2.5 text-sm text-[#111827] focus:border-[#208048] focus:outline-none"
+                    className="w-full rounded-[10px] border border-stone-300 px-3.5 py-2.5 text-sm text-[#111827] focus:border-[#138443] focus:outline-none"
                   />
                 </div>
 
@@ -416,7 +416,7 @@ export default function AdminLegalDocumentsClient({
                     onChange={(e) =>
                       setForm((prev) => ({ ...prev, regNumber: e.target.value }))
                     }
-                    className="w-full rounded-[10px] border border-stone-300 px-3.5 py-2.5 text-sm text-[#111827] focus:border-[#208048] focus:outline-none"
+                    className="w-full rounded-[10px] border border-stone-300 px-3.5 py-2.5 text-sm text-[#111827] focus:border-[#138443] focus:outline-none"
                   />
                 </div>
 
@@ -434,7 +434,7 @@ export default function AdminLegalDocumentsClient({
                         description: e.target.value,
                       }))
                     }
-                    className="w-full rounded-[10px] border border-stone-300 px-3.5 py-2 text-sm text-[#111827] focus:border-[#208048] focus:outline-none"
+                    className="w-full rounded-[10px] border border-stone-300 px-3.5 py-2 text-sm text-[#111827] focus:border-[#138443] focus:outline-none"
                   />
                 </div>
 
@@ -452,7 +452,7 @@ export default function AdminLegalDocumentsClient({
                         sortOrder: Number(e.target.value) || 0,
                       }))
                     }
-                    className="w-full rounded-[10px] border border-stone-300 px-3.5 py-2.5 text-sm text-[#111827] focus:border-[#208048] focus:outline-none"
+                    className="w-full rounded-[10px] border border-stone-300 px-3.5 py-2.5 text-sm text-[#111827] focus:border-[#138443] focus:outline-none"
                   />
                 </div>
 
@@ -467,7 +467,7 @@ export default function AdminLegalDocumentsClient({
                           isPublished: e.target.checked,
                         }))
                       }
-                      className="h-4 w-4 accent-[#208048]"
+                      className="h-4 w-4 accent-[#138443]"
                     />
                     <span>Show on public Legal Documents page</span>
                   </label>
@@ -489,7 +489,7 @@ export default function AdminLegalDocumentsClient({
               <button
                 type="submit"
                 disabled={saving || uploading}
-                className="inline-flex items-center gap-2 rounded-[10px] bg-[#208048] hover:bg-[#1b564a] px-5 py-2 text-xs font-semibold text-white disabled:opacity-60 cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-[10px] bg-[#138443] hover:bg-[#0D5C2E] px-5 py-2 text-xs font-semibold text-white disabled:opacity-60 cursor-pointer"
               >
                 {saving ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -516,7 +516,7 @@ export default function AdminLegalDocumentsClient({
               <button
                 type="button"
                 onClick={openCreateForm}
-                className="inline-flex items-center gap-2 rounded-[10px] bg-[#208048] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1b564a] cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-[10px] bg-[#138443] px-4 py-2 text-xs font-semibold text-white hover:bg-[#138443] cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>Add First Certificate</span>
@@ -531,7 +531,7 @@ export default function AdminLegalDocumentsClient({
                 className="rounded-[14px] border border-stone-200 bg-white overflow-hidden shadow-2xs flex flex-col justify-between"
               >
                 <div>
-                  <div className="relative aspect-[4/3] w-full bg-[#faf9f6] border-b border-stone-100 p-3 flex items-center justify-center">
+                  <div className="relative aspect-[4/3] w-full bg-[#F9FAF9] border-b border-stone-100 p-3 flex items-center justify-center">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={doc.imageUrl}
@@ -541,7 +541,7 @@ export default function AdminLegalDocumentsClient({
                     <span
                       className={`absolute top-2.5 right-2.5 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
                         doc.isPublished
-                          ? "bg-emerald-100 text-emerald-800"
+                          ? "bg-emerald-100 text-[#138443]"
                           : "bg-stone-200 text-stone-700"
                       }`}
                     >
@@ -550,7 +550,7 @@ export default function AdminLegalDocumentsClient({
                   </div>
 
                   <div className="p-4 space-y-1">
-                    <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-[#208048]">
+                    <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-[#138443]">
                       <span className="truncate">
                         {doc.authority || "Official Certificate"}
                       </span>
@@ -575,11 +575,11 @@ export default function AdminLegalDocumentsClient({
                 </div>
 
                 {canWrite && (
-                  <div className="px-4 py-3 border-t border-stone-100 bg-[#faf9f6] flex items-center justify-between gap-2">
+                  <div className="px-4 py-3 border-t border-stone-100 bg-[#F9FAF9] flex items-center justify-between gap-2">
                     <button
                       type="button"
                       onClick={() => openEditForm(doc)}
-                      className="inline-flex items-center gap-1.5 rounded-[8px] border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#111827] hover:border-[#208048] hover:text-[#208048] cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-[8px] border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#111827] hover:border-[#138443] hover:text-[#138443] cursor-pointer"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
                       <span>Edit</span>

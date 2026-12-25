@@ -20,7 +20,7 @@ export default function CustomerSignupPage() {
           Already registered?{" "}
           <Link
             href="/login"
-            className="text-[#3f6e15] font-semibold hover:underline"
+            className="text-[#138443] font-semibold hover:underline"
           >
             Sign in →
           </Link>

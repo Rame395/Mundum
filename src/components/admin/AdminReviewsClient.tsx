@@ -97,7 +97,7 @@ function AvatarBadge({
   return (
     <div
       aria-label={`${name || "Reviewer"} initials ${initials}`}
-      className={`${dim} rounded-full shrink-0 flex items-center justify-center bg-[#208048]/12 text-[#208048] border border-[#208048]/25 font-heading font-bold tracking-wide select-none`}
+      className={`${dim} rounded-full shrink-0 flex items-center justify-center bg-[#138443]/12 text-[#138443] border border-[#138443]/25 font-heading font-bold tracking-wide select-none`}
     >
       {initials}
     </div>
@@ -381,7 +381,7 @@ export default function AdminReviewsClient({
           <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-stone-500">
             Published
           </div>
-          <div className="mt-1 font-heading text-2xl font-bold text-[#208048]">
+          <div className="mt-1 font-heading text-2xl font-bold text-[#138443]">
             {stats.published}
           </div>
         </div>
@@ -389,7 +389,7 @@ export default function AdminReviewsClient({
           <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-stone-500">
             On Homepage
           </div>
-          <div className="mt-1 font-heading text-2xl font-bold text-[#208048]">
+          <div className="mt-1 font-heading text-2xl font-bold text-[#138443]">
             {stats.onHome}
           </div>
         </div>
@@ -399,7 +399,7 @@ export default function AdminReviewsClient({
           </div>
           <div className="mt-1 flex items-center gap-1.5 font-heading text-2xl font-bold text-[#1e1915]">
             <span>{stats.avg}</span>
-            <Star className="w-5 h-5 fill-amber-400 text-amber-400" />
+            <Star className="w-5 h-5 fill-[#F47716] text-[#F47716]" />
           </div>
         </div>
       </div>
@@ -409,7 +409,7 @@ export default function AdminReviewsClient({
           className={`mb-6 rounded-[6px] border px-4 py-3 text-sm flex items-center justify-between gap-3 ${
             error
               ? "border-red-200 bg-red-50 text-red-700"
-              : "border-emerald-200 bg-emerald-50 text-emerald-800"
+              : "border-[#DCE9E1] bg-[#F4F9F6] text-[#138443]"
           }`}
         >
           <span>{error || notice}</span>
@@ -453,7 +453,7 @@ export default function AdminReviewsClient({
 
           <form onSubmit={handleSubmit} className="mt-5 space-y-4">
             {/* Avatar Preview + Optional Upload */}
-            <div className="rounded-[4px] border border-stone-200 bg-[#faf9f7] p-4">
+            <div className="rounded-[4px] border border-stone-200 bg-[#F9FAF9] p-4">
               <div className="flex items-center gap-4">
                 <AvatarBadge
                   key={form.avatarUrl || "initials-only"}
@@ -467,12 +467,12 @@ export default function AdminReviewsClient({
                   </div>
                   <p className="text-[11px] text-stone-500 mt-0.5 leading-relaxed">
                     Without a photo, shows first &amp; last initials:{" "}
-                    <span className="font-bold text-[#208048]">
+                    <span className="font-bold text-[#138443]">
                       {getReviewerInitials(form.authorName || "Sarah Miller")}
                     </span>
                   </p>
                   <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                    <label className="inline-flex items-center gap-1.5 rounded-[4px] border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:border-[#208048] hover:text-[#208048] cursor-pointer transition">
+                    <label className="inline-flex items-center gap-1.5 rounded-[4px] border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 hover:border-[#138443] hover:text-[#138443] cursor-pointer transition">
                       {uploadingAvatar ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
                       ) : (
@@ -510,14 +510,14 @@ export default function AdminReviewsClient({
                 }
                 disabled={!canWrite}
                 placeholder="Or paste photo URL (leave blank for initials)"
-                className="mt-3 w-full rounded-[3px] border border-slate-300 bg-white px-3 py-2 text-xs text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-[#208048]"
+                className="mt-3 w-full rounded-[3px] border border-slate-300 bg-white px-3 py-2 text-xs text-stone-800 placeholder:text-stone-400 focus:outline-none focus:border-[#138443]"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="min-w-0">
                 <label className="block text-xs font-semibold text-stone-700 mb-1">
-                  Reviewer Name <span className="text-[#208048]">*</span>
+                  Reviewer Name <span className="text-[#138443]">*</span>
                 </label>
                 <input
                   type="text"
@@ -528,7 +528,7 @@ export default function AdminReviewsClient({
                   }
                   disabled={!canWrite}
                   placeholder="e.g. Sarah Miller"
-                  className="w-full rounded-[3px] border border-slate-300 bg-white px-3 py-2 text-sm text-[#1e1915] focus:outline-none focus:border-[#208048]"
+                  className="w-full rounded-[3px] border border-slate-300 bg-white px-3 py-2 text-sm text-[#1e1915] focus:outline-none focus:border-[#138443]"
                 />
               </div>
 
@@ -547,7 +547,7 @@ export default function AdminReviewsClient({
                   }
                   disabled={!canWrite}
                   placeholder="e.g. Australia"
-                  className="w-full rounded-[3px] border border-slate-300 bg-white px-3 py-2 text-sm text-[#1e1915] focus:outline-none focus:border-[#208048]"
+                  className="w-full rounded-[3px] border border-slate-300 bg-white px-3 py-2 text-sm text-[#1e1915] focus:outline-none focus:border-[#138443]"
                 />
               </div>
             </div>
@@ -567,7 +567,7 @@ export default function AdminReviewsClient({
                     }))
                   }
                   disabled={!canWrite}
-                  className="w-full rounded-[3px] border border-slate-300 bg-white px-3 py-2 text-sm text-[#1e1915] focus:outline-none focus:border-[#208048]"
+                  className="w-full rounded-[3px] border border-slate-300 bg-white px-3 py-2 text-sm text-[#1e1915] focus:outline-none focus:border-[#138443]"
                 >
                   <option value="google">Google Review</option>
                   <option value="tripadvisor">TripAdvisor</option>
@@ -586,7 +586,7 @@ export default function AdminReviewsClient({
                     setForm((prev) => ({ ...prev, tripDate: e.target.value }))
                   }
                   disabled={!canWrite}
-                  className="w-full rounded-[3px] border border-slate-300 bg-white px-3 py-2 text-sm text-[#1e1915] focus:outline-none focus:border-[#208048]"
+                  className="w-full rounded-[3px] border border-slate-300 bg-white px-3 py-2 text-sm text-[#1e1915] focus:outline-none focus:border-[#138443]"
                 />
               </div>
             </div>
@@ -612,14 +612,14 @@ export default function AdminReviewsClient({
                       <Star
                         className={`w-5 h-5 ${
                           star <= form.rating
-                            ? "fill-amber-400 text-amber-400"
+                            ? "fill-[#F47716] text-[#F47716]"
                             : "text-stone-300"
                         }`}
                       />
                     </button>
                   ))}
                 </div>
-                <span className="rounded-[3px] bg-[#f3f6ee] border border-[#208048]/25 px-2.5 py-0.5 text-xs font-bold text-[#208048] tabular-nums">
+                <span className="rounded-[3px] bg-[#F4F9F6] border border-[#138443]/25 px-2.5 py-0.5 text-xs font-bold text-[#138443] tabular-nums">
                   {form.rating}.0 / 5
                 </span>
               </div>
@@ -643,7 +643,7 @@ export default function AdminReviewsClient({
                     }));
                   }}
                   disabled={!canWrite}
-                  className="w-full rounded-[3px] border border-slate-300 bg-white px-3 py-2 text-sm text-[#1e1915] focus:outline-none focus:border-[#208048]"
+                  className="w-full rounded-[3px] border border-slate-300 bg-white px-3 py-2 text-sm text-[#1e1915] focus:outline-none focus:border-[#138443]"
                 >
                   <option value="">Custom / Standalone Review</option>
                   {trips.map((t) => (
@@ -666,7 +666,7 @@ export default function AdminReviewsClient({
                   }
                   disabled={!canWrite}
                   placeholder="e.g. Annapurna Base Camp"
-                  className="w-full rounded-[3px] border border-slate-300 bg-white px-3 py-2 text-sm text-[#1e1915] focus:outline-none focus:border-[#208048]"
+                  className="w-full rounded-[3px] border border-slate-300 bg-white px-3 py-2 text-sm text-[#1e1915] focus:outline-none focus:border-[#138443]"
                 />
               </div>
             </div>
@@ -683,14 +683,14 @@ export default function AdminReviewsClient({
                 }
                 disabled={!canWrite}
                 placeholder="e.g. Thoughtful acclimatisation and local care"
-                className="w-full rounded-[3px] border border-slate-300 bg-white px-3 py-2 text-sm text-[#1e1915] focus:outline-none focus:border-[#208048]"
+                className="w-full rounded-[3px] border border-slate-300 bg-white px-3 py-2 text-sm text-[#1e1915] focus:outline-none focus:border-[#138443]"
               />
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-1">
                 <label className="text-xs font-semibold text-stone-700">
-                  Review Quote <span className="text-[#208048]">*</span>
+                  Review Quote <span className="text-[#138443]">*</span>
                 </label>
                 <span className="text-[11px] text-stone-400">
                   {form.comment.length} chars
@@ -705,7 +705,7 @@ export default function AdminReviewsClient({
                 }
                 disabled={!canWrite}
                 placeholder="Write the traveller's authentic experience..."
-                className="w-full rounded-[3px] border border-slate-300 bg-white px-3 py-2 text-sm leading-relaxed text-[#1e1915] focus:outline-none focus:border-[#208048]"
+                className="w-full rounded-[3px] border border-slate-300 bg-white px-3 py-2 text-sm leading-relaxed text-[#1e1915] focus:outline-none focus:border-[#138443]"
               />
             </div>
 
@@ -722,7 +722,7 @@ export default function AdminReviewsClient({
                     }))
                   }
                   disabled={!canWrite}
-                  className="accent-[#208048]"
+                  className="accent-[#138443]"
                 />
                 Published
               </label>
@@ -738,7 +738,7 @@ export default function AdminReviewsClient({
                     }))
                   }
                   disabled={!canWrite}
-                  className="accent-[#208048]"
+                  className="accent-[#138443]"
                 />
                 Homepage
               </label>
@@ -751,7 +751,7 @@ export default function AdminReviewsClient({
                     setForm((prev) => ({ ...prev, verified: e.target.checked }))
                   }
                   disabled={!canWrite}
-                  className="accent-[#208048]"
+                  className="accent-[#138443]"
                 />
                 Verified
               </label>
@@ -760,7 +760,7 @@ export default function AdminReviewsClient({
             <button
               type="submit"
               disabled={!canWrite || saving || uploadingAvatar}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-[4px] bg-[#208048] px-4 py-2.5 text-sm font-bold text-white shadow-xs hover:bg-[#325910] disabled:opacity-50 cursor-pointer transition"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-[4px] bg-[#138443] px-4 py-2.5 text-sm font-bold text-white shadow-xs hover:bg-[#0D5C2E] disabled:opacity-50 cursor-pointer transition"
             >
               {saving ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -788,7 +788,7 @@ export default function AdminReviewsClient({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search by reviewer, country, trip, or text..."
-                className="w-full rounded-[10px] border border-stone-200 pl-9 pr-3 py-2 text-sm text-[#1e1915] placeholder:text-stone-400 focus:outline-none focus:border-[#208048]"
+                className="w-full rounded-[10px] border border-stone-200 pl-9 pr-3 py-2 text-sm text-[#1e1915] placeholder:text-stone-400 focus:outline-none focus:border-[#138443]"
               />
             </div>
 
@@ -840,7 +840,7 @@ export default function AdminReviewsClient({
                     key={review.id}
                     className={`rounded-[14px] border p-4 sm:p-5 transition ${
                       editingId === review.id
-                        ? "border-[#208048] bg-[#208048]/[0.03]"
+                        ? "border-[#138443] bg-[#138443]/[0.03]"
                         : "border-stone-200 bg-white hover:border-stone-300"
                     }`}
                   >
@@ -862,7 +862,7 @@ export default function AdminReviewsClient({
                               </span>
                             )}
                             {review.verified && (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-[#208048]/10 px-2 py-0.5 text-[10px] font-bold text-[#208048]">
+                              <span className="inline-flex items-center gap-1 rounded-full bg-[#138443]/10 px-2 py-0.5 text-[10px] font-bold text-[#138443]">
                                 <BadgeCheck className="w-3 h-3" />
                                 Verified
                               </span>
@@ -872,14 +872,14 @@ export default function AdminReviewsClient({
                                 review.source === "google"
                                   ? "border-blue-200 bg-blue-50 text-blue-700"
                                   : review.source === "tripadvisor"
-                                    ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                                    ? "border-[#DCE9E1] bg-[#F4F9F6] text-[#138443]"
                                     : "border-stone-200 bg-stone-50 text-stone-700"
                               }`}
                             >
                               {SOURCE_LABELS[review.source ?? "website"]}
                             </span>
                             {!isPublished && (
-                              <span className="inline-flex items-center rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-800">
+                              <span className="inline-flex items-center rounded-full border border-[#FCD9B6] bg-[#FFF6EE] px-2 py-0.5 text-[10px] font-bold text-[#C94E12]">
                                 Pending Approval
                               </span>
                             )}
@@ -891,7 +891,7 @@ export default function AdminReviewsClient({
                                   key={star}
                                   className={`w-3.5 h-3.5 ${
                                     star <= review.rating
-                                      ? "fill-amber-400 text-amber-400"
+                                      ? "fill-[#F47716] text-[#F47716]"
                                       : "text-stone-300"
                                   }`}
                                 />
@@ -903,7 +903,7 @@ export default function AdminReviewsClient({
                               </span>
                             )}
                             {review.tripName && (
-                              <span className="rounded-full bg-[#faf9f7] border border-stone-200 px-2.5 py-0.5 text-[11px] font-semibold text-[#208048]">
+                              <span className="rounded-full bg-[#F9FAF9] border border-stone-200 px-2.5 py-0.5 text-[11px] font-semibold text-[#138443]">
                                 {review.tripName}
                               </span>
                             )}
@@ -920,7 +920,7 @@ export default function AdminReviewsClient({
                           title="Toggle Homepage visibility"
                           className={`inline-flex items-center gap-1 rounded-[8px] border px-2 py-1 text-[11px] font-semibold transition ${
                             onHome
-                              ? "border-[#208048]/35 bg-[#208048]/10 text-[#208048]"
+                              ? "border-[#138443]/35 bg-[#138443]/10 text-[#138443]"
                               : "border-stone-200 bg-white text-stone-500 hover:text-stone-800"
                           }`}
                         >
@@ -935,8 +935,8 @@ export default function AdminReviewsClient({
                           title="Toggle published status"
                           className={`inline-flex items-center gap-1 rounded-[8px] border px-2 py-1 text-[11px] font-semibold transition ${
                             isPublished
-                              ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                              : "border-amber-300 bg-amber-50 text-amber-800 hover:border-[#208048] hover:bg-[#208048] hover:text-white"
+                              ? "border-[#DCE9E1] bg-[#F4F9F6] text-[#138443]"
+                              : "border-[#FCD9B6] bg-[#FFF6EE] text-[#C94E12] hover:border-[#138443] hover:bg-[#138443] hover:text-white"
                           }`}
                         >
                           {isPublished ? (
@@ -951,7 +951,7 @@ export default function AdminReviewsClient({
                           type="button"
                           onClick={() => startEdit(review)}
                           disabled={!canWrite}
-                          className="inline-flex items-center gap-1 rounded-[8px] border border-stone-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-stone-700 hover:border-[#208048] hover:text-[#208048]"
+                          className="inline-flex items-center gap-1 rounded-[8px] border border-stone-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-stone-700 hover:border-[#138443] hover:text-[#138443]"
                         >
                           <Edit3 className="w-3 h-3" />
                           Edit

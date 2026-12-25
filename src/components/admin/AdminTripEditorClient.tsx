@@ -340,7 +340,7 @@ const DEPARTURE_STATUSES: DepartureDraft["status"][] = [
 ];
 
 const INPUT_CLS =
-  "w-full rounded-[3px] border border-slate-300 bg-white px-3 py-2 text-sm text-[#1e1915] placeholder:text-slate-400 hover:border-slate-400 focus:border-[#208048] focus:outline-none focus:ring-2 focus:ring-[#208048]/15 disabled:bg-slate-50 transition-colors";
+  "w-full rounded-[3px] border border-slate-300 bg-white px-3 py-2 text-sm text-[#1e1915] placeholder:text-slate-400 hover:border-slate-400 focus:border-[#138443] focus:outline-none focus:ring-2 focus:ring-[#138443]/15 disabled:bg-slate-50 transition-colors";
 
 const LABEL_CLS =
   "block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-1.5";
@@ -603,15 +603,15 @@ function ChecklistBuilder({
 
   const titleColor =
     accentColor === "emerald"
-      ? "text-emerald-700"
+      ? "text-[#138443]"
       : accentColor === "rose"
       ? "text-rose-700"
       : accentColor === "orange"
-      ? "text-[#208048]"
-      : "text-[#208048]";
+      ? "text-[#138443]"
+      : "text-[#138443]";
 
   return (
-    <div className="rounded-2xl border border-[#cde4d6] bg-white p-6 shadow-xs space-y-4">
+    <div className="rounded-2xl border border-[#DCE9E1] bg-white p-6 shadow-xs space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-3">
         <div>
           <h3 className={`font-heading font-bold text-xl ${titleColor}`}>
@@ -623,9 +623,9 @@ function ChecklistBuilder({
           <button
             type="button"
             onClick={loadTemplate}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#cde4d6] bg-[#f6fbf8] px-3.5 py-2 text-xs font-semibold text-[#208048] hover:border-[#208048] hover:bg-[#eaf6ef] cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE9E1] bg-[#F8FBF9] px-3.5 py-2 text-xs font-semibold text-[#138443] hover:border-[#138443] hover:bg-[#F4F9F6] cursor-pointer transition-colors"
           >
-            <Sparkles className="h-3.5 w-3.5 text-[#208048]" />
+            <Sparkles className="h-3.5 w-3.5 text-[#138443]" />
             <span>{templateLabel ?? "Load Template"}</span>
           </button>
         )}
@@ -636,7 +636,7 @@ function ChecklistBuilder({
           {items.map((item, idx) => (
             <li
               key={idx}
-              className="flex items-center gap-2 rounded-xl border border-[#cde4d6] bg-[#f6fbf8] px-3 py-2"
+              className="flex items-center gap-2 rounded-xl border border-[#DCE9E1] bg-[#F8FBF9] px-3 py-2"
             >
               <span className="font-mono text-xs font-semibold text-slate-400 w-6 text-center shrink-0 tabular-nums">
                 {idx + 1}.
@@ -658,7 +658,7 @@ function ChecklistBuilder({
                     disabled={idx === 0}
                     onClick={() => moveItem(idx, -1)}
                     aria-label="Move item up"
-                    className="rounded p-1 text-slate-400 hover:text-[#208048] disabled:opacity-25 cursor-pointer"
+                    className="rounded p-1 text-slate-400 hover:text-[#138443] disabled:opacity-25 cursor-pointer"
                   >
                     <ArrowUp className="h-3.5 w-3.5" />
                   </button>
@@ -667,7 +667,7 @@ function ChecklistBuilder({
                     disabled={idx === items.length - 1}
                     onClick={() => moveItem(idx, 1)}
                     aria-label="Move item down"
-                    className="rounded p-1 text-slate-400 hover:text-[#208048] disabled:opacity-25 cursor-pointer"
+                    className="rounded p-1 text-slate-400 hover:text-[#138443] disabled:opacity-25 cursor-pointer"
                   >
                     <ArrowDown className="h-3.5 w-3.5" />
                   </button>
@@ -685,7 +685,7 @@ function ChecklistBuilder({
           ))}
         </ul>
       ) : (
-        <p className="rounded-xl border border-dashed border-slate-300 bg-[#f6fbf8] py-6 text-center text-sm text-[#57534d]">
+        <p className="rounded-xl border border-dashed border-slate-300 bg-[#F8FBF9] py-6 text-center text-sm text-[#57534d]">
           No items added yet. Type below or load a starter template.
         </p>
       )}
@@ -708,7 +708,7 @@ function ChecklistBuilder({
           <button
             type="button"
             onClick={addItem}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#208048] hover:bg-[#1b564a] px-4 py-2.5 text-sm font-semibold text-white cursor-pointer transition-colors shrink-0 shadow-xs"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#138443] hover:bg-[#0D5C2E] px-4 py-2.5 text-sm font-semibold text-white cursor-pointer transition-colors shrink-0 shadow-xs"
           >
             <Plus className="h-4 w-4" />
             <span>Add</span>
@@ -798,10 +798,10 @@ function ServiceGroupBuilder({
   }
 
   const titleColor =
-    accentColor === "rose" ? "text-rose-700" : "text-emerald-700";
+    accentColor === "rose" ? "text-rose-700" : "text-[#138443]";
 
   return (
-    <section className="rounded-2xl border border-[#cde4d6] bg-white p-6 shadow-xs space-y-5">
+    <section className="rounded-2xl border border-[#DCE9E1] bg-white p-6 shadow-xs space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
         <div>
           <h2 className={`font-heading font-bold text-xl ${titleColor}`}>
@@ -815,15 +815,15 @@ function ServiceGroupBuilder({
             <button
               type="button"
               onClick={loadTemplate}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#cde4d6] bg-[#f6fbf8] px-3.5 py-2 text-xs font-semibold text-[#208048] hover:border-[#208048] hover:bg-[#eaf6ef] cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE9E1] bg-[#F8FBF9] px-3.5 py-2 text-xs font-semibold text-[#138443] hover:border-[#138443] hover:bg-[#F4F9F6] cursor-pointer transition-colors"
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#208048]" />
+              <Sparkles className="h-3.5 w-3.5 text-[#138443]" />
               <span>{templateLabel}</span>
             </button>
             <button
               type="button"
               onClick={addGroup}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#208048] hover:bg-[#1b564a] px-3.5 py-2 text-xs font-semibold text-white cursor-pointer transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#138443] hover:bg-[#0D5C2E] px-3.5 py-2 text-xs font-semibold text-white cursor-pointer transition-colors"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>Add Category</span>
@@ -837,10 +837,10 @@ function ServiceGroupBuilder({
           {groups.map((grp, idx) => (
             <div
               key={grp.id}
-              className="rounded-xl border border-[#cde4d6] bg-[#f6fbf8] p-4 space-y-3"
+              className="rounded-xl border border-[#DCE9E1] bg-[#F8FBF9] p-4 space-y-3"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#208048]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#138443]">
                   Category #{idx + 1}
                 </span>
                 {!disabled && (
@@ -849,7 +849,7 @@ function ServiceGroupBuilder({
                       type="button"
                       disabled={idx === 0}
                       onClick={() => moveGroup(idx, -1)}
-                      className="grid h-7 w-7 place-items-center rounded-lg border border-[#cde4d6] bg-white text-slate-600 hover:border-[#208048] hover:text-[#208048] disabled:opacity-30 cursor-pointer"
+                      className="grid h-7 w-7 place-items-center rounded-lg border border-[#DCE9E1] bg-white text-slate-600 hover:border-[#138443] hover:text-[#138443] disabled:opacity-30 cursor-pointer"
                       aria-label="Move category up"
                     >
                       <ArrowUp className="h-3.5 w-3.5" />
@@ -858,7 +858,7 @@ function ServiceGroupBuilder({
                       type="button"
                       disabled={idx === groups.length - 1}
                       onClick={() => moveGroup(idx, 1)}
-                      className="grid h-7 w-7 place-items-center rounded-lg border border-[#cde4d6] bg-white text-slate-600 hover:border-[#208048] hover:text-[#208048] disabled:opacity-30 cursor-pointer"
+                      className="grid h-7 w-7 place-items-center rounded-lg border border-[#DCE9E1] bg-white text-slate-600 hover:border-[#138443] hover:text-[#138443] disabled:opacity-30 cursor-pointer"
                       aria-label="Move category down"
                     >
                       <ArrowDown className="h-3.5 w-3.5" />
@@ -961,7 +961,7 @@ function ServiceGroupBuilder({
           ))}
         </div>
       ) : (
-        <p className="rounded-xl border border-dashed border-slate-300 bg-[#f6fbf8] py-6 text-center text-sm text-[#57534d]">
+        <p className="rounded-xl border border-dashed border-slate-300 bg-[#F8FBF9] py-6 text-center text-sm text-[#57534d]">
           No categorized sections added yet. Click &quot;{templateLabel}&quot; or &quot;Add Category&quot;.
         </p>
       )}
@@ -1058,10 +1058,10 @@ function ImageUploadZone({
         }}
         className={`flex flex-col items-center justify-center rounded-xl border-2 border-dashed px-4 py-6 text-center transition-colors ${
           disabled
-            ? "border-[#cde4d6] bg-slate-50 opacity-60 cursor-not-allowed"
+            ? "border-[#DCE9E1] bg-slate-50 opacity-60 cursor-not-allowed"
             : dragging
-            ? "border-[#208048] bg-[#eaf6ef]/45 cursor-pointer"
-            : "border-slate-300 bg-[#f6fbf8] hover:border-[#208048] hover:bg-[#eaf6ef]/40 cursor-pointer"
+            ? "border-[#138443] bg-[#F4F9F6]/45 cursor-pointer"
+            : "border-slate-300 bg-[#F8FBF9] hover:border-[#138443] hover:bg-[#F4F9F6]/40 cursor-pointer"
         }`}
       >
         <input
@@ -1074,9 +1074,9 @@ function ImageUploadZone({
           className="hidden"
         />
         {uploading ? (
-          <Loader2 className="h-6 w-6 animate-spin text-[#208048]" />
+          <Loader2 className="h-6 w-6 animate-spin text-[#138443]" />
         ) : (
-          <UploadCloud className="h-6 w-6 text-[#208048]" />
+          <UploadCloud className="h-6 w-6 text-[#138443]" />
         )}
         <p className="mt-2 text-sm font-semibold text-[#1e1915]">
           {uploading ? "Uploading image..." : label}
@@ -2291,7 +2291,7 @@ export default function AdminTripEditorClient({
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/admin/trips"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2 text-sm font-medium text-[#1e1915] hover:border-[#208048] hover:text-[#208048]"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE9E1] bg-white px-3.5 py-2 text-sm font-medium text-[#1e1915] hover:border-[#138443] hover:text-[#138443]"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>All Trips</span>
@@ -2300,8 +2300,8 @@ export default function AdminTripEditorClient({
           <span
             className={`rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-wider ${
               form.isPublished
-                ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-                : "border-[#cde4d6] bg-slate-100 text-slate-600"
+                ? "border-[#DCE9E1] bg-[#F4F9F6] text-[#138443]"
+                : "border-[#DCE9E1] bg-slate-100 text-slate-600"
             }`}
           >
             {form.isPublished ? "Published" : "Draft"}
@@ -2311,7 +2311,7 @@ export default function AdminTripEditorClient({
             <Link
               href={`/destinations/${form.slug}`}
               target="_blank"
-              className="inline-flex items-center gap-1 rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2 text-sm font-medium text-[#208048] hover:border-[#208048]"
+              className="inline-flex items-center gap-1 rounded-xl border border-[#DCE9E1] bg-white px-3.5 py-2 text-sm font-medium text-[#138443] hover:border-[#138443]"
             >
               <span>Preview Live</span>
               <ArrowUpRight className="h-4 w-4" />
@@ -2324,7 +2324,7 @@ export default function AdminTripEditorClient({
                 type="button"
                 disabled={saving}
                 onClick={() => void saveTrip(false)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#cde4d6] bg-white px-3.5 py-2 text-sm font-medium text-[#1e1915] hover:border-[#208048] hover:text-[#208048] disabled:opacity-60 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE9E1] bg-white px-3.5 py-2 text-sm font-medium text-[#1e1915] hover:border-[#138443] hover:text-[#138443] disabled:opacity-60 cursor-pointer"
               >
                 <Save className="h-4 w-4" />
                 <span>Save Draft</span>
@@ -2333,7 +2333,7 @@ export default function AdminTripEditorClient({
                 type="button"
                 disabled={saving}
                 onClick={() => void saveTrip(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#208048] hover:bg-[#1b564a] px-4 py-2 text-sm font-semibold text-white disabled:opacity-60 cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#138443] hover:bg-[#0D5C2E] px-4 py-2 text-sm font-semibold text-white disabled:opacity-60 cursor-pointer shadow-xs"
               >
                 {saving ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -2358,13 +2358,13 @@ export default function AdminTripEditorClient({
       )}
       <div ref={statusBannerRef} className="space-y-2.5">
         {recoverableDraft && (
-          <div className="rounded-[12px] border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950 flex flex-wrap items-center justify-between gap-3">
+          <div className="rounded-[12px] border border-[#FCD9B6] bg-[#FFF6EE] px-4 py-3 text-sm text-[#C94E12] flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="font-semibold">
                 Unsaved local backup found from{" "}
                 {new Date(recoverableDraft.savedAt).toLocaleString()}
               </p>
-              <p className="text-xs text-amber-800 mt-0.5">
+              <p className="text-xs text-[#C94E12] mt-0.5">
                 Restore your unsaved edits from this browser, or discard the backup to keep the database version.
               </p>
             </div>
@@ -2379,7 +2379,7 @@ export default function AdminTripEditorClient({
                     text: "Restored unsaved local draft. Review your changes and click Save Changes to publish.",
                   });
                 }}
-                className="rounded-[8px] bg-[#208048] hover:bg-[#1b564a] px-3 py-1.5 text-xs font-semibold text-white cursor-pointer"
+                className="rounded-[8px] bg-[#138443] hover:bg-[#0D5C2E] px-3 py-1.5 text-xs font-semibold text-white cursor-pointer"
               >
                 Restore Draft
               </button>
@@ -2393,7 +2393,7 @@ export default function AdminTripEditorClient({
                   }
                   setRecoverableDraft(null);
                 }}
-                className="rounded-[8px] border border-amber-300 bg-white hover:bg-amber-100 px-3 py-1.5 text-xs font-semibold text-amber-900 cursor-pointer"
+                className="rounded-[8px] border border-[#FCD9B6] bg-white hover:bg-[#FFF6EE] px-3 py-1.5 text-xs font-semibold text-[#C94E12] cursor-pointer"
               >
                 Discard
               </button>
@@ -2405,7 +2405,7 @@ export default function AdminTripEditorClient({
           <div
             className={`rounded-[12px] border px-4 py-3 text-sm flex flex-wrap items-center justify-between gap-3 ${
               statusMsg.type === "ok"
-                ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                ? "border-[#DCE9E1] bg-[#F4F9F6] text-[#138443]"
                 : "border-rose-200 bg-rose-50 text-rose-800"
             }`}
           >
@@ -2440,7 +2440,7 @@ export default function AdminTripEditorClient({
           aria-live="polite"
           className={`fixed bottom-5 right-5 z-50 max-w-md rounded-[12px] border px-4 py-3 text-sm shadow-lg flex items-start gap-3 ${
             statusMsg.type === "ok"
-              ? "border-emerald-300 bg-emerald-50 text-emerald-900"
+              ? "border-[#DCE9E1] bg-[#F4F9F6] text-[#138443]"
               : "border-rose-300 bg-rose-50 text-rose-900"
           }`}
         >
@@ -2457,7 +2457,7 @@ export default function AdminTripEditorClient({
       )}
 
       {/* Sticky 8-Tab Bar */}
-      <div className="sticky top-0 z-30 -mx-1 bg-[#f6fbf8]/95 backdrop-blur-md py-2.5 px-1 border-b border-[#cde4d6]">
+      <div className="sticky top-0 z-30 -mx-1 bg-[#F8FBF9]/95 backdrop-blur-md py-2.5 px-1 border-b border-[#DCE9E1]">
         <div className="flex flex-wrap items-center gap-1.5">
           {tabs.map((t) => {
             const Icon = t.icon;
@@ -2469,8 +2469,8 @@ export default function AdminTripEditorClient({
                 onClick={() => selectTab(t.key)}
                 className={`inline-flex items-center gap-2 rounded-[4px] px-3 py-1.5 text-xs sm:text-[13px] font-medium whitespace-nowrap cursor-pointer transition-colors ${
                   active
-                    ? "bg-[#208048] text-white font-semibold shadow-xs"
-                    : "border border-[#cde4d6] bg-white text-[#57534d] hover:border-[#208048] hover:text-[#208048]"
+                    ? "bg-[#138443] text-white font-semibold shadow-xs"
+                    : "border border-[#DCE9E1] bg-white text-[#57534d] hover:border-[#138443] hover:text-[#138443]"
                 }`}
               >
                 <Icon className="h-4 w-4 shrink-0" />
@@ -2496,8 +2496,8 @@ export default function AdminTripEditorClient({
       {activeTab === "overview" && (
         <div className="space-y-6">
           {/* Taxonomy & Menu Placement */}
-          <section className="rounded-2xl border border-[#cde4d6] bg-white p-6 shadow-xs space-y-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#208048]">
+          <section className="rounded-2xl border border-[#DCE9E1] bg-white p-6 shadow-xs space-y-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#138443]">
               1. Menu Placement (Country → Category → Region)
             </p>
 
@@ -2561,7 +2561,7 @@ export default function AdminTripEditorClient({
                       setQuickCatOpen((v) => !v);
                       setQuickCatError(null);
                     }}
-                    className="inline-flex items-center gap-1 rounded-lg border border-[#208048]/35 bg-[#eaf6ef]/60 px-3 py-1.5 text-xs font-semibold text-[#1b564a] hover:bg-[#eaf6ef] cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#138443]/35 bg-[#F4F9F6]/60 px-3 py-1.5 text-xs font-semibold text-[#138443] hover:bg-[#F4F9F6] cursor-pointer transition-colors"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>
@@ -2572,7 +2572,7 @@ export default function AdminTripEditorClient({
               </div>
 
               {quickCatOpen && canWrite && (
-                <div className="rounded-xl border border-[#cde4d6] bg-[#f6fbf8] p-3.5 space-y-2">
+                <div className="rounded-xl border border-[#DCE9E1] bg-[#F8FBF9] p-3.5 space-y-2">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <input
                       type="text"
@@ -2585,7 +2585,7 @@ export default function AdminTripEditorClient({
                         }
                       }}
                       placeholder="e.g. Helicopter Tours"
-                      className="flex-1 min-w-[200px] rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-[#1e1915] placeholder:text-slate-400 focus:border-[#208048] focus:outline-none"
+                      className="flex-1 min-w-[200px] rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-[#1e1915] placeholder:text-slate-400 focus:border-[#138443] focus:outline-none"
                     />
                     <label className="inline-flex items-center gap-2 text-xs font-medium text-[#1e1915] cursor-pointer select-none px-1">
                       <input
@@ -2594,7 +2594,7 @@ export default function AdminTripEditorClient({
                         onChange={(e) =>
                           setQuickCatGroupByRegion(e.target.checked)
                         }
-                        className="h-4 w-4 accent-[#208048]"
+                        className="h-4 w-4 accent-[#138443]"
                       />
                       <span>Group by Region</span>
                     </label>
@@ -2602,7 +2602,7 @@ export default function AdminTripEditorClient({
                       type="button"
                       disabled={quickCatSaving}
                       onClick={() => void handleQuickCreateCategory()}
-                      className="inline-flex items-center gap-1 rounded-xl bg-[#208048] hover:bg-[#1b564a] px-3.5 py-2 text-xs font-semibold text-white disabled:opacity-60 cursor-pointer transition-colors"
+                      className="inline-flex items-center gap-1 rounded-xl bg-[#138443] hover:bg-[#0D5C2E] px-3.5 py-2 text-xs font-semibold text-white disabled:opacity-60 cursor-pointer transition-colors"
                     >
                       <Check className="h-3.5 w-3.5" />
                       <span>{quickCatSaving ? "Adding..." : "Add"}</span>
@@ -2622,8 +2622,8 @@ export default function AdminTripEditorClient({
                       key={cat.id}
                       className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-medium cursor-pointer transition-colors ${
                         checked
-                          ? "border-[#208048] bg-[#208048]/10 text-[#208048] font-semibold"
-                          : "border-[#cde4d6] bg-white text-[#57534d] hover:border-slate-300"
+                          ? "border-[#138443] bg-[#138443]/10 text-[#138443] font-semibold"
+                          : "border-[#DCE9E1] bg-white text-[#57534d] hover:border-slate-300"
                       }`}
                     >
                       <input
@@ -2638,7 +2638,7 @@ export default function AdminTripEditorClient({
                               : prev.categories.filter((s) => s !== cat.slug),
                           }));
                         }}
-                        className="h-4 w-4 accent-[#208048]"
+                        className="h-4 w-4 accent-[#138443]"
                       />
                       <span>{cat.name}</span>
                     </label>
@@ -2649,8 +2649,8 @@ export default function AdminTripEditorClient({
           </section>
 
           {/* Identity & Trail Specifications */}
-          <section className="rounded-2xl border border-[#cde4d6] bg-white p-6 shadow-xs space-y-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#208048]">
+          <section className="rounded-2xl border border-[#DCE9E1] bg-white p-6 shadow-xs space-y-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#138443]">
               2. Core Specifications
             </p>
 
@@ -2688,7 +2688,7 @@ export default function AdminTripEditorClient({
                     }));
                   }}
                   placeholder="everest-base-camp-trek"
-                  className={`${INPUT_CLS} font-mono text-xs text-[#208048]`}
+                  className={`${INPUT_CLS} font-mono text-xs text-[#138443]`}
                 />
               </div>
             </div>
@@ -2834,8 +2834,8 @@ export default function AdminTripEditorClient({
                       }}
                       className={`rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer transition-colors ${
                         active
-                          ? "bg-[#208048] text-white"
-                          : "border border-[#cde4d6] bg-[#f6fbf8] text-[#57534d] hover:border-[#208048]"
+                          ? "bg-[#138443] text-white"
+                          : "border border-[#DCE9E1] bg-[#F8FBF9] text-[#57534d] hover:border-[#138443]"
                       }`}
                     >
                       {mLabel}
@@ -2857,7 +2857,7 @@ export default function AdminTripEditorClient({
                       isFeatured: e.target.checked,
                     }))
                   }
-                  className="h-4 w-4 accent-[#208048]"
+                  className="h-4 w-4 accent-[#138443]"
                 />
                 <span>Feature on Homepage</span>
               </label>
@@ -2873,7 +2873,7 @@ export default function AdminTripEditorClient({
                       isTopTrek: e.target.checked,
                     }))
                   }
-                  className="h-4 w-4 accent-[#208048]"
+                  className="h-4 w-4 accent-[#138443]"
                 />
                 <span>Top Trek in Nepal (Homepage tab)</span>
               </label>
@@ -2895,7 +2895,7 @@ export default function AdminTripEditorClient({
                         featuredOrder: e.target.value,
                       }))
                     }
-                    className="w-24 rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-mono text-sm text-[#1e1915] focus:border-[#208048] focus:outline-none"
+                    className="w-24 rounded-lg border border-slate-300 bg-white px-3 py-1.5 font-mono text-sm text-[#1e1915] focus:border-[#138443] focus:outline-none"
                   />
                 </div>
               )}
@@ -2903,8 +2903,8 @@ export default function AdminTripEditorClient({
           </section>
 
           {/* Editorial Copy */}
-          <section className="rounded-2xl border border-[#cde4d6] bg-white p-6 shadow-xs space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#208048]">
+          <section className="rounded-2xl border border-[#DCE9E1] bg-white p-6 shadow-xs space-y-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#138443]">
               3. Editorial Story &amp; SEO
             </p>
 
@@ -2972,9 +2972,9 @@ export default function AdminTripEditorClient({
           </section>
 
           {/* 4. Trip Facts & Live Mountain Weather */}
-          <section className="rounded-2xl border border-[#cde4d6] bg-white p-6 shadow-xs space-y-4">
+          <section className="rounded-2xl border border-[#DCE9E1] bg-white p-6 shadow-xs space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#208048]">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#138443]">
                 4. Trip Facts &amp; Mountain Weather
               </p>
               <span className="text-xs text-[#57534d]">
@@ -3057,7 +3057,7 @@ export default function AdminTripEditorClient({
                         disabled={geoSearching}
                         onClick={() => void handleSearchWeatherLocation()}
                         title="Find exact coordinates for this location"
-                        className="inline-flex items-center gap-1.5 shrink-0 rounded-xl border border-[#208048]/30 bg-[#208048]/8 px-3 py-2 text-xs font-semibold text-[#208048] hover:bg-[#208048] hover:text-white disabled:opacity-50 cursor-pointer transition-colors"
+                        className="inline-flex items-center gap-1.5 shrink-0 rounded-xl border border-[#138443]/30 bg-[#138443]/8 px-3 py-2 text-xs font-semibold text-[#138443] hover:bg-[#138443] hover:text-white disabled:opacity-50 cursor-pointer transition-colors"
                       >
                         {geoSearching ? (
                           <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -3108,9 +3108,9 @@ export default function AdminTripEditorClient({
               )}
 
               {geoResults.length > 0 && (
-                <div className="rounded-xl border border-[#cde4d6] bg-[#f6fbf8] p-3 space-y-2">
+                <div className="rounded-xl border border-[#DCE9E1] bg-[#F8FBF9] p-3 space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[#208048]">
+                    <span className="text-xs font-semibold text-[#138443]">
                       Select exact weather coordinates:
                     </span>
                     <button
@@ -3135,12 +3135,12 @@ export default function AdminTripEditorClient({
                           }));
                           setGeoResults([]);
                         }}
-                        className="rounded-lg border border-[#cde4d6] bg-white px-3 py-2 text-left hover:border-[#208048] hover:bg-[#eaf6ef]/40 cursor-pointer transition-colors"
+                        className="rounded-lg border border-[#DCE9E1] bg-white px-3 py-2 text-left hover:border-[#138443] hover:bg-[#F4F9F6]/40 cursor-pointer transition-colors"
                       >
                         <p className="text-sm font-semibold text-[#1e1915]">
                           {place.name}
                           {place.elevation !== null && (
-                            <span className="ml-1.5 text-xs font-medium text-[#208048]">
+                            <span className="ml-1.5 text-xs font-medium text-[#138443]">
                               ({place.elevation}m)
                             </span>
                           )}
@@ -3178,7 +3178,7 @@ export default function AdminTripEditorClient({
       {activeTab === "media" && (
         <div className="space-y-6">
           {/* Primary Cover Photo */}
-          <section className="rounded-2xl border border-[#cde4d6] bg-white p-6 shadow-xs space-y-4">
+          <section className="rounded-2xl border border-[#DCE9E1] bg-white p-6 shadow-xs space-y-4">
             <div className="border-b border-slate-100 pb-3">
               <h2 className="font-heading font-bold text-xl text-[#1e1915]">
                 Hero Cover Photo
@@ -3189,14 +3189,14 @@ export default function AdminTripEditorClient({
             </div>
 
             <div className="grid gap-5 lg:grid-cols-[260px_1fr]">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#cde4d6] bg-slate-100">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#DCE9E1] bg-slate-100">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={form.image}
                   alt="Cover preview"
                   className="h-full w-full object-cover"
                 />
-                <span className="absolute left-2.5 top-2.5 rounded-full bg-[#208048] px-2.5 py-0.5 text-[11px] font-bold uppercase text-white shadow-xs">
+                <span className="absolute left-2.5 top-2.5 rounded-full bg-[#138443] px-2.5 py-0.5 text-[11px] font-bold uppercase text-white shadow-xs">
                   Active Cover
                 </span>
               </div>
@@ -3263,7 +3263,7 @@ export default function AdminTripEditorClient({
           </section>
 
           {/* Multi-Photo Gallery Manager */}
-          <section className="rounded-2xl border border-[#cde4d6] bg-white p-6 shadow-xs space-y-4">
+          <section className="rounded-2xl border border-[#DCE9E1] bg-white p-6 shadow-xs space-y-4">
             <div className="border-b border-slate-100 pb-3">
               <h2 className="font-heading font-bold text-xl text-[#1e1915]">
                 Photo Gallery ({uniqueGalleryPhotos.length} photos)
@@ -3299,7 +3299,7 @@ export default function AdminTripEditorClient({
                     }
                   }}
                   placeholder="Or paste image path e.g. /images/trips/gokyo.jpg"
-                  className="flex-1 min-w-[220px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-xs text-[#1e1915] placeholder:text-slate-400 focus:border-[#208048] focus:outline-none"
+                  className="flex-1 min-w-[220px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 font-mono text-xs text-[#1e1915] placeholder:text-slate-400 focus:border-[#138443] focus:outline-none"
                 />
                 <button
                   type="button"
@@ -3310,7 +3310,7 @@ export default function AdminTripEditorClient({
                       setManualGalleryUrl("");
                     }
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#cde4d6] bg-white px-4 py-2.5 text-sm font-semibold text-[#208048] hover:border-[#208048] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE9E1] bg-white px-4 py-2.5 text-sm font-semibold text-[#138443] hover:border-[#138443] cursor-pointer"
                 >
                   <Plus className="h-4 w-4" />
                   <span>Add URL</span>
@@ -3324,8 +3324,8 @@ export default function AdminTripEditorClient({
                 return (
                   <div
                     key={`${photoUrl}-${idx}`}
-                    className={`rounded-xl border overflow-hidden bg-[#f6fbf8] ${
-                      isCover ? "border-[#208048] ring-2 ring-[#208048]/20" : "border-[#cde4d6]"
+                    className={`rounded-xl border overflow-hidden bg-[#F8FBF9] ${
+                      isCover ? "border-[#138443] ring-2 ring-[#138443]/20" : "border-[#DCE9E1]"
                     }`}
                   >
                     <div className="relative aspect-[4/3] bg-slate-100">
@@ -3338,7 +3338,7 @@ export default function AdminTripEditorClient({
                       <span
                         className={`absolute left-2 top-2 rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
                           isCover
-                            ? "bg-[#208048] text-white"
+                            ? "bg-[#138443] text-white"
                             : "bg-slate-900/75 text-white"
                         }`}
                       >
@@ -3351,7 +3351,7 @@ export default function AdminTripEditorClient({
                         <button
                           type="button"
                           onClick={() => setPhotoAsCover(photoUrl)}
-                          className="rounded-lg border border-[#cde4d6] px-2.5 py-1 text-xs font-semibold text-[#208048] hover:border-[#208048] cursor-pointer"
+                          className="rounded-lg border border-[#DCE9E1] px-2.5 py-1 text-xs font-semibold text-[#138443] hover:border-[#138443] cursor-pointer"
                         >
                           Set Hero
                         </button>
@@ -3368,7 +3368,7 @@ export default function AdminTripEditorClient({
                             disabled={idx === 0}
                             onClick={() => moveGalleryPhoto(idx, -1)}
                             title="Move earlier"
-                            className="rounded p-1 text-slate-400 hover:text-[#208048] disabled:opacity-25 cursor-pointer"
+                            className="rounded p-1 text-slate-400 hover:text-[#138443] disabled:opacity-25 cursor-pointer"
                           >
                             <ArrowLeft className="h-3.5 w-3.5" />
                           </button>
@@ -3377,7 +3377,7 @@ export default function AdminTripEditorClient({
                             disabled={idx === uniqueGalleryPhotos.length - 1}
                             onClick={() => moveGalleryPhoto(idx, 1)}
                             title="Move later"
-                            className="rounded p-1 text-slate-400 hover:text-[#208048] disabled:opacity-25 cursor-pointer"
+                            className="rounded p-1 text-slate-400 hover:text-[#138443] disabled:opacity-25 cursor-pointer"
                           >
                             <ArrowLeftRight className="h-3.5 w-3.5" />
                           </button>
@@ -3399,9 +3399,9 @@ export default function AdminTripEditorClient({
           </section>
 
           {/* Route Map & Video */}
-          <section className="rounded-2xl border border-[#cde4d6] bg-white p-6 shadow-xs space-y-4">
+          <section className="rounded-2xl border border-[#DCE9E1] bg-white p-6 shadow-xs space-y-4">
             <div className="flex items-center gap-2.5 border-b border-slate-100 pb-3">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#208048]/10 text-[#208048]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#138443]/10 text-[#138443]">
                 <MapIcon className="h-4 w-4" />
               </span>
               <div>
@@ -3417,7 +3417,7 @@ export default function AdminTripEditorClient({
             <div className="grid gap-5 lg:grid-cols-[320px_1fr]">
               <div>
                 {form.mapImage ? (
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#cde4d6] bg-[#f6fbf8]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#DCE9E1] bg-[#F8FBF9]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={form.mapImage}
@@ -3438,7 +3438,7 @@ export default function AdminTripEditorClient({
                     )}
                   </div>
                 ) : (
-                  <div className="flex aspect-[4/3] w-full flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-[#f6fbf8] text-center p-4">
+                  <div className="flex aspect-[4/3] w-full flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-[#F8FBF9] text-center p-4">
                     <MapIcon className="h-8 w-8 text-slate-300" />
                     <p className="mt-2 text-xs text-[#57534d]">
                       No route map uploaded yet
@@ -3499,7 +3499,7 @@ export default function AdminTripEditorClient({
 
       {/* TAB 3: ITINERARY */}
       {activeTab === "itinerary" && (
-        <section className="rounded-2xl border border-[#cde4d6] bg-white p-6 shadow-xs space-y-5">
+        <section className="rounded-2xl border border-[#DCE9E1] bg-white p-6 shadow-xs space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
               <h2 className="font-heading font-bold text-xl text-[#1e1915]">
@@ -3513,7 +3513,7 @@ export default function AdminTripEditorClient({
               <button
                 type="button"
                 onClick={addItineraryDay}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#208048] hover:bg-[#1b564a] px-4 py-2 text-sm font-semibold text-white cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#138443] hover:bg-[#0D5C2E] px-4 py-2 text-sm font-semibold text-white cursor-pointer shadow-xs"
               >
                 <Plus className="h-4 w-4" />
                 <span>Add Day</span>
@@ -3546,7 +3546,7 @@ export default function AdminTripEditorClient({
               return (
                 <div
                   key={idx}
-                  className="rounded-xl border border-[#cde4d6] bg-[#f6fbf8] overflow-hidden"
+                  className="rounded-xl border border-[#DCE9E1] bg-[#F8FBF9] overflow-hidden"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 bg-white">
                     <button
@@ -3556,13 +3556,13 @@ export default function AdminTripEditorClient({
                       }
                       className="flex flex-1 min-w-[200px] items-center gap-3 text-left cursor-pointer"
                     >
-                      <span className="rounded-lg bg-[#208048]/10 px-2.5 py-1 font-mono text-xs font-bold text-[#208048]">
+                      <span className="rounded-lg bg-[#138443]/10 px-2.5 py-1 font-mono text-xs font-bold text-[#138443]">
                         {day.dayLabel || `Day ${idx + 1}`}
                       </span>
                       <span className="text-sm font-semibold text-[#1e1915] truncate">
                         {day.title || "(Untitled stage)"}
                       </span>
-                      <span className="font-mono text-xs font-semibold text-[#208048] shrink-0">
+                      <span className="font-mono text-xs font-semibold text-[#138443] shrink-0">
                         {day.altitude || "0"}m
                       </span>
                       {isOpen ? (
@@ -3579,7 +3579,7 @@ export default function AdminTripEditorClient({
                           disabled={idx === 0}
                           onClick={() => moveItineraryDay(idx, -1)}
                           title="Move stage up"
-                          className="rounded p-1.5 text-slate-400 hover:text-[#208048] disabled:opacity-25 cursor-pointer"
+                          className="rounded p-1.5 text-slate-400 hover:text-[#138443] disabled:opacity-25 cursor-pointer"
                         >
                           <ArrowUp className="h-4 w-4" />
                         </button>
@@ -3588,7 +3588,7 @@ export default function AdminTripEditorClient({
                           disabled={idx === form.itinerary.length - 1}
                           onClick={() => moveItineraryDay(idx, 1)}
                           title="Move stage down"
-                          className="rounded p-1.5 text-slate-400 hover:text-[#208048] disabled:opacity-25 cursor-pointer"
+                          className="rounded p-1.5 text-slate-400 hover:text-[#138443] disabled:opacity-25 cursor-pointer"
                         >
                           <ArrowDown className="h-4 w-4" />
                         </button>
@@ -3596,7 +3596,7 @@ export default function AdminTripEditorClient({
                           type="button"
                           onClick={() => duplicateItineraryDay(idx)}
                           title="Duplicate stage"
-                          className="rounded p-1.5 text-slate-400 hover:text-[#208048] cursor-pointer"
+                          className="rounded p-1.5 text-slate-400 hover:text-[#138443] cursor-pointer"
                         >
                           <Copy className="h-4 w-4" />
                         </button>
@@ -3632,7 +3632,7 @@ export default function AdminTripEditorClient({
                   </div>
 
                   {isOpen && (
-                    <div className="p-4 space-y-3 border-t border-[#cde4d6]">
+                    <div className="p-4 space-y-3 border-t border-[#DCE9E1]">
                       <div className="grid gap-3 sm:grid-cols-[130px_1fr_140px]">
                         <div>
                           <label className={LABEL_CLS}>Day Label</label>
@@ -3780,9 +3780,9 @@ export default function AdminTripEditorClient({
                         </div>
                       </div>
 
-                      <div className="rounded-xl border border-[#208048]/20 bg-[#208048]/[0.03] p-3.5 space-y-3">
+                      <div className="rounded-xl border border-[#138443]/20 bg-[#138443]/[0.03] p-3.5 space-y-3">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <label className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#208048]">
+                          <label className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#138443]">
                             <BookOpen className="h-3.5 w-3.5" />
                             <span>Attach Travel Guide (Optional)</span>
                           </label>
@@ -3790,7 +3790,7 @@ export default function AdminTripEditorClient({
                             href="/admin/guides"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#208048] hover:underline"
+                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#138443] hover:underline"
                           >
                             <span>Manage Guides</span>
                             <ArrowUpRight className="h-3 w-3" />
@@ -3909,16 +3909,16 @@ export default function AdminTripEditorClient({
                         />
                       </div>
 
-                      <div className="rounded-xl border border-[#208048]/20 bg-[#f4f8ee]/70 p-3.5 space-y-2.5">
+                      <div className="rounded-xl border border-[#138443]/20 bg-[#F4F9F6]/70 p-3.5 space-y-2.5">
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <label className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#208048]">
+                          <label className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#138443]">
                             <Lightbulb className="h-3.5 w-3.5" />
                             <span>
                               Tips (Optional — Displayed as Bullet Points)
                             </span>
                           </label>
                           {parseDayTipLines(day.tips).length > 0 && (
-                            <span className="rounded-full bg-[#208048]/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#2d520e] tabular-nums">
+                            <span className="rounded-full bg-[#138443]/12 px-2.5 py-0.5 text-[11px] font-semibold text-[#0D5C2E] tabular-nums">
                               {parseDayTipLines(day.tips).length}{" "}
                               {parseDayTipLines(day.tips).length === 1
                                 ? "tip"
@@ -3942,7 +3942,7 @@ export default function AdminTripEditorClient({
                         />
                         {parseDayTipLines(day.tips).length > 0 && (
                           <div className="rounded-lg border border-[#dbe7cb] bg-white px-3.5 py-2.5 space-y-1.5">
-                            <p className="text-[10px] font-bold uppercase tracking-wider text-[#208048]">
+                            <p className="text-[10px] font-bold uppercase tracking-wider text-[#138443]">
                               Public Bullet Preview
                             </p>
                             <ul className="space-y-1">
@@ -3951,7 +3951,7 @@ export default function AdminTripEditorClient({
                                   key={tIdx}
                                   className="flex items-start gap-2 text-xs text-[#111827] leading-relaxed"
                                 >
-                                  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#208048] shrink-0" />
+                                  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#138443] shrink-0" />
                                   <span>{tip}</span>
                                 </li>
                               ))}
@@ -3960,12 +3960,12 @@ export default function AdminTripEditorClient({
                         )}
                       </div>
 
-                      <div className="space-y-2.5 pt-2 border-t border-[#cde4d6]/70">
+                      <div className="space-y-2.5 pt-2 border-t border-[#DCE9E1]/70">
                         <label className={LABEL_CLS}>Day Photo (Optional)</label>
                         <div className="grid gap-3 sm:grid-cols-[180px_1fr] items-start">
                           <div>
                             {day.image ? (
-                              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#cde4d6] bg-white">
+                              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#DCE9E1] bg-white">
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <img
                                   src={day.image}
@@ -4082,7 +4082,7 @@ export default function AdminTripEditorClient({
             />
           </div>
 
-          <div className="border-t border-[#cde4d6] pt-6 space-y-3">
+          <div className="border-t border-[#DCE9E1] pt-6 space-y-3">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#57534d]">
               Quick Flat Lists (Fallback used when no categories above are configured)
             </p>
@@ -4122,8 +4122,8 @@ export default function AdminTripEditorClient({
       {/* TAB 5: COST & DEPARTURES */}
       {activeTab === "cost" && (
         <div className="space-y-6">
-          <section className="rounded-2xl border border-[#cde4d6] bg-white p-6 shadow-xs space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#208048]">
+          <section className="rounded-2xl border border-[#DCE9E1] bg-white p-6 shadow-xs space-y-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#138443]">
               Base Package Tariff
             </p>
             <div className="grid gap-4 sm:grid-cols-3">
@@ -4172,7 +4172,7 @@ export default function AdminTripEditorClient({
             </div>
           </section>
 
-          <section className="rounded-2xl border border-[#cde4d6] bg-white p-6 shadow-xs space-y-4">
+          <section className="rounded-2xl border border-[#DCE9E1] bg-white p-6 shadow-xs space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
               <div>
                 <h2 className="font-heading font-bold text-xl text-[#1e1915]">
@@ -4236,9 +4236,9 @@ export default function AdminTripEditorClient({
                         ],
                       }));
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#cde4d6] bg-[#f6fbf8] px-3.5 py-2 text-xs font-semibold text-[#208048] hover:border-[#208048] hover:bg-[#eaf6ef] cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE9E1] bg-[#F8FBF9] px-3.5 py-2 text-xs font-semibold text-[#138443] hover:border-[#138443] hover:bg-[#F4F9F6] cursor-pointer transition-colors"
                   >
-                    <Sparkles className="h-3.5 w-3.5 text-[#208048]" />
+                    <Sparkles className="h-3.5 w-3.5 text-[#138443]" />
                     <span>Generate Standard Tiers</span>
                   </button>
                   <button
@@ -4259,7 +4259,7 @@ export default function AdminTripEditorClient({
                         ],
                       }))
                     }
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#208048] hover:bg-[#1b564a] px-3.5 py-2 text-xs font-semibold text-white cursor-pointer shadow-xs"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#138443] hover:bg-[#0D5C2E] px-3.5 py-2 text-xs font-semibold text-white cursor-pointer shadow-xs"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Add Tier</span>
@@ -4273,7 +4273,7 @@ export default function AdminTripEditorClient({
                 {form.priceTiers.map((tier, idx) => (
                   <div
                     key={tier.id}
-                    className="rounded-xl border border-[#cde4d6] bg-[#f6fbf8] p-4 grid gap-3 sm:grid-cols-[90px_90px_1fr_130px_120px_auto] items-end"
+                    className="rounded-xl border border-[#DCE9E1] bg-[#F8FBF9] p-4 grid gap-3 sm:grid-cols-[90px_90px_1fr_130px_120px_auto] items-end"
                   >
                     <div>
                       <label className={LABEL_CLS}>Min Guests</label>
@@ -4375,13 +4375,13 @@ export default function AdminTripEditorClient({
                 ))}
               </div>
             ) : (
-              <p className="rounded-xl border border-dashed border-slate-300 bg-[#f6fbf8] py-6 text-center text-sm text-[#57534d]">
+              <p className="rounded-xl border border-dashed border-slate-300 bg-[#F8FBF9] py-6 text-center text-sm text-[#57534d]">
                 No group size price tiers configured. Fixed base price applies to all group sizes.
               </p>
             )}
           </section>
 
-          <section className="rounded-2xl border border-[#cde4d6] bg-white p-6 shadow-xs space-y-4">
+          <section className="rounded-2xl border border-[#DCE9E1] bg-white p-6 shadow-xs space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
               <div>
                 <h2 className="font-heading font-bold text-xl text-[#1e1915]">
@@ -4412,7 +4412,7 @@ export default function AdminTripEditorClient({
                       ],
                     }))
                   }
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#208048] hover:bg-[#1b564a] px-4 py-2 text-sm font-semibold text-white cursor-pointer shadow-xs"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#138443] hover:bg-[#0D5C2E] px-4 py-2 text-sm font-semibold text-white cursor-pointer shadow-xs"
                 >
                   <Plus className="h-4 w-4" />
                   <span>Add Departure Date</span>
@@ -4425,10 +4425,10 @@ export default function AdminTripEditorClient({
                 {form.departures.map((dep, idx) => (
                   <div
                     key={dep.id ?? `new-${idx}`}
-                    className="rounded-xl border border-[#cde4d6] bg-[#f6fbf8] p-4 space-y-3"
+                    className="rounded-xl border border-[#DCE9E1] bg-[#F8FBF9] p-4 space-y-3"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-semibold uppercase tracking-wider text-[#208048]">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-[#138443]">
                         Departure #{idx + 1}
                         {dep.bookingCount > 0 &&
                           ` · ${dep.bookingCount} active booking(s)`}
@@ -4588,7 +4588,7 @@ export default function AdminTripEditorClient({
                 ))}
               </div>
             ) : (
-              <p className="rounded-xl border border-dashed border-slate-300 bg-[#f6fbf8] py-8 text-center text-sm text-[#57534d]">
+              <p className="rounded-xl border border-dashed border-slate-300 bg-[#F8FBF9] py-8 text-center text-sm text-[#57534d]">
                 No fixed departure dates added yet. Guests can still request custom private dates.
               </p>
             )}
@@ -4600,7 +4600,7 @@ export default function AdminTripEditorClient({
       {activeTab === "prep" && (
         <div className="space-y-6">
           {/* KNOW BEFORE YOU GO EXPANDABLE GUIDES */}
-          <section className="rounded-2xl border border-[#cde4d6] bg-white p-6 shadow-xs space-y-5">
+          <section className="rounded-2xl border border-[#DCE9E1] bg-white p-6 shadow-xs space-y-5">
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
                 <h2 className="font-heading font-bold text-xl text-[#1e1915]">
@@ -4615,7 +4615,7 @@ export default function AdminTripEditorClient({
                   <button
                     type="button"
                     onClick={applyIdealSeoTemplate}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#208048]/35 bg-[#208048]/10 hover:bg-[#208048] px-3.5 py-2 text-xs font-semibold text-[#208048] hover:text-white cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#138443]/35 bg-[#138443]/10 hover:bg-[#138443] px-3.5 py-2 text-xs font-semibold text-[#138443] hover:text-white cursor-pointer transition-colors"
                   >
                     <Sparkles className="h-3.5 w-3.5" />
                     <span>Load 24-Section SEO Template</span>
@@ -4630,7 +4630,7 @@ export default function AdminTripEditorClient({
                         placement: "know_before_you_go",
                       })
                     }
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#208048] hover:bg-[#1b564a] px-3.5 py-2 text-xs font-semibold text-white cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#138443] hover:bg-[#0D5C2E] px-3.5 py-2 text-xs font-semibold text-white cursor-pointer"
                   >
                     <Plus className="h-3.5 w-3.5" />
                     <span>Add Topic</span>
@@ -4656,7 +4656,7 @@ export default function AdminTripEditorClient({
                         placement: "know_before_you_go",
                       })
                     }
-                    className="rounded-lg border border-[#cde4d6] bg-[#f6fbf8] px-3 py-1.5 text-xs font-medium text-[#208048] hover:border-[#208048] hover:bg-[#eaf6ef] cursor-pointer transition-colors"
+                    className="rounded-lg border border-[#DCE9E1] bg-[#F8FBF9] px-3 py-1.5 text-xs font-medium text-[#138443] hover:border-[#138443] hover:bg-[#F4F9F6] cursor-pointer transition-colors"
                   >
                     + {preset.label}
                   </button>
@@ -4669,10 +4669,10 @@ export default function AdminTripEditorClient({
                 {knowBeforeYouGoItems.map((sec, idx) => (
                   <div
                     key={sec.id}
-                    className="rounded-xl border border-[#cde4d6] bg-[#f6fbf8] p-4 space-y-3"
+                    className="rounded-xl border border-[#DCE9E1] bg-[#F8FBF9] p-4 space-y-3"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-semibold uppercase tracking-wider text-[#208048]">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-[#138443]">
                         Guide Topic #{idx + 1}
                       </span>
                       {canWrite && (
@@ -4686,7 +4686,7 @@ export default function AdminTripEditorClient({
                                 knowBeforeYouGoItems[idx - 1].id
                               )
                             }
-                            className="grid h-7 w-7 place-items-center rounded-lg border border-[#cde4d6] bg-white text-slate-600 hover:border-[#208048] hover:text-[#208048] disabled:opacity-30 cursor-pointer"
+                            className="grid h-7 w-7 place-items-center rounded-lg border border-[#DCE9E1] bg-white text-slate-600 hover:border-[#138443] hover:text-[#138443] disabled:opacity-30 cursor-pointer"
                             aria-label="Move topic up"
                           >
                             <ArrowUp className="h-3.5 w-3.5" />
@@ -4700,7 +4700,7 @@ export default function AdminTripEditorClient({
                                 knowBeforeYouGoItems[idx + 1].id
                               )
                             }
-                            className="grid h-7 w-7 place-items-center rounded-lg border border-[#cde4d6] bg-white text-slate-600 hover:border-[#208048] hover:text-[#208048] disabled:opacity-30 cursor-pointer"
+                            className="grid h-7 w-7 place-items-center rounded-lg border border-[#DCE9E1] bg-white text-slate-600 hover:border-[#138443] hover:text-[#138443] disabled:opacity-30 cursor-pointer"
                             aria-label="Move topic down"
                           >
                             <ArrowDown className="h-3.5 w-3.5" />
@@ -4752,14 +4752,14 @@ export default function AdminTripEditorClient({
                 ))}
               </div>
             ) : (
-              <p className="rounded-xl border border-dashed border-slate-300 bg-[#f6fbf8] py-6 text-center text-sm text-[#57534d]">
+              <p className="rounded-xl border border-dashed border-slate-300 bg-[#F8FBF9] py-6 text-center text-sm text-[#57534d]">
                 No Know Before You Go topics added yet. Use the quick presets above or click &quot;Add Topic&quot;.
               </p>
             )}
           </section>
 
           {/* GENERAL CUSTOM INFO SECTIONS & NOTES */}
-          <section className="rounded-2xl border border-[#cde4d6] bg-white p-6 shadow-xs space-y-5">
+          <section className="rounded-2xl border border-[#DCE9E1] bg-white p-6 shadow-xs space-y-5">
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
                 <h2 className="font-heading font-bold text-xl text-[#1e1915]">
@@ -4780,7 +4780,7 @@ export default function AdminTripEditorClient({
                       placement: "bottom",
                     })
                   }
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#208048] hover:bg-[#1b564a] px-3.5 py-2 text-xs font-semibold text-white cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#138443] hover:bg-[#0D5C2E] px-3.5 py-2 text-xs font-semibold text-white cursor-pointer"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>Add Blank Section</span>
@@ -4849,7 +4849,7 @@ export default function AdminTripEditorClient({
                         placement: preset.placement,
                       })
                     }
-                    className="rounded-lg border border-[#cde4d6] bg-[#f6fbf8] px-3 py-1.5 text-xs font-medium text-[#208048] hover:border-[#208048] hover:bg-[#eaf6ef] cursor-pointer transition-colors"
+                    className="rounded-lg border border-[#DCE9E1] bg-[#F8FBF9] px-3 py-1.5 text-xs font-medium text-[#138443] hover:border-[#138443] hover:bg-[#F4F9F6] cursor-pointer transition-colors"
                   >
                     + {preset.label}
                   </button>
@@ -4862,10 +4862,10 @@ export default function AdminTripEditorClient({
                 {otherCustomSections.map((sec, idx) => (
                   <div
                     key={sec.id}
-                    className="rounded-xl border border-[#cde4d6] bg-[#f6fbf8] p-4 space-y-3"
+                    className="rounded-xl border border-[#DCE9E1] bg-[#F8FBF9] p-4 space-y-3"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-semibold uppercase tracking-wider text-[#208048]">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-[#138443]">
                         Section #{idx + 1}
                       </span>
                       {canWrite && (
@@ -4879,7 +4879,7 @@ export default function AdminTripEditorClient({
                                 otherCustomSections[idx - 1].id
                               )
                             }
-                            className="grid h-7 w-7 place-items-center rounded-lg border border-[#cde4d6] bg-white text-slate-600 hover:border-[#208048] hover:text-[#208048] disabled:opacity-30 cursor-pointer"
+                            className="grid h-7 w-7 place-items-center rounded-lg border border-[#DCE9E1] bg-white text-slate-600 hover:border-[#138443] hover:text-[#138443] disabled:opacity-30 cursor-pointer"
                             aria-label="Move section up"
                           >
                             <ArrowUp className="h-3.5 w-3.5" />
@@ -4893,7 +4893,7 @@ export default function AdminTripEditorClient({
                                 otherCustomSections[idx + 1].id
                               )
                             }
-                            className="grid h-7 w-7 place-items-center rounded-lg border border-[#cde4d6] bg-white text-slate-600 hover:border-[#208048] hover:text-[#208048] disabled:opacity-30 cursor-pointer"
+                            className="grid h-7 w-7 place-items-center rounded-lg border border-[#DCE9E1] bg-white text-slate-600 hover:border-[#138443] hover:text-[#138443] disabled:opacity-30 cursor-pointer"
                             aria-label="Move section down"
                           >
                             <ArrowDown className="h-3.5 w-3.5" />
@@ -4985,7 +4985,7 @@ export default function AdminTripEditorClient({
                 ))}
               </div>
             ) : (
-              <p className="rounded-xl border border-dashed border-slate-300 bg-[#f6fbf8] py-6 text-center text-sm text-[#57534d]">
+              <p className="rounded-xl border border-dashed border-slate-300 bg-[#F8FBF9] py-6 text-center text-sm text-[#57534d]">
                 No custom info sections added yet. Use the quick presets above or click &quot;Add Blank Section&quot;.
               </p>
             )}
@@ -5007,7 +5007,7 @@ export default function AdminTripEditorClient({
 
       {/* TAB 7: FAQS */}
       {activeTab === "faqs" && (
-        <section className="rounded-2xl border border-[#cde4d6] bg-white p-6 shadow-xs space-y-4">
+        <section className="rounded-2xl border border-[#DCE9E1] bg-white p-6 shadow-xs space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <div>
               <h2 className="font-heading font-bold text-xl text-[#1e1915]">
@@ -5032,9 +5032,9 @@ export default function AdminTripEditorClient({
                       return { ...prev, faqs: [...prev.faqs, ...additions] };
                     })
                   }
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#cde4d6] bg-[#f6fbf8] px-3.5 py-2 text-xs font-semibold text-[#208048] hover:border-[#208048] hover:bg-[#eaf6ef] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#DCE9E1] bg-[#F8FBF9] px-3.5 py-2 text-xs font-semibold text-[#138443] hover:border-[#138443] hover:bg-[#F4F9F6] cursor-pointer"
                 >
-                  <Sparkles className="h-3.5 w-3.5 text-[#208048]" />
+                  <Sparkles className="h-3.5 w-3.5 text-[#138443]" />
                   <span>Load Common Trek FAQs</span>
                 </button>
                 <button
@@ -5045,7 +5045,7 @@ export default function AdminTripEditorClient({
                       faqs: [...prev.faqs, { question: "", answer: "" }],
                     }))
                   }
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#208048] hover:bg-[#1b564a] px-4 py-2 text-sm font-semibold text-white cursor-pointer shadow-xs"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#138443] hover:bg-[#0D5C2E] px-4 py-2 text-sm font-semibold text-white cursor-pointer shadow-xs"
                 >
                   <Plus className="h-4 w-4" />
                   <span>Add FAQ</span>
@@ -5059,10 +5059,10 @@ export default function AdminTripEditorClient({
               {form.faqs.map((faq, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl border border-[#cde4d6] bg-[#f6fbf8] p-4 space-y-3"
+                  className="rounded-xl border border-[#DCE9E1] bg-[#F8FBF9] p-4 space-y-3"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#208048]">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#138443]">
                       FAQ #{idx + 1}
                     </span>
                     {canWrite && (
@@ -5076,7 +5076,7 @@ export default function AdminTripEditorClient({
                             next.splice(idx - 1, 0, picked);
                             setForm((prev) => ({ ...prev, faqs: next }));
                           }}
-                          className="rounded p-1 text-slate-400 hover:text-[#208048] disabled:opacity-25 cursor-pointer"
+                          className="rounded p-1 text-slate-400 hover:text-[#138443] disabled:opacity-25 cursor-pointer"
                         >
                           <ArrowUp className="h-4 w-4" />
                         </button>
@@ -5089,7 +5089,7 @@ export default function AdminTripEditorClient({
                             next.splice(idx + 1, 0, picked);
                             setForm((prev) => ({ ...prev, faqs: next }));
                           }}
-                          className="rounded p-1 text-slate-400 hover:text-[#208048] disabled:opacity-25 cursor-pointer"
+                          className="rounded p-1 text-slate-400 hover:text-[#138443] disabled:opacity-25 cursor-pointer"
                         >
                           <ArrowDown className="h-4 w-4" />
                         </button>
@@ -5144,7 +5144,7 @@ export default function AdminTripEditorClient({
               ))}
             </div>
           ) : (
-            <p className="rounded-xl border border-dashed border-slate-300 bg-[#f6fbf8] py-8 text-center text-sm text-[#57534d]">
+            <p className="rounded-xl border border-dashed border-slate-300 bg-[#F8FBF9] py-8 text-center text-sm text-[#57534d]">
               No FAQs added yet. Click &quot;Load Common Trek FAQs&quot; or &quot;Add FAQ&quot;.
             </p>
           )}
@@ -5153,7 +5153,7 @@ export default function AdminTripEditorClient({
 
       {/* TAB 8: REVIEWS */}
       {activeTab === "reviews" && (
-        <section className="rounded-2xl border border-[#cde4d6] bg-white p-6 shadow-xs space-y-4">
+        <section className="rounded-2xl border border-[#DCE9E1] bg-white p-6 shadow-xs space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <div>
               <h2 className="font-heading font-bold text-xl text-[#1e1915]">
@@ -5184,7 +5184,7 @@ export default function AdminTripEditorClient({
                     ],
                   }))
                 }
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#208048] hover:bg-[#1b564a] px-4 py-2 text-sm font-semibold text-white cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#138443] hover:bg-[#0D5C2E] px-4 py-2 text-sm font-semibold text-white cursor-pointer shadow-xs"
               >
                 <Plus className="h-4 w-4" />
                 <span>Add Review</span>
@@ -5197,7 +5197,7 @@ export default function AdminTripEditorClient({
               {form.reviews.map((rev, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl border border-[#cde4d6] bg-[#f6fbf8] p-4 space-y-3"
+                  className="rounded-xl border border-[#DCE9E1] bg-[#F8FBF9] p-4 space-y-3"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-1.5">
@@ -5217,7 +5217,7 @@ export default function AdminTripEditorClient({
                           <Star
                             className={`h-4 w-4 ${
                               starVal <= rev.rating
-                                ? "fill-amber-500 text-amber-500"
+                                ? "fill-[#F47716] text-[#F47716]"
                                 : "text-slate-300"
                             }`}
                           />
@@ -5242,7 +5242,7 @@ export default function AdminTripEditorClient({
                             };
                             setForm((prev) => ({ ...prev, reviews: next }));
                           }}
-                          className="h-4 w-4 accent-[#208048]"
+                          className="h-4 w-4 accent-[#138443]"
                         />
                         <span>Verified Guest</span>
                       </label>
@@ -5372,7 +5372,7 @@ export default function AdminTripEditorClient({
               ))}
             </div>
           ) : (
-            <p className="rounded-xl border border-dashed border-slate-300 bg-[#f6fbf8] py-8 text-center text-sm text-[#57534d]">
+            <p className="rounded-xl border border-dashed border-slate-300 bg-[#F8FBF9] py-8 text-center text-sm text-[#57534d]">
               No reviews added yet. Click &quot;Add Review&quot; above.
             </p>
           )}
@@ -5380,15 +5380,15 @@ export default function AdminTripEditorClient({
       )}
 
       {canWrite && (
-        <div className="sticky bottom-3 z-30 mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-[#cde4d6] bg-white/95 px-4 py-3 shadow-md backdrop-blur-xs">
+        <div className="sticky bottom-3 z-30 mt-6 flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-[#DCE9E1] bg-white/95 px-4 py-3 shadow-md backdrop-blur-xs">
           <div className="flex items-center gap-2 text-xs font-medium">
             {isDirty ? (
-              <span className="inline-flex items-center gap-1.5 text-amber-700 font-semibold">
-                <span className="h-2 w-2 rounded-full bg-amber-500" />
+              <span className="inline-flex items-center gap-1.5 text-[#C94E12] font-semibold">
+                <span className="h-2 w-2 rounded-full bg-[#F47716]" />
                 Unsaved changes — local backup active
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 text-emerald-700">
+              <span className="inline-flex items-center gap-1.5 text-[#138443]">
                 <Check className="h-3.5 w-3.5" />
                 All changes saved to database
               </span>
@@ -5399,7 +5399,7 @@ export default function AdminTripEditorClient({
               type="button"
               disabled={saving}
               onClick={() => void saveTrip(false)}
-              className="inline-flex items-center gap-1.5 rounded-[4px] border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-medium text-[#1e1915] hover:border-[#208048] hover:text-[#208048] disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-[4px] border border-slate-300 bg-white px-3.5 py-2 text-xs sm:text-sm font-medium text-[#1e1915] hover:border-[#138443] hover:text-[#138443] disabled:opacity-60 cursor-pointer"
             >
               <Save className="h-3.5 w-3.5" />
               <span>Save Draft</span>
@@ -5408,7 +5408,7 @@ export default function AdminTripEditorClient({
               type="button"
               disabled={saving}
               onClick={() => void saveTrip(true)}
-              className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#208048] hover:bg-[#1b564a] px-4 py-2 text-xs sm:text-sm font-semibold text-white disabled:opacity-60 cursor-pointer shadow-xs"
+              className="inline-flex items-center gap-1.5 rounded-[4px] bg-[#138443] hover:bg-[#0D5C2E] px-4 py-2 text-xs sm:text-sm font-semibold text-white disabled:opacity-60 cursor-pointer shadow-xs"
             >
               {saving ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />

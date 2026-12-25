@@ -37,8 +37,8 @@ import { HERO_IMAGE_PRESETS } from "@/lib/admin-presets";
 
 const TEXT_COLORS = [
   { label: "Charcoal", value: "#1e1915" },
-  { label: "Forest Green", value: "#208048" },
-  { label: "Deep Forest", value: "#1b564a" },
+  { label: "Forest Green", value: "#138443" },
+  { label: "Deep Forest", value: "#138443" },
   { label: "Emerald", value: "#0f766e" },
   { label: "Stone", value: "#57534d" },
 ];
@@ -288,14 +288,14 @@ export default function GoogleDocsEditor({
       className={
         fullscreen
           ? "fixed inset-0 z-[9000] flex flex-col bg-[#f1f5f9] p-3 sm:p-5"
-          : "rounded-2xl border border-[#cde4d6] bg-[#f6fbf8] overflow-hidden shadow-xs"
+          : "rounded-2xl border border-[#DCE9E1] bg-[#F8FBF9] overflow-hidden shadow-xs"
       }
     >
       {/* Top Docs Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#cde4d6] bg-white px-4 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DCE9E1] bg-white px-4 py-2.5">
         <div className="flex flex-wrap items-center gap-3 text-xs">
-          <span className="inline-flex items-center gap-2 font-heading font-bold uppercase tracking-[0.14em] text-[#208048]">
-            <span className="h-2 w-2 rounded-full bg-[#208048]" />
+          <span className="inline-flex items-center gap-2 font-heading font-bold uppercase tracking-[0.14em] text-[#138443]">
+            <span className="h-2 w-2 rounded-full bg-[#138443]" />
             <span>MUNDUM DOCS</span>
           </span>
 
@@ -345,13 +345,13 @@ export default function GoogleDocsEditor({
         </div>
 
         <div className="flex items-center gap-2">
-          <div className="inline-flex rounded-xl border border-[#cde4d6] bg-[#f6fbf8] p-0.5 text-xs">
+          <div className="inline-flex rounded-xl border border-[#DCE9E1] bg-[#F8FBF9] p-0.5 text-xs">
             <button
               type="button"
               onClick={() => setMode("visual")}
               className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 font-semibold transition-colors cursor-pointer ${
                 mode === "visual"
-                  ? "bg-white text-[#208048] shadow-xs"
+                  ? "bg-white text-[#138443] shadow-xs"
                   : "text-slate-600 hover:text-[#1e1915]"
               }`}
             >
@@ -363,7 +363,7 @@ export default function GoogleDocsEditor({
               onClick={() => setMode("html")}
               className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 font-semibold transition-colors cursor-pointer ${
                 mode === "html"
-                  ? "bg-white text-[#208048] shadow-xs"
+                  ? "bg-white text-[#138443] shadow-xs"
                   : "text-slate-600 hover:text-[#1e1915]"
               }`}
             >
@@ -376,7 +376,7 @@ export default function GoogleDocsEditor({
             type="button"
             onClick={() => setFullscreen((v) => !v)}
             title={fullscreen ? "Exit Fullscreen" : "Expand Docs Editor"}
-            className="rounded-lg border border-[#cde4d6] bg-white p-1.5 text-slate-600 hover:border-[#208048] hover:text-[#208048] transition-colors cursor-pointer"
+            className="rounded-lg border border-[#DCE9E1] bg-white p-1.5 text-slate-600 hover:border-[#138443] hover:text-[#138443] transition-colors cursor-pointer"
           >
             {fullscreen ? (
               <Minimize2 className="h-4 w-4" />
@@ -389,7 +389,7 @@ export default function GoogleDocsEditor({
 
       {/* Toolbar Row 1 & Row 2 (Visual Mode) */}
       {mode === "visual" && (
-        <div className="border-b border-[#cde4d6] bg-[#f6fbf8] px-3 py-2 space-y-2">
+        <div className="border-b border-[#DCE9E1] bg-[#F8FBF9] px-3 py-2 space-y-2">
           <div className="flex flex-wrap items-center gap-1">
             <button
               type="button"
@@ -422,7 +422,7 @@ export default function GoogleDocsEditor({
               aria-label="Text style"
               value={blockType}
               onChange={(e) => handleBlockChange(e.target.value)}
-              className="h-8 rounded-lg border border-[#cde4d6] bg-white px-2.5 text-xs font-medium text-[#1e1915] focus:border-[#208048] focus:outline-none"
+              className="h-8 rounded-lg border border-[#DCE9E1] bg-white px-2.5 text-xs font-medium text-[#1e1915] focus:border-[#138443] focus:outline-none"
             >
               <option value="p">Normal text</option>
               <option value="h2">Heading 2 (SEO Section)</option>
@@ -434,18 +434,18 @@ export default function GoogleDocsEditor({
               aria-label="Font family"
               value={fontFamily}
               onChange={(e) => setFontFamily(e.target.value)}
-              className="h-8 rounded-lg border border-[#cde4d6] bg-white px-2.5 text-xs font-medium text-[#1e1915] focus:border-[#208048] focus:outline-none"
+              className="h-8 rounded-lg border border-[#DCE9E1] bg-white px-2.5 text-xs font-medium text-[#1e1915] focus:border-[#138443] focus:outline-none"
             >
               <option value="sans">Poppins (Clean)</option>
               <option value="heading">Oswald (Editorial)</option>
               <option value="serif">Georgia (Classic)</option>
             </select>
 
-            <div className="inline-flex h-8 items-center rounded-lg border border-[#cde4d6] bg-white px-1 text-xs">
+            <div className="inline-flex h-8 items-center rounded-lg border border-[#DCE9E1] bg-white px-1 text-xs">
               <button
                 type="button"
                 onClick={() => setFontSize((s) => Math.max(12, s - 1))}
-                className="px-1.5 text-slate-600 hover:text-[#208048] cursor-pointer"
+                className="px-1.5 text-slate-600 hover:text-[#138443] cursor-pointer"
                 aria-label="Decrease font size"
               >
                 -
@@ -456,7 +456,7 @@ export default function GoogleDocsEditor({
               <button
                 type="button"
                 onClick={() => setFontSize((s) => Math.min(22, s + 1))}
-                className="px-1.5 text-slate-600 hover:text-[#208048] cursor-pointer"
+                className="px-1.5 text-slate-600 hover:text-[#138443] cursor-pointer"
                 aria-label="Increase font size"
               >
                 +
@@ -512,7 +512,7 @@ export default function GoogleDocsEditor({
                 <Palette className="h-4 w-4" />
               </button>
               {showTextColors && (
-                <div className="absolute left-0 top-9 z-30 flex gap-1.5 rounded-xl border border-[#cde4d6] bg-white p-2 shadow-lg">
+                <div className="absolute left-0 top-9 z-30 flex gap-1.5 rounded-xl border border-[#DCE9E1] bg-white p-2 shadow-lg">
                   {TEXT_COLORS.map((c) => (
                     <button
                       key={c.value}
@@ -544,7 +544,7 @@ export default function GoogleDocsEditor({
                 <Highlighter className="h-4 w-4" />
               </button>
               {showHighlights && (
-                <div className="absolute left-0 top-9 z-30 flex gap-1.5 rounded-xl border border-[#cde4d6] bg-white p-2 shadow-lg">
+                <div className="absolute left-0 top-9 z-30 flex gap-1.5 rounded-xl border border-[#DCE9E1] bg-white p-2 shadow-lg">
                   {HIGHLIGHT_COLORS.map((c) => (
                     <button
                       key={c.value}
@@ -566,7 +566,7 @@ export default function GoogleDocsEditor({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1 border-t border-[#cde4d6]/80 pt-1.5">
+          <div className="flex flex-wrap items-center gap-1 border-t border-[#DCE9E1]/80 pt-1.5">
             <button
               type="button"
               onClick={() => {
@@ -576,7 +576,7 @@ export default function GoogleDocsEditor({
               title="Insert Link"
               className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-slate-700 hover:bg-white hover:shadow-xs cursor-pointer"
             >
-              <Link2 className="h-3.5 w-3.5 text-[#208048]" />
+              <Link2 className="h-3.5 w-3.5 text-[#138443]" />
               <span>Link</span>
             </button>
 
@@ -589,7 +589,7 @@ export default function GoogleDocsEditor({
               title="Insert from Library or URL"
               className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-slate-700 hover:bg-white hover:shadow-xs cursor-pointer"
             >
-              <ImagePlus className="h-3.5 w-3.5 text-[#208048]" />
+              <ImagePlus className="h-3.5 w-3.5 text-[#138443]" />
               <span>Library</span>
             </button>
 
@@ -603,7 +603,7 @@ export default function GoogleDocsEditor({
               title="Upload Image File"
               className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-slate-700 hover:bg-white hover:shadow-xs disabled:opacity-50 cursor-pointer"
             >
-              <Upload className="h-3.5 w-3.5 text-[#208048]" />
+              <Upload className="h-3.5 w-3.5 text-[#138443]" />
               <span>{uploading ? "Uploading..." : "Upload"}</span>
             </button>
 
@@ -721,7 +721,7 @@ export default function GoogleDocsEditor({
       )}
 
       {/* Docs Ruler Strip */}
-      <div className="flex items-center justify-between border-b border-[#cde4d6] bg-[#f1f5f9] px-5 py-1 text-[10px] font-mono text-slate-400 select-none">
+      <div className="flex items-center justify-between border-b border-[#DCE9E1] bg-[#f1f5f9] px-5 py-1 text-[10px] font-mono text-slate-400 select-none">
         <div className="flex items-center gap-8 sm:gap-12">
           <span>| 1</span>
           <span>| 2</span>
@@ -741,7 +741,7 @@ export default function GoogleDocsEditor({
         }`}
       >
         {mode === "visual" ? (
-          <div className="relative mx-auto min-h-[380px] max-w-[780px] rounded-lg border border-[#cde4d6]/90 bg-white px-6 py-8 sm:px-12 sm:py-10 shadow-sm">
+          <div className="relative mx-auto min-h-[380px] max-w-[780px] rounded-lg border border-[#DCE9E1]/90 bg-white px-6 py-8 sm:px-12 sm:py-10 shadow-sm">
             {!value.replace(/<[^>]+>/g, "").trim() && (
               <div className="pointer-events-none absolute left-6 sm:left-12 top-8 sm:top-10 text-sm text-slate-400">
                 {placeholder}
@@ -770,14 +770,14 @@ export default function GoogleDocsEditor({
               disabled={disabled}
               rows={16}
               placeholder="<h2>Complete Region Trekking Guide</h2><p>...</p>"
-              className="w-full rounded-xl border border-slate-300 bg-white p-4 font-mono text-xs text-[#1e1915] focus:border-[#208048] focus:outline-none focus:ring-2 focus:ring-[#208048]/15"
+              className="w-full rounded-xl border border-slate-300 bg-white p-4 font-mono text-xs text-[#1e1915] focus:border-[#138443] focus:outline-none focus:ring-2 focus:ring-[#138443]/15"
             />
           </div>
         )}
       </div>
 
       {/* Bottom Status Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#cde4d6] bg-white px-4 py-2 text-[11px] font-medium text-slate-500">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#DCE9E1] bg-white px-4 py-2 text-[11px] font-medium text-slate-500">
         <div className="flex items-center gap-4 tabular-nums">
           <span>
             <strong className="text-[#1e1915]">{stats.words}</strong> words
@@ -799,7 +799,7 @@ export default function GoogleDocsEditor({
         <div className="fixed inset-0 z-[9500] flex items-center justify-center bg-black/45 p-4">
           <form
             onSubmit={handleConfirmLink}
-            className="w-full max-w-md rounded-2xl border border-[#cde4d6] bg-white p-5 shadow-2xl space-y-4"
+            className="w-full max-w-md rounded-2xl border border-[#DCE9E1] bg-white p-5 shadow-2xl space-y-4"
           >
             <div className="flex items-center justify-between">
               <h3 className="font-heading font-bold text-lg text-[#1e1915]">
@@ -823,7 +823,7 @@ export default function GoogleDocsEditor({
                   placeholder="e.g. Annapurna Circuit Trek"
                   value={linkText}
                   onChange={(e) => setLinkText(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#208048] focus:outline-none"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#138443] focus:outline-none"
                 />
               </div>
               <div>
@@ -836,7 +836,7 @@ export default function GoogleDocsEditor({
                   placeholder="/destinations/annapurna-circuit or https://..."
                   value={linkUrl}
                   onChange={(e) => setLinkUrl(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-xs focus:border-[#208048] focus:outline-none"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-xs focus:border-[#138443] focus:outline-none"
                 />
               </div>
             </div>
@@ -844,13 +844,13 @@ export default function GoogleDocsEditor({
               <button
                 type="button"
                 onClick={() => setShowLinkDialog(false)}
-                className="rounded-xl border border-[#cde4d6] px-4 py-2 text-xs font-semibold text-slate-600 cursor-pointer"
+                className="rounded-xl border border-[#DCE9E1] px-4 py-2 text-xs font-semibold text-slate-600 cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded-xl bg-[#208048] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1b564a] cursor-pointer"
+                className="rounded-xl bg-[#138443] px-4 py-2 text-xs font-semibold text-white hover:bg-[#138443] cursor-pointer"
               >
                 Insert Link
               </button>
@@ -864,7 +864,7 @@ export default function GoogleDocsEditor({
         <div className="fixed inset-0 z-[9500] flex items-center justify-center bg-black/45 p-4">
           <form
             onSubmit={handleConfirmImage}
-            className="w-full max-w-md rounded-2xl border border-[#cde4d6] bg-white p-5 shadow-2xl space-y-4"
+            className="w-full max-w-md rounded-2xl border border-[#DCE9E1] bg-white p-5 shadow-2xl space-y-4"
           >
             <div className="flex items-center justify-between">
               <h3 className="font-heading font-bold text-lg text-[#1e1915]">
@@ -890,7 +890,7 @@ export default function GoogleDocsEditor({
                   onChange={(e) => {
                     if (e.target.value) setImgUrl(e.target.value);
                   }}
-                  className="w-full rounded-xl border border-[#cde4d6] bg-[#f6fbf8] px-3 py-2 text-xs text-[#1e1915] focus:border-[#208048] focus:outline-none"
+                  className="w-full rounded-xl border border-[#DCE9E1] bg-[#F8FBF9] px-3 py-2 text-xs text-[#1e1915] focus:border-[#138443] focus:outline-none"
                 >
                   <option value="">Select preset image...</option>
                   {HERO_IMAGE_PRESETS.map((preset) => (
@@ -910,7 +910,7 @@ export default function GoogleDocsEditor({
                   placeholder="/images/trips/annapurna.jpg"
                   value={imgUrl}
                   onChange={(e) => setImgUrl(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-xs focus:border-[#208048] focus:outline-none"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 font-mono text-xs focus:border-[#138443] focus:outline-none"
                 />
               </div>
               <div>
@@ -923,7 +923,7 @@ export default function GoogleDocsEditor({
                   placeholder="e.g. Annapurna Base Camp trail at sunrise"
                   value={imgAlt}
                   onChange={(e) => setImgAlt(e.target.value)}
-                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#208048] focus:outline-none"
+                  className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-[#138443] focus:outline-none"
                 />
               </div>
             </div>
@@ -931,13 +931,13 @@ export default function GoogleDocsEditor({
               <button
                 type="button"
                 onClick={() => setShowImageDialog(false)}
-                className="rounded-xl border border-[#cde4d6] px-4 py-2 text-xs font-semibold text-slate-600 cursor-pointer"
+                className="rounded-xl border border-[#DCE9E1] px-4 py-2 text-xs font-semibold text-slate-600 cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded-xl bg-[#208048] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1b564a] cursor-pointer"
+                className="rounded-xl bg-[#138443] px-4 py-2 text-xs font-semibold text-white hover:bg-[#138443] cursor-pointer"
               >
                 Insert Image
               </button>

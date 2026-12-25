@@ -85,7 +85,7 @@ export default function AdminOverviewClient({
         canReadTrips && (
           <Link
             href="/admin/trips"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#208048] hover:bg-[#1b564a] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors shadow-xs"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#138443] hover:bg-[#0D5C2E] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors shadow-xs"
           >
             <Mountain className="h-3.5 w-3.5" />
             <span>Manage Trips</span>
@@ -94,12 +94,12 @@ export default function AdminOverviewClient({
       }
     >
       {/* 1. Scenic Studio Welcome Strip */}
-      <section className="relative overflow-hidden rounded-[20px] border border-[#cde4d6] bg-[#13382c] text-white shadow-sm">
+      <section className="relative overflow-hidden rounded-[20px] border border-[#DCE9E1] bg-[#0B3D20] text-white shadow-sm">
         <div className="grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-5">
             <div className="space-y-2.5">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#ecc077]/35 bg-white/10 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#ecc077]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#ecc077]" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#FFAD5C]/35 bg-white/10 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#FFAD5C]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#FFAD5C]" />
                 {admin.role} Command Access
               </span>
               <h2 className="font-heading text-2xl sm:text-3xl font-bold leading-tight">
@@ -115,7 +115,7 @@ export default function AdminOverviewClient({
               {canWriteTrips && (
                 <Link
                   href="/admin/trips/new"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#d4943a] hover:bg-[#b3751e] px-4 py-2 text-xs font-bold text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#F47716] hover:bg-[#C94E12] px-4 py-2 text-xs font-bold text-white transition-colors"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   <span>Create Trip</span>
@@ -124,7 +124,7 @@ export default function AdminOverviewClient({
               {canReadTrips && (
                 <Link
                   href="/admin/hero"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 hover:bg-white hover:text-[#13382c] px-4 py-2 text-xs font-semibold text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 hover:bg-white hover:text-[#0B3D20] px-4 py-2 text-xs font-semibold text-white transition-colors"
                 >
                   <PanelTop className="h-3.5 w-3.5" />
                   <span>Edit Hero Slider</span>
@@ -133,7 +133,7 @@ export default function AdminOverviewClient({
               {canReadTrips && (
                 <Link
                   href="/admin/guides"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 hover:bg-white hover:text-[#13382c] px-4 py-2 text-xs font-semibold text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 hover:bg-white hover:text-[#0B3D20] px-4 py-2 text-xs font-semibold text-white transition-colors"
                 >
                   <BookOpen className="h-3.5 w-3.5" />
                   <span>Travel Guides</span>
@@ -150,9 +150,9 @@ export default function AdminOverviewClient({
               sizes="(max-width: 1024px) 100vw, 460px"
               className="object-cover"
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#13382c] via-[#13382c]/30 to-transparent hidden lg:block" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B3D20] via-[#0B3D20]/30 to-transparent hidden lg:block" />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
-            <div className="absolute bottom-4 right-4 rounded-full bg-black/55 backdrop-blur-xs border border-white/20 px-3 py-1 text-[11px] font-semibold text-[#ecc077]">
+            <div className="absolute bottom-4 right-4 rounded-full bg-black/55 backdrop-blur-xs border border-white/20 px-3 py-1 text-[11px] font-semibold text-[#FFAD5C]">
               {stats.tripsPublished} Live Packages · {stats.countriesActive} Countries
             </div>
           </div>
@@ -161,12 +161,12 @@ export default function AdminOverviewClient({
 
       {/* 2. Branded KPI Metrics */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-[18px] border border-[#cde4d6] bg-white p-5 space-y-3 shadow-2xs">
+        <div className="rounded-[18px] border border-[#DCE9E1] bg-white p-5 space-y-3 shadow-2xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#6b6258]">
               Destinations
             </span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#eaf6ef] text-[#208048]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F4F9F6] text-[#138443]">
               <Globe2 className="h-4.5 w-4.5" />
             </span>
           </div>
@@ -181,12 +181,12 @@ export default function AdminOverviewClient({
           </p>
         </div>
 
-        <div className="rounded-[18px] border border-[#cde4d6] bg-white p-5 space-y-3 shadow-2xs">
+        <div className="rounded-[18px] border border-[#DCE9E1] bg-white p-5 space-y-3 shadow-2xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#6b6258]">
               Published Trips
             </span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#fdf6eb] text-[#b3751e]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFF6EE] text-[#C94E12]">
               <Mountain className="h-4.5 w-4.5" />
             </span>
           </div>
@@ -201,12 +201,12 @@ export default function AdminOverviewClient({
           </p>
         </div>
 
-        <div className="rounded-[18px] border border-[#cde4d6] bg-white p-5 space-y-3 shadow-2xs">
+        <div className="rounded-[18px] border border-[#DCE9E1] bg-white p-5 space-y-3 shadow-2xs">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#6b6258]">
               Booking Pipeline
             </span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#eaf6ef] text-[#208048]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#F4F9F6] text-[#138443]">
               <CalendarClock className="h-4.5 w-4.5" />
             </span>
           </div>
@@ -221,12 +221,12 @@ export default function AdminOverviewClient({
           </p>
         </div>
 
-        <div className="rounded-[18px] border border-[#e7cfa8] bg-[#fdf6eb] p-5 space-y-3 shadow-2xs">
+        <div className="rounded-[18px] border border-[#FCD9B6] bg-[#FFF6EE] p-5 space-y-3 shadow-2xs">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#9a6315]">
+            <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#C94E12]">
               Leads &amp; Subscribers
             </span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-[#e7cfa8] text-[#b3751e]">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white border border-[#FCD9B6] text-[#C94E12]">
               <MessageSquare className="h-4.5 w-4.5" />
             </span>
           </div>
@@ -247,12 +247,12 @@ export default function AdminOverviewClient({
         <div className="lg:col-span-7 space-y-6 min-w-0">
           {/* Quick Modules */}
           {canReadTrips && (
-            <section className="rounded-[18px] border border-[#cde4d6] bg-white p-5 sm:p-6 space-y-4">
+            <section className="rounded-[18px] border border-[#DCE9E1] bg-white p-5 sm:p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <h2 className="font-heading text-base sm:text-lg font-bold text-[#1e1915]">
                   Catalog &amp; Content Studio
                 </h2>
-                <span className="text-[11px] font-semibold text-[#1b564a]">
+                <span className="text-[11px] font-semibold text-[#138443]">
                   Quick Launch
                 </span>
               </div>
@@ -301,9 +301,9 @@ export default function AdminOverviewClient({
                     <Link
                       key={mod.href}
                       href={mod.href}
-                      className="group flex items-center gap-3.5 rounded-[14px] border border-[#cde4d6] bg-[#f6fbf8] hover:bg-white hover:border-[#208048] p-3.5 transition-all"
+                      className="group flex items-center gap-3.5 rounded-[14px] border border-[#DCE9E1] bg-[#F8FBF9] hover:bg-white hover:border-[#138443] p-3.5 transition-all"
                     >
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white border border-[#cde4d6] text-[#208048] group-hover:bg-[#208048] group-hover:text-white transition-colors">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white border border-[#DCE9E1] text-[#138443] group-hover:bg-[#138443] group-hover:text-white transition-colors">
                         <Icon className="h-4.5 w-4.5" />
                       </span>
                       <div className="min-w-0 flex-1">
@@ -314,7 +314,7 @@ export default function AdminOverviewClient({
                           {mod.desc}
                         </p>
                       </div>
-                      <ArrowRight className="h-4 w-4 text-[#6b6258] group-hover:text-[#208048] group-hover:translate-x-0.5 transition-all shrink-0" />
+                      <ArrowRight className="h-4 w-4 text-[#6b6258] group-hover:text-[#138443] group-hover:translate-x-0.5 transition-all shrink-0" />
                     </Link>
                   );
                 })}
@@ -324,15 +324,15 @@ export default function AdminOverviewClient({
 
           {/* Recent Bookings Table */}
           {canReadBookings && (
-            <section className="rounded-[18px] border border-[#cde4d6] bg-white p-5 sm:p-6 space-y-4">
-              <div className="flex items-center justify-between border-b border-[#eaf6ef] pb-3">
+            <section className="rounded-[18px] border border-[#DCE9E1] bg-white p-5 sm:p-6 space-y-4">
+              <div className="flex items-center justify-between border-b border-[#F4F9F6] pb-3">
                 <div className="flex items-center gap-2">
-                  <CalendarClock className="h-4.5 w-4.5 text-[#208048]" />
+                  <CalendarClock className="h-4.5 w-4.5 text-[#138443]" />
                   <h2 className="font-heading font-bold text-lg text-[#1e1915]">
                     Recent Bookings
                   </h2>
                 </div>
-                <span className="rounded-full bg-[#eaf6ef] px-2.5 py-0.5 text-[11px] font-semibold text-[#1b564a]">
+                <span className="rounded-full bg-[#F4F9F6] px-2.5 py-0.5 text-[11px] font-semibold text-[#138443]">
                   Latest {recentBookings.length}
                 </span>
               </div>
@@ -341,7 +341,7 @@ export default function AdminOverviewClient({
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-sm">
                     <thead>
-                      <tr className="border-b border-[#cde4d6] text-[11px] font-bold uppercase tracking-wider text-[#6b6258]">
+                      <tr className="border-b border-[#DCE9E1] text-[11px] font-bold uppercase tracking-wider text-[#6b6258]">
                         <th className="pb-2.5 pr-3">Ref</th>
                         <th className="pb-2.5 pr-3">Trip</th>
                         <th className="pb-2.5 pr-3">Guest</th>
@@ -349,10 +349,10 @@ export default function AdminOverviewClient({
                         <th className="pb-2.5">Status</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#eaf6ef]">
+                    <tbody className="divide-y divide-[#F4F9F6]">
                       {recentBookings.map((b) => (
-                        <tr key={b.id} className="hover:bg-[#f6fbf8]">
-                          <td className="py-3 pr-3 font-mono text-xs font-semibold text-[#208048] whitespace-nowrap">
+                        <tr key={b.id} className="hover:bg-[#F8FBF9]">
+                          <td className="py-3 pr-3 font-mono text-xs font-semibold text-[#138443] whitespace-nowrap">
                             {b.reference}
                           </td>
                           <td className="py-3 pr-3 font-medium text-[#1e1915] truncate max-w-[160px]">
@@ -361,11 +361,11 @@ export default function AdminOverviewClient({
                           <td className="py-3 pr-3 text-[#4a423a] truncate max-w-[120px]">
                             {b.customerName}
                           </td>
-                          <td className="py-3 pr-3 font-bold text-[#208048] tabular-nums whitespace-nowrap">
+                          <td className="py-3 pr-3 font-bold text-[#138443] tabular-nums whitespace-nowrap">
                             ${b.totalAmount.toLocaleString("en-US")}
                           </td>
                           <td className="py-3">
-                            <span className="inline-block rounded-full border border-[#cde4d6] bg-[#eaf6ef] px-2.5 py-0.5 text-[11px] font-semibold text-[#1b564a]">
+                            <span className="inline-block rounded-full border border-[#DCE9E1] bg-[#F4F9F6] px-2.5 py-0.5 text-[11px] font-semibold text-[#138443]">
                               {b.status}
                             </span>
                           </td>
@@ -386,15 +386,15 @@ export default function AdminOverviewClient({
         {/* Right 5 Columns: Recent Inquiries + Security Card */}
         <div className="lg:col-span-5 space-y-6 min-w-0">
           {canReadCrm && (
-            <section className="rounded-[18px] border border-[#cde4d6] bg-white p-5 sm:p-6 space-y-4">
-              <div className="flex items-center justify-between border-b border-[#eaf6ef] pb-3">
+            <section className="rounded-[18px] border border-[#DCE9E1] bg-white p-5 sm:p-6 space-y-4">
+              <div className="flex items-center justify-between border-b border-[#F4F9F6] pb-3">
                 <div className="flex items-center gap-2">
-                  <Mail className="h-4.5 w-4.5 text-[#d4943a]" />
+                  <Mail className="h-4.5 w-4.5 text-[#F47716]" />
                   <h2 className="font-heading font-bold text-lg text-[#1e1915]">
                     Recent Inquiries
                   </h2>
                 </div>
-                <span className="rounded-full bg-[#fdf6eb] border border-[#e7cfa8] px-2.5 py-0.5 text-[11px] font-semibold text-[#9a6315]">
+                <span className="rounded-full bg-[#FFF6EE] border border-[#FCD9B6] px-2.5 py-0.5 text-[11px] font-semibold text-[#C94E12]">
                   Latest {recentInquiries.length}
                 </span>
               </div>
@@ -404,11 +404,11 @@ export default function AdminOverviewClient({
                   {recentInquiries.map((inq) => (
                     <div
                       key={inq.id}
-                      className="rounded-xl border border-[#cde4d6]/80 bg-[#f6fbf8] p-3.5 flex items-center justify-between gap-3"
+                      className="rounded-xl border border-[#DCE9E1]/80 bg-[#F8FBF9] p-3.5 flex items-center justify-between gap-3"
                     >
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <span className="font-mono text-[11px] font-semibold text-[#208048]">
+                          <span className="font-mono text-[11px] font-semibold text-[#138443]">
                             {inq.reference}
                           </span>
                           <span className="text-xs font-bold text-[#1e1915] truncate">
@@ -419,7 +419,7 @@ export default function AdminOverviewClient({
                           {inq.interest || inq.type}
                         </p>
                       </div>
-                      <span className="shrink-0 rounded-full border border-[#e7cfa8] bg-[#fdf6eb] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#9a6315]">
+                      <span className="shrink-0 rounded-full border border-[#FCD9B6] bg-[#FFF6EE] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#C94E12]">
                         {inq.status}
                       </span>
                     </div>
@@ -436,13 +436,13 @@ export default function AdminOverviewClient({
           {/* Security & Audit Trail Quick Tile */}
           <Link
             href="/admin/security"
-            className="group block rounded-[18px] border border-[#cde4d6] bg-white hover:border-[#208048] p-6 space-y-3 shadow-2xs transition-all"
+            className="group block rounded-[18px] border border-[#DCE9E1] bg-white hover:border-[#138443] p-6 space-y-3 shadow-2xs transition-all"
           >
             <div className="flex items-center justify-between">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#eaf6ef] text-[#208048]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F4F9F6] text-[#138443]">
                 <ShieldCheck className="h-5 w-5" />
               </span>
-              <ArrowRight className="h-4 w-4 text-[#6b6258] transition-transform group-hover:translate-x-1 group-hover:text-[#208048]" />
+              <ArrowRight className="h-4 w-4 text-[#6b6258] transition-transform group-hover:translate-x-1 group-hover:text-[#138443]" />
             </div>
             <h2 className="font-heading font-bold text-lg text-[#1e1915]">
               Security &amp; Audit Trail

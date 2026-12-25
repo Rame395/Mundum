@@ -101,7 +101,7 @@ export default function AccountPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-[calc(100vh-5rem)] bg-[#061116] flex items-center justify-center font-mono text-xs text-white/60">
+        <div className="min-h-[calc(100vh-5rem)] bg-[#072413] flex items-center justify-center font-mono text-xs text-white/60">
           Loading traveler account...
         </div>
       }

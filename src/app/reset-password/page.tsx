@@ -15,7 +15,7 @@ export default function CustomerResetPasswordPage() {
       eyebrow="Credential Recovery"
       title="Set New Passphrase"
       footer={
-        <Link href="/login" className="text-[#3f6e15] font-semibold hover:underline">
+        <Link href="/login" className="text-[#138443] font-semibold hover:underline">
           ← Return to Sign In
         </Link>
       }

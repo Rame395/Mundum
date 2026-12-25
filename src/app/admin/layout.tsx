@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="admin-portal min-h-screen w-full bg-[#f6fbf8] font-sans text-[#1e1915] selection:bg-[#208048] selection:text-white">
+    <div className="admin-portal min-h-screen w-full bg-[#F8FBF9] font-sans text-[#1e1915] selection:bg-[#138443] selection:text-white">
       {children}
     </div>
   );

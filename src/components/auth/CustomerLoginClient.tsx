@@ -192,7 +192,7 @@ export default function CustomerLoginClient() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="w-full h-12 rounded-xl bg-[#faf9f7] border border-stone-200 px-4 text-sm text-[#1c1917] placeholder:text-stone-400 focus:bg-white focus:border-[#3f6e15] focus:ring-2 focus:ring-[#3f6e15]/20 focus:outline-none transition-all duration-200"
+            className="w-full h-12 rounded-xl bg-[#F9FAF9] border border-stone-200 px-4 text-sm text-[#1c1917] placeholder:text-stone-400 focus:bg-white focus:border-[#138443] focus:ring-2 focus:ring-[#138443]/20 focus:outline-none transition-all duration-200"
           />
         </div>
 
@@ -206,7 +206,7 @@ export default function CustomerLoginClient() {
             </label>
             <Link
               href="/forgot-password"
-              className="text-xs font-medium text-[#3f6e15] hover:text-[#315710] hover:underline"
+              className="text-xs font-medium text-[#138443] hover:text-[#0D5C2E] hover:underline"
             >
               Forgot password?
             </Link>
@@ -220,7 +220,7 @@ export default function CustomerLoginClient() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
-              className="w-full h-12 rounded-xl bg-[#faf9f7] border border-stone-200 px-4 pr-11 text-sm text-[#1c1917] placeholder:text-stone-400 focus:bg-white focus:border-[#3f6e15] focus:ring-2 focus:ring-[#3f6e15]/20 focus:outline-none transition-all duration-200"
+              className="w-full h-12 rounded-xl bg-[#F9FAF9] border border-stone-200 px-4 pr-11 text-sm text-[#1c1917] placeholder:text-stone-400 focus:bg-white focus:border-[#138443] focus:ring-2 focus:ring-[#138443]/20 focus:outline-none transition-all duration-200"
             />
             <button
               type="button"
@@ -246,7 +246,7 @@ export default function CustomerLoginClient() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full h-12 flex items-center justify-center gap-2 rounded-xl bg-[#3f6e15] hover:bg-[#315710] text-white text-xs font-semibold uppercase tracking-[0.16em] transition-all duration-200 shadow-md shadow-[#3f6e15]/15 hover:shadow-[#3f6e15]/25 disabled:opacity-60 cursor-pointer active:scale-[0.99]"
+          className="w-full h-12 flex items-center justify-center gap-2 rounded-xl bg-[#138443] hover:bg-[#0D5C2E] text-white text-xs font-semibold uppercase tracking-[0.16em] transition-all duration-200 shadow-md shadow-[#138443]/15 hover:shadow-[#138443]/25 disabled:opacity-60 cursor-pointer active:scale-[0.99]"
         >
           <LogIn className="h-4 w-4" />
           <span>{submitting ? "Signing In..." : "Sign In"}</span>
@@ -257,7 +257,7 @@ export default function CustomerLoginClient() {
         <button
           type="button"
           onClick={() => setShowResend((v) => !v)}
-          className="inline-flex items-center gap-2 text-xs font-medium text-stone-600 hover:text-[#3f6e15] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 text-xs font-medium text-stone-600 hover:text-[#138443] transition-colors cursor-pointer"
         >
           <Mail className="h-3.5 w-3.5" />
           <span>Need to verify your email address?</span>
@@ -271,7 +271,7 @@ export default function CustomerLoginClient() {
               placeholder="Enter signup email"
               value={resendEmail}
               onChange={(e) => setResendEmail(e.target.value)}
-              className="w-full h-10 rounded-xl bg-[#faf9f7] border border-stone-200 px-3 text-xs text-[#1c1917] placeholder:text-stone-400 focus:bg-white focus:border-[#3f6e15] focus:ring-2 focus:ring-[#3f6e15]/20 focus:outline-none transition"
+              className="w-full h-10 rounded-xl bg-[#F9FAF9] border border-stone-200 px-3 text-xs text-[#1c1917] placeholder:text-stone-400 focus:bg-white focus:border-[#138443] focus:ring-2 focus:ring-[#138443]/20 focus:outline-none transition"
             />
             <button
               type="submit"

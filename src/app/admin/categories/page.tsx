@@ -30,7 +30,7 @@ export default function AdminCategoriesPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center bg-[#f6fbf8] font-sans text-sm font-medium text-[#208048]">
+        <div className="min-h-screen flex items-center justify-center bg-[#F8FBF9] font-sans text-sm font-medium text-[#138443]">
           Loading trip categories...
         </div>
       }

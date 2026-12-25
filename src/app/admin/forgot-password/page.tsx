@@ -47,13 +47,13 @@ export default function AdminForgotPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-[#f6fbf8]">
+    <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-[#F8FBF9]">
       <div className="w-full max-w-md space-y-6">
         <div className="text-center space-y-2">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[14px] bg-[#13382c] text-[#ecc077] shadow-md">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-[14px] bg-[#0B3D20] text-[#FFAD5C] shadow-md">
             <ShieldAlert className="h-6 w-6" />
           </div>
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#b3751e]">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#C94E12]">
             Admin Recovery
           </p>
           <h1 className="font-heading font-bold text-3xl text-[#1e1915]">
@@ -64,17 +64,17 @@ export default function AdminForgotPasswordPage() {
           </p>
         </div>
 
-        <div className="rounded-[20px] border border-[#cde4d6] bg-white p-6 sm:p-8 shadow-[0_20px_50px_-24px_rgba(19,56,44,0.18)]">
+        <div className="rounded-[20px] border border-[#DCE9E1] bg-white p-6 sm:p-8 shadow-[0_20px_50px_-24px_rgba(19,56,44,0.18)]">
           {sentMessage ? (
             <div className="space-y-4 text-center py-4">
-              <MailCheck className="h-10 w-10 text-[#208048] mx-auto" />
+              <MailCheck className="h-10 w-10 text-[#138443] mx-auto" />
               <p className="text-sm text-[#1e1915] font-medium">{sentMessage}</p>
               <p className="text-xs text-[#6b6258]">
                 (In local development without SMTP, inspect your server console logs for the reset URL.)
               </p>
               <Link
                 href="/admin/login"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#208048] hover:underline"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#138443] hover:underline"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Return to Admin Login
@@ -91,7 +91,7 @@ export default function AdminForgotPasswordPage() {
               <div className="space-y-1.5">
                 <label
                   htmlFor="forgot-admin-email"
-                  className="block text-xs font-bold uppercase tracking-wider text-[#1b564a]"
+                  className="block text-xs font-bold uppercase tracking-wider text-[#138443]"
                 >
                   Administrator Email
                 </label>
@@ -102,7 +102,7 @@ export default function AdminForgotPasswordPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="admin@ommundumtreks.com"
-                  className="w-full rounded-[10px] border border-[#cde4d6] bg-[#f6fbf8] px-4 py-3 text-sm text-[#1e1915] placeholder:text-[#8c8175] focus:border-[#208048] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#208048]/15"
+                  className="w-full rounded-[10px] border border-[#DCE9E1] bg-[#F8FBF9] px-4 py-3 text-sm text-[#1e1915] placeholder:text-[#8c8175] focus:border-[#138443] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#138443]/15"
                 />
               </div>
 
@@ -111,7 +111,7 @@ export default function AdminForgotPasswordPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full rounded-full bg-[#208048] hover:bg-[#1b564a] px-5 py-3 text-sm font-bold text-white disabled:opacity-60 cursor-pointer shadow-sm"
+                className="w-full rounded-full bg-[#138443] hover:bg-[#0D5C2E] px-5 py-3 text-sm font-bold text-white disabled:opacity-60 cursor-pointer shadow-sm"
               >
                 {submitting ? "Sending..." : "Send Recovery Link"}
               </button>
@@ -119,7 +119,7 @@ export default function AdminForgotPasswordPage() {
               <div className="text-center">
                 <Link
                   href="/admin/login"
-                  className="text-xs font-semibold text-[#208048] hover:underline"
+                  className="text-xs font-semibold text-[#138443] hover:underline"
                 >
                   ← Back to Admin Sign In
                 </Link>

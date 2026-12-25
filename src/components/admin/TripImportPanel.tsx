@@ -29,16 +29,16 @@ export default function TripImportPanel({
   };
 
   return (
-    <section className="rounded-2xl border border-[#f7841e]/40 bg-gradient-to-br from-[#fff7ef] to-white shadow-xs">
+    <section className="rounded-2xl border border-[#F47716]/40 bg-gradient-to-br from-[#FFF6EE] to-white shadow-xs">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         className="flex w-full items-center justify-between gap-3 px-5 py-4 cursor-pointer"
       >
         <span className="flex items-center gap-2.5">
-          <Sparkles className="h-5 w-5 text-[#f7841e]" />
-          <span className="text-sm font-semibold text-[#102019]">Import from ChatGPT</span>
-          <span className="rounded-full bg-[#f2efe9] px-2 py-0.5 text-[11px] font-medium text-[#4e5e56]">
+          <Sparkles className="h-5 w-5 text-[#F47716]" />
+          <span className="text-sm font-semibold text-[#072413]">Import from ChatGPT</span>
+          <span className="rounded-full bg-[#F9FAF9] px-2 py-0.5 text-[11px] font-medium text-[#4e5e56]">
             paste tagged text → auto-fills every tab
           </span>
         </span>
@@ -57,14 +57,14 @@ export default function TripImportPanel({
             disabled={!canWrite}
             rows={8}
             placeholder="[[NAME]]...[[/NAME]]&#10;[[OVERVIEW]]...[[/OVERVIEW]]&#10;[[STAGE]]...[[/STAGE]]&#10;..."
-            className="w-full rounded-xl border border-[#e2dfd7] bg-white px-3 py-2.5 font-mono text-xs text-[#102019] outline-none focus:border-[#f7841e]"
+            className="w-full rounded-xl border border-[#E2E8E4] bg-white px-3 py-2.5 font-mono text-xs text-[#072413] outline-none focus:border-[#F47716]"
           />
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={run}
               disabled={!canWrite || !raw.trim()}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#f7841e] px-4 py-2 text-sm font-semibold text-white hover:bg-[#de7110] disabled:opacity-60 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#F47716] px-4 py-2 text-sm font-semibold text-white hover:bg-[#C94E12] disabled:opacity-60 cursor-pointer"
             >
               <ClipboardPaste className="h-4 w-4" />
               <span>Parse &amp; fill form</span>
@@ -72,7 +72,7 @@ export default function TripImportPanel({
             <button
               type="button"
               onClick={() => { setRaw(""); setFb(null); }}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#e2dfd7] bg-white px-3.5 py-2 text-sm font-medium text-[#102019] hover:border-[#f7841e] cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2E8E4] bg-white px-3.5 py-2 text-sm font-medium text-[#072413] hover:border-[#F47716] cursor-pointer"
             >
               <Eraser className="h-4 w-4" />
               <span>Clear</span>
@@ -81,7 +81,7 @@ export default function TripImportPanel({
 
           {fb && (
             <div className="space-y-3 pt-1">
-              <div className="flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-800">
+              <div className="flex items-start gap-2 rounded-xl border border-[#DCE9E1] bg-[#F4F9F6] px-3.5 py-2.5 text-sm text-[#138443]">
                 <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
                 <span>{fb.summary}</span>
               </div>
@@ -100,19 +100,19 @@ export default function TripImportPanel({
               )}
 
               {fb.unmatched.length > 0 && (
-                <div className="rounded-xl border border-amber-300 bg-amber-50 px-3.5 py-2.5">
-                  <p className="flex items-center gap-1.5 text-sm font-semibold text-amber-800">
+                <div className="rounded-xl border border-[#FCD9B6] bg-[#FFF6EE] px-3.5 py-2.5">
+                  <p className="flex items-center gap-1.5 text-sm font-semibold text-[#C94E12]">
                     <AlertTriangle className="h-4 w-4" /> Taxonomy not matched — pick manually (or add in Taxonomy):
                   </p>
-                  <ul className="mt-1.5 list-disc space-y-0.5 pl-5 text-xs text-amber-900">
+                  <ul className="mt-1.5 list-disc space-y-0.5 pl-5 text-xs text-[#C94E12]">
                     {fb.unmatched.map((u, i) => <li key={i}>{u}</li>)}
                   </ul>
                 </div>
               )}
 
               {(fb.reviewFlags.length > 0 || fb.warnings.length > 0) && (
-                <div className="rounded-xl border border-[#e2dfd7] bg-white px-3.5 py-2.5">
-                  <p className="text-sm font-semibold text-[#102019]">
+                <div className="rounded-xl border border-[#E2E8E4] bg-white px-3.5 py-2.5">
+                  <p className="text-sm font-semibold text-[#072413]">
                     Review flags ({fb.reviewFlags.length + fb.warnings.length}) — verify these:
                   </p>
                   <ul className="mt-1.5 max-h-56 space-y-1 overflow-y-auto pl-5 text-xs text-[#4e5e56] list-disc">

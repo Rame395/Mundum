@@ -222,26 +222,18 @@ export default function AdminShell({
   const sidebarContent = (
     <div className="flex h-full flex-col justify-between gap-5">
       <div className="space-y-5">
-        {/* Mundum Brand Lockup */}
+        {/* Mundum Official Brand Lockup */}
         <Link
           href="/admin"
           onClick={() => setMobileNavOpen(false)}
-          className="flex items-center gap-3 rounded-[14px] border border-white/10 bg-white/[0.05] px-3 py-3 hover:bg-white/[0.09] transition-colors"
+          className="flex items-center justify-center rounded-[12px] bg-white px-3 py-2.5 shadow-sm hover:opacity-95 transition-opacity"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/mundum_mark.png"
+            src="/images/mundum_logo_official.png"
             alt="Mundum Travels"
-            className="h-9 w-auto object-contain shrink-0"
+            className="h-11 w-auto object-contain"
           />
-          <div className="min-w-0 leading-tight">
-            <p className="font-heading text-[15px] font-extrabold tracking-tight text-white truncate">
-              Mundum <span className="text-[#ecc077]">Studio</span>
-            </p>
-            <p className="text-[10px] font-semibold tracking-[0.14em] uppercase text-[#ecc077]/90">
-              मुन्दुम ट्राभल्स · CMS
-            </p>
-          </div>
         </Link>
 
         {/* Grouped Navigation */}
@@ -265,7 +257,7 @@ export default function AdminShell({
                       onClick={() => setMobileNavOpen(false)}
                       className={`group flex items-center gap-3 rounded-[10px] px-3 py-2 text-[13px] font-medium transition-all ${
                         isActive
-                          ? "bg-[#d4943a] text-white font-semibold shadow-sm"
+                          ? "bg-[#F47716] text-white font-semibold shadow-sm"
                           : "text-white/78 hover:bg-white/10 hover:text-white"
                       }`}
                     >
@@ -273,7 +265,7 @@ export default function AdminShell({
                         className={`h-4 w-4 shrink-0 ${
                           isActive
                             ? "text-white"
-                            : "text-[#ecc077]/75 group-hover:text-[#ecc077]"
+                            : "text-[#FFAD5C]/75 group-hover:text-[#FFAD5C]"
                         }`}
                       />
                       <span className="truncate">{item.label}</span>
@@ -289,7 +281,7 @@ export default function AdminShell({
       {/* Compact User Dock */}
       <div className="space-y-2.5 border-t border-white/12 pt-4">
         <div className="flex items-center gap-3 rounded-[12px] border border-white/10 bg-white/[0.06] px-3 py-2.5">
-          <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#d4943a] text-xs font-bold text-white">
+          <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#F47716] text-xs font-bold text-white">
             {initials}
           </div>
           <div className="min-w-0 flex-1">
@@ -297,7 +289,7 @@ export default function AdminShell({
               <span className="text-xs font-bold text-white truncate">
                 {admin.name}
               </span>
-              <span className="shrink-0 rounded-full bg-[#208048] px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-white">
+              <span className="shrink-0 rounded-full bg-[#138443] px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider text-white">
                 {admin.role}
               </span>
             </div>
@@ -311,7 +303,7 @@ export default function AdminShell({
             className="flex items-center justify-center gap-1.5 rounded-[10px] border border-white/15 bg-white/[0.04] hover:bg-white/12 px-2.5 py-2 text-xs font-semibold text-white transition-colors"
           >
             <span>Live Site</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-[#ecc077]" />
+            <ArrowUpRight className="h-3.5 w-3.5 text-[#FFAD5C]" />
           </Link>
 
           <button
@@ -329,21 +321,23 @@ export default function AdminShell({
   );
 
   return (
-    <div className="min-h-screen bg-[#f6fbf8] font-sans text-[#1e1915] flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[#F8FBF9] font-sans text-[#1e1915] flex flex-col lg:flex-row">
       {/* Deep Forest Emerald Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-[272px] lg:shrink-0 lg:flex-col border-r border-[#0d2418] bg-gradient-to-b from-[#13382c] via-[#13382c] to-[#0d2418] p-4 lg:sticky lg:top-0 lg:h-screen overflow-y-auto no-scrollbar">
+      <aside className="hidden lg:flex lg:w-[272px] lg:shrink-0 lg:flex-col border-r border-[#072413] bg-gradient-to-b from-[#0B3D20] via-[#0B3D20] to-[#072413] p-4 lg:sticky lg:top-0 lg:h-screen overflow-y-auto no-scrollbar">
         {sidebarContent}
       </aside>
 
       {/* Mobile Top Bar */}
-      <div className="flex items-center justify-between border-b border-[#0d2418] bg-[#13382c] px-4 py-3 text-white lg:hidden sticky top-0 z-40">
+      <div className="flex items-center justify-between border-b border-[#072413] bg-[#0B3D20] px-4 py-2.5 text-white lg:hidden sticky top-0 z-40">
         <div className="flex items-center gap-2.5 min-w-0">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/mundum_mark.png"
-            alt="Mundum Travels"
-            className="h-7 w-auto object-contain shrink-0"
-          />
+          <span className="inline-flex items-center rounded-[8px] bg-white px-2 py-1 shrink-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/mundum_logo_official.png"
+              alt="Mundum Travels"
+              className="h-7 w-auto object-contain"
+            />
+          </span>
           <span className="font-heading font-bold text-sm text-white truncate">
             {title}
           </span>
@@ -355,7 +349,7 @@ export default function AdminShell({
           className="flex h-9 w-9 items-center justify-center rounded-[10px] border border-white/15 bg-white/10 text-white cursor-pointer"
         >
           {mobileNavOpen ? (
-            <X className="h-4 w-4 text-[#ecc077]" />
+            <X className="h-4 w-4 text-[#FFAD5C]" />
           ) : (
             <Menu className="h-4 w-4" />
           )}
@@ -364,18 +358,18 @@ export default function AdminShell({
 
       {/* Mobile Drawer */}
       {mobileNavOpen && (
-        <div className="border-b border-[#0d2418] bg-[#13382c] p-4 text-white lg:hidden">
+        <div className="border-b border-[#072413] bg-[#0B3D20] p-4 text-white lg:hidden">
           {sidebarContent}
         </div>
       )}
 
       {/* Main Editorial Workspace */}
       <div className="flex-1 min-w-0 flex flex-col">
-        <header className="sticky top-0 z-30 border-b border-[#cde4d6] bg-white/95 backdrop-blur-md px-5 sm:px-8 py-4 sm:py-5">
+        <header className="sticky top-0 z-30 border-b border-[#DCE9E1] bg-white/95 backdrop-blur-md px-5 sm:px-8 py-4 sm:py-5">
           <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
             <div className="min-w-0">
-              <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#b3751e]">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#208048]" />
+              <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-[#C94E12]">
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#138443]" />
                 <span>Mundum Travels Workspace</span>
               </div>
               <h1 className="mt-0.5 font-heading font-bold text-xl sm:text-2xl text-[#1e1915] tracking-tight truncate">
@@ -392,9 +386,9 @@ export default function AdminShell({
               {canWriteTrips && pathname !== "/admin/trips/new" && (
                 <Link
                   href="/admin/trips/new"
-                  className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#cde4d6] bg-[#eaf6ef] hover:border-[#208048] px-3.5 py-1.5 text-xs font-bold text-[#1b564a] transition-colors"
+                  className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[#DCE9E1] bg-[#F4F9F6] hover:border-[#138443] px-3.5 py-1.5 text-xs font-bold text-[#138443] transition-colors"
                 >
-                  <Plus className="h-3.5 w-3.5 text-[#208048]" />
+                  <Plus className="h-3.5 w-3.5 text-[#138443]" />
                   <span>New Trip</span>
                 </Link>
               )}

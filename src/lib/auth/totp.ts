@@ -31,7 +31,7 @@ export async function createTotpSetup(
     width: 240,
     margin: 2,
     color: {
-      dark: "#071317",
+      dark: "#072413",
       light: "#ffffff",
     },
   });

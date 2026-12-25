@@ -84,7 +84,7 @@ function AdminLoginForm() {
       <div className="space-y-1.5">
         <label
           htmlFor="admin-email"
-          className="block text-xs font-bold uppercase tracking-wider text-[#1b564a]"
+          className="block text-xs font-bold uppercase tracking-wider text-[#138443]"
         >
           Email Address
         </label>
@@ -96,7 +96,7 @@ function AdminLoginForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="admin@ommundumtreks.com"
-          className="w-full rounded-[10px] border border-[#cde4d6] bg-[#f6fbf8] px-4 py-3 text-sm text-[#1e1915] placeholder:text-[#8c8175] transition-colors focus:border-[#208048] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#208048]/15"
+          className="w-full rounded-[10px] border border-[#DCE9E1] bg-[#F8FBF9] px-4 py-3 text-sm text-[#1e1915] placeholder:text-[#8c8175] transition-colors focus:border-[#138443] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#138443]/15"
         />
       </div>
 
@@ -104,13 +104,13 @@ function AdminLoginForm() {
         <div className="flex items-center justify-between">
           <label
             htmlFor="admin-password"
-            className="block text-xs font-bold uppercase tracking-wider text-[#1b564a]"
+            className="block text-xs font-bold uppercase tracking-wider text-[#138443]"
           >
             Password
           </label>
           <Link
             href="/admin/forgot-password"
-            className="text-xs font-semibold text-[#208048] hover:text-[#1b564a] hover:underline"
+            className="text-xs font-semibold text-[#138443] hover:text-[#0D5C2E] hover:underline"
           >
             Forgot password?
           </Link>
@@ -124,7 +124,7 @@ function AdminLoginForm() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="Enter your password"
-            className="w-full rounded-[10px] border border-[#cde4d6] bg-[#f6fbf8] px-4 py-3 pr-11 text-sm text-[#1e1915] placeholder:text-[#8c8175] transition-colors focus:border-[#208048] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#208048]/15"
+            className="w-full rounded-[10px] border border-[#DCE9E1] bg-[#F8FBF9] px-4 py-3 pr-11 text-sm text-[#1e1915] placeholder:text-[#8c8175] transition-colors focus:border-[#138443] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#138443]/15"
           />
           <button
             type="button"
@@ -151,7 +151,7 @@ function AdminLoginForm() {
             type="checkbox"
             checked={rememberMe}
             onChange={(e) => setRememberMe(e.target.checked)}
-            className="h-4 w-4 rounded-[4px] border-[#cde4d6] text-[#208048] accent-[#208048] focus:ring-[#208048]/30 cursor-pointer"
+            className="h-4 w-4 rounded-[4px] border-[#DCE9E1] text-[#138443] accent-[#138443] focus:ring-[#138443]/30 cursor-pointer"
           />
           <span>Remember me for 10 days</span>
         </label>
@@ -165,7 +165,7 @@ function AdminLoginForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="w-full flex items-center justify-center gap-2 rounded-full bg-[#208048] hover:bg-[#1b564a] px-5 py-3 text-sm font-bold text-white transition-colors disabled:opacity-60 cursor-pointer shadow-sm"
+        className="w-full flex items-center justify-center gap-2 rounded-full bg-[#138443] hover:bg-[#0D5C2E] px-5 py-3 text-sm font-bold text-white transition-colors disabled:opacity-60 cursor-pointer shadow-sm"
       >
         <Lock className="h-4 w-4" />
         <span>{submitting ? "Signing in..." : "Sign In to Studio"}</span>
@@ -176,10 +176,10 @@ function AdminLoginForm() {
 
 export default function AdminLoginPage() {
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-10 bg-[#f6fbf8]">
-      <div className="w-full max-w-[960px] rounded-[24px] border border-[#cde4d6] bg-white shadow-[0_24px_64px_-24px_rgba(19,56,44,0.2)] overflow-hidden grid grid-cols-1 md:grid-cols-12">
+    <div className="min-h-screen flex items-center justify-center px-4 py-10 bg-[#F8FBF9]">
+      <div className="w-full max-w-[960px] rounded-[24px] border border-[#DCE9E1] bg-white shadow-[0_24px_64px_-24px_rgba(19,56,44,0.2)] overflow-hidden grid grid-cols-1 md:grid-cols-12">
         {/* Left Full-Clarity Mountain Photo Panel */}
-        <aside className="hidden md:flex md:col-span-5 relative flex-col justify-between p-8 text-white overflow-hidden bg-[#13382c]">
+        <aside className="hidden md:flex md:col-span-5 relative flex-col justify-between p-8 text-white overflow-hidden bg-[#0B3D20]">
           <Image
             src="/images/trips/hero-ama-dablam.jpg"
             alt="Himalayan peaks of Khumbu"
@@ -202,9 +202,9 @@ export default function AdminLoginPage() {
             />
             <div>
               <p className="font-heading text-base font-extrabold tracking-tight text-white">
-                Mundum <span className="text-[#ecc077]">Studio</span>
+                Mundum <span className="text-[#FFAD5C]">Studio</span>
               </p>
-              <p className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#ecc077]">
+              <p className="text-[10px] font-semibold tracking-[0.16em] uppercase text-[#FFAD5C]">
                 Kathmandu HQ
               </p>
             </div>
@@ -212,7 +212,7 @@ export default function AdminLoginPage() {
 
           <div className="relative z-10 space-y-5">
             <div className="space-y-2">
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#ecc077]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#FFAD5C]">
                 Operations Portal
               </p>
               <h2 className="font-heading text-2xl font-bold text-white leading-snug drop-shadow">
@@ -225,19 +225,19 @@ export default function AdminLoginPage() {
 
             <ul className="space-y-2.5 pt-4 border-t border-white/20 text-xs text-white/90">
               <li className="flex items-center gap-2.5">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-black/45 text-[#ecc077]">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-black/45 text-[#FFAD5C]">
                   <Clock className="h-3.5 w-3.5" />
                 </span>
                 <span>10-day trusted device sessions</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-black/45 text-[#ecc077]">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-black/45 text-[#FFAD5C]">
                   <ShieldCheck className="h-3.5 w-3.5" />
                 </span>
                 <span>Email verification on new browsers</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-black/45 text-[#ecc077]">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-black/45 text-[#FFAD5C]">
                   <Lock className="h-3.5 w-3.5" />
                 </span>
                 <span>Protected Mundum workspace</span>
@@ -249,8 +249,8 @@ export default function AdminLoginPage() {
         {/* Right Sign-In Form */}
         <div className="md:col-span-7 p-7 sm:p-10 flex flex-col justify-between bg-white">
           <div className="space-y-6">
-            <div className="flex items-center gap-3 md:hidden pb-4 border-b border-[#cde4d6]">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#13382c] p-1.5">
+            <div className="flex items-center gap-3 md:hidden pb-4 border-b border-[#DCE9E1]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#0B3D20] p-1.5">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/images/mundum_mark.png"
@@ -259,7 +259,7 @@ export default function AdminLoginPage() {
                 />
               </div>
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#b3751e]">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C94E12]">
                   Operations Portal
                 </p>
                 <p className="text-sm font-bold text-[#1e1915]">
@@ -269,7 +269,7 @@ export default function AdminLoginPage() {
             </div>
 
             <div className="space-y-1.5">
-              <span className="inline-block rounded-full bg-[#eaf6ef] border border-[#cde4d6] px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#1b564a]">
+              <span className="inline-block rounded-full bg-[#F4F9F6] border border-[#DCE9E1] px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#138443]">
                 Authorized Access Only
               </span>
               <h1 className="font-heading font-bold text-2xl sm:text-3xl text-[#1e1915] tracking-tight pt-1">
@@ -282,7 +282,7 @@ export default function AdminLoginPage() {
 
             <Suspense
               fallback={
-                <div className="py-12 text-center text-sm font-medium text-[#208048]">
+                <div className="py-12 text-center text-sm font-medium text-[#138443]">
                   Loading sign-in form...
                 </div>
               }
@@ -291,11 +291,11 @@ export default function AdminLoginPage() {
             </Suspense>
           </div>
 
-          <div className="mt-8 pt-4 border-t border-[#eaf6ef] flex items-center justify-between text-xs text-[#6b6258]">
+          <div className="mt-8 pt-4 border-t border-[#F4F9F6] flex items-center justify-between text-xs text-[#6b6258]">
             <span>Gairidhara, Kathmandu · Admin</span>
             <Link
               href="/"
-              className="font-semibold text-[#208048] hover:underline transition-colors"
+              className="font-semibold text-[#138443] hover:underline transition-colors"
             >
               ← Back to Website
             </Link>
