@@ -44,13 +44,13 @@ export function QuickDispatchForm() {
   return (
     <div className="pt-4 max-w-lg mx-auto w-full">
       {quickSuccess ? (
-        <div className="inline-flex items-center justify-center gap-2 p-3.5 px-6 rounded-xl border border-[#c89b4b]/50 bg-[#0b181f]/90 text-[#e5b96b] font-medium text-sm text-center w-full">
+        <div className="inline-flex items-center justify-center gap-2 p-3.5 px-6 rounded-xl border border-[#F47716]/50 bg-[#072413]/90 text-[#FFAD5C] font-medium text-sm text-center w-full">
           <Check className="w-4 h-4 shrink-0" />
           <span>Seasonal updates queued for {quickEmail || "your inbox"}.</span>
         </div>
       ) : (
         <form
-          className="relative flex items-center rounded-xl border border-white/20 bg-[#0b181f]/85 px-4 py-1.5 shadow-lg transition-colors focus-within:border-[#c89b4b]"
+          className="relative flex items-center rounded-xl border border-white/20 bg-[#072413]/85 px-4 py-1.5 shadow-lg transition-colors focus-within:border-[#F47716]"
           onSubmit={handleQuickSubmit}
         >
           <input
@@ -63,7 +63,7 @@ export function QuickDispatchForm() {
             onChange={(e) => setWebsite(e.target.value)}
             className="pointer-events-none absolute -left-[9999px] h-px w-px overflow-hidden opacity-0"
           />
-          <Mail className="w-4 h-4 text-[#e5b96b] shrink-0 mr-3" />
+          <Mail className="w-4 h-4 text-[#FFAD5C] shrink-0 mr-3" />
           <input
             className="bg-transparent text-white placeholder-white/45 text-sm focus:outline-none flex-1 min-w-0 pr-2 py-2"
             placeholder="Get seasonal departure openings by email"
@@ -75,7 +75,7 @@ export function QuickDispatchForm() {
           <button
             aria-label="Submit email for seasonal route updates"
             disabled={submitting}
-            className="w-9 h-9 rounded-lg bg-[#c89b4b] hover:bg-[#e5b96b] text-[#081318] flex items-center justify-center transition-colors shrink-0 cursor-pointer disabled:opacity-60"
+            className="w-9 h-9 rounded-lg bg-[#F47716] hover:bg-[#FFAD5C] text-[#072413] flex items-center justify-center transition-colors shrink-0 cursor-pointer disabled:opacity-60"
             type="submit"
           >
             <ArrowRight className="w-4 h-4" />

@@ -192,7 +192,7 @@ function SourcePill({ source }: { source: ReviewSource }) {
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1b564a]">
+    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#138443]">
       <Globe className="w-4 h-4" aria-hidden="true" />
       <span>Verified Trekker</span>
     </span>
@@ -223,12 +223,12 @@ function ReviewerAvatar({
           loading="lazy"
           decoding="async"
           onError={() => setImgFailed(true)}
-          className="h-12 w-12 rounded-full object-cover border border-[#cde4d6] bg-[#eaf6ef]"
+          className="h-12 w-12 rounded-full object-cover border border-[#DCE9E1] bg-[#F4F9F6]"
         />
       ) : (
         <div
           aria-label={name}
-          className="h-12 w-12 rounded-full flex items-center justify-center bg-[#d4943a] text-white font-heading font-bold text-sm tracking-wide select-none shadow-sm"
+          className="h-12 w-12 rounded-full flex items-center justify-center bg-[#F47716] text-white font-heading font-bold text-sm tracking-wide select-none shadow-sm"
         >
           {initials}
         </div>
@@ -236,7 +236,7 @@ function ReviewerAvatar({
       {verified && (
         <span
           title="Verified client review"
-          className="absolute -bottom-0.5 -right-0.5 h-4.5 w-4.5 rounded-full bg-[#1b564a] text-white ring-2 ring-white flex items-center justify-center"
+          className="absolute -bottom-0.5 -right-0.5 h-4.5 w-4.5 rounded-full bg-[#138443] text-white ring-2 ring-white flex items-center justify-center"
         >
           <Check className="w-2.5 h-2.5 stroke-[2.8]" aria-hidden="true" />
         </span>
@@ -288,26 +288,26 @@ export default function ClientReviewsSection({
     <section
       id="client-reviews"
       aria-labelledby="client-reviews-heading"
-      className="relative z-30 w-full bg-white border-t border-[#cbe4d5] scroll-mt-20"
+      className="relative z-30 w-full bg-white border-t border-[#DCE9E1] scroll-mt-20"
     >
       <div className="max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-16 lg:py-20">
         {/* Consistent Header Row */}
         <ScrollReveal direction="up" distance={18}>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
             <div>
-              <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#1b564a] mb-2.5">
-                <span className="h-[2px] w-5 rounded-full bg-[#d4943a]" />
+              <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#138443] mb-2.5">
+                <span className="h-[2px] w-5 rounded-full bg-[#F47716]" />
                 Travelers&apos; Experience Tales
-                <span className="h-[2px] w-5 rounded-full bg-[#d4943a]" />
+                <span className="h-[2px] w-5 rounded-full bg-[#F47716]" />
               </span>
               <h2
                 id="client-reviews-heading"
                 className="font-heading font-extrabold text-[#1e1915] text-[clamp(1.65rem,2.9vw,2.5rem)] leading-[1.15] tracking-[-0.02em]"
               >
-                What Our Clients <span className="text-[#d4943a]">Say</span>
+                What Our Clients <span className="text-[#F47716]">Say</span>
               </h2>
               <p className="mt-2 inline-flex flex-wrap items-center gap-2 text-[13.5px] font-medium text-[#4a423a]">
-                <ShieldCheck className="h-4 w-4 text-[#1b564a] shrink-0" />
+                <ShieldCheck className="h-4 w-4 text-[#138443] shrink-0" />
                 <span className="font-heading font-bold text-[#1e1915] tabular-nums">
                   4.9 / 5
                 </span>
@@ -315,7 +315,7 @@ export default function ClientReviewsSection({
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star
                       key={i}
-                      className="h-3.5 w-3.5 fill-[#d4943a] text-[#d4943a]"
+                      className="h-3.5 w-3.5 fill-[#F47716] text-[#F47716]"
                     />
                   ))}
                 </span>
@@ -327,9 +327,9 @@ export default function ClientReviewsSection({
               <button
                 type="button"
                 onClick={() => setReviewModalOpen(true)}
-                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-[10px] border border-[#cde4d6] bg-white hover:border-[#d4943a] hover:text-[#1b564a] px-3 sm:px-4 py-2.5 text-[12.5px] sm:text-[13px] font-semibold text-[#1e1915] transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-[10px] border border-[#DCE9E1] bg-white hover:border-[#F47716] hover:text-[#138443] px-3 sm:px-4 py-2.5 text-[12.5px] sm:text-[13px] font-semibold text-[#1e1915] transition-colors cursor-pointer whitespace-nowrap"
               >
-                <PenLine className="h-3.5 w-3.5 text-[#d4943a] shrink-0" />
+                <PenLine className="h-3.5 w-3.5 text-[#F47716] shrink-0" />
                 <span>Write a Review</span>
               </button>
 
@@ -338,7 +338,7 @@ export default function ClientReviewsSection({
                   href={tripadvisorUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-[10px] border border-[#cde4d6] bg-[#eaf6ef] hover:border-[#1b564a] px-3 sm:px-4 py-2.5 text-[12.5px] sm:text-[13px] font-semibold text-[#1e1915] hover:text-[#1b564a] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-[10px] border border-[#DCE9E1] bg-[#F4F9F6] hover:border-[#138443] px-3 sm:px-4 py-2.5 text-[12.5px] sm:text-[13px] font-semibold text-[#1e1915] hover:text-[#138443] transition-colors whitespace-nowrap"
                 >
                   <span>View All Reviews</span>
                   <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
@@ -352,7 +352,7 @@ export default function ClientReviewsSection({
         <div className="mt-7 sm:mt-11 grid grid-cols-1 lg:grid-cols-12 items-start lg:items-center gap-0 lg:gap-0">
           {/* Left: Authentic Mundum Travels Group Photograph */}
           <ScrollReveal direction="up" distance={22} className="lg:col-span-6">
-            <div className="relative aspect-[16/10] sm:aspect-[6/5] w-full overflow-hidden rounded-[14px] sm:rounded-[16px] border border-[#cde4d6] bg-[#0d2418] shadow-[0_22px_50px_-20px_rgba(13,36,24,0.3)]">
+            <div className="relative aspect-[16/10] sm:aspect-[6/5] w-full overflow-hidden rounded-[14px] sm:rounded-[16px] border border-[#DCE9E1] bg-[#072413] shadow-[0_22px_50px_-20px_rgba(13,36,24,0.3)]">
               <SafeImage
                 src={photoSrc}
                 alt={currentReview.tripName || "Mundum Travels expedition group"}
@@ -363,8 +363,8 @@ export default function ClientReviewsSection({
                 }`}
               />
               {currentReview.tripName && (
-                <span className="absolute top-3 left-3 sm:top-4 sm:left-4 inline-flex items-center gap-2 rounded-full bg-[#0d2418]/85 backdrop-blur-md border border-white/25 px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-[11.5px] font-semibold text-white selection:bg-[#d4943a] selection:text-white shadow-sm">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#d4943a] shrink-0" />
+                <span className="absolute top-3 left-3 sm:top-4 sm:left-4 inline-flex items-center gap-2 rounded-full bg-[#072413]/85 backdrop-blur-md border border-white/25 px-3 py-1 sm:px-3.5 sm:py-1.5 text-[11px] sm:text-[11.5px] font-semibold text-white selection:bg-[#F47716] selection:text-white shadow-sm">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#F47716] shrink-0" />
                   <span className="text-white">{currentReview.tripName}</span>
                 </span>
               )}
@@ -374,7 +374,7 @@ export default function ClientReviewsSection({
           {/* Right: Platform Trust Summary + Overlapping Review Card + Controls */}
           <div className="lg:col-span-6 lg:-ml-10 relative z-10 flex flex-col gap-4 sm:gap-5">
             {/* Platform Ratings Summary Strip (below controls on mobile, top on desktop) */}
-            <div className="order-3 lg:order-1 lg:pl-14 grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2 sm:gap-x-5 sm:gap-y-3 rounded-[12px] sm:rounded-none bg-white/85 sm:bg-transparent border border-[#cde4d6] sm:border-0 px-2.5 py-2.5 sm:p-0">
+            <div className="order-3 lg:order-1 lg:pl-14 grid grid-cols-3 sm:flex sm:flex-wrap items-center gap-2 sm:gap-x-5 sm:gap-y-3 rounded-[12px] sm:rounded-none bg-white/85 sm:bg-transparent border border-[#DCE9E1] sm:border-0 px-2.5 py-2.5 sm:p-0">
               {/* TripAdvisor */}
               <div className="flex flex-col min-w-0">
                 <div className="flex items-center gap-1 sm:gap-1.5">
@@ -400,7 +400,7 @@ export default function ClientReviewsSection({
 
               <span
                 aria-hidden="true"
-                className="hidden sm:block h-7 w-px bg-[#cde4d6]"
+                className="hidden sm:block h-7 w-px bg-[#DCE9E1]"
               />
 
               {/* Google Reviews */}
@@ -416,7 +416,7 @@ export default function ClientReviewsSection({
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star
                         key={i}
-                        className="h-2.5 w-2.5 sm:h-3 sm:w-3 fill-[#d4943a] text-[#d4943a]"
+                        className="h-2.5 w-2.5 sm:h-3 sm:w-3 fill-[#F47716] text-[#F47716]"
                       />
                     ))}
                   </span>
@@ -428,7 +428,7 @@ export default function ClientReviewsSection({
 
               <span
                 aria-hidden="true"
-                className="hidden sm:block h-7 w-px bg-[#cde4d6]"
+                className="hidden sm:block h-7 w-px bg-[#DCE9E1]"
               />
 
               {/* Facebook Reviews */}
@@ -444,7 +444,7 @@ export default function ClientReviewsSection({
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star
                         key={i}
-                        className="h-2.5 w-2.5 sm:h-3 sm:w-3 fill-[#d4943a] text-[#d4943a]"
+                        className="h-2.5 w-2.5 sm:h-3 sm:w-3 fill-[#F47716] text-[#F47716]"
                       />
                     ))}
                   </span>
@@ -456,7 +456,7 @@ export default function ClientReviewsSection({
             </div>
 
             {/* Overlapping White Review Card */}
-            <article className="order-1 lg:order-2 -mt-7 mx-2 sm:mx-0 lg:mt-0 rounded-[12px] bg-white border border-[#cde4d6] border-t-[3.5px] border-t-[#d4943a] p-5 sm:p-8 shadow-[0_24px_54px_-18px_rgba(30,25,21,0.2)]">
+            <article className="order-1 lg:order-2 -mt-7 mx-2 sm:mx-0 lg:mt-0 rounded-[12px] bg-white border border-[#DCE9E1] border-t-[3.5px] border-t-[#F47716] p-5 sm:p-8 shadow-[0_24px_54px_-18px_rgba(30,25,21,0.2)]">
               <div className="flex items-center justify-between gap-3">
                 <div
                   aria-label={`${currentReview.rating} out of 5 stars`}
@@ -467,8 +467,8 @@ export default function ClientReviewsSection({
                       key={idx}
                       className={`h-4 w-4 ${
                         idx < (currentReview.rating || 5)
-                          ? "fill-[#d4943a] text-[#d4943a]"
-                          : "text-[#cde4d6]"
+                          ? "fill-[#F47716] text-[#F47716]"
+                          : "text-[#DCE9E1]"
                       }`}
                     />
                   ))}
@@ -490,7 +490,7 @@ export default function ClientReviewsSection({
                   <button
                     type="button"
                     onClick={() => setExpanded((prev) => !prev)}
-                    className="text-[13px] font-semibold text-[#1b564a] hover:text-[#d4943a] transition-colors cursor-pointer"
+                    className="text-[13px] font-semibold text-[#138443] hover:text-[#F47716] transition-colors cursor-pointer"
                   >
                     {expanded ? "show less -" : "read more +"}
                   </button>
@@ -501,7 +501,7 @@ export default function ClientReviewsSection({
                 {currentReview.tripSlug && currentReview.tripName && (
                   <Link
                     href={`/destinations/${currentReview.tripSlug}`}
-                    className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#1b564a] hover:text-[#d4943a] transition-colors"
+                    className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#138443] hover:text-[#F47716] transition-colors"
                   >
                     <span>View {currentReview.tripName}</span>
                     <ArrowRight className="h-3.5 w-3.5 shrink-0" />
@@ -541,7 +541,7 @@ export default function ClientReviewsSection({
                     type="button"
                     onClick={goPrev}
                     aria-label="Previous review"
-                    className="h-10 w-10 rounded-full border border-[#cde4d6] bg-white hover:border-[#d4943a] hover:bg-[#eaf6ef] text-[#1e1915] flex items-center justify-center transition-colors cursor-pointer"
+                    className="h-10 w-10 rounded-full border border-[#DCE9E1] bg-white hover:border-[#F47716] hover:bg-[#F4F9F6] text-[#1e1915] flex items-center justify-center transition-colors cursor-pointer"
                   >
                     <ArrowLeft className="h-4 w-4" />
                   </button>
@@ -549,7 +549,7 @@ export default function ClientReviewsSection({
                     type="button"
                     onClick={goNext}
                     aria-label="Next review"
-                    className="h-10 w-10 rounded-full border border-[#cde4d6] bg-white hover:border-[#d4943a] hover:bg-[#eaf6ef] text-[#1e1915] flex items-center justify-center transition-colors cursor-pointer"
+                    className="h-10 w-10 rounded-full border border-[#DCE9E1] bg-white hover:border-[#F47716] hover:bg-[#F4F9F6] text-[#1e1915] flex items-center justify-center transition-colors cursor-pointer"
                   >
                     <ArrowRight className="h-4 w-4" />
                   </button>

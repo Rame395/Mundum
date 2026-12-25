@@ -125,23 +125,23 @@ export default function SeasonalRecommendationsSection({
     <section
       id="seasonal-recommendations"
       aria-labelledby="seasonal-recommendations-heading"
-      className="relative z-30 w-full bg-[#eaf6ef] border-t border-[#cbe4d5] scroll-mt-20"
+      className="relative z-30 w-full bg-[#F4F9F6] border-t border-[#DCE9E1] scroll-mt-20"
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-16 lg:py-20">
         {/* Centered Header matching site rhythm */}
         <ScrollReveal direction="up" distance={18}>
           <div className="text-center max-w-5xl mx-auto">
-            <span className="inline-flex items-center gap-2 text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-[#1b564a] mb-2">
-              <span className="h-[2px] w-5 rounded-full bg-[#d4943a]" />
+            <span className="inline-flex items-center gap-2 text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-[#138443] mb-2">
+              <span className="h-[2px] w-5 rounded-full bg-[#F47716]" />
               Trip For All Seasons
-              <span className="h-[2px] w-5 rounded-full bg-[#d4943a]" />
+              <span className="h-[2px] w-5 rounded-full bg-[#F47716]" />
             </span>
             <h2
               id="seasonal-recommendations-heading"
               className="font-heading font-extrabold text-[#1e1915] text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.15] tracking-[-0.02em]"
             >
               Seasonal Recommendations by Our{" "}
-              <span className="text-[#d4943a]">Experts</span>
+              <span className="text-[#F47716]">Experts</span>
             </h2>
           </div>
         </ScrollReveal>
@@ -168,8 +168,8 @@ export default function SeasonalRecommendationsSection({
                   onClick={() => setActiveSeasonId(season.id)}
                   className={`relative w-full flex items-center justify-between gap-2 sm:gap-3 rounded-[12px] border px-3 py-2.5 sm:px-4 sm:py-3.5 text-left transition-all cursor-pointer ${
                     isActive
-                      ? "bg-[#d4943a] border-[#c08126] text-white shadow-[0_14px_30px_-14px_rgba(212,148,58,0.55)]"
-                      : "bg-white border-[#cfe4d7] text-[#1e1915] hover:border-[#208048]/60 hover:bg-[#f7fcf9]"
+                      ? "bg-[#F47716] border-[#F47716] text-white shadow-[0_14px_30px_-14px_rgba(244,119,22,0.55)]"
+                      : "bg-white border-[#DCE9E1] text-[#1e1915] hover:border-[#138443]/60 hover:bg-[#F8FBF9]"
                   }`}
                 >
                   <span className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
@@ -177,7 +177,7 @@ export default function SeasonalRecommendationsSection({
                       className={`h-8 w-8 sm:h-10 sm:w-10 rounded-[9px] sm:rounded-[10px] shrink-0 flex items-center justify-center transition-colors ${
                         isActive
                           ? "bg-white/20 text-white"
-                          : "bg-[#eaf6ef] text-[#208048]"
+                          : "bg-[#F4F9F6] text-[#138443]"
                       }`}
                     >
                       <Icon className="h-4 w-4 sm:h-5 sm:w-5 stroke-[1.75]" aria-hidden="true" />
@@ -205,7 +205,7 @@ export default function SeasonalRecommendationsSection({
                     className={`hidden sm:inline-block shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold tabular-nums ${
                       isActive
                         ? "bg-white/20 text-white"
-                        : "bg-[#eaf6ef] text-[#208048]"
+                        : "bg-[#F4F9F6] text-[#138443]"
                     }`}
                   >
                     {count} {count === 1 ? "trip" : "trips"}
@@ -214,7 +214,7 @@ export default function SeasonalRecommendationsSection({
                   {isActive && (
                     <span
                       aria-hidden="true"
-                      className="hidden lg:block absolute -right-1.5 top-1/2 -translate-y-1/2 h-3 w-3 rotate-45 bg-[#d4943a]"
+                      className="hidden lg:block absolute -right-1.5 top-1/2 -translate-y-1/2 h-3 w-3 rotate-45 bg-[#F47716]"
                     />
                   )}
                 </button>
@@ -236,9 +236,9 @@ export default function SeasonalRecommendationsSection({
                   <Link
                     key={trip.id}
                     href={`/destinations/${trip.slug}`}
-                    className="group w-[78vw] max-w-[300px] shrink-0 snap-start sm:w-auto sm:max-w-none flex items-center gap-3.5 sm:gap-4 rounded-[14px] bg-white border border-[#cfe4d7] hover:border-[#208048] p-3 sm:p-4 shadow-[0_8px_24px_-16px_rgba(27,86,74,0.16)] hover:shadow-[0_16px_32px_-16px_rgba(32,128,72,0.24)] transition-all duration-300"
+                    className="group w-[78vw] max-w-[300px] shrink-0 snap-start sm:w-auto sm:max-w-none flex items-center gap-3.5 sm:gap-4 rounded-[14px] bg-white border border-[#DCE9E1] hover:border-[#138443] p-3 sm:p-4 shadow-[0_8px_24px_-16px_rgba(27,86,74,0.16)] hover:shadow-[0_16px_32px_-16px_rgba(32,128,72,0.24)] transition-all duration-300"
                   >
-                    <div className="relative h-20 w-24 sm:h-28 sm:w-32 shrink-0 overflow-hidden rounded-[10px] bg-[#0d2418]">
+                    <div className="relative h-20 w-24 sm:h-28 sm:w-32 shrink-0 overflow-hidden rounded-[10px] bg-[#072413]">
                       <SafeImage
                         src={trip.image}
                         alt={trip.name}
@@ -249,7 +249,7 @@ export default function SeasonalRecommendationsSection({
                     </div>
 
                     <div className="min-w-0 flex-1 py-0.5">
-                      <h3 className="font-heading font-bold text-[14px] sm:text-[16px] text-[#1e1915] group-hover:text-[#1b564a] leading-snug line-clamp-2 transition-colors">
+                      <h3 className="font-heading font-bold text-[14px] sm:text-[16px] text-[#1e1915] group-hover:text-[#138443] leading-snug line-clamp-2 transition-colors">
                         {trip.name}
                       </h3>
 
@@ -262,7 +262,7 @@ export default function SeasonalRecommendationsSection({
                       <div className="mt-2 sm:mt-2.5 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[12px] sm:text-[13px]">
                         <span className="inline-flex items-center gap-1 font-medium text-[#6b6258] tabular-nums">
                           <Calendar
-                            className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#1b564a] shrink-0"
+                            className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#138443] shrink-0"
                             aria-hidden="true"
                           />
                           <span>
@@ -270,7 +270,7 @@ export default function SeasonalRecommendationsSection({
                           </span>
                         </span>
 
-                        <span className="font-heading font-bold text-[#d4943a] tabular-nums">
+                        <span className="font-heading font-bold text-[#F47716] tabular-nums">
                           US$ {usdPrice.toLocaleString("en-US")}
                         </span>
                       </div>
@@ -290,7 +290,7 @@ export default function SeasonalRecommendationsSection({
 
               <Link
                 href="/destinations?view=all"
-                className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#1b564a] hover:text-[#d4943a] transition-colors"
+                className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#138443] hover:text-[#F47716] transition-colors"
               >
                 <span>Browse All Trips</span>
                 <ArrowRight className="h-3.5 w-3.5" />

@@ -271,7 +271,7 @@ export default function TrekkingRegions({
             type="button"
             onClick={() => scrollByCard("left")}
             aria-label="Previous trekking regions"
-            className="absolute left-6 lg:left-14 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-white/95 text-stone-900 shadow-xl border border-[#e7e3dc] flex items-center justify-center hover:bg-[#3f6e15] hover:text-white hover:border-[#3f6e15] transition-all cursor-pointer"
+            className="absolute left-6 lg:left-14 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-white/95 text-stone-900 shadow-xl border border-[#E2E8E4] flex items-center justify-center hover:bg-[#138443] hover:text-white hover:border-[#138443] transition-all cursor-pointer"
           >
             <ChevronLeft className="w-6 h-6 stroke-[2]" />
           </button>
@@ -283,7 +283,7 @@ export default function TrekkingRegions({
             type="button"
             onClick={() => scrollByCard("right")}
             aria-label="Next trekking regions"
-            className="absolute right-6 lg:right-14 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-white/95 text-stone-900 shadow-xl border border-[#e7e3dc] flex items-center justify-center hover:bg-[#3f6e15] hover:text-white hover:border-[#3f6e15] transition-all cursor-pointer"
+            className="absolute right-6 lg:right-14 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-white/95 text-stone-900 shadow-xl border border-[#E2E8E4] flex items-center justify-center hover:bg-[#138443] hover:text-white hover:border-[#138443] transition-all cursor-pointer"
           >
             <ChevronRight className="w-6 h-6 stroke-[2]" />
           </button>
@@ -328,7 +328,7 @@ export default function TrekkingRegions({
               {/* Top-left Route Count Pill */}
               {region.trekCount && (
                 <div className="absolute top-5 left-5 z-10">
-                  <span className="inline-block rounded-full bg-black/55 lg:bg-black/45 lg:backdrop-blur-sm border border-white/25 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/95 group-hover:bg-[#3f6e15] group-hover:border-[#3f6e15] transition-colors duration-300">
+                  <span className="inline-block rounded-full bg-black/55 lg:bg-black/45 lg:backdrop-blur-sm border border-white/25 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/95 group-hover:bg-[#138443] group-hover:border-[#138443] transition-colors duration-300">
                     {region.trekCount} Routes
                   </span>
                 </div>
@@ -344,7 +344,7 @@ export default function TrekkingRegions({
                   {region.name}
                 </h3>
 
-                <span className="w-8 group-hover:w-16 h-[2px] bg-[#8bc34a] transition-all duration-500 my-3 rounded-full" />
+                <span className="w-8 group-hover:w-16 h-[2px] bg-[#F47716] transition-all duration-500 my-3 rounded-full" />
 
                 <p className="font-sans text-xs sm:text-sm text-white/95 leading-relaxed max-w-[300px] drop-shadow-xs">
                   {region.description}
@@ -352,7 +352,7 @@ export default function TrekkingRegions({
 
                 {/* Learn More Action Button */}
                 <div className="mt-5">
-                  <span className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-white/60 bg-black/40 lg:bg-white/15 lg:backdrop-blur-sm text-white font-heading font-semibold text-xs uppercase tracking-widest group-hover:bg-[#3f6e15] group-hover:text-white group-hover:border-[#3f6e15] group-hover:shadow-lg group-hover:shadow-black/25 transition-all duration-300 shadow-md">
+                  <span className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-white/60 bg-black/40 lg:bg-white/15 lg:backdrop-blur-sm text-white font-heading font-semibold text-xs uppercase tracking-widest group-hover:bg-[#138443] group-hover:text-white group-hover:border-[#138443] group-hover:shadow-lg group-hover:shadow-black/25 transition-all duration-300 shadow-md">
                     <span>Learn More</span>
                     <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </span>
@@ -377,7 +377,7 @@ export default function TrekkingRegions({
               }}
               className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                 activeIndex === idx
-                  ? "w-8 bg-[#3f6e15]"
+                  ? "w-8 bg-[#138443]"
                   : "w-2 bg-stone-200 hover:bg-stone-300"
               }`}
             />

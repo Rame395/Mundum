@@ -84,9 +84,9 @@ const STACK_POSE: Record<
   }
 > = {
   0: { rotate: 0, x: 0, y: 0, scale: 1, opacity: 1, backBg: "bg-white" },
-  1: { rotate: -9.5, x: -42, y: 10, scale: 0.95, opacity: 0.97, backBg: "bg-[#e0f2e7]" },
-  2: { rotate: 9.5, x: 42, y: 16, scale: 0.9, opacity: 0.92, backBg: "bg-[#d5ecde]" },
-  3: { rotate: -14.5, x: -58, y: 22, scale: 0.85, opacity: 0.85, backBg: "bg-[#c4e2d0]" },
+  1: { rotate: -9.5, x: -42, y: 10, scale: 0.95, opacity: 0.97, backBg: "bg-[#F4F9F6]" },
+  2: { rotate: 9.5, x: 42, y: 16, scale: 0.9, opacity: 0.92, backBg: "bg-[#F4F9F6]" },
+  3: { rotate: -14.5, x: -58, y: 22, scale: 0.85, opacity: 0.85, backBg: "bg-[#DCE9E1]" },
 };
 
 function subscribeReducedMotion(callback: () => void) {
@@ -204,21 +204,21 @@ export default function AboutMosaicGrid() {
               }}
               className={`group absolute inset-0 rounded-[22px] border p-5 sm:p-6 flex flex-col justify-between shadow-[0_22px_50px_-22px_rgba(30,25,21,0.22)] ${
                 isFront
-                  ? "cursor-pointer border-[#cde4d6] border-t-[3.5px] border-t-[#d4943a] bg-gradient-to-b from-[#ffffff] via-[#f7fcf9] to-[#eaf6ef] hover:border-[#d4943a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d4943a]"
-                  : `pointer-events-none border-[#c2dfd0] ${pose.backBg}`
+                  ? "cursor-pointer border-[#DCE9E1] border-t-[3.5px] border-t-[#F47716] bg-gradient-to-b from-[#ffffff] via-[#F8FBF9] to-[#F4F9F6] hover:border-[#F47716] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F47716]"
+                  : `pointer-events-none border-[#DCE9E1] ${pose.backBg}`
               }`}
             >
               {/* Top Icon + Action Circle */}
               <div className="flex items-center justify-between">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#eaf6ef] text-[#d4943a]">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#F4F9F6] text-[#F47716]">
                   <Icon className="h-4.5 w-4.5 stroke-[1.9]" aria-hidden="true" />
                 </span>
 
                 <span
                   className={`inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors duration-300 ${
                     isFront
-                      ? "bg-[#d4943a] text-white group-hover:bg-[#b3751e]"
-                      : "bg-[#eaf6ef] text-[#6b6258]"
+                      ? "bg-[#F47716] text-white group-hover:bg-[#C94E12]"
+                      : "bg-[#F4F9F6] text-[#6b6258]"
                   }`}
                 >
                   <ArrowUpRight className="h-4 w-4 stroke-[2.2]" aria-hidden="true" />
@@ -231,7 +231,7 @@ export default function AboutMosaicGrid() {
               </h3>
 
               {/* Framed Expedition Photo + Pill Badge */}
-              <div className="relative mt-3.5 aspect-[16/10] w-full overflow-hidden rounded-[13px] border border-[#cde4d6] bg-[#eaf6ef]">
+              <div className="relative mt-3.5 aspect-[16/10] w-full overflow-hidden rounded-[13px] border border-[#DCE9E1] bg-[#F4F9F6]">
                 <Image
                   src={card.image}
                   alt={card.alt}
@@ -244,7 +244,7 @@ export default function AboutMosaicGrid() {
                   className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/65 via-black/20 to-transparent"
                 />
                 <span className="absolute bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap inline-flex items-center gap-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/20 px-3 py-1 text-[10.5px] font-semibold text-white">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#d4943a]" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#F47716]" />
                   {card.badge}
                 </span>
               </div>
@@ -264,7 +264,7 @@ export default function AboutMosaicGrid() {
           type="button"
           onClick={handlePrev}
           aria-label="Previous pillar card"
-          className="h-9 w-9 rounded-full border border-[#cde4d6] bg-white hover:border-[#d4943a] hover:bg-[#eaf6ef] text-[#1e1915] flex items-center justify-center transition-colors cursor-pointer"
+          className="h-9 w-9 rounded-full border border-[#DCE9E1] bg-white hover:border-[#F47716] hover:bg-[#F4F9F6] text-[#1e1915] flex items-center justify-center transition-colors cursor-pointer"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
         </button>
@@ -282,8 +282,8 @@ export default function AboutMosaicGrid() {
                 onClick={() => cycleTo(idx)}
                 className={`h-2 rounded-full transition-all cursor-pointer ${
                   isActive
-                    ? "w-6 bg-[#d4943a]"
-                    : "w-2 bg-[#b8d7c5] hover:bg-[#d4943a]/60"
+                    ? "w-6 bg-[#F47716]"
+                    : "w-2 bg-[#DCE9E1] hover:bg-[#F47716]/60"
                 }`}
               />
             );
@@ -294,7 +294,7 @@ export default function AboutMosaicGrid() {
           type="button"
           onClick={handleNext}
           aria-label="Next pillar card"
-          className="h-9 w-9 rounded-full border border-[#cde4d6] bg-white hover:border-[#d4943a] hover:bg-[#eaf6ef] text-[#1e1915] flex items-center justify-center transition-colors cursor-pointer"
+          className="h-9 w-9 rounded-full border border-[#DCE9E1] bg-white hover:border-[#F47716] hover:bg-[#F4F9F6] text-[#1e1915] flex items-center justify-center transition-colors cursor-pointer"
         >
           <ArrowRight className="h-3.5 w-3.5" />
         </button>

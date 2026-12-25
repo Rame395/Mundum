@@ -187,7 +187,7 @@ export default function BookingProcessSection() {
     <section
       ref={sectionRef}
       id="booking-process"
-      className="w-full relative py-12 sm:py-14 lg:py-16 bg-[#f8f7f4] text-[#111827] border-t border-[#e7e3dc] overflow-hidden content-auto"
+      className="w-full relative py-12 sm:py-14 lg:py-16 bg-[#F9FAF9] text-[#111827] border-t border-[#E2E8E4] overflow-hidden content-auto"
     >
       {/* Subtle topographic contour pattern */}
       <div
@@ -195,7 +195,7 @@ export default function BookingProcessSection() {
         className="absolute inset-0 opacity-[0.035] pointer-events-none"
         style={{
           backgroundImage:
-            "radial-gradient(#1c1917 1px, transparent 1px), radial-gradient(#3f6e15 1px, transparent 1px)",
+            "radial-gradient(#1c1917 1px, transparent 1px), radial-gradient(#138443 1px, transparent 1px)",
           backgroundSize: "36px 36px",
           backgroundPosition: "0 0, 18px 18px",
         }}
@@ -204,7 +204,7 @@ export default function BookingProcessSection() {
       <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 space-y-16 sm:space-y-20">
         {/* SECTION HEADER WITH REAL-TIME EXPEDITION TELEMETRY */}
         <div className="text-center max-w-2xl mx-auto space-y-2.5">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#3f6e15]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#138443]">
             How Expedition Planning Works
           </p>
 
@@ -220,14 +220,14 @@ export default function BookingProcessSection() {
 
           {/* DYNAMIC SCROLL TELEMETRY PILL */}
           <div className="pt-2 flex items-center justify-center">
-            <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/95 border border-[#e7e3dc] shadow-xs lg:backdrop-blur-md">
-              <div className="flex items-center gap-1.5 text-xs font-heading font-bold uppercase tracking-wider text-[#3f6e15]">
+            <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/95 border border-[#E2E8E4] shadow-xs lg:backdrop-blur-md">
+              <div className="flex items-center gap-1.5 text-xs font-heading font-bold uppercase tracking-wider text-[#138443]">
                 <Mountain className="w-3.5 h-3.5" />
                 <span>Ascent Progress:</span>
               </div>
               <div className="w-24 sm:w-32 h-1.5 rounded-full bg-stone-200 overflow-hidden">
                 <div
-                  className="h-full bg-[#3f6e15] rounded-full transition-all duration-100 ease-out"
+                  className="h-full bg-[#138443] rounded-full transition-all duration-100 ease-out"
                   style={{ width: `${Math.round(scrollProgress * 100)}%` }}
                 />
               </div>
@@ -254,7 +254,7 @@ export default function BookingProcessSection() {
             {/* Guide trail path (Muted alpine switchback) */}
             <path
               d="M 460 110 C 580 130, 470 270, 540 280 C 620 310, 380 470, 460 500 C 540 530, 460 670, 540 680"
-              stroke="#e7e3dc"
+              stroke="#E2E8E4"
               strokeWidth="4"
               strokeLinecap="round"
             />
@@ -262,7 +262,7 @@ export default function BookingProcessSection() {
             {/* Inactive trail dashed markers */}
             <path
               d="M 460 110 C 580 130, 470 270, 540 280 C 620 310, 380 470, 460 500 C 540 530, 460 670, 540 680"
-              stroke="#cbd5c8"
+              stroke="#DCE9E1"
               strokeWidth="2.5"
               strokeDasharray="6 8"
               strokeLinecap="round"
@@ -272,7 +272,7 @@ export default function BookingProcessSection() {
             <path
               ref={pathRef}
               d="M 460 110 C 580 130, 470 270, 540 280 C 620 310, 380 470, 460 500 C 540 530, 460 670, 540 680"
-              stroke="#3f6e15"
+              stroke="#138443"
               strokeWidth="3.5"
               strokeLinecap="round"
               className="transition-[stroke-dashoffset] duration-75 ease-out"
@@ -283,28 +283,28 @@ export default function BookingProcessSection() {
               cx="460"
               cy="110"
               r="6"
-              fill={scrollProgress >= 0.12 ? "#3f6e15" : "#d6d0c4"}
+              fill={scrollProgress >= 0.12 ? "#138443" : "#E2E8E4"}
               className="transition-colors duration-300"
             />
             <circle
               cx="540"
               cy="280"
               r="6"
-              fill={scrollProgress >= 0.38 ? "#3f6e15" : "#d6d0c4"}
+              fill={scrollProgress >= 0.38 ? "#138443" : "#E2E8E4"}
               className="transition-colors duration-300"
             />
             <circle
               cx="460"
               cy="500"
               r="6"
-              fill={scrollProgress >= 0.62 ? "#3f6e15" : "#d6d0c4"}
+              fill={scrollProgress >= 0.62 ? "#138443" : "#E2E8E4"}
               className="transition-colors duration-300"
             />
             <circle
               cx="540"
               cy="680"
               r="6"
-              fill={scrollProgress >= 0.84 ? "#3f6e15" : "#d6d0c4"}
+              fill={scrollProgress >= 0.84 ? "#138443" : "#E2E8E4"}
               className="transition-colors duration-300"
             />
 
@@ -314,7 +314,7 @@ export default function BookingProcessSection() {
                 transform={`translate(${beaconPos.x}, ${beaconPos.y})`}
                 className="transition-transform duration-75 ease-out"
               >
-                <circle r="12" fill="#3f6e15" fillOpacity="0.25">
+                <circle r="12" fill="#138443" fillOpacity="0.25">
                   <animate
                     attributeName="r"
                     values="10;18;10"
@@ -328,7 +328,7 @@ export default function BookingProcessSection() {
                     repeatCount="indefinite"
                   />
                 </circle>
-                <circle r="5.5" fill="#3f6e15" stroke="#ffffff" strokeWidth="2" />
+                <circle r="5.5" fill="#138443" stroke="#ffffff" strokeWidth="2" />
               </g>
             )}
           </svg>
@@ -339,7 +339,7 @@ export default function BookingProcessSection() {
             className="lg:hidden absolute left-6 sm:left-8 top-8 bottom-8 w-[2px] bg-stone-200 z-0"
           >
             <div
-              className="w-full bg-[#3f6e15] transition-all duration-100 ease-out"
+              className="w-full bg-[#138443] transition-all duration-100 ease-out"
               style={{ height: `${Math.round(scrollProgress * 100)}%` }}
             />
           </div>
@@ -362,15 +362,15 @@ export default function BookingProcessSection() {
                   <div
                     className={`relative rounded-2xl bg-white/95 lg:backdrop-blur-md p-6 sm:p-8 border transition-all duration-300 flex flex-col justify-between h-full pl-14 sm:pl-16 lg:pl-8 ${
                       isPassed
-                        ? "border-[#3f6e15]/45 shadow-[0_12px_32px_rgba(63,110,21,0.12)] -translate-y-1"
-                        : "border-[#e7e3dc] shadow-[0_6px_24px_rgba(0,0,0,0.05)] hover:shadow-xl hover:border-stone-300"
+                        ? "border-[#138443]/45 shadow-[0_12px_32px_rgba(63,110,21,0.12)] -translate-y-1"
+                        : "border-[#E2E8E4] shadow-[0_6px_24px_rgba(0,0,0,0.05)] hover:shadow-xl hover:border-stone-300"
                     }`}
                   >
                     {/* Mobile waypoint marker */}
                     <div
-                      className={`lg:hidden absolute -left-6 sm:-left-8 top-7 w-6 h-6 rounded-full flex items-center justify-center font-bold text-[10px] shadow-sm ring-4 ring-[#f8f7f4] transition-all duration-300 ${
+                      className={`lg:hidden absolute -left-6 sm:-left-8 top-7 w-6 h-6 rounded-full flex items-center justify-center font-bold text-[10px] shadow-sm ring-4 ring-[#F9FAF9] transition-all duration-300 ${
                         isPassed
-                          ? "bg-[#3f6e15] text-white scale-110"
+                          ? "bg-[#138443] text-white scale-110"
                           : "bg-stone-300 text-stone-700"
                       }`}
                     >
@@ -384,8 +384,8 @@ export default function BookingProcessSection() {
                           <div
                             className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 shadow-xs shrink-0 ${
                               isPassed
-                                ? "bg-[#3f6e15] text-white shadow-md shadow-[#3f6e15]/25 scale-105"
-                                : "bg-stone-100 text-[#111827] group-hover:bg-[#3f6e15] group-hover:text-white"
+                                ? "bg-[#138443] text-white shadow-md shadow-[#138443]/25 scale-105"
+                                : "bg-stone-100 text-[#111827] group-hover:bg-[#138443] group-hover:text-white"
                             }`}
                           >
                             <Icon className="w-5 h-5 stroke-[2] transition-transform duration-300 group-hover:scale-110" />
@@ -393,7 +393,7 @@ export default function BookingProcessSection() {
                           <div>
                             <span
                               className={`block text-[11px] font-bold tracking-widest uppercase transition-colors duration-300 ${
-                                isPassed ? "text-[#3f6e15]" : "text-stone-400"
+                                isPassed ? "text-[#138443]" : "text-stone-400"
                               }`}
                             >
                               {item.altitude}
@@ -408,8 +408,8 @@ export default function BookingProcessSection() {
                         <span
                           className={`font-heading font-black text-4xl sm:text-5xl transition-colors duration-300 tabular-nums select-none leading-none ${
                             isPassed
-                              ? "text-[#3f6e15]/35 scale-105"
-                              : "text-stone-200 group-hover:text-[#3f6e15]/25"
+                              ? "text-[#138443]/35 scale-105"
+                              : "text-stone-200 group-hover:text-[#138443]/25"
                           }`}
                         >
                           {item.step}
@@ -434,7 +434,7 @@ export default function BookingProcessSection() {
                       <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111827] tracking-wide">
                         <CheckCircle2
                           className={`w-4 h-4 shrink-0 transition-colors ${
-                            isPassed ? "text-[#3f6e15]" : "text-stone-400"
+                            isPassed ? "text-[#138443]" : "text-stone-400"
                           }`}
                         />
                         <span>{item.badge}</span>
@@ -443,8 +443,8 @@ export default function BookingProcessSection() {
                       <span
                         className={`h-[2px] transition-all duration-300 rounded-full ${
                           isPassed
-                            ? "w-10 bg-[#3f6e15]"
-                            : "w-5 bg-stone-200 group-hover:bg-[#3f6e15] group-hover:w-8"
+                            ? "w-10 bg-[#138443]"
+                            : "w-5 bg-stone-200 group-hover:bg-[#138443] group-hover:w-8"
                         }`}
                       />
                     </div>
@@ -460,21 +460,21 @@ export default function BookingProcessSection() {
           {/* Trust points */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 w-full lg:w-auto">
             <div className="flex items-center gap-2.5">
-              <ShieldCheck className="w-5 h-5 text-emerald-600 shrink-0" />
+              <ShieldCheck className="w-5 h-5 text-[#138443] shrink-0" />
               <span className="text-xs font-semibold text-[#111827]">
                 Licensed TAAN &amp; NMA
               </span>
             </div>
 
             <div className="flex items-center gap-2.5">
-              <CalendarCheck className="w-5 h-5 text-[#3f6e15] shrink-0" />
+              <CalendarCheck className="w-5 h-5 text-[#138443] shrink-0" />
               <span className="text-xs font-semibold text-[#111827]">
                 Free Date Rescheduling
               </span>
             </div>
 
             <div className="flex items-center gap-2.5">
-              <Lock className="w-5 h-5 text-[#3f6e15] shrink-0" />
+              <Lock className="w-5 h-5 text-[#138443] shrink-0" />
               <span className="text-xs font-semibold text-[#111827]">
                 100% Protected Deposit
               </span>
@@ -492,7 +492,7 @@ export default function BookingProcessSection() {
           <div className="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto shrink-0">
             <Link
               href="/contact"
-              className="w-full sm:w-auto px-7 py-3 rounded-full bg-[#3f6e15] hover:bg-[#315710] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all duration-200 shadow-sm hover:shadow-md cursor-pointer active:scale-[0.98]"
+              className="w-full sm:w-auto px-7 py-3 rounded-full bg-[#138443] hover:bg-[#0D5C2E] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all duration-200 shadow-sm hover:shadow-md cursor-pointer active:scale-[0.98]"
             >
               <Sparkles className="w-4 h-4" />
               <span>Start Planning Your Trek</span>
@@ -501,10 +501,10 @@ export default function BookingProcessSection() {
 
             <Link
               href="/destinations"
-              className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-[#3f6e15]/25 bg-white pl-5 pr-2 py-2 text-[13px] font-semibold text-[#111827] shadow-[0_6px_18px_-10px_rgba(28,25,23,0.22)] transition-all duration-200 hover:border-[#3f6e15] hover:bg-[#3f6e15] hover:text-white hover:shadow-[0_12px_26px_-10px_rgba(63,110,21,0.42)] active:scale-[0.98]"
+              className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-[#138443]/25 bg-white pl-5 pr-2 py-2 text-[13px] font-semibold text-[#111827] shadow-[0_6px_18px_-10px_rgba(28,25,23,0.22)] transition-all duration-200 hover:border-[#138443] hover:bg-[#138443] hover:text-white hover:shadow-[0_12px_26px_-10px_rgba(63,110,21,0.42)] active:scale-[0.98]"
             >
               <span>Explore All Routes</span>
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#3f6e15]/10 text-[#3f6e15] transition-all duration-200 group-hover:bg-white/20 group-hover:text-white group-hover:translate-x-0.5">
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#138443]/10 text-[#138443] transition-all duration-200 group-hover:bg-white/20 group-hover:text-white group-hover:translate-x-0.5">
                 <ArrowRight className="w-3.5 h-3.5 stroke-[2]" />
               </span>
             </Link>

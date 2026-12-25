@@ -21,7 +21,7 @@ export default function JourneyPeopleSection({
   return (
     <section
       aria-label="The People Behind Your Journey"
-      className="relative w-full bg-white py-12 sm:py-14 lg:py-16 border-b border-[#e7e3dc] overflow-hidden"
+      className="relative w-full bg-white py-12 sm:py-14 lg:py-16 border-b border-[#E2E8E4] overflow-hidden"
     >
       <div className="max-w-4xl mx-auto px-6 text-center">
         <ScrollReveal direction="up" distance={24}>
@@ -42,7 +42,7 @@ export default function JourneyPeopleSection({
           <div className="mt-8 sm:mt-10 grid grid-cols-3 gap-4 sm:gap-12 max-w-2xl mx-auto tabular-nums">
             {stats.map((item) => (
               <div key={item.label} className="group text-center cursor-default">
-                <div className="font-serif text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#111827] group-hover:text-[#3f6e15] transition-colors duration-300">
+                <div className="font-serif text-2xl sm:text-3xl lg:text-[34px] font-bold text-[#111827] group-hover:text-[#138443] transition-colors duration-300">
                   <AnimatedCounter target={item.target} suffix={item.suffix} />
                 </div>
                 <div className="mt-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-[#374151]">

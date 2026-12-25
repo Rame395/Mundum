@@ -194,7 +194,7 @@ export default function CompanyStatsAboutSection({
               className="group flex flex-col items-center text-center"
             >
               <div className="flex h-[90px] w-[90px] sm:h-[98px] sm:w-[98px] items-center justify-center rounded-full border border-[#ededeb] bg-white p-1.5 transition-transform duration-300 group-hover:-translate-y-0.5">
-                <div className="flex h-full w-full items-center justify-center rounded-full bg-[#f4f4f4] transition-colors duration-300 group-hover:bg-[#eaf6ef]/75">
+                <div className="flex h-full w-full items-center justify-center rounded-full bg-[#f4f4f4] transition-colors duration-300 group-hover:bg-[#F4F9F6]/75">
                   {item.icon}
                 </div>
               </div>
@@ -236,8 +236,8 @@ export default function CompanyStatsAboutSection({
               />
               <div className="flex flex-col leading-none">
                 <span className="font-heading font-black uppercase text-[24px] sm:text-[29px] tracking-[0.01em]">
-                  <span className="text-[#1b564a]">MUNDUM </span>
-                  <span className="text-[#d4943a]">TRAVELS</span>
+                  <span className="text-[#138443]">MUNDUM </span>
+                  <span className="text-[#F47716]">TRAVELS</span>
                 </span>
                 <span className="mt-1.5 text-[12px] sm:text-[13px] font-bold uppercase tracking-[0.14em] text-[#1e1915]">
                   THE RESPONSIBLE EXPLORERS
@@ -257,7 +257,7 @@ export default function CompanyStatsAboutSection({
             <div className="pt-1">
               <Link
                 href="/about"
-                className="inline-flex items-center justify-center rounded-[5px] bg-[#d4943a] hover:bg-[#b3751e] px-7 py-3.5 text-[12.5px] font-bold uppercase tracking-[0.08em] text-white transition-colors"
+                className="inline-flex items-center justify-center rounded-[5px] bg-[#F47716] hover:bg-[#C94E12] px-7 py-3.5 text-[12.5px] font-bold uppercase tracking-[0.08em] text-white transition-colors"
               >
                 About Company
               </Link>

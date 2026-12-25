@@ -55,21 +55,21 @@ export default function TrustedPartnersSection() {
   return (
     <section
       aria-labelledby="trusted-partners-heading"
-      className="relative z-30 w-full bg-[#f5fbf7] border-t border-[#d7ebe0]"
+      className="relative z-30 w-full bg-[#F4F9F6] border-t border-[#DCE9E1]"
     >
       <div className="max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-16 lg:py-18">
         <ScrollReveal direction="up" distance={18}>
           <div className="text-center max-w-4xl mx-auto">
-            <span className="inline-flex items-center gap-2 text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-[#1b564a] mb-2">
-              <span className="h-[2px] w-5 rounded-full bg-[#d4943a]" />
-              Trusted by the Best
-              <span className="h-[2px] w-5 rounded-full bg-[#d4943a]" />
+            <span className="inline-flex items-center gap-2 text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-[#138443] mb-2">
+              <span className="h-[2px] w-5 rounded-full bg-[#F47716]" />
+              Official Affiliations
+              <span className="h-[2px] w-5 rounded-full bg-[#F47716]" />
             </span>
             <h2
               id="trusted-partners-heading"
               className="font-heading font-extrabold text-[#1e1915] text-[clamp(1.5rem,2.9vw,2.45rem)] leading-[1.15] tracking-[-0.02em]"
             >
-              Our Trusted <span className="text-[#d4943a]">Partners</span>
+              Associated <span className="text-[#F47716]">With</span>
             </h2>
           </div>
         </ScrollReveal>
@@ -103,7 +103,7 @@ export default function TrustedPartnersSection() {
         <div className="mt-10 text-center">
           <Link
             href="/legal-documents"
-            className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#1b564a] hover:text-[#d4943a] transition-colors"
+            className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#138443] hover:text-[#F47716] transition-colors"
           >
             <span>View Official Licenses &amp; Registration Documents</span>
             <ArrowRight className="h-3.5 w-3.5 shrink-0" />

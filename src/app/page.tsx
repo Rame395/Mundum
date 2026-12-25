@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import BestSellingPackagesSection from "@/components/home/BestSellingPackagesSection";
 import ClientReviewsSection from "@/components/home/ClientReviewsSection";
 import CompanyStatsAboutSection from "@/components/home/CompanyStatsAboutSection";
+import DestinationSectionsShowcase from "@/components/home/DestinationSectionsShowcase";
 import DestinationsShowcase from "@/components/home/DestinationsShowcase";
 import HomeFaqSection from "@/components/home/HomeFaqSection";
 import LatestBlogSection from "@/components/home/LatestBlogSection";
@@ -23,11 +24,14 @@ import { buildFaqJsonLd, buildHomeJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildPageMetadata("/", {
-    title: "Mundum Travels | Nepal Trekking & Himalayan Expeditions",
+    title: "Mundum Travels | Nepal Trekking, Tours, Kailash Yatra & Bhutan",
     keywords: [
       "Mundum Travels",
       "Mundum Travel",
       "Nepal trekking",
+      "Nepal Tour",
+      "Kailash Mansarovar Yatra",
+      "Bhutan Tours",
       "Himalayan expeditions",
       "Everest Base Camp Trek",
       "Annapurna Circuit",
@@ -155,6 +159,9 @@ export default async function HomePage() {
 
       {/* SECTION 1D: BEST SELLING PACKAGES GRID */}
       <BestSellingPackagesSection trips={spotlightTrips} />
+
+      {/* SECTION 1D-2: DEDICATED PILLAR SECTIONS (NEPAL TREKKING, NEPAL TOUR, KAILASH, BHUTAN) */}
+      <DestinationSectionsShowcase trips={allTrips} />
 
       {/* SECTION 1E: POPULAR ACTIVITIES GRID (BACKEND CATEGORIES) */}
       <PopularActivitiesSection

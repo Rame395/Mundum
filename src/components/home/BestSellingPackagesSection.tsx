@@ -88,22 +88,22 @@ export default function BestSellingPackagesSection({
   return (
     <section
       aria-labelledby="best-selling-packages-heading"
-      className="relative z-30 w-full bg-[#eaf6ef] border-t border-b border-[#cde4d6]/80"
+      className="relative z-30 w-full bg-[#F4F9F6] border-t border-b border-[#DCE9E1]/80"
     >
       <div className="max-w-[1220px] mx-auto px-4 sm:px-8 lg:px-10 py-10 sm:py-16 lg:py-20">
         <ScrollReveal direction="up" distance={20}>
           <div className="text-center max-w-3xl mx-auto">
-            <span className="inline-flex items-center gap-2 text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-[#1b564a] mb-2">
-              <span className="h-[2px] w-5 rounded-full bg-[#d4943a]" />
+            <span className="inline-flex items-center gap-2 text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-[#138443] mb-2">
+              <span className="h-[2px] w-5 rounded-full bg-[#F47716]" />
               Most Popular Journeys
-              <span className="h-[2px] w-5 rounded-full bg-[#d4943a]" />
+              <span className="h-[2px] w-5 rounded-full bg-[#F47716]" />
             </span>
             <h2
               id="best-selling-packages-heading"
               className="font-heading font-extrabold text-[#1e1915] text-[clamp(1.5rem,2.9vw,2.5rem)] leading-[1.15] tracking-[-0.02em]"
             >
               Our Best Selling{" "}
-              <span className="text-[#d4943a]">Packages</span>
+              <span className="text-[#F47716]">Packages</span>
             </h2>
             <p className="mt-2 text-[13.5px] sm:text-[15.5px] text-[#4a423a]">
               Signature Himalayan treks and expeditions crafted with fixed departures and local expertise
@@ -126,9 +126,9 @@ export default function BestSellingPackagesSection({
                 key={trip.id}
                 className="w-[84vw] max-w-[332px] shrink-0 snap-start md:w-auto md:max-w-none"
               >
-                <article className="group h-full rounded-[18px] bg-white border border-[#cde4d6] hover:border-[#208048] shadow-[0_14px_34px_-22px_rgba(13,36,24,0.2)] hover:shadow-[0_24px_48px_-20px_rgba(20,94,53,0.24)] overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1">
+                <article className="group h-full rounded-[18px] bg-white border border-[#DCE9E1] hover:border-[#138443] shadow-[0_14px_34px_-22px_rgba(13,36,24,0.2)] hover:shadow-[0_24px_48px_-20px_rgba(20,94,53,0.24)] overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1">
                   {/* Top Photo Frame with Geographic Identity & Altitude */}
-                  <div className="relative h-[210px] sm:h-[245px] md:h-[260px] w-full overflow-hidden bg-[#0d2418]">
+                  <div className="relative h-[210px] sm:h-[245px] md:h-[260px] w-full overflow-hidden bg-[#072413]">
                     <Link
                       href={`/destinations/${trip.slug}`}
                       aria-label={trip.name}
@@ -145,11 +145,11 @@ export default function BestSellingPackagesSection({
 
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#091c12]/85 via-[#091c12]/10 to-black/15"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#072413]/85 via-[#072413]/10 to-black/15"
                     />
 
                     {showBadge && (
-                      <span className="pointer-events-none absolute top-3.5 left-3.5 z-10 rounded-full bg-[#13382c]/80 backdrop-blur-md border border-white/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#ecc077]">
+                      <span className="pointer-events-none absolute top-3.5 left-3.5 z-10 rounded-full bg-[#0B3D20]/80 backdrop-blur-md border border-white/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#FDBA74]">
                         {idx === 0 ? "Signature Route" : "Most Popular"}
                       </span>
                     )}
@@ -165,7 +165,7 @@ export default function BestSellingPackagesSection({
                       aria-pressed={isSaved}
                       className={`absolute top-3 right-3 z-20 flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-sm transition-all cursor-pointer ${
                         isSaved
-                          ? "border-[#d4943a] bg-[#d4943a] text-white"
+                          ? "border-[#F47716] bg-[#F47716] text-white"
                           : "border-white/35 bg-black/30 hover:bg-black/50 text-white"
                       }`}
                     >
@@ -175,7 +175,7 @@ export default function BestSellingPackagesSection({
                     </button>
 
                     <div className="pointer-events-none absolute inset-x-3.5 bottom-3 z-10 flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1 text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#ecc077] truncate">
+                      <span className="inline-flex items-center gap-1 text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#FDBA74] truncate">
                         <MapPin className="h-3 w-3 shrink-0" />
                         <span className="truncate">
                           {trip.area || "Nepal Himalaya"}
@@ -184,7 +184,7 @@ export default function BestSellingPackagesSection({
 
                       {trip.maxAltitude > 0 && (
                         <span className="inline-flex items-center gap-1 rounded-full bg-black/45 backdrop-blur-xs border border-white/15 px-2 py-0.5 text-[10.5px] font-semibold text-white tabular-nums shrink-0">
-                          <Mountain className="h-3 w-3 text-[#ecc077]" />
+                          <Mountain className="h-3 w-3 text-[#FDBA74]" />
                           <span>
                             {trip.maxAltitude.toLocaleString("en-US")} m
                           </span>
@@ -196,7 +196,7 @@ export default function BestSellingPackagesSection({
                   {/* Clean Structured White Editorial Body */}
                   <div className="p-4 sm:p-5 flex-1 flex flex-col">
                     <Link href={`/destinations/${trip.slug}`}>
-                      <h3 className="font-heading font-bold text-[16.5px] sm:text-[18.5px] text-[#1e1915] group-hover:text-[#1b564a] transition-colors leading-[1.28] line-clamp-2">
+                      <h3 className="font-heading font-bold text-[16.5px] sm:text-[18.5px] text-[#1e1915] group-hover:text-[#138443] transition-colors leading-[1.28] line-clamp-2">
                         {trip.name}
                       </h3>
                     </Link>
@@ -208,24 +208,24 @@ export default function BestSellingPackagesSection({
                     )}
 
                     <div className="mt-3 flex flex-wrap items-center gap-2 text-[11.5px] font-semibold">
-                      <span className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#f2f8f4] border border-[#dcece2] px-2.5 py-1 text-[#1b564a]">
-                        <Calendar className="h-3.5 w-3.5 text-[#208048] shrink-0" />
+                      <span className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#F4F9F6] border border-[#E6EFEA] px-2.5 py-1 text-[#138443]">
+                        <Calendar className="h-3.5 w-3.5 text-[#138443] shrink-0" />
                         <span>
                           {trip.days} {trip.days === 1 ? "Day" : "Days"}
                         </span>
                       </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#fdf7ec] border border-[#eed7b4]/70 px-2.5 py-1 text-[#9a6315]">
-                        <BarChart2 className="h-3.5 w-3.5 text-[#d4943a] shrink-0" />
+                      <span className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#FFF6EE] border border-[#FCD9B6]/70 px-2.5 py-1 text-[#C94E12]">
+                        <BarChart2 className="h-3.5 w-3.5 text-[#F47716] shrink-0" />
                         <span>{trip.difficulty || "Moderate"}</span>
                       </span>
                     </div>
 
-                    <div className="mt-auto pt-3.5 mt-3.5 border-t border-[#e8f1ec] flex items-center justify-between gap-2">
+                    <div className="mt-auto pt-3.5 mt-3.5 border-t border-[#DCE9E1] flex items-center justify-between gap-2">
                       <div>
                         <span className="block text-[9.5px] font-bold uppercase tracking-[0.14em] text-[#7a7065]">
                           From
                         </span>
-                        <p className="font-heading font-extrabold text-[17px] sm:text-[19px] text-[#13382c] tabular-nums leading-tight">
+                        <p className="font-heading font-extrabold text-[17px] sm:text-[19px] text-[#0B3D20] tabular-nums leading-tight">
                           US$ {usdPrice.toLocaleString("en-US")}{" "}
                           <span className="font-sans font-normal text-[11px] text-[#6b6258]">
                             / person
@@ -235,7 +235,7 @@ export default function BestSellingPackagesSection({
 
                       <Link
                         href={`/destinations/${trip.slug}`}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#eaf6ef] group-hover:bg-[#208048] text-[#1b564a] group-hover:text-white px-3.5 py-2 text-[12px] font-bold transition-colors shrink-0"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#F4F9F6] group-hover:bg-[#138443] text-[#138443] group-hover:text-white px-3.5 py-2 text-[12px] font-bold transition-colors shrink-0"
                       >
                         <span>View Trip</span>
                         <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -251,7 +251,7 @@ export default function BestSellingPackagesSection({
         <div className="mt-7 sm:mt-10 text-center">
           <Link
             href="/destinations"
-            className="inline-flex items-center gap-2 rounded-full bg-[#13382c] hover:bg-[#208048] px-6 py-3 text-[13px] font-semibold text-white shadow-sm transition-colors"
+            className="inline-flex items-center gap-2 rounded-full bg-[#0B3D20] hover:bg-[#138443] px-6 py-3 text-[13px] font-semibold text-white shadow-sm transition-colors"
           >
             <span>Explore All Packages</span>
             <ArrowRight className="h-4 w-4 shrink-0" />

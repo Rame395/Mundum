@@ -264,12 +264,12 @@ export default function CategoryTripsShowcase({
   return (
     <section
       aria-label="Explore Nepal Adventures"
-      className="relative z-30 w-full bg-white pt-10 pb-12 sm:pt-12 sm:pb-14 lg:pt-14 lg:pb-16 border-b border-[#e7e3dc]"
+      className="relative z-30 w-full bg-white pt-10 pb-12 sm:pt-12 sm:pb-14 lg:pt-14 lg:pb-16 border-b border-[#E2E8E4]"
     >
       <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
         {/* Centered Header Matching Selected High Routes Scale */}
         <div className="max-w-2xl mx-auto text-center space-y-2.5 mb-8">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#3f6e15]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#138443]">
             Signature Collections
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold text-[#111827] tracking-wide uppercase leading-tight">
@@ -283,7 +283,7 @@ export default function CategoryTripsShowcase({
 
         {/* Responsive Category Tab Bar (2x2 clean grid on mobile, underline tabs on sm+) */}
         <div className="relative mb-6 sm:mb-8">
-            <div className="flex items-end justify-between gap-4 sm:border-b sm:border-[#e7e3dc]">
+            <div className="flex items-end justify-between gap-4 sm:border-b sm:border-[#E2E8E4]">
               <div
                 role="tablist"
                 aria-label="Adventure categories"
@@ -298,17 +298,17 @@ export default function CategoryTripsShowcase({
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => handleSelectTab(tab.key)}
-                      className={`group relative flex items-center justify-between sm:justify-center gap-2 rounded-[10px] sm:rounded-none border sm:border-0 px-3 py-2.5 sm:px-1 sm:pb-3 sm:pt-1 text-left sm:text-center text-[13px] sm:text-[15px] font-sans font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3f6e15] cursor-pointer ${
+                      className={`group relative flex items-center justify-between sm:justify-center gap-2 rounded-[10px] sm:rounded-none border sm:border-0 px-3 py-2.5 sm:px-1 sm:pb-3 sm:pt-1 text-left sm:text-center text-[13px] sm:text-[15px] font-sans font-semibold transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#138443] cursor-pointer ${
                         isActive
-                          ? "border-[#3f6e15] bg-[#3f6e15]/[0.06] sm:bg-transparent text-[#111827]"
-                          : "border-[#e7e3dc] bg-[#faf9f6] sm:bg-transparent text-[#1f2937] sm:text-[#1f2937] hover:text-[#111827]"
+                          ? "border-[#138443] bg-[#138443]/[0.06] sm:bg-transparent text-[#111827]"
+                          : "border-[#E2E8E4] bg-[#F9FAF9] sm:bg-transparent text-[#1f2937] sm:text-[#1f2937] hover:text-[#111827]"
                       }`}
                     >
                       <span className="inline-flex items-center gap-1.5 sm:gap-2 min-w-0">
                         {tab.renderIcon(
                           `w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0 transition-colors duration-200 ${
                             isActive
-                              ? "text-[#3f6e15]"
+                              ? "text-[#138443]"
                               : "text-[#374151] group-hover:text-[#111827]"
                           }`
                         )}
@@ -321,7 +321,7 @@ export default function CategoryTripsShowcase({
                       <span
                         aria-hidden="true"
                         className={`hidden sm:block absolute inset-x-0 -bottom-px h-[2px] transition-opacity duration-200 ${
-                          isActive ? "bg-[#3f6e15] opacity-100" : "opacity-0"
+                          isActive ? "bg-[#138443] opacity-100" : "opacity-0"
                         }`}
                       />
                     </button>
@@ -337,7 +337,7 @@ export default function CategoryTripsShowcase({
                     onClick={() => scrollByCard("prev")}
                     disabled={!canPrev}
                     aria-label="Previous routes"
-                    className="h-9 w-9 rounded-full border border-[#e7e3dc] bg-white text-[#1f1b16] shadow-[0_4px_12px_-6px_rgba(28,25,23,0.18)] flex items-center justify-center transition-all duration-200 hover:border-[#3f6e15] hover:bg-[#3f6e15] hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3f6e15] disabled:opacity-35 disabled:hover:border-[#e7e3dc] disabled:hover:bg-white disabled:hover:text-[#1f1b16] cursor-pointer"
+                    className="h-9 w-9 rounded-full border border-[#E2E8E4] bg-white text-[#1f1b16] shadow-[0_4px_12px_-6px_rgba(28,25,23,0.18)] flex items-center justify-center transition-all duration-200 hover:border-[#138443] hover:bg-[#138443] hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#138443] disabled:opacity-35 disabled:hover:border-[#E2E8E4] disabled:hover:bg-white disabled:hover:text-[#1f1b16] cursor-pointer"
                   >
                     <ArrowLeft className="w-4 h-4 stroke-[1.75]" />
                   </button>
@@ -346,7 +346,7 @@ export default function CategoryTripsShowcase({
                     onClick={() => scrollByCard("next")}
                     disabled={!canNext}
                     aria-label="Next routes"
-                    className="h-9 w-9 rounded-full border border-[#e7e3dc] bg-white text-[#1f1b16] shadow-[0_4px_12px_-6px_rgba(28,25,23,0.18)] flex items-center justify-center transition-all duration-200 hover:border-[#3f6e15] hover:bg-[#3f6e15] hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3f6e15] disabled:opacity-35 disabled:hover:border-[#e7e3dc] disabled:hover:bg-white disabled:hover:text-[#1f1b16] cursor-pointer"
+                    className="h-9 w-9 rounded-full border border-[#E2E8E4] bg-white text-[#1f1b16] shadow-[0_4px_12px_-6px_rgba(28,25,23,0.18)] flex items-center justify-center transition-all duration-200 hover:border-[#138443] hover:bg-[#138443] hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#138443] disabled:opacity-35 disabled:hover:border-[#E2E8E4] disabled:hover:bg-white disabled:hover:text-[#1f1b16] cursor-pointer"
                   >
                     <ArrowRight className="w-4 h-4 stroke-[1.75]" />
                   </button>
@@ -377,10 +377,10 @@ export default function CategoryTripsShowcase({
               return (
                 <article
                   key={trip.id}
-                  className="group w-[84vw] max-w-[340px] sm:max-w-none sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)] xl:w-[calc((100%-72px)/4)] shrink-0 snap-center sm:snap-start rounded-[12px] border border-[#e7e3dc] bg-white overflow-hidden transition-[border-color,box-shadow] duration-200 hover:border-[#cfc9be] hover:shadow-[0_12px_32px_-12px_rgba(31,27,22,0.14)] flex flex-col"
+                  className="group w-[84vw] max-w-[340px] sm:max-w-none sm:w-[calc((100%-24px)/2)] lg:w-[calc((100%-48px)/3)] xl:w-[calc((100%-72px)/4)] shrink-0 snap-center sm:snap-start rounded-[12px] border border-[#E2E8E4] bg-white overflow-hidden transition-[border-color,box-shadow] duration-200 hover:border-[#E2E8E4] hover:shadow-[0_12px_32px_-12px_rgba(31,27,22,0.14)] flex flex-col"
                 >
                   {/* Clean Route Photograph */}
-                  <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#f5f3ef]">
+                  <div className="relative aspect-[16/11] w-full overflow-hidden bg-[#F9FAF9]">
                     <Link
                       href={tripHref}
                       aria-label={trip.name}
@@ -398,13 +398,13 @@ export default function CategoryTripsShowcase({
 
                     {/* Subtle Price Pill + Optional Rating */}
                     <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between gap-2">
-                      <span className="rounded-[6px] bg-[#071018]/78 backdrop-blur-xs px-2.5 py-1 text-[12px] font-semibold text-white tabular-nums shadow-xs">
+                      <span className="rounded-[6px] bg-[#072413]/78 backdrop-blur-xs px-2.5 py-1 text-[12px] font-semibold text-white tabular-nums shadow-xs">
                         From {formatPriceUsd(trip.price, trip.priceUsd)}
                       </span>
                       {avgRating && (
                         <span className="inline-flex items-center gap-1 rounded-[6px] bg-white/95 px-2 py-0.5 text-[11px] font-bold text-[#111827] tabular-nums shadow-xs">
                           <Star
-                            className="w-3 h-3 fill-amber-400 text-amber-400"
+                            className="w-3 h-3 fill-[#F47716] text-[#F47716]"
                             aria-hidden="true"
                           />
                           <span>{avgRating}</span>
@@ -424,12 +424,12 @@ export default function CategoryTripsShowcase({
                           : `Save ${trip.name}`
                       }
                       aria-pressed={isSaved}
-                      className="absolute top-3 right-3 h-8 w-8 rounded-full bg-white/95 lg:backdrop-blur-xs text-[#1f1b16] hover:bg-white shadow-[0_1px_4px_rgba(0,0,0,0.12)] flex items-center justify-center transition-[transform,background-color] duration-150 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3f6e15] cursor-pointer"
+                      className="absolute top-3 right-3 h-8 w-8 rounded-full bg-white/95 lg:backdrop-blur-xs text-[#1f1b16] hover:bg-white shadow-[0_1px_4px_rgba(0,0,0,0.12)] flex items-center justify-center transition-[transform,background-color] duration-150 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#138443] cursor-pointer"
                     >
                       <Heart
                         className={`w-4 h-4 stroke-[1.6] transition-colors duration-150 ${
                           isSaved
-                            ? "fill-[#3f6e15] text-[#3f6e15]"
+                            ? "fill-[#138443] text-[#138443]"
                             : "text-[#1f1b16]"
                         }`}
                       />
@@ -441,16 +441,16 @@ export default function CategoryTripsShowcase({
                     <div>
                       <Link
                         href={tripHref}
-                        className="block font-heading text-[18px] font-bold uppercase tracking-[0.02em] text-[#111827] leading-snug line-clamp-2 group-hover:text-[#3f6e15] transition-colors duration-200"
+                        className="block font-heading text-[18px] font-bold uppercase tracking-[0.02em] text-[#111827] leading-snug line-clamp-2 group-hover:text-[#138443] transition-colors duration-200"
                       >
                         {trip.name}
                       </Link>
 
                       {/* 3-Column Spec Strip (Elevation · Duration · Group Size) */}
-                      <div className="mt-3.5 pt-3 border-t border-[#f0ede7] grid grid-cols-3 gap-2 text-center">
+                      <div className="mt-3.5 pt-3 border-t border-[#F9FAF9] grid grid-cols-3 gap-2 text-center">
                         <div>
                           <div className="flex items-center justify-center gap-1 text-[11px] font-medium text-[#57534d]">
-                            <TrendingUp className="w-3.5 h-3.5 text-[#3f6e15] shrink-0" />
+                            <TrendingUp className="w-3.5 h-3.5 text-[#138443] shrink-0" />
                             <span>Elevation</span>
                           </div>
                           <p className="mt-1 text-[13px] font-semibold text-[#111827] tabular-nums">
@@ -460,9 +460,9 @@ export default function CategoryTripsShowcase({
                           </p>
                         </div>
 
-                        <div className="border-x border-[#f0ede7] px-1">
+                        <div className="border-x border-[#F9FAF9] px-1">
                           <div className="flex items-center justify-center gap-1 text-[11px] font-medium text-[#57534d]">
-                            <Clock className="w-3.5 h-3.5 text-[#3f6e15] shrink-0" />
+                            <Clock className="w-3.5 h-3.5 text-[#138443] shrink-0" />
                             <span>Duration</span>
                           </div>
                           <p className="mt-1 text-[13px] font-semibold text-[#111827] tabular-nums">
@@ -472,7 +472,7 @@ export default function CategoryTripsShowcase({
 
                         <div>
                           <div className="flex items-center justify-center gap-1 text-[11px] font-medium text-[#57534d]">
-                            <Users className="w-3.5 h-3.5 text-[#3f6e15] shrink-0" />
+                            <Users className="w-3.5 h-3.5 text-[#138443] shrink-0" />
                             <span>Group</span>
                           </div>
                           <p className="mt-1 text-[13px] font-semibold text-[#111827] tabular-nums">
@@ -486,13 +486,13 @@ export default function CategoryTripsShowcase({
                     <div className="grid grid-cols-2 gap-2.5 pt-1">
                       <Link
                         href={tripHref}
-                        className="inline-flex h-9 items-center justify-center rounded-full border border-[#3f6e15] bg-white px-3 text-[12.5px] font-semibold text-[#3f6e15] hover:bg-[#f4f8ee] transition-colors whitespace-nowrap"
+                        className="inline-flex h-9 items-center justify-center rounded-full border border-[#138443] bg-white px-3 text-[12.5px] font-semibold text-[#138443] hover:bg-[#F4F9F6] transition-colors whitespace-nowrap"
                       >
                         View Details
                       </Link>
                       <Link
                         href={`${tripHref}#booking`}
-                        className="inline-flex h-9 items-center justify-center rounded-full bg-[#3f6e15] hover:bg-[#315710] px-3 text-[12.5px] font-semibold text-white shadow-xs transition-colors whitespace-nowrap"
+                        className="inline-flex h-9 items-center justify-center rounded-full bg-[#138443] hover:bg-[#0D5C2E] px-3 text-[12.5px] font-semibold text-white shadow-xs transition-colors whitespace-nowrap"
                       >
                         Book Now
                       </Link>
@@ -513,7 +513,7 @@ export default function CategoryTripsShowcase({
                 onClick={() => scrollByCard("prev")}
                 disabled={!canPrev}
                 aria-label="Previous routes"
-                className="h-8 w-8 rounded-full border border-[#e7e3dc] bg-white text-[#1f1b16] shadow-[0_4px_12px_-6px_rgba(28,25,23,0.18)] flex items-center justify-center transition-all duration-200 hover:border-[#3f6e15] hover:bg-[#3f6e15] hover:text-white active:scale-95 disabled:opacity-35 disabled:hover:border-[#e7e3dc] disabled:hover:bg-white disabled:hover:text-[#1f1b16] cursor-pointer"
+                className="h-8 w-8 rounded-full border border-[#E2E8E4] bg-white text-[#1f1b16] shadow-[0_4px_12px_-6px_rgba(28,25,23,0.18)] flex items-center justify-center transition-all duration-200 hover:border-[#138443] hover:bg-[#138443] hover:text-white active:scale-95 disabled:opacity-35 disabled:hover:border-[#E2E8E4] disabled:hover:bg-white disabled:hover:text-[#1f1b16] cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5 stroke-[1.75]" />
               </button>
@@ -527,8 +527,8 @@ export default function CategoryTripsShowcase({
                     onClick={() => scrollToCard(idx)}
                     className={`h-2 rounded-full transition-all duration-200 cursor-pointer ${
                       activeCardIdx === idx
-                        ? "w-6 bg-[#3f6e15]"
-                        : "w-2 bg-[#d6d1c7]"
+                        ? "w-6 bg-[#138443]"
+                        : "w-2 bg-[#E2E8E4]"
                     }`}
                   />
                 ))}
@@ -539,7 +539,7 @@ export default function CategoryTripsShowcase({
                 onClick={() => scrollByCard("next")}
                 disabled={!canNext}
                 aria-label="Next routes"
-                className="h-8 w-8 rounded-full border border-[#e7e3dc] bg-white text-[#1f1b16] shadow-[0_4px_12px_-6px_rgba(28,25,23,0.18)] flex items-center justify-center transition-all duration-200 hover:border-[#3f6e15] hover:bg-[#3f6e15] hover:text-white active:scale-95 disabled:opacity-35 disabled:hover:border-[#e7e3dc] disabled:hover:bg-white disabled:hover:text-[#1f1b16] cursor-pointer"
+                className="h-8 w-8 rounded-full border border-[#E2E8E4] bg-white text-[#1f1b16] shadow-[0_4px_12px_-6px_rgba(28,25,23,0.18)] flex items-center justify-center transition-all duration-200 hover:border-[#138443] hover:bg-[#138443] hover:text-white active:scale-95 disabled:opacity-35 disabled:hover:border-[#E2E8E4] disabled:hover:bg-white disabled:hover:text-[#1f1b16] cursor-pointer"
               >
                 <ArrowRight className="w-3.5 h-3.5 stroke-[1.75]" />
               </button>
@@ -548,13 +548,13 @@ export default function CategoryTripsShowcase({
 
           <Link
             href={activeTab.href}
-            className="group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-[#3f6e15]/25 bg-white pl-5 pr-2 py-2 text-[13px] font-semibold text-[#1c1917] shadow-[0_6px_18px_-10px_rgba(28,25,23,0.22)] transition-all duration-200 hover:border-[#3f6e15] hover:bg-[#3f6e15] hover:text-white hover:shadow-[0_12px_26px_-10px_rgba(63,110,21,0.42)] active:scale-[0.98]"
+            className="group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-[#138443]/25 bg-white pl-5 pr-2 py-2 text-[13px] font-semibold text-[#1c1917] shadow-[0_6px_18px_-10px_rgba(28,25,23,0.22)] transition-all duration-200 hover:border-[#138443] hover:bg-[#138443] hover:text-white hover:shadow-[0_12px_26px_-10px_rgba(63,110,21,0.42)] active:scale-[0.98]"
           >
             <span>View all {activeTab.ctaLabel}</span>
-            <span className="rounded-full bg-[#3f6e15]/10 px-2 py-0.5 text-[11px] font-bold text-[#3f6e15] tabular-nums transition-colors duration-200 group-hover:bg-white/20 group-hover:text-white">
+            <span className="rounded-full bg-[#138443]/10 px-2 py-0.5 text-[11px] font-bold text-[#138443] tabular-nums transition-colors duration-200 group-hover:bg-white/20 group-hover:text-white">
               {activeTrips.length}
             </span>
-            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#3f6e15]/10 text-[#3f6e15] transition-all duration-200 group-hover:bg-white/20 group-hover:text-white group-hover:translate-x-0.5">
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#138443]/10 text-[#138443] transition-all duration-200 group-hover:bg-white/20 group-hover:text-white group-hover:translate-x-0.5">
               <ArrowRight className="w-3.5 h-3.5 stroke-[2]" />
             </span>
           </Link>

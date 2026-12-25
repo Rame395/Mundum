@@ -71,7 +71,7 @@ export default function HomeFaqSection({ faqs, settings }: HomeFaqSectionProps) 
 
   const [openId, setOpenId] = useState<string | null>(items[0]?.id ?? null);
 
-  const whatsappDigits = (settings.whatsappNumber || "+9779800000000").replace(
+  const whatsappDigits = (settings.whatsappNumber || "+9779851137860").replace(
     /[^\d]/g,
     ""
   );
@@ -86,24 +86,25 @@ export default function HomeFaqSection({ faqs, settings }: HomeFaqSectionProps) 
 
   return (
     <section
+      id="faq"
       aria-labelledby="home-faq-heading"
-      className="relative z-30 w-full bg-white border-t border-[#cde4d6]/80"
+      className="relative z-30 w-full bg-white border-t border-[#DCE9E1]/80"
     >
       <div className="max-w-[960px] mx-auto px-4 sm:px-8 py-10 sm:py-16 lg:py-20">
         {/* Consistent Mundum Heading Pattern */}
         <ScrollReveal direction="up" distance={20}>
           <div className="text-center max-w-4xl mx-auto">
-            <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#1b564a] mb-2.5">
-              <span className="h-[2px] w-5 rounded-full bg-[#d4943a]" />
+            <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#138443] mb-2.5">
+              <span className="h-[2px] w-5 rounded-full bg-[#F47716]" />
               Before You Trek
-              <span className="h-[2px] w-5 rounded-full bg-[#d4943a]" />
+              <span className="h-[2px] w-5 rounded-full bg-[#F47716]" />
             </span>
             <h2
               id="home-faq-heading"
               className="font-heading font-extrabold text-[#1e1915] text-[clamp(1.65rem,2.9vw,2.5rem)] leading-[1.15] tracking-[-0.02em]"
             >
               Frequently Asked{" "}
-              <span className="text-[#d4943a]">Questions</span>
+              <span className="text-[#F47716]">Questions</span>
             </h2>
             <p className="mt-2.5 max-w-2xl mx-auto text-[14.5px] sm:text-[15.5px] text-[#4a423a]">
               Permits, fitness, best season, gear — everything you need to know before you go.
@@ -120,8 +121,8 @@ export default function HomeFaqSection({ faqs, settings }: HomeFaqSectionProps) 
                 key={faq.id}
                 className={`rounded-[12px] border transition-colors duration-200 ${
                   isOpen
-                    ? "border-[#d4943a]/70 bg-[#f7fcf9] shadow-[0_10px_26px_-18px_rgba(212,148,58,0.28)]"
-                    : "border-[#cde4d6] bg-[#eaf6ef]/55 hover:border-[#1b564a]/40 hover:bg-[#eaf6ef]"
+                    ? "border-[#F47716]/70 bg-[#F8FBF9] shadow-[0_10px_26px_-18px_rgba(244,119,22,0.28)]"
+                    : "border-[#DCE9E1] bg-[#F4F9F6]/55 hover:border-[#138443]/40 hover:bg-[#F4F9F6]"
                 }`}
               >
                 <button
@@ -133,7 +134,7 @@ export default function HomeFaqSection({ faqs, settings }: HomeFaqSectionProps) 
                 >
                   <span
                     className={`font-heading font-bold text-[15px] sm:text-[16px] leading-snug transition-colors ${
-                      isOpen ? "text-[#1b564a]" : "text-[#1e1915]"
+                      isOpen ? "text-[#138443]" : "text-[#1e1915]"
                     }`}
                   >
                     {faq.question}
@@ -141,7 +142,7 @@ export default function HomeFaqSection({ faqs, settings }: HomeFaqSectionProps) 
                   <ChevronDown
                     className={`h-4.5 w-4.5 shrink-0 transition-transform duration-200 ${
                       isOpen
-                        ? "rotate-180 text-[#d4943a]"
+                        ? "rotate-180 text-[#F47716]"
                         : "text-[#4a423a]"
                     }`}
                     aria-hidden="true"
@@ -151,7 +152,7 @@ export default function HomeFaqSection({ faqs, settings }: HomeFaqSectionProps) 
                 {isOpen && (
                   <div
                     id={`faq-panel-${faq.id}`}
-                    className="px-5 sm:px-6 pb-5 pt-0.5 text-[14px] sm:text-[14.5px] leading-[1.75] text-[#4a423a] whitespace-pre-line border-t border-[#dfeee5]"
+                    className="px-5 sm:px-6 pb-5 pt-0.5 text-[14px] sm:text-[14.5px] leading-[1.75] text-[#4a423a] whitespace-pre-line border-t border-[#E6EFEA]"
                   >
                     {faq.answer}
                   </div>
@@ -163,7 +164,7 @@ export default function HomeFaqSection({ faqs, settings }: HomeFaqSectionProps) 
 
         {/* Logo-Green Support Callout Card ("Still have questions?") */}
         <ScrollReveal direction="up" distance={18} delay={0.08}>
-          <div className="mt-8 sm:mt-10 rounded-[18px] border border-[#19673c] bg-gradient-to-r from-[#1b6e40] via-[#208048] to-[#19673c] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-[0_20px_44px_-20px_rgba(32,128,72,0.45)] text-white">
+          <div className="mt-8 sm:mt-10 rounded-[18px] border border-[#138443] bg-gradient-to-r from-[#138443] via-[#138443] to-[#138443] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-[0_20px_44px_-20px_rgba(32,128,72,0.45)] text-white">
             <div className="flex items-center gap-4">
               <div className="flex -space-x-3 shrink-0">
                 {[
@@ -173,7 +174,7 @@ export default function HomeFaqSection({ faqs, settings }: HomeFaqSectionProps) 
                 ].map((avatarSrc, idx) => (
                   <div
                     key={avatarSrc}
-                    className="relative h-11 w-11 rounded-full overflow-hidden ring-2 ring-[#208048] bg-[#134037]"
+                    className="relative h-11 w-11 rounded-full overflow-hidden ring-2 ring-[#138443] bg-[#0D5C2E]"
                   >
                     <Image
                       src={avatarSrc}
@@ -190,7 +191,7 @@ export default function HomeFaqSection({ faqs, settings }: HomeFaqSectionProps) 
                 <h3 className="font-heading font-bold text-[17px] sm:text-[19px] text-white leading-snug">
                   Still have questions?
                 </h3>
-                <p className="mt-0.5 text-[13.5px] text-[#e0f5ea]">
+                <p className="mt-0.5 text-[13.5px] text-[#F4F9F6]">
                   Our Kathmandu team replies within a day — usually much sooner.
                 </p>
               </div>
@@ -202,7 +203,7 @@ export default function HomeFaqSection({ faqs, settings }: HomeFaqSectionProps) 
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#d4943a] hover:bg-[#b3751e] px-5 py-3 text-[13px] font-semibold text-white shadow-sm transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F47716] hover:bg-[#C94E12] px-5 py-3 text-[13px] font-semibold text-white shadow-sm transition-colors"
                 >
                   <MessageCircle className="h-4 w-4 shrink-0" />
                   <span>Chat on WhatsApp</span>
@@ -210,7 +211,7 @@ export default function HomeFaqSection({ faqs, settings }: HomeFaqSectionProps) 
               ) : (
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#d4943a] hover:bg-[#b3751e] px-5 py-3 text-[13px] font-semibold text-white shadow-sm transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F47716] hover:bg-[#C94E12] px-5 py-3 text-[13px] font-semibold text-white shadow-sm transition-colors"
                 >
                   <MessageCircle className="h-4 w-4 shrink-0" />
                   <span>Ask Our Team</span>
@@ -219,7 +220,7 @@ export default function HomeFaqSection({ faqs, settings }: HomeFaqSectionProps) 
 
               <a
                 href={emailHref}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/15 hover:bg-white hover:text-[#1b6e40] px-5 py-3 text-[13px] font-semibold text-white transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/15 hover:bg-white hover:text-[#138443] px-5 py-3 text-[13px] font-semibold text-white transition-colors"
               >
                 <Mail className="h-4 w-4 shrink-0" />
                 <span>Email us</span>

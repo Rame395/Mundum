@@ -103,7 +103,7 @@ export function HomeEnquiryForm() {
                 onChange={(e) =>
                   setFormData({ ...formData, name: e.target.value })
                 }
-                className="w-full h-12 px-4 pr-11 rounded-xl border border-[#d6cfc2] bg-[#faf8f4] text-sm text-[#141c1f] placeholder-[#6c767a] focus:outline-none focus:border-[#0f4c54] focus:bg-white focus:ring-1 focus:ring-[#0f4c54] transition-colors"
+                className="w-full h-12 px-4 pr-11 rounded-xl border border-[#E2E8E4] bg-[#F9FAF9] text-sm text-[#072413] placeholder-[#6c767a] focus:outline-none focus:border-[#138443] focus:bg-white focus:ring-1 focus:ring-[#138443] transition-colors"
               />
               <User className="w-4 h-4 text-[#6c767a] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
@@ -126,7 +126,7 @@ export function HomeEnquiryForm() {
                 onChange={(e) =>
                   setFormData({ ...formData, email: e.target.value })
                 }
-                className="w-full h-12 px-4 pr-11 rounded-xl border border-[#d6cfc2] bg-[#faf8f4] text-sm text-[#141c1f] placeholder-[#6c767a] focus:outline-none focus:border-[#0f4c54] focus:bg-white focus:ring-1 focus:ring-[#0f4c54] transition-colors"
+                className="w-full h-12 px-4 pr-11 rounded-xl border border-[#E2E8E4] bg-[#F9FAF9] text-sm text-[#072413] placeholder-[#6c767a] focus:outline-none focus:border-[#138443] focus:bg-white focus:ring-1 focus:ring-[#138443] transition-colors"
               />
               <Mail className="w-4 h-4 text-[#6c767a] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             </div>
@@ -146,7 +146,7 @@ export function HomeEnquiryForm() {
                 onChange={(e) =>
                   setFormData({ ...formData, interest: e.target.value })
                 }
-                className="w-full h-12 px-4 pr-11 rounded-xl border border-[#d6cfc2] bg-[#faf8f4] text-sm text-[#141c1f] appearance-none focus:outline-none focus:border-[#0f4c54] focus:bg-white focus:ring-1 focus:ring-[#0f4c54] transition-colors cursor-pointer truncate"
+                className="w-full h-12 px-4 pr-11 rounded-xl border border-[#E2E8E4] bg-[#F9FAF9] text-sm text-[#072413] appearance-none focus:outline-none focus:border-[#138443] focus:bg-white focus:ring-1 focus:ring-[#138443] transition-colors cursor-pointer truncate"
               >
                 <option value="" disabled>
                   Choose what interests you
@@ -182,7 +182,7 @@ export function HomeEnquiryForm() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full h-12 rounded-xl bg-[#0f4c54] hover:bg-[#0c3d44] text-white font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
+              className="w-full h-12 rounded-xl bg-[#138443] hover:bg-[#0D5C2E] text-white font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-60"
             >
               <span>
                 {isSubmitting ? "Submitting..." : "Request Trip Plan & Quote"}
@@ -191,21 +191,21 @@ export function HomeEnquiryForm() {
             </button>
 
             <div className="flex items-start sm:items-center justify-center gap-1.5 text-xs text-[#526065] mt-3 text-left sm:text-center">
-              <ShieldCheck className="w-4 h-4 text-[#0f4c54] shrink-0" />
+              <ShieldCheck className="w-4 h-4 text-[#138443] shrink-0" />
               <span>Direct response from our Kathmandu planners within 24 hours.</span>
             </div>
           </div>
         </form>
       ) : (
         <div className="py-8 flex flex-col items-center text-center space-y-4">
-          <div className="w-14 h-14 rounded-full bg-[#f2efe8] text-[#0f4c54] flex items-center justify-center">
+          <div className="w-14 h-14 rounded-full bg-[#F9FAF9] text-[#138443] flex items-center justify-center">
             <CheckCircle2 className="w-7 h-7" />
           </div>
-          <h4 className="font-serif text-2xl text-[#141c1f] font-semibold tracking-wide">
+          <h4 className="font-serif text-2xl text-[#072413] font-semibold tracking-wide">
             Enquiry Received
           </h4>
           {reference && (
-            <span className="inline-block rounded-full bg-[#f2efe8] border border-[#d6cfc2] px-3 py-1 font-mono text-[11px] font-semibold text-[#0f4c54]">
+            <span className="inline-block rounded-full bg-[#F9FAF9] border border-[#E2E8E4] px-3 py-1 font-mono text-[11px] font-semibold text-[#138443]">
               Ref: {reference}
             </span>
           )}
@@ -226,7 +226,7 @@ export function HomeEnquiryForm() {
                 website: "",
               });
             }}
-            className="mt-2 px-5 py-2 rounded-lg border border-[#d6cfc2] bg-[#faf8f4] hover:bg-[#f2efe8] text-[#0f4c54] font-semibold text-xs tracking-wider uppercase transition-colors cursor-pointer"
+            className="mt-2 px-5 py-2 rounded-lg border border-[#E2E8E4] bg-[#F9FAF9] hover:bg-[#F9FAF9] text-[#138443] font-semibold text-xs tracking-wider uppercase transition-colors cursor-pointer"
           >
             Send Another Enquiry
           </button>
