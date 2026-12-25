@@ -35,19 +35,19 @@ type ViewMode = "cards" | "table";
 function difficultyBadgeClass(difficulty: string): string {
   const lower = difficulty.toLowerCase();
   if (lower.includes("moderate")) {
-    return "bg-[#eaf6ef] border border-[#cde4d6] text-[#1b564a]";
+    return "bg-[#F4F9F6] border border-[#DCE9E1] text-[#138443]";
   }
   if (lower.includes("strenuous") || lower.includes("challenging")) {
-    return "bg-[#fdf6eb] border border-[#e7cfa8] text-[#9a6315]";
+    return "bg-[#FFF6EE] border border-[#FCD9B6] text-[#C94E12]";
   }
   return "bg-rose-50 border border-rose-200 text-rose-800";
 }
 
 function difficultyDotClass(difficulty: string): string {
   const lower = difficulty.toLowerCase();
-  if (lower.includes("moderate")) return "bg-[#208048]";
+  if (lower.includes("moderate")) return "bg-[#138443]";
   if (lower.includes("strenuous") || lower.includes("challenging")) {
-    return "bg-[#d4943a]";
+    return "bg-[#F47716]";
   }
   return "bg-rose-600";
 }
@@ -127,14 +127,14 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
   return (
     <div className="min-h-screen bg-white text-[#1e1915] flex flex-col w-full">
       {/* 1. Full-Clarity Panoramic Himalayan Hero (Zero Dark Wash) */}
-      <section className="relative min-h-[390px] sm:min-h-[450px] flex flex-col justify-end overflow-hidden bg-[#13382c] text-white">
+      <section className="relative min-h-[390px] sm:min-h-[450px] flex flex-col justify-end overflow-hidden bg-[#0B3D20] text-white">
         <SafeImage
-          src="/images/booking-bg-himalaya-panoramic.jpg"
-          alt="Panoramic Himalayan trekking range"
+          src="/images/trips/manaslu.jpg"
+          alt="Trekkers walking a stone Himalayan trail past a chorten toward snow-capped peaks in Nepal"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center"
+          className="object-cover object-[50%_38%]"
         />
 
         {/* Top Navbar Protection Scrim Only */}
@@ -155,23 +155,23 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
               aria-label="Breadcrumb"
               className="flex flex-wrap items-center gap-2 text-xs text-white/85 drop-shadow"
             >
-              <Link href="/" className="hover:text-[#ecc077] transition-colors">
+              <Link href="/" className="hover:text-[#FDBA74] transition-colors">
                 Home
               </Link>
               <span className="text-white/45">/</span>
-              <span className="font-semibold text-[#ecc077]">
+              <span className="font-semibold text-[#FDBA74]">
                 Himalayan Trekking Routes
               </span>
             </nav>
 
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/45 backdrop-blur-xs px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#ecc077]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/45 backdrop-blur-xs px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#FDBA74]">
               <Compass className="h-3.5 w-3.5" />
               <span>Mundum Trail Directory · Classic &amp; High Passes</span>
             </div>
 
             <h1 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight leading-[1.06] text-white drop-shadow-[0_4px_18px_rgba(0,0,0,0.65)]">
               Himalayan{" "}
-              <span className="text-[#ecc077]">Trekking Routes</span>
+              <span className="text-[#FDBA74]">Trekking Routes</span>
             </h1>
 
             <p className="text-sm sm:text-base text-white/90 leading-relaxed max-w-2xl drop-shadow">
@@ -183,7 +183,7 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               href="/destinations"
-              className="inline-flex items-center gap-2 rounded-full bg-[#d4943a] hover:bg-[#b3751e] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors shadow-sm"
+              className="inline-flex items-center gap-2 rounded-full bg-[#F47716] hover:bg-[#C94E12] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors shadow-sm"
             >
               <GitFork className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Explore Guided Packages</span>
@@ -194,10 +194,10 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
 
       {/* 2. Docked Quick-Stats & View Switcher Strip */}
       <div className="relative z-20 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 -mt-7">
-        <div className="rounded-[18px] border border-[#cde4d6] bg-white px-5 py-4 shadow-[0_20px_45px_-22px_rgba(19,56,44,0.28)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="rounded-[18px] border border-[#DCE9E1] bg-white px-5 py-4 shadow-[0_20px_45px_-22px_rgba(19,56,44,0.28)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-6 text-xs sm:text-sm">
             <div className="flex items-center gap-2">
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-[#eaf6ef] text-[#208048]">
+              <span className="grid h-8 w-8 place-items-center rounded-full bg-[#F4F9F6] text-[#138443]">
                 <MountainSnow className="h-4 w-4" />
               </span>
               <div>
@@ -210,8 +210,8 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
               </div>
             </div>
 
-            <div className="flex items-center gap-2 border-l border-[#cde4d6] pl-5">
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-[#fdf6eb] text-[#b3751e]">
+            <div className="flex items-center gap-2 border-l border-[#DCE9E1] pl-5">
+              <span className="grid h-8 w-8 place-items-center rounded-full bg-[#FFF6EE] text-[#C94E12]">
                 <Mountain className="h-4 w-4" />
               </span>
               <div>
@@ -229,14 +229,14 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
 
           <div className="flex flex-wrap items-center gap-2.5">
             {/* Cards / Table Switcher */}
-            <div className="inline-flex rounded-full border border-[#cde4d6] bg-[#f6fbf8] p-1">
+            <div className="inline-flex rounded-full border border-[#DCE9E1] bg-[#F8FBF9] p-1">
               <button
                 type="button"
                 onClick={() => setViewMode("cards")}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
                   viewMode === "cards"
-                    ? "bg-[#208048] text-white"
-                    : "text-[#4a423a] hover:text-[#1b564a]"
+                    ? "bg-[#138443] text-white"
+                    : "text-[#4a423a] hover:text-[#138443]"
                 }`}
               >
                 <LayoutGrid className="h-3.5 w-3.5" />
@@ -247,8 +247,8 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
                 onClick={() => setViewMode("table")}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
                   viewMode === "table"
-                    ? "bg-[#208048] text-white"
-                    : "text-[#4a423a] hover:text-[#1b564a]"
+                    ? "bg-[#138443] text-white"
+                    : "text-[#4a423a] hover:text-[#138443]"
                 }`}
               >
                 <Table2 className="h-3.5 w-3.5" />
@@ -260,8 +260,8 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
               onClick={() => setShowCompareModal(true)}
               className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-bold transition-colors cursor-pointer ${
                 comparedTrekIds.length > 0
-                  ? "bg-[#d4943a] text-white hover:bg-[#b3751e]"
-                  : "bg-[#eaf6ef] border border-[#cde4d6] text-[#1b564a] hover:border-[#208048]"
+                  ? "bg-[#F47716] text-white hover:bg-[#C94E12]"
+                  : "bg-[#F4F9F6] border border-[#DCE9E1] text-[#138443] hover:border-[#138443]"
               }`}
               type="button"
             >
@@ -277,14 +277,14 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
           {/* Left 3 Columns: Sticky Search & Filter Rail */}
           <aside className="lg:col-span-3 space-y-5 lg:sticky lg:top-24">
-            <div className="rounded-[18px] border border-[#cde4d6] bg-[#f6fbf8] p-5 space-y-5">
+            <div className="rounded-[18px] border border-[#DCE9E1] bg-[#F8FBF9] p-5 space-y-5">
               <div className="flex items-center justify-between">
                 <h2 className="font-heading text-base font-bold text-[#1e1915]">
                   Filter Routes
                 </h2>
                 {(searchQuery.trim() || currentFilter !== "all") && (
                   <button
-                    className="text-xs font-semibold text-[#b3751e] hover:underline cursor-pointer"
+                    className="text-xs font-semibold text-[#C94E12] hover:underline cursor-pointer"
                     id="resetBtn"
                     type="button"
                     onClick={resetAllFilters}
@@ -301,7 +301,7 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
                   aria-hidden="true"
                 />
                 <input
-                  className="w-full bg-white rounded-full pl-10 pr-9 py-2.5 text-xs text-[#1e1915] placeholder:text-[#8c8175] focus:outline-none focus:border-[#208048] border border-[#cde4d6]"
+                  className="w-full bg-white rounded-full pl-10 pr-9 py-2.5 text-xs text-[#1e1915] placeholder:text-[#8c8175] focus:outline-none focus:border-[#138443] border border-[#DCE9E1]"
                   id="searchInput"
                   placeholder="Peak, region, pass..."
                   type="text"
@@ -337,8 +337,8 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
                     onClick={() => setCurrentFilter(pill.filter as FilterType)}
                     className={`w-full text-left px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                       currentFilter === pill.filter
-                        ? "bg-[#208048] text-white shadow-xs"
-                        : "bg-white border border-[#cde4d6] text-[#4a423a] hover:border-[#208048] hover:text-[#1b564a]"
+                        ? "bg-[#138443] text-white shadow-xs"
+                        : "bg-white border border-[#DCE9E1] text-[#4a423a] hover:border-[#138443] hover:text-[#138443]"
                     }`}
                     type="button"
                   >
@@ -354,7 +354,7 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
                 </p>
                 <div className="relative">
                   <select
-                    className="w-full appearance-none bg-white rounded-xl pl-3.5 pr-8 py-2.5 text-xs font-semibold text-[#1b564a] focus:outline-none focus:border-[#208048] cursor-pointer border border-[#cde4d6]"
+                    className="w-full appearance-none bg-white rounded-xl pl-3.5 pr-8 py-2.5 text-xs font-semibold text-[#138443] focus:outline-none focus:border-[#138443] cursor-pointer border border-[#DCE9E1]"
                     id="sortControl"
                     value={sortMode}
                     onChange={(e) => setSortMode(e.target.value as SortMode)}
@@ -364,7 +364,7 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
                     <option value="name">Alphabetical (A–Z)</option>
                   </select>
                   <ChevronDown
-                    className="h-3.5 w-3.5 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-[#208048]"
+                    className="h-3.5 w-3.5 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-[#138443]"
                     aria-hidden="true"
                   />
                 </div>
@@ -373,9 +373,9 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
 
             {/* Compare Queue Card */}
             {comparedTreks.length > 0 && (
-              <div className="rounded-[18px] border border-[#e7cfa8] bg-[#fdf6eb] p-4 space-y-3">
+              <div className="rounded-[18px] border border-[#FCD9B6] bg-[#FFF6EE] p-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#9a6315]">
+                  <span className="text-xs font-bold text-[#C94E12]">
                     Compare Queue ({comparedTreks.length})
                   </span>
                   <button
@@ -390,7 +390,7 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
                   {comparedTreks.map((t) => (
                     <div
                       key={t.id}
-                      className="flex items-center justify-between gap-2 rounded-lg bg-white border border-[#e7cfa8] px-2.5 py-1.5 text-xs"
+                      className="flex items-center justify-between gap-2 rounded-lg bg-white border border-[#FCD9B6] px-2.5 py-1.5 text-xs"
                     >
                       <span className="font-medium text-[#1e1915] truncate">
                         {t.name}
@@ -409,7 +409,7 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
                 <button
                   type="button"
                   onClick={() => setShowCompareModal(true)}
-                  className="w-full rounded-full bg-[#d4943a] hover:bg-[#b3751e] py-2 text-xs font-bold text-white transition-colors cursor-pointer"
+                  className="w-full rounded-full bg-[#F47716] hover:bg-[#C94E12] py-2 text-xs font-bold text-white transition-colors cursor-pointer"
                 >
                   Compare Side-by-Side
                 </button>
@@ -420,8 +420,8 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
           {/* Right 9 Columns: Visual Cards OR Spec Table */}
           <div className="lg:col-span-9 min-w-0">
             {filteredAndSortedTreks.length === 0 ? (
-              <div className="rounded-[20px] border border-dashed border-[#cde4d6] bg-[#f6fbf8] p-12 text-center space-y-3">
-                <SearchX className="h-9 w-9 text-[#208048] mx-auto" />
+              <div className="rounded-[20px] border border-dashed border-[#DCE9E1] bg-[#F8FBF9] p-12 text-center space-y-3">
+                <SearchX className="h-9 w-9 text-[#138443] mx-auto" />
                 <p className="font-heading text-xl font-bold text-[#1e1915]">
                   No matching routes found
                 </p>
@@ -431,7 +431,7 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
                 <button
                   onClick={resetAllFilters}
                   type="button"
-                  className="rounded-full bg-[#208048] hover:bg-[#1b564a] px-5 py-2 text-xs font-bold uppercase tracking-wider text-white cursor-pointer"
+                  className="rounded-full bg-[#138443] hover:bg-[#0D5C2E] px-5 py-2 text-xs font-bold uppercase tracking-wider text-white cursor-pointer"
                 >
                   Reset All Filters
                 </button>
@@ -443,12 +443,12 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
                   return (
                     <article
                       key={trek.id}
-                      className="group rounded-[20px] border border-[#cde4d6] bg-white overflow-hidden shadow-2xs hover:border-[#208048] hover:shadow-lg transition-all flex flex-col justify-between"
+                      className="group rounded-[20px] border border-[#DCE9E1] bg-white overflow-hidden shadow-2xs hover:border-[#138443] hover:shadow-lg transition-all flex flex-col justify-between"
                     >
                       <div>
                         <Link
                           href={getTrekHref(trek)}
-                          className="block relative aspect-[16/9] w-full overflow-hidden bg-[#eaf6ef]"
+                          className="block relative aspect-[16/9] w-full overflow-hidden bg-[#F4F9F6]"
                         >
                           <SafeImage
                             src={normalizeImageSrc(
@@ -474,7 +474,7 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
                               />
                               {trek.difficulty}
                             </span>
-                            <span className="rounded-full bg-[#13382c]/85 backdrop-blur-xs px-2.5 py-1 text-[10.5px] font-bold text-[#ecc077]">
+                            <span className="rounded-full bg-[#0B3D20]/85 backdrop-blur-xs px-2.5 py-1 text-[10.5px] font-bold text-[#FDBA74]">
                               {trek.highestPoint.toLocaleString("en-US")}m Max
                             </span>
                           </div>
@@ -485,7 +485,7 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
 
                         <div className="p-5 space-y-4">
                           <div className="space-y-1">
-                            <h3 className="font-heading text-lg font-bold text-[#1e1915] group-hover:text-[#208048] transition-colors leading-snug">
+                            <h3 className="font-heading text-lg font-bold text-[#1e1915] group-hover:text-[#138443] transition-colors leading-snug">
                               <Link href={getTrekHref(trek)}>{trek.name}</Link>
                             </h3>
                             <p className="text-xs text-[#6b6258]">
@@ -497,26 +497,26 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
                           </div>
 
                           {/* Inline Animated Elevation Curve */}
-                          <div className="rounded-xl border border-[#cde4d6]/80 bg-[#f6fbf8] px-3.5 py-2.5">
+                          <div className="rounded-xl border border-[#DCE9E1]/80 bg-[#F8FBF9] px-3.5 py-2.5">
                             <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-[#6b6258] mb-1">
                               <span>Elevation Profile</span>
-                              <span className="text-[#1b564a] tabular-nums">
+                              <span className="text-[#138443] tabular-nums">
                                 Peak {trek.highestPoint.toLocaleString("en-US")}m
                               </span>
                             </div>
                             <AnimatedElevationGraph
                               svgPath={trek.elevationPoints.svgPath}
                               peakCoords={trek.elevationPoints.peakCoords}
-                              strokeColor="#208048"
+                              strokeColor="#138443"
                               fillColor="rgba(32, 128, 72, 0.16)"
-                              peakStrokeColor="#d4943a"
+                              peakStrokeColor="#F47716"
                               height="h-9"
                             />
                           </div>
 
                           <div className="flex items-center justify-between text-xs pt-1">
                             <div className="flex items-center gap-1.5 text-[#4a423a]">
-                              <Clock className="h-3.5 w-3.5 text-[#208048]" />
+                              <Clock className="h-3.5 w-3.5 text-[#138443]" />
                               <span className="font-semibold text-[#1e1915]">
                                 {trek.duration} Days
                               </span>
@@ -525,7 +525,7 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
                               <span className="text-[11px] text-[#6b6258] mr-1">
                                 From
                               </span>
-                              <span className="font-heading text-base font-bold text-[#208048] tabular-nums">
+                              <span className="font-heading text-base font-bold text-[#138443] tabular-nums">
                                 ${trek.priceFrom.toLocaleString("en-US")}
                               </span>
                             </div>
@@ -533,14 +533,14 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
                         </div>
                       </div>
 
-                      <div className="px-5 py-3.5 border-t border-[#eaf6ef] bg-[#f6fbf8]/60 flex items-center justify-between gap-2.5">
+                      <div className="px-5 py-3.5 border-t border-[#F4F9F6] bg-[#F8FBF9]/60 flex items-center justify-between gap-2.5">
                         <button
                           onClick={() => toggleCompare(trek.id)}
                           type="button"
                           className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                             isCompared
-                              ? "bg-[#208048] text-white"
-                              : "border border-[#cde4d6] bg-white text-[#1b564a] hover:border-[#208048]"
+                              ? "bg-[#138443] text-white"
+                              : "border border-[#DCE9E1] bg-white text-[#138443] hover:border-[#138443]"
                           }`}
                         >
                           {isCompared ? (
@@ -553,7 +553,7 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
 
                         <Link
                           href={getTrekHref(trek)}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-[#208048] hover:bg-[#1b564a] px-4 py-1.5 text-xs font-bold text-white transition-colors"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-[#138443] hover:bg-[#0D5C2E] px-4 py-1.5 text-xs font-bold text-white transition-colors"
                         >
                           <span>Inspect Route</span>
                           <ArrowRight className="h-3.5 w-3.5" />
@@ -565,11 +565,11 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
               </div>
             ) : (
               /* Structured Specs Table View */
-              <div className="bg-white rounded-[20px] overflow-hidden shadow-xs border border-[#cde4d6]">
+              <div className="bg-white rounded-[20px] overflow-hidden shadow-xs border border-[#DCE9E1]">
                 <div className="w-full overflow-x-auto">
                   <table className="w-full text-left border-collapse" id="treksTable">
                     <thead>
-                      <tr className="bg-[#eaf6ef] text-[#1b564a] border-b border-[#cde4d6]">
+                      <tr className="bg-[#F4F9F6] text-[#138443] border-b border-[#DCE9E1]">
                         <th className="py-3.5 pl-5 pr-3 text-[11px] font-bold uppercase tracking-wider">
                           Route &amp; Range
                         </th>
@@ -593,18 +593,18 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
                         </th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#eaf6ef] text-sm">
+                    <tbody className="divide-y divide-[#F4F9F6] text-sm">
                       {filteredAndSortedTreks.map((trek) => {
                         const isCompared = comparedTrekIds.includes(trek.id);
                         return (
                           <tr
                             key={trek.id}
-                            className="hover:bg-[#f6fbf8] transition-colors"
+                            className="hover:bg-[#F8FBF9] transition-colors"
                           >
                             <td className="py-3.5 pl-5 pr-3">
                               <Link
                                 href={getTrekHref(trek)}
-                                className="font-heading font-bold text-[#1e1915] hover:text-[#208048] block"
+                                className="font-heading font-bold text-[#1e1915] hover:text-[#138443] block"
                               >
                                 {trek.name}
                               </Link>
@@ -627,7 +627,7 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
                             <td className="py-3.5 px-3 font-bold text-[#1e1915] tabular-nums whitespace-nowrap">
                               {trek.highestPoint.toLocaleString("en-US")}m
                             </td>
-                            <td className="py-3.5 px-3 font-bold text-[#208048] tabular-nums whitespace-nowrap">
+                            <td className="py-3.5 px-3 font-bold text-[#138443] tabular-nums whitespace-nowrap">
                               ${trek.priceFrom.toLocaleString("en-US")}
                             </td>
                             <td className="py-3.5 px-3 hidden xl:table-cell">
@@ -635,9 +635,9 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
                                 <AnimatedElevationGraph
                                   svgPath={trek.elevationPoints.svgPath}
                                   peakCoords={trek.elevationPoints.peakCoords}
-                                  strokeColor="#208048"
+                                  strokeColor="#138443"
                                   fillColor="rgba(32, 128, 72, 0.16)"
-                                  peakStrokeColor="#d4943a"
+                                  peakStrokeColor="#F47716"
                                   height="h-6"
                                 />
                               </div>
@@ -649,8 +649,8 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
                                   onClick={() => toggleCompare(trek.id)}
                                   className={`p-1.5 rounded-full cursor-pointer ${
                                     isCompared
-                                      ? "bg-[#208048] text-white"
-                                      : "border border-[#cde4d6] text-[#1b564a] hover:bg-[#eaf6ef]"
+                                      ? "bg-[#138443] text-white"
+                                      : "border border-[#DCE9E1] text-[#138443] hover:bg-[#F4F9F6]"
                                   }`}
                                   title={isCompared ? "Remove" : "Compare"}
                                 >
@@ -662,7 +662,7 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
                                 </button>
                                 <Link
                                   href={getTrekHref(trek)}
-                                  className="inline-flex items-center gap-1 rounded-full bg-[#eaf6ef] hover:bg-[#208048] hover:text-white px-3 py-1 text-xs font-bold text-[#1b564a] transition-colors"
+                                  className="inline-flex items-center gap-1 rounded-full bg-[#F4F9F6] hover:bg-[#138443] hover:text-white px-3 py-1 text-xs font-bold text-[#138443] transition-colors"
                                 >
                                   <span>Inspect</span>
                                   <ArrowRight className="h-3 w-3" />
@@ -682,12 +682,12 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
 
         {/* Field Advisory Highlights */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-[#f6fbf8] rounded-[18px] p-6 space-y-2.5 border border-[#cde4d6]">
+          <div className="bg-[#F8FBF9] rounded-[18px] p-6 space-y-2.5 border border-[#DCE9E1]">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#208048]">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#138443]">
                 Seasonal Window
               </span>
-              <Calendar className="h-5 w-5 shrink-0 text-[#208048]" aria-hidden="true" />
+              <Calendar className="h-5 w-5 shrink-0 text-[#138443]" aria-hidden="true" />
             </div>
             <h2 className="font-heading text-lg font-bold text-[#1e1915]">
               Prime Spring &amp; Autumn Windows
@@ -698,12 +698,12 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
             </p>
           </div>
 
-          <div className="bg-[#fdf6eb] rounded-[18px] p-6 space-y-2.5 border border-[#e7cfa8]">
+          <div className="bg-[#FFF6EE] rounded-[18px] p-6 space-y-2.5 border border-[#FCD9B6]">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#9a6315]">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#C94E12]">
                 Acclimatization Rules
               </span>
-              <HeartPulse className="h-5 w-5 shrink-0 text-[#d4943a]" aria-hidden="true" />
+              <HeartPulse className="h-5 w-5 shrink-0 text-[#F47716]" aria-hidden="true" />
             </div>
             <h2 className="font-heading text-lg font-bold text-[#1e1915]">
               Staged Sleep Ascent
@@ -714,12 +714,12 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
             </p>
           </div>
 
-          <div className="bg-[#f6fbf8] rounded-[18px] p-6 space-y-2.5 border border-[#cde4d6]">
+          <div className="bg-[#F8FBF9] rounded-[18px] p-6 space-y-2.5 border border-[#DCE9E1]">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#208048]">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#138443]">
                 Gear Logistics
               </span>
-              <Backpack className="h-5 w-5 shrink-0 text-[#208048]" aria-hidden="true" />
+              <Backpack className="h-5 w-5 shrink-0 text-[#138443]" aria-hidden="true" />
             </div>
             <h2 className="font-heading text-lg font-bold text-[#1e1915]">
               Porter Welfare &amp; Safety
@@ -743,9 +743,9 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-[22px] max-w-4xl w-full p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto border border-[#cde4d6]"
+            className="bg-white rounded-[22px] max-w-4xl w-full p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto border border-[#DCE9E1]"
           >
-            <div className="flex items-center justify-between border-b border-[#cde4d6] pb-4">
+            <div className="flex items-center justify-between border-b border-[#DCE9E1] pb-4">
               <div className="space-y-1">
                 <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#1e1915]">
                   Route Comparison
@@ -758,7 +758,7 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
                 onClick={() => setShowCompareModal(false)}
                 type="button"
                 aria-label="Close comparison"
-                className="w-9 h-9 rounded-full bg-[#eaf6ef] flex items-center justify-center text-[#1b564a] hover:bg-[#cde4d6] cursor-pointer"
+                className="w-9 h-9 rounded-full bg-[#F4F9F6] flex items-center justify-center text-[#138443] hover:bg-[#DCE9E1] cursor-pointer"
               >
                 <X className="h-4.5 w-4.5 shrink-0" aria-hidden="true" />
               </button>
@@ -766,7 +766,7 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
 
             {comparedTreks.length === 0 ? (
               <div className="py-12 text-center text-[#4a423a] space-y-3">
-                <ArrowLeftRight className="h-9 w-9 text-[#208048] mx-auto" aria-hidden="true" />
+                <ArrowLeftRight className="h-9 w-9 text-[#138443] mx-auto" aria-hidden="true" />
                 <p className="font-heading text-lg font-bold text-[#1e1915]">
                   No routes selected for comparison
                 </p>
@@ -780,11 +780,11 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
                 {comparedTreks.map((trek) => (
                   <div
                     key={trek.id}
-                    className="p-5 rounded-[16px] bg-[#f6fbf8] border border-[#cde4d6] space-y-4 flex flex-col justify-between"
+                    className="p-5 rounded-[16px] bg-[#F8FBF9] border border-[#DCE9E1] space-y-4 flex flex-col justify-between"
                   >
                     <div>
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] uppercase tracking-wider text-[#b3751e] font-bold">
+                        <span className="text-[11px] uppercase tracking-wider text-[#C94E12] font-bold">
                           {trek.region}
                         </span>
                         <button
@@ -820,7 +820,7 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
                         </div>
                         <div className="flex justify-between gap-2">
                           <span>Price From:</span>
-                          <strong className="text-[#208048] tabular-nums">
+                          <strong className="text-[#138443] tabular-nums">
                             ${trek.priceFrom.toLocaleString("en-US")}
                           </strong>
                         </div>
@@ -828,7 +828,7 @@ export function TreksDirectoryClient({ treks }: { treks: TrekRouteDTO[] }) {
                     </div>
                     <Link
                       href={getTrekHref(trek)}
-                      className="w-full text-center py-2.5 rounded-full bg-[#208048] hover:bg-[#1b564a] text-white text-xs font-bold uppercase tracking-wider transition-colors block"
+                      className="w-full text-center py-2.5 rounded-full bg-[#138443] hover:bg-[#0D5C2E] text-white text-xs font-bold uppercase tracking-wider transition-colors block"
                     >
                       View Details
                     </Link>

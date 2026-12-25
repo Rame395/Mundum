@@ -389,12 +389,12 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
                     >
                       <stop
                         offset="0%"
-                        stopColor="#006b78"
+                        stopColor="#138443"
                         stopOpacity="0.35"
                       ></stop>
                       <stop
                         offset="100%"
-                        stopColor="#eefcfe"
+                        stopColor="#F4F9F6"
                         stopOpacity="0.0"
                       ></stop>
                     </linearGradient>
@@ -447,7 +447,7 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
                   <polyline
                     fill="none"
                     points="0,195 120,180 230,140 340,142 450,115 560,90 670,55 740,25"
-                    stroke="#00515b"
+                    stroke="#0D5C2E"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                     strokeWidth="2.5"
@@ -465,15 +465,15 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
                     cy="195"
                     fill="#ffffff"
                     r="4"
-                    stroke="#00515b"
+                    stroke="#0D5C2E"
                     strokeWidth="2.5"
                   ></circle>
                   <circle
                     cx="230"
                     cy="140"
-                    fill="#feb968"
+                    fill="#FFAD5C"
                     r="6"
-                    stroke="#6a3f00"
+                    stroke="#C94E12"
                     strokeWidth="2.5"
                     className="cursor-pointer hover:scale-125"
                     onClick={() => setActiveWaypoint("Namche Bazaar (3,440 m)")}
@@ -483,15 +483,15 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
                     cy="115"
                     fill="#ffffff"
                     r="4"
-                    stroke="#00515b"
+                    stroke="#0D5C2E"
                     strokeWidth="2.5"
                   ></circle>
                   <circle
                     cx="560"
                     cy="90"
-                    fill="#feb968"
+                    fill="#FFAD5C"
                     r="6"
-                    stroke="#6a3f00"
+                    stroke="#C94E12"
                     strokeWidth="2.5"
                     className="cursor-pointer hover:scale-125"
                     onClick={() => setActiveWaypoint("Dingboche (4,410 m)")}
@@ -501,13 +501,13 @@ export default function RouteDetailsClient({ trek }: { trek: TrekRouteDTO }) {
                     cy="55"
                     fill="#ffffff"
                     r="4"
-                    stroke="#00515b"
+                    stroke="#0D5C2E"
                     strokeWidth="2.5"
                   ></circle>
                   <circle
                     cx="740"
                     cy="25"
-                    fill="#00515b"
+                    fill="#0D5C2E"
                     r="5"
                     stroke="#ffffff"
                     strokeWidth="2"

@@ -72,30 +72,30 @@ export default async function GuidesIndexPage() {
 
       <div className="min-h-screen bg-white text-[#1e1915]">
         {/* Split Editorial Hero with Vivid Bright Photography Collage (Zero Dark Wash) */}
-        <section className="bg-[#f6fbf8] border-b border-[#cde4d6] pt-24 sm:pt-32 pb-10 sm:pb-16">
+        <section className="bg-[#F8FBF9] border-b border-[#DCE9E1] pt-24 sm:pt-32 pb-10 sm:pb-16">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
             <div className="lg:col-span-6 space-y-4 sm:space-y-5">
               <nav
                 aria-label="Breadcrumb"
                 className="flex flex-wrap items-center gap-2 text-xs text-[#6b6258]"
               >
-                <Link href="/" className="hover:text-[#208048] transition-colors">
+                <Link href="/" className="hover:text-[#138443] transition-colors">
                   Home
                 </Link>
-                <span className="text-[#cde4d6]">/</span>
-                <span className="font-semibold text-[#1b564a]">
+                <span className="text-[#DCE9E1]">/</span>
+                <span className="font-semibold text-[#138443]">
                   Travel Guides
                 </span>
               </nav>
 
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#cde4d6] bg-white px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-[#b3751e]">
-                <Compass className="h-3.5 w-3.5 text-[#d4943a]" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#DCE9E1] bg-white px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-[#C94E12]">
+                <Compass className="h-3.5 w-3.5 text-[#F47716]" />
                 <span>Mundum Trail Encyclopaedia</span>
               </span>
 
               <h1 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight leading-[1.08] text-[#1e1915]">
                 Himalayan{" "}
-                <span className="text-[#208048]">Travel Guides</span>
+                <span className="text-[#138443]">Travel Guides</span>
               </h1>
 
               <p className="text-sm sm:text-base text-[#4a423a] leading-relaxed">
@@ -105,27 +105,27 @@ export default async function GuidesIndexPage() {
               </p>
 
               <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-1">
-                <div className="rounded-[12px] bg-white border border-[#cde4d6] px-2.5 py-2.5 sm:p-3.5 min-w-0">
+                <div className="rounded-[12px] bg-white border border-[#DCE9E1] px-2.5 py-2.5 sm:p-3.5 min-w-0">
                   <div className="flex items-center gap-1 sm:gap-1.5 text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider text-[#6b6258]">
-                    <BookOpen className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#208048] shrink-0" />
+                    <BookOpen className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#138443] shrink-0" />
                     <span className="truncate">Guides</span>
                   </div>
                   <p className="font-heading text-[13.5px] sm:text-lg font-bold text-[#1e1915] mt-1 tabular-nums leading-tight truncate">
                     {guides.length > 0 ? guides.length : "Playbook"}
                   </p>
                 </div>
-                <div className="rounded-[12px] bg-white border border-[#cde4d6] px-2.5 py-2.5 sm:p-3.5 min-w-0">
+                <div className="rounded-[12px] bg-white border border-[#DCE9E1] px-2.5 py-2.5 sm:p-3.5 min-w-0">
                   <div className="flex items-center gap-1 sm:gap-1.5 text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider text-[#6b6258]">
-                    <MapPin className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#d4943a] shrink-0" />
+                    <MapPin className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#F47716] shrink-0" />
                     <span className="truncate">Regions</span>
                   </div>
                   <p className="font-heading text-[13.5px] sm:text-lg font-bold text-[#1e1915] mt-1 tabular-nums leading-tight truncate">
                     {uniqueLocations > 0 ? uniqueLocations : 3} Countries
                   </p>
                 </div>
-                <div className="rounded-[12px] bg-white border border-[#cde4d6] px-2.5 py-2.5 sm:p-3.5 min-w-0">
+                <div className="rounded-[12px] bg-white border border-[#DCE9E1] px-2.5 py-2.5 sm:p-3.5 min-w-0">
                   <div className="flex items-center gap-1 sm:gap-1.5 text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider text-[#6b6258]">
-                    <ShieldCheck className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#208048] shrink-0" />
+                    <ShieldCheck className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-[#138443] shrink-0" />
                     <span className="truncate">Authored</span>
                   </div>
                   <p className="font-heading text-[13.5px] sm:text-lg font-bold text-[#1e1915] mt-1 leading-tight truncate">
@@ -137,7 +137,7 @@ export default async function GuidesIndexPage() {
 
             {/* Right Dual Scenic Photo Frame — 100% Full Clarity Upright Photography */}
             <div className="lg:col-span-6 grid grid-cols-12 gap-2.5 sm:gap-4 items-stretch">
-              <div className="col-span-7 relative min-h-[220px] sm:min-h-[340px] overflow-hidden rounded-[16px] sm:rounded-[20px] border border-[#cde4d6] shadow-md">
+              <div className="col-span-7 relative min-h-[220px] sm:min-h-[340px] overflow-hidden rounded-[16px] sm:rounded-[20px] border border-[#DCE9E1] shadow-md">
                 <SafeImage
                   src="/images/hillary-bridge-namche.jpg"
                   alt="Trekkers crossing the Hillary suspension bridge in Khumbu"
@@ -153,7 +153,7 @@ export default async function GuidesIndexPage() {
               </div>
 
               <div className="col-span-5 flex flex-col gap-2.5 sm:gap-4">
-                <div className="relative flex-1 min-h-[104px] sm:min-h-[160px] overflow-hidden rounded-[14px] sm:rounded-[18px] border border-[#cde4d6] shadow-sm">
+                <div className="relative flex-1 min-h-[104px] sm:min-h-[160px] overflow-hidden rounded-[14px] sm:rounded-[18px] border border-[#DCE9E1] shadow-sm">
                   <SafeImage
                     src="/images/trips/kathmandu.jpg"
                     alt="Kathmandu valley heritage stupa"
@@ -168,7 +168,7 @@ export default async function GuidesIndexPage() {
                   </span>
                 </div>
 
-                <div className="relative flex-1 min-h-[104px] sm:min-h-[160px] overflow-hidden rounded-[14px] sm:rounded-[18px] border border-[#e7cfa8] shadow-sm">
+                <div className="relative flex-1 min-h-[104px] sm:min-h-[160px] overflow-hidden rounded-[14px] sm:rounded-[18px] border border-[#FCD9B6] shadow-sm">
                   <SafeImage
                     src="/images/trips/langtang.jpg"
                     alt="Langtang alpine ridges and villages"
@@ -193,9 +193,9 @@ export default async function GuidesIndexPage() {
           {/* Recommended Expeditions Preview */}
           {featuredTrips.length > 0 && (
             <div className="space-y-6">
-              <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#cde4d6] pb-4">
+              <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#DCE9E1] pb-4">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#b3751e]">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C94E12]">
                     From Guide to Trail
                   </span>
                   <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1e1915] mt-0.5">
@@ -204,7 +204,7 @@ export default async function GuidesIndexPage() {
                 </div>
                 <Link
                   href="/destinations"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#208048] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#138443] hover:underline"
                 >
                   <span>Browse All Packages</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -219,9 +219,9 @@ export default async function GuidesIndexPage() {
           )}
 
           {/* Cross-Links to Companion Travel Guide Sections */}
-          <div className="rounded-[20px] border border-[#cde4d6] bg-[#eaf6ef] p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+          <div className="rounded-[20px] border border-[#DCE9E1] bg-[#F4F9F6] p-6 sm:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
             <div className="md:col-span-2 space-y-1.5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#b3751e]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#C94E12]">
                 Continue Exploring
               </p>
               <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#1e1915]">
@@ -235,20 +235,20 @@ export default async function GuidesIndexPage() {
             <div className="flex flex-wrap md:justify-end gap-2.5">
               <Link
                 href="/journal"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#208048] hover:bg-[#1b564a] px-4 py-2.5 text-xs font-bold text-white transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#138443] hover:bg-[#0D5C2E] px-4 py-2.5 text-xs font-bold text-white transition-colors"
               >
                 <span>Field Journal</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <Link
                 href="/treks"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#cde4d6] bg-white hover:border-[#208048] px-4 py-2.5 text-xs font-bold text-[#1b564a] transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE9E1] bg-white hover:border-[#138443] px-4 py-2.5 text-xs font-bold text-[#138443] transition-colors"
               >
                 <span>Trekking Routes</span>
               </Link>
               <Link
                 href="/booking-policy"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#e7cfa8] bg-[#fdf6eb] hover:bg-[#f8ebd5] px-4 py-2.5 text-xs font-bold text-[#9a6315] transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#FCD9B6] bg-[#FFF6EE] hover:bg-[#FFF6EE] px-4 py-2.5 text-xs font-bold text-[#C94E12] transition-colors"
               >
                 <span>Booking Policy</span>
               </Link>

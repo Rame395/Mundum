@@ -70,7 +70,7 @@ function formatStageLabel(day: string, unit: string): string {
 export async function downloadTripPdf(trip: TripDTO): Promise<void> {
   const [{ jsPDF: JsPdfCtor }, logoAsset] = await Promise.all([
     import("jspdf"),
-    loadLogoDataUrl("/images/mundum_logo_navbar.png"),
+    loadLogoDataUrl("/images/mundum_logo_official.png"),
   ]);
 
   const doc: jsPDF = new JsPdfCtor({
@@ -96,7 +96,7 @@ export async function downloadTripPdf(trip: TripDTO): Promise<void> {
   const drawSectionHeading = (title: string) => {
     ensureSpace(14);
     y += 4;
-    doc.setFillColor(63, 110, 21); // #3f6e15
+    doc.setFillColor(63, 110, 21); // #138443
     doc.rect(marginX, y, 2.5, 6.2, "F");
     doc.setFont("helvetica", "bold");
     doc.setFontSize(12.5);
@@ -149,7 +149,7 @@ export async function downloadTripPdf(trip: TripDTO): Promise<void> {
     }
   };
 
-  // --- TOP BRAND BANNER (#142136) ---
+  // --- TOP BRAND BANNER (#072413) ---
   doc.setFillColor(20, 33, 54);
   doc.rect(0, 0, pageWidth, 42, "F");
   doc.setFillColor(240, 94, 37);
@@ -172,7 +172,7 @@ export async function downloadTripPdf(trip: TripDTO): Promise<void> {
     doc.setFontSize(8);
     doc.setTextColor(203, 213, 225);
     doc.text(
-      "Thamel, Kathmandu, Nepal | info@mundumtravels.com",
+      "Nil Saraswoti Marg, Gairidhara, Kathmandu, Nepal | info@ommundumtreks.com",
       marginX + targetW + 5,
       17.5
     );
@@ -415,7 +415,7 @@ export async function downloadTripPdf(trip: TripDTO): Promise<void> {
     doc.setFontSize(7.8);
     doc.setTextColor(120, 113, 108);
     doc.text(
-      "Mundum Travels | Thamel, Kathmandu, Nepal | info@mundumtravels.com",
+      "Mundum Travels | Nil Saraswoti Marg, Gairidhara, Kathmandu, Nepal | info@ommundumtreks.com",
       marginX,
       pageHeight - 8.5
     );

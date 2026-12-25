@@ -24,9 +24,9 @@ export default function AnimatedElevationGraph({
   midLabel,
   peakLabel,
   className = "",
-  strokeColor = "#3f6e15",
+  strokeColor = "#138443",
   fillColor = "rgba(16, 75, 135, 0.16)",
-  peakStrokeColor = "#071526",
+  peakStrokeColor = "#072413",
   labelClassName = "text-white/65",
   viewBox = "0 0 300 40",
   height = "h-10",
@@ -98,7 +98,7 @@ export default function AnimatedElevationGraph({
               cx={peakCoords.x}
               cy={peakCoords.y}
               r="3.2"
-              fill="#3f6e15"
+              fill="#138443"
               stroke={peakStrokeColor}
               strokeWidth="1.4"
               opacity={revealed ? 1 : 0}

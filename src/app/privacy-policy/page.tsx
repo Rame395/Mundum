@@ -49,7 +49,7 @@ const POLICY_SECTIONS = [
   {
     title: "6. Your Rights & Data Requests",
     body: [
-      "You may access, export, update, or permanently delete your account data anytime from your account dashboard or by emailing our Kathmandu desk directly at info@mundumtravels.com.",
+      "You may access, export, update, or permanently delete your account data anytime from your account dashboard or by emailing our Kathmandu desk directly at info@ommundumtreks.com.",
     ],
   },
 ];
@@ -72,7 +72,7 @@ export default function PrivacyPolicyPage() {
           subtitle="We respect your privacy. Here is exactly what information Mundum Travels collects for Himalayan trek logistics and how we safeguard it."
           imageSrc="/images/trips/foothills.jpg"
           imageAlt="Forested Himalayan foothills rising toward snow peaks in Nepal"
-          metaNote="Last updated: November 2026 · Contact: info@mundumtravels.com"
+          metaNote="Last updated: November 2026 · Contact: info@ommundumtreks.com"
         />
 
         <div className="relative w-full overflow-hidden bg-white py-12 sm:py-16">
@@ -83,7 +83,7 @@ export default function PrivacyPolicyPage() {
             {POLICY_SECTIONS.map((sec) => (
               <article
                 key={sec.title}
-                className="rounded-[14px] border border-[#e7e3dc] bg-white p-6 sm:p-7 space-y-3"
+                className="rounded-[14px] border border-[#E2E8E4] bg-white p-6 sm:p-7 space-y-3"
               >
                 <h2 className="font-sans text-lg sm:text-xl font-bold text-[#111827]">
                   {sec.title}
@@ -96,7 +96,7 @@ export default function PrivacyPolicyPage() {
               </article>
             ))}
 
-            <div className="rounded-[14px] border border-[#e7e3dc] bg-white p-6 flex flex-wrap items-center justify-between gap-4">
+            <div className="rounded-[14px] border border-[#E2E8E4] bg-white p-6 flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-0.5">
                 <p className="text-sm font-bold text-[#111827]">
                   Need to update or delete your stored records?
@@ -107,10 +107,10 @@ export default function PrivacyPolicyPage() {
               </div>
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-2 rounded-full border border-[#3f6e15]/25 bg-white pl-4 pr-1.5 py-2 text-xs font-semibold text-[#111827] hover:border-[#3f6e15] hover:bg-[#3f6e15] hover:text-white transition-colors"
+                className="group inline-flex items-center gap-2 rounded-full border border-[#138443]/25 bg-white pl-4 pr-1.5 py-2 text-xs font-semibold text-[#111827] hover:border-[#138443] hover:bg-[#138443] hover:text-white transition-colors"
               >
                 <span>Contact Us</span>
-                <span className="grid h-6 w-6 place-items-center rounded-full bg-[#3f6e15]/10 text-[#3f6e15] group-hover:bg-white/20 group-hover:text-white">
+                <span className="grid h-6 w-6 place-items-center rounded-full bg-[#138443]/10 text-[#138443] group-hover:bg-white/20 group-hover:text-white">
                   <ArrowRight className="w-3 h-3" />
                 </span>
               </Link>

@@ -111,9 +111,9 @@ export default function PaymentProcedurePage() {
             {STEPS.map((item) => (
               <div
                 key={item.step}
-                className="rounded-[14px] border border-[#e7e3dc] bg-white p-6 space-y-2.5"
+                className="rounded-[14px] border border-[#E2E8E4] bg-white p-6 space-y-2.5"
               >
-                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#3f6e15]">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#138443]">
                   {item.step}
                 </span>
                 <h2 className="font-sans text-base font-bold text-[#111827]">
@@ -139,10 +139,10 @@ export default function PaymentProcedurePage() {
               return (
                 <article
                   key={method.title}
-                  className="rounded-[14px] border border-[#e7e3dc] bg-white p-6 space-y-4 flex flex-col"
+                  className="rounded-[14px] border border-[#E2E8E4] bg-white p-6 space-y-4 flex flex-col"
                 >
                   <div className="space-y-2">
-                    <span className="grid h-9 w-9 place-items-center rounded-[10px] bg-[#faf9f6] border border-[#e7e3dc] text-[#3f6e15]">
+                    <span className="grid h-9 w-9 place-items-center rounded-[10px] bg-[#F9FAF9] border border-[#E2E8E4] text-[#138443]">
                       <Icon className="w-4.5 h-4.5 stroke-[1.75]" />
                     </span>
                     <h3 className="font-sans text-base font-bold text-[#111827]">
@@ -153,10 +153,10 @@ export default function PaymentProcedurePage() {
                     </p>
                   </div>
 
-                  <ul className="space-y-2 pt-3 border-t border-[#f0ede7] text-xs sm:text-[13px] text-[#374151] leading-relaxed">
+                  <ul className="space-y-2 pt-3 border-t border-[#F9FAF9] text-xs sm:text-[13px] text-[#374151] leading-relaxed">
                     {method.details.map((line, i) => (
                       <li key={i} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#3f6e15] shrink-0" />
+                        <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#138443] shrink-0" />
                         <span>{line}</span>
                       </li>
                     ))}
@@ -169,9 +169,9 @@ export default function PaymentProcedurePage() {
 
         {/* Direct Wire Request Notice */}
         <section className="max-w-5xl mx-auto px-5 sm:px-8 mt-10">
-          <div className="rounded-[14px] border border-[#e7e3dc] bg-white p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div className="rounded-[14px] border border-[#E2E8E4] bg-white p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div className="flex items-start gap-3.5 max-w-2xl">
-              <Info className="w-5 h-5 text-[#3f6e15] shrink-0 mt-0.5" />
+              <Info className="w-5 h-5 text-[#138443] shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <h3 className="font-sans text-base font-bold text-[#111827]">
                   Request Direct Bank Coordinates or Payment Link
@@ -191,10 +191,10 @@ export default function PaymentProcedurePage() {
               </Link>
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-2 rounded-full border border-[#3f6e15]/25 bg-white pl-4 pr-1.5 py-2 text-xs font-semibold text-[#111827] hover:border-[#3f6e15] hover:bg-[#3f6e15] hover:text-white transition-colors"
+                className="group inline-flex items-center gap-2 rounded-full border border-[#138443]/25 bg-white pl-4 pr-1.5 py-2 text-xs font-semibold text-[#111827] hover:border-[#138443] hover:bg-[#138443] hover:text-white transition-colors"
               >
                 <span>Request Invoice Details</span>
-                <span className="grid h-6 w-6 place-items-center rounded-full bg-[#3f6e15]/10 text-[#3f6e15] group-hover:bg-white/20 group-hover:text-white">
+                <span className="grid h-6 w-6 place-items-center rounded-full bg-[#138443]/10 text-[#138443] group-hover:bg-white/20 group-hover:text-white">
                   <ArrowRight className="w-3 h-3" />
                 </span>
               </Link>

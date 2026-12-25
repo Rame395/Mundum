@@ -18,7 +18,7 @@ export function TrekkingCanvasArt() {
             height="360"
             patternUnits="userSpaceOnUse"
           >
-            <g fill="none" stroke="#3f6e15" strokeWidth="1" opacity="0.075">
+            <g fill="none" stroke="#138443" strokeWidth="1" opacity="0.075">
               <path d="M-30,110 C40,70 110,95 165,145 C220,195 295,180 390,130" />
               <path d="M-25,138 C48,96 116,120 168,168 C222,218 296,204 385,158" />
               <ellipse cx="95" cy="265" rx="68" ry="38" />

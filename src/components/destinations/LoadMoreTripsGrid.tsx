@@ -75,7 +75,7 @@ export function LoadMoreTripsGrid({
       {totalPages > 1 && (
         <nav
           aria-label="Pagination"
-          className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[#dfeee5]"
+          className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[#E6EFEA]"
         >
           <p className="text-xs font-medium text-[#6b6258] tabular-nums">
             Showing{" "}
@@ -93,7 +93,7 @@ export function LoadMoreTripsGrid({
               disabled={safePage <= 1}
               onClick={() => goToPage(safePage - 1)}
               aria-label="Previous page"
-              className="inline-flex items-center gap-1 rounded-full border border-[#cde4d6] bg-white hover:border-[#208048] hover:text-[#208048] disabled:opacity-45 disabled:pointer-events-none px-3.5 py-2 text-xs font-semibold text-[#1e1915] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-full border border-[#DCE9E1] bg-white hover:border-[#138443] hover:text-[#138443] disabled:opacity-45 disabled:pointer-events-none px-3.5 py-2 text-xs font-semibold text-[#1e1915] transition-colors cursor-pointer"
             >
               <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="hidden sm:inline">Prev</span>
@@ -117,8 +117,8 @@ export function LoadMoreTripsGrid({
                   aria-current={item === safePage ? "page" : undefined}
                   className={`min-w-[36px] h-9 rounded-full px-3 text-xs font-bold tabular-nums transition-all cursor-pointer ${
                     item === safePage
-                      ? "bg-[#208048] text-white shadow-sm"
-                      : "border border-[#cde4d6] bg-white text-[#1e1915] hover:border-[#d4943a] hover:text-[#b3751e]"
+                      ? "bg-[#138443] text-white shadow-sm"
+                      : "border border-[#DCE9E1] bg-white text-[#1e1915] hover:border-[#F47716] hover:text-[#C94E12]"
                   }`}
                 >
                   {item}
@@ -131,7 +131,7 @@ export function LoadMoreTripsGrid({
               disabled={safePage >= totalPages}
               onClick={() => goToPage(safePage + 1)}
               aria-label="Next page"
-              className="inline-flex items-center gap-1 rounded-full border border-[#cde4d6] bg-white hover:border-[#208048] hover:text-[#208048] disabled:opacity-45 disabled:pointer-events-none px-3.5 py-2 text-xs font-semibold text-[#1e1915] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-full border border-[#DCE9E1] bg-white hover:border-[#138443] hover:text-[#138443] disabled:opacity-45 disabled:pointer-events-none px-3.5 py-2 text-xs font-semibold text-[#1e1915] transition-colors cursor-pointer"
             >
               <span className="hidden sm:inline">Next</span>
               <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />

@@ -130,30 +130,30 @@ export default function BookingPolicyPage() {
 
       <div className="min-h-screen bg-white text-[#1e1915] pb-20">
         {/* 1. Split Editorial Trust Hero + Full-Clarity Framed Mountain Photo */}
-        <section className="bg-[#f6fbf8] border-b border-[#cde4d6] pt-28 sm:pt-32 pb-12 sm:pb-16">
+        <section className="bg-[#F8FBF9] border-b border-[#DCE9E1] pt-28 sm:pt-32 pb-12 sm:pb-16">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="lg:col-span-7 space-y-5">
               <nav
                 aria-label="Breadcrumb"
                 className="flex flex-wrap items-center gap-2 text-xs text-[#6b6258]"
               >
-                <Link href="/" className="hover:text-[#208048] transition-colors">
+                <Link href="/" className="hover:text-[#138443] transition-colors">
                   Home
                 </Link>
-                <span className="text-[#cde4d6]">/</span>
-                <span className="font-semibold text-[#1b564a]">
+                <span className="text-[#DCE9E1]">/</span>
+                <span className="font-semibold text-[#138443]">
                   Risk-Free Booking Policy
                 </span>
               </nav>
 
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#cde4d6] bg-white px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#208048]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#DCE9E1] bg-white px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[#138443]">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>Traveler Protection Promise</span>
               </div>
 
               <h1 className="font-heading text-3xl sm:text-5xl font-bold tracking-tight leading-[1.08] text-[#1e1915]">
                 Risk-Free Himalayan{" "}
-                <span className="text-[#208048]">Booking Policy</span>
+                <span className="text-[#138443]">Booking Policy</span>
               </h1>
 
               <p className="text-sm sm:text-base text-[#4a423a] leading-relaxed max-w-2xl">
@@ -164,23 +164,23 @@ export default function BookingPolicyPage() {
 
               {/* 3 Core Protection Metrics Strip */}
               <div className="grid grid-cols-3 gap-3 pt-1">
-                <div className="rounded-xl bg-white border border-[#cde4d6] p-3.5">
-                  <span className="block font-heading text-xl sm:text-2xl font-bold text-[#208048] tabular-nums">
+                <div className="rounded-xl bg-white border border-[#DCE9E1] p-3.5">
+                  <span className="block font-heading text-xl sm:text-2xl font-bold text-[#138443] tabular-nums">
                     20%
                   </span>
                   <span className="text-[11px] font-semibold text-[#4a423a]">
                     Deposit to Lock Dates
                   </span>
                 </div>
-                <div className="rounded-xl bg-white border border-[#e7cfa8] p-3.5">
-                  <span className="block font-heading text-xl sm:text-2xl font-bold text-[#b3751e] tabular-nums">
+                <div className="rounded-xl bg-white border border-[#FCD9B6] p-3.5">
+                  <span className="block font-heading text-xl sm:text-2xl font-bold text-[#C94E12] tabular-nums">
                     100%
                   </span>
                   <span className="text-[11px] font-semibold text-[#4a423a]">
                     Lifetime Deposit Credit
                   </span>
                 </div>
-                <div className="rounded-xl bg-white border border-[#cde4d6] p-3.5">
+                <div className="rounded-xl bg-white border border-[#DCE9E1] p-3.5">
                   <span className="block font-heading text-xl sm:text-2xl font-bold text-[#1e1915]">
                     $0 Fee
                   </span>
@@ -192,7 +192,7 @@ export default function BookingPolicyPage() {
             </div>
 
             {/* Right Framed Photo at 100% Visual Clarity */}
-            <div className="lg:col-span-5 relative aspect-[4/3] w-full overflow-hidden rounded-[22px] border border-[#cde4d6] shadow-lg">
+            <div className="lg:col-span-5 relative aspect-[4/3] w-full overflow-hidden rounded-[22px] border border-[#DCE9E1] shadow-lg">
               <SafeImage
                 src="/images/booking-bg-hikers-ridge.jpg"
                 alt="Trekkers along a sunlit Himalayan ridge"
@@ -204,7 +204,7 @@ export default function BookingPolicyPage() {
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/75 to-transparent" />
               <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-xs text-white font-medium">
                 <span>TAAN &amp; NTB Licensed</span>
-                <span className="rounded-full bg-[#d4943a] px-2.5 py-0.5 text-[10.5px] font-bold">
+                <span className="rounded-full bg-[#F47716] px-2.5 py-0.5 text-[10.5px] font-bold">
                   24/7 Rescue Desk
                 </span>
               </div>
@@ -219,9 +219,9 @@ export default function BookingPolicyPage() {
             {PROTECTION_STEPS.map((item) => (
               <div
                 key={item.step}
-                className="rounded-[18px] border border-[#cde4d6] bg-white p-5 flex items-start gap-4 shadow-2xs"
+                className="rounded-[18px] border border-[#DCE9E1] bg-white p-5 flex items-start gap-4 shadow-2xs"
               >
-                <span className="font-heading text-2xl font-bold text-[#d4943a] leading-none shrink-0">
+                <span className="font-heading text-2xl font-bold text-[#F47716] leading-none shrink-0">
                   {item.step}
                 </span>
                 <div className="space-y-1">
@@ -241,7 +241,7 @@ export default function BookingPolicyPage() {
             {/* Left 7 Columns: Structured Protection Pillars List */}
             <div className="lg:col-span-7 space-y-4">
               <div className="space-y-1 pb-2">
-                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#b3751e]">
+                <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C94E12]">
                   Included On Every Booking
                 </span>
                 <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1e1915]">
@@ -249,20 +249,20 @@ export default function BookingPolicyPage() {
                 </h2>
               </div>
 
-              <div className="divide-y divide-[#cde4d6] rounded-[20px] border border-[#cde4d6] bg-white overflow-hidden">
+              <div className="divide-y divide-[#DCE9E1] rounded-[20px] border border-[#DCE9E1] bg-white overflow-hidden">
                 {GUARANTEES.map((item) => {
                   const Icon = item.icon;
                   const isGold = item.accent === "gold";
                   return (
                     <div
                       key={item.title}
-                      className="p-5 flex items-start gap-4 hover:bg-[#f6fbf8]/70 transition-colors"
+                      className="p-5 flex items-start gap-4 hover:bg-[#F8FBF9]/70 transition-colors"
                     >
                       <span
                         className={`w-10 h-10 shrink-0 rounded-xl border flex items-center justify-center ${
                           isGold
-                            ? "bg-[#fdf6eb] border-[#e7cfa8] text-[#b3751e]"
-                            : "bg-[#eaf6ef] border-[#cde4d6] text-[#208048]"
+                            ? "bg-[#FFF6EE] border-[#FCD9B6] text-[#C94E12]"
+                            : "bg-[#F4F9F6] border-[#DCE9E1] text-[#138443]"
                         }`}
                       >
                         <Icon className="w-5 h-5" />
@@ -283,8 +283,8 @@ export default function BookingPolicyPage() {
 
             {/* Right 5 Columns: Cancellation Schedule + Expandable FAQs */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="rounded-[20px] border border-[#cde4d6] bg-white overflow-hidden shadow-2xs">
-                <div className="px-5 py-4 border-b border-[#cde4d6] bg-[#eaf6ef]">
+              <div className="rounded-[20px] border border-[#DCE9E1] bg-white overflow-hidden shadow-2xs">
+                <div className="px-5 py-4 border-b border-[#DCE9E1] bg-[#F4F9F6]">
                   <h2 className="font-heading text-lg sm:text-xl font-bold text-[#1e1915]">
                     Rescheduling &amp; Cancellation Windows
                   </h2>
@@ -292,14 +292,14 @@ export default function BookingPolicyPage() {
                     Clear rules with zero hidden admin charges.
                   </p>
                 </div>
-                <div className="divide-y divide-[#eaf6ef]">
+                <div className="divide-y divide-[#F4F9F6]">
                   {TERMS.map((t) => (
                     <div key={t.window} className="p-5 space-y-1.5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="text-sm font-bold text-[#1e1915]">
                           {t.window}
                         </span>
-                        <span className="rounded-full bg-[#fdf6eb] border border-[#e7cfa8] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#9a6315]">
+                        <span className="rounded-full bg-[#FFF6EE] border border-[#FCD9B6] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#C94E12]">
                           {t.badge}
                         </span>
                       </div>
@@ -312,9 +312,9 @@ export default function BookingPolicyPage() {
               </div>
 
               {/* Native Accessible FAQ Accordion */}
-              <div className="rounded-[20px] border border-[#cde4d6] bg-[#f6fbf8] p-5 space-y-3">
+              <div className="rounded-[20px] border border-[#DCE9E1] bg-[#F8FBF9] p-5 space-y-3">
                 <div className="flex items-center gap-2 pb-1">
-                  <HelpCircle className="h-4.5 w-4.5 text-[#208048]" />
+                  <HelpCircle className="h-4.5 w-4.5 text-[#138443]" />
                   <h2 className="font-heading text-lg font-bold text-[#1e1915]">
                     Deposit &amp; Policy FAQs
                   </h2>
@@ -324,13 +324,13 @@ export default function BookingPolicyPage() {
                     <details
                       key={faq.question}
                       open={idx === 0}
-                      className="group rounded-xl border border-[#cde4d6] bg-white px-4 py-3"
+                      className="group rounded-xl border border-[#DCE9E1] bg-white px-4 py-3"
                     >
                       <summary className="flex items-center justify-between gap-3 cursor-pointer list-none font-heading text-xs sm:text-sm font-bold text-[#1e1915]">
                         <span>{faq.question}</span>
-                        <ChevronDown className="h-4 w-4 shrink-0 text-[#208048] transition-transform group-open:rotate-180" />
+                        <ChevronDown className="h-4 w-4 shrink-0 text-[#138443] transition-transform group-open:rotate-180" />
                       </summary>
-                      <p className="mt-2.5 pt-2 border-t border-[#eaf6ef] text-xs text-[#4a423a] leading-relaxed">
+                      <p className="mt-2.5 pt-2 border-t border-[#F4F9F6] text-xs text-[#4a423a] leading-relaxed">
                         {faq.answer}
                       </p>
                     </details>
@@ -341,7 +341,7 @@ export default function BookingPolicyPage() {
           </div>
 
           {/* 4. Full-Clarity Photographic CTA Strip */}
-          <div className="relative overflow-hidden rounded-[22px] border border-[#cde4d6] min-h-[260px] flex items-center">
+          <div className="relative overflow-hidden rounded-[22px] border border-[#DCE9E1] min-h-[260px] flex items-center">
             <SafeImage
               src="/images/cta-himalaya-bg.jpg"
               alt="Himalayan alpine skyline"
@@ -356,28 +356,28 @@ export default function BookingPolicyPage() {
 
             <div className="relative z-10 w-full p-7 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 text-white">
               <div className="space-y-2 max-w-xl">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#ecc077]">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FDBA74]">
                   Ready When You Are
                 </p>
                 <h2 className="font-heading text-2xl sm:text-3xl font-bold drop-shadow">
                   Lock in your dates with zero booking stress.
                 </h2>
                 <p className="text-xs sm:text-sm text-white/90 leading-relaxed drop-shadow">
-                  Speak directly with our Thamel, Kathmandu team to reserve
+                  Speak directly with our Gairidhara, Kathmandu team to reserve
                   permits, guides, and your preferred trekking season.
                 </p>
               </div>
               <div className="flex flex-wrap gap-3 shrink-0">
                 <Link
                   href="/destinations?view=all"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#d4943a] hover:bg-[#b3751e] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors shadow-sm"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#F47716] hover:bg-[#C94E12] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors shadow-sm"
                 >
                   <span>Browse Trips</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-black/35 backdrop-blur-xs hover:bg-white hover:text-[#13382c] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-white transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-black/35 backdrop-blur-xs hover:bg-white hover:text-[#0B3D20] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-white transition-colors"
                 >
                   <span>Ask a Question</span>
                 </Link>

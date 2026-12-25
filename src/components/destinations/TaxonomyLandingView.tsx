@@ -89,7 +89,7 @@ export function TaxonomyLandingView({
   return (
     <div className="min-h-screen bg-white text-[#1e1915]">
       {/* 1. Full-Clarity Photographic Panorama Hero */}
-      <section className="relative min-h-[430px] sm:min-h-[500px] lg:min-h-[540px] flex flex-col justify-end overflow-hidden bg-[#13382c] text-white">
+      <section className="relative min-h-[430px] sm:min-h-[500px] lg:min-h-[540px] flex flex-col justify-end overflow-hidden bg-[#0B3D20] text-white">
         <SafeImage
           src={normalizeImageSrc(heroImage, "/images/trips/everest.jpg")}
           alt={title}
@@ -126,12 +126,12 @@ export function TaxonomyLandingView({
                   {bc.href ? (
                     <Link
                       href={bc.href}
-                      className="hover:text-[#ecc077] transition-colors"
+                      className="hover:text-[#FDBA74] transition-colors"
                     >
                       {bc.label}
                     </Link>
                   ) : (
-                    <span className="text-[#ecc077] font-bold">
+                    <span className="text-[#FDBA74] font-bold">
                       {bc.label}
                     </span>
                   )}
@@ -139,7 +139,7 @@ export function TaxonomyLandingView({
               ))}
             </nav>
 
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/45 backdrop-blur-xs px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-[#ecc077]">
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/45 backdrop-blur-xs px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.2em] text-[#FDBA74]">
               <MapPin className="h-3.5 w-3.5" />
               <span>{eyebrow}</span>
             </p>
@@ -157,10 +157,10 @@ export function TaxonomyLandingView({
 
       {/* 2. Docked Overlap Telemetry & Action Ribbon (Zero obstruction over Hero photo) */}
       <div className="relative z-20 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12 -mt-7">
-        <div className="rounded-[18px] border border-[#cde4d6] bg-white px-5 py-4 sm:px-7 sm:py-5 shadow-[0_22px_50px_-24px_rgba(27,86,74,0.3)] flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div className="rounded-[18px] border border-[#DCE9E1] bg-white px-5 py-4 sm:px-7 sm:py-5 shadow-[0_22px_50px_-24px_rgba(27,86,74,0.3)] flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <dl className="grid grid-cols-3 gap-4 sm:gap-8 lg:gap-10 flex-1">
             <div className="flex items-center gap-3 min-w-0">
-              <span className="hidden sm:inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#eaf6ef] text-[#208048]">
+              <span className="hidden sm:inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F4F9F6] text-[#138443]">
                 <Compass className="h-5 w-5" />
               </span>
               <div className="min-w-0">
@@ -176,8 +176,8 @@ export function TaxonomyLandingView({
               </div>
             </div>
 
-            <div className="flex items-center gap-3 min-w-0 border-l border-[#dfeee5] pl-4 sm:pl-8">
-              <span className="hidden sm:inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#eaf6ef] text-[#d4943a]">
+            <div className="flex items-center gap-3 min-w-0 border-l border-[#E6EFEA] pl-4 sm:pl-8">
+              <span className="hidden sm:inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F4F9F6] text-[#F47716]">
                 <Mountain className="h-5 w-5" />
               </span>
               <div className="min-w-0">
@@ -190,8 +190,8 @@ export function TaxonomyLandingView({
               </div>
             </div>
 
-            <div className="flex items-center gap-3 min-w-0 border-l border-[#dfeee5] pl-4 sm:pl-8">
-              <span className="hidden sm:inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#eaf6ef] text-[#208048]">
+            <div className="flex items-center gap-3 min-w-0 border-l border-[#E6EFEA] pl-4 sm:pl-8">
+              <span className="hidden sm:inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F4F9F6] text-[#138443]">
                 <Calendar className="h-5 w-5" />
               </span>
               <div className="min-w-0">
@@ -211,7 +211,7 @@ export function TaxonomyLandingView({
 
           <Link
             href={`/contact?trip=${encodeURIComponent(title)}`}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#d4943a] hover:bg-[#b3751e] px-6 py-3 text-[13px] font-semibold text-white shadow-sm transition-colors shrink-0"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F47716] hover:bg-[#C94E12] px-6 py-3 text-[13px] font-semibold text-white shadow-sm transition-colors shrink-0"
           >
             <span>Plan Custom Trip</span>
             <ArrowRight className="h-4 w-4" />
@@ -223,11 +223,11 @@ export function TaxonomyLandingView({
       {siblings.length > 0 && (
         <section
           aria-label={siblingTitle}
-          className="mt-8 w-full bg-[#eaf6ef] border-t border-b border-[#cbe4d5]"
+          className="mt-8 w-full bg-[#F4F9F6] border-t border-b border-[#DCE9E1]"
         >
           <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12 py-6 sm:py-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="shrink-0">
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#208048]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#138443]">
                 {siblingTitle}
               </p>
             </div>
@@ -239,8 +239,8 @@ export function TaxonomyLandingView({
                   href={sib.href}
                   className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs sm:text-[13px] font-semibold transition-all ${
                     sib.active
-                      ? "bg-[#208048] text-white shadow-xs"
-                      : "border border-[#cde4d6] bg-white text-[#1e1915] hover:border-[#208048] hover:bg-[#208048] hover:text-white"
+                      ? "bg-[#138443] text-white shadow-xs"
+                      : "border border-[#DCE9E1] bg-white text-[#1e1915] hover:border-[#138443] hover:bg-[#138443] hover:text-white"
                   }`}
                 >
                   <span>{sib.label}</span>
@@ -258,7 +258,7 @@ export function TaxonomyLandingView({
           {trips.length > 0 ? (
             <TaxonomyTripsExplorer title={title} trips={trips} />
           ) : (
-            <div className="rounded-[20px] border border-[#cde4d6] bg-[#eaf6ef]/65 p-10 text-center space-y-4">
+            <div className="rounded-[20px] border border-[#DCE9E1] bg-[#F4F9F6]/65 p-10 text-center space-y-4">
               <h2 className="font-heading font-bold text-2xl text-[#1e1915]">
                 Bespoke {title} Departures Available
               </h2>
@@ -270,14 +270,14 @@ export function TaxonomyLandingView({
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 <Link
                   href="/destinations"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#cde4d6] bg-white hover:border-[#208048] hover:text-[#208048] px-5 py-2.5 text-[13px] font-semibold text-[#1e1915] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#DCE9E1] bg-white hover:border-[#138443] hover:text-[#138443] px-5 py-2.5 text-[13px] font-semibold text-[#1e1915] transition-colors"
                 >
                   <span>Browse All Destinations</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
                 <Link
                   href="/contact"
-                  className="rounded-full bg-[#d4943a] hover:bg-[#b3751e] px-5 py-2.5 text-sm font-semibold text-white transition-colors"
+                  className="rounded-full bg-[#F47716] hover:bg-[#C94E12] px-5 py-2.5 text-sm font-semibold text-white transition-colors"
                 >
                   Request Custom Route
                 </Link>
@@ -288,11 +288,11 @@ export function TaxonomyLandingView({
       </section>
 
       {/* 5. Mint-Green Destination Essentials + Logo-Emerald Support Banner */}
-      <section className="w-full bg-[#eaf6ef] border-t border-[#cbe4d5]">
+      <section className="w-full bg-[#F4F9F6] border-t border-[#DCE9E1]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12 py-12 sm:py-16 space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="rounded-[16px] border border-[#cde4d6] bg-white p-5 sm:p-6 space-y-2">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] bg-[#eaf6ef] text-[#208048]">
+            <div className="rounded-[16px] border border-[#DCE9E1] bg-white p-5 sm:p-6 space-y-2">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] bg-[#F4F9F6] text-[#138443]">
                 <Calendar className="h-5 w-5" />
               </span>
               <h3 className="font-heading font-bold text-[16px] text-[#1e1915]">
@@ -300,15 +300,15 @@ export function TaxonomyLandingView({
               </h3>
               <p className="text-[13.5px] text-[#4a423a] leading-relaxed">
                 Peak trail visibility and stable weather typically fall in{" "}
-                <strong className="font-semibold text-[#1b564a]">
+                <strong className="font-semibold text-[#138443]">
                   {peakMonthsLabel}
                 </strong>
                 , with curated off-season cultural routes open year-round.
               </p>
             </div>
 
-            <div className="rounded-[16px] border border-[#cde4d6] bg-white p-5 sm:p-6 space-y-2">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] bg-[#eaf6ef] text-[#208048]">
+            <div className="rounded-[16px] border border-[#DCE9E1] bg-white p-5 sm:p-6 space-y-2">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] bg-[#F4F9F6] text-[#138443]">
                 <ShieldCheck className="h-5 w-5" />
               </span>
               <h3 className="font-heading font-bold text-[16px] text-[#1e1915]">
@@ -321,8 +321,8 @@ export function TaxonomyLandingView({
               </p>
             </div>
 
-            <div className="rounded-[16px] border border-[#cde4d6] bg-white p-5 sm:p-6 space-y-2">
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] bg-[#eaf6ef] text-[#208048]">
+            <div className="rounded-[16px] border border-[#DCE9E1] bg-white p-5 sm:p-6 space-y-2">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] bg-[#F4F9F6] text-[#138443]">
                 <Users className="h-5 w-5" />
               </span>
               <h3 className="font-heading font-bold text-[16px] text-[#1e1915]">
@@ -336,15 +336,15 @@ export function TaxonomyLandingView({
           </div>
 
           {/* Rich Logo-Emerald Custom Operations Callout */}
-          <div className="rounded-[20px] border border-[#19673c] bg-gradient-to-r from-[#1b6e40] via-[#208048] to-[#19673c] p-6 sm:p-8 lg:p-10 shadow-[0_20px_44px_-20px_rgba(32,128,72,0.42)] text-white flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="rounded-[20px] border border-[#138443] bg-gradient-to-r from-[#138443] via-[#138443] to-[#138443] p-6 sm:p-8 lg:p-10 shadow-[0_20px_44px_-20px_rgba(32,128,72,0.42)] text-white flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#ecc077]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#FDBA74]">
                 Mundum Travels · Kathmandu Operations
               </p>
               <h2 className="font-heading font-extrabold text-2xl sm:text-3xl text-white leading-tight">
                 Need a Custom Paced Itinerary in {title}?
               </h2>
-              <p className="text-sm sm:text-[15px] text-[#e0f5ea] leading-relaxed">
+              <p className="text-sm sm:text-[15px] text-[#F4F9F6] leading-relaxed">
                 Every trek is led by licensed Nepali mountain guides with
                 flexible acclimatization days, permit handling, and private
                 departures built around your dates.
@@ -354,7 +354,7 @@ export function TaxonomyLandingView({
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#d4943a] hover:bg-[#b3751e] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F47716] hover:bg-[#C94E12] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors"
               >
                 <span>Plan Custom Expedition</span>
                 <ArrowRight className="h-4 w-4" />
@@ -362,7 +362,7 @@ export function TaxonomyLandingView({
 
               <Link
                 href="/compare"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/15 hover:bg-white hover:text-[#1b6e40] px-5 py-3 text-sm font-semibold text-white transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/15 hover:bg-white hover:text-[#138443] px-5 py-3 text-sm font-semibold text-white transition-colors"
               >
                 <span>Compare Routes</span>
               </Link>

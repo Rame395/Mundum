@@ -166,8 +166,8 @@ export function ExpeditionsClient({
               >
                 <defs>
                   <linearGradient id="highBandGrad" x1="0" x2="0" y1="0" y2="1">
-                    <stop offset="0%" stopColor="#006b78" stopOpacity="0.22" />
-                    <stop offset="100%" stopColor="#006b78" stopOpacity="0.0" />
+                    <stop offset="0%" stopColor="#138443" stopOpacity="0.22" />
+                    <stop offset="100%" stopColor="#138443" stopOpacity="0.0" />
                   </linearGradient>
                 </defs>
 
@@ -222,7 +222,7 @@ export function ExpeditionsClient({
 
                 <path
                   d="M0,230 L110,210 L190,175 L280,140 L370,165 L460,95 L550,22 L630,85 L720,135 L810,105 L900,160 L1000,210"
-                  stroke="#006b78"
+                  stroke="#138443"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeWidth="2.5"

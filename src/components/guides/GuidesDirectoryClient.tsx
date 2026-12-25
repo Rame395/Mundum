@@ -129,15 +129,15 @@ export function GuidesDirectoryClient({
       {guides.length > 0 ? (
         <div className="space-y-7">
           {/* Interactive Search & Location Filter Strip */}
-          <div className="rounded-[18px] border border-[#cde4d6] bg-[#f6fbf8] p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="rounded-[18px] border border-[#DCE9E1] bg-[#F8FBF9] p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => setSelectedLocation("All")}
                 className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                   selectedLocation === "All"
-                    ? "bg-[#208048] text-white shadow-xs"
-                    : "bg-white border border-[#cde4d6] text-[#1b564a] hover:border-[#208048]"
+                    ? "bg-[#138443] text-white shadow-xs"
+                    : "bg-white border border-[#DCE9E1] text-[#138443] hover:border-[#138443]"
                 }`}
               >
                 All Stops ({guides.length})
@@ -149,8 +149,8 @@ export function GuidesDirectoryClient({
                   onClick={() => setSelectedLocation(loc.name)}
                   className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                     selectedLocation === loc.name
-                      ? "bg-[#208048] text-white shadow-xs"
-                      : "bg-white border border-[#cde4d6] text-[#4a423a] hover:text-[#1b564a] hover:border-[#208048]"
+                      ? "bg-[#138443] text-white shadow-xs"
+                      : "bg-white border border-[#DCE9E1] text-[#4a423a] hover:text-[#138443] hover:border-[#138443]"
                   }`}
                 >
                   <MapPin className="h-3 w-3 shrink-0" />
@@ -172,7 +172,7 @@ export function GuidesDirectoryClient({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search towns, passes, or regions..."
                 aria-label="Search travel guides"
-                className="w-full rounded-full border border-[#cde4d6] bg-white pl-10 pr-9 py-2 text-xs sm:text-sm text-[#1e1915] placeholder:text-[#8c8175] focus:border-[#208048] focus:outline-none transition-colors"
+                className="w-full rounded-full border border-[#DCE9E1] bg-white pl-10 pr-9 py-2 text-xs sm:text-sm text-[#1e1915] placeholder:text-[#8c8175] focus:border-[#138443] focus:outline-none transition-colors"
               />
               {searchQuery && (
                 <button
@@ -188,8 +188,8 @@ export function GuidesDirectoryClient({
           </div>
 
           {filtered.length === 0 ? (
-            <div className="rounded-[20px] border border-dashed border-[#cde4d6] bg-[#f6fbf8] p-10 text-center space-y-3">
-              <BookOpen className="h-8 w-8 text-[#208048] mx-auto" />
+            <div className="rounded-[20px] border border-dashed border-[#DCE9E1] bg-[#F8FBF9] p-10 text-center space-y-3">
+              <BookOpen className="h-8 w-8 text-[#138443] mx-auto" />
               <p className="font-heading text-xl font-bold text-[#1e1915]">
                 No guides match your filter
               </p>
@@ -199,7 +199,7 @@ export function GuidesDirectoryClient({
                   setSelectedLocation("All");
                   setSearchQuery("");
                 }}
-                className="inline-flex items-center gap-2 rounded-full bg-[#208048] hover:bg-[#1b564a] px-5 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full bg-[#138443] hover:bg-[#0D5C2E] px-5 py-2 text-xs font-bold uppercase tracking-wider text-white transition-colors cursor-pointer"
               >
                 Show All Guides
               </button>
@@ -210,9 +210,9 @@ export function GuidesDirectoryClient({
               {filtered[0] && (
                 <Link
                   href={`/guides/${filtered[0].slug}`}
-                  className="group grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-[20px] border border-[#cde4d6] bg-white shadow-sm hover:border-[#208048] hover:shadow-xl transition-all"
+                  className="group grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-[20px] border border-[#DCE9E1] bg-white shadow-sm hover:border-[#138443] hover:shadow-xl transition-all"
                 >
-                  <div className="lg:col-span-6 relative min-h-[250px] sm:min-h-[300px] overflow-hidden bg-[#eaf6ef]">
+                  <div className="lg:col-span-6 relative min-h-[250px] sm:min-h-[300px] overflow-hidden bg-[#F4F9F6]">
                     <SafeImage
                       src={normalizeImageSrc(
                         filtered[0].heroImage,
@@ -223,8 +223,8 @@ export function GuidesDirectoryClient({
                       sizes="(max-width: 1024px) 100vw, 50vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 backdrop-blur-sm px-3 py-1 text-[11px] font-bold text-[#1b564a] shadow-xs">
-                      <MapPin className="h-3.5 w-3.5 text-[#d4943a]" />
+                    <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 backdrop-blur-sm px-3 py-1 text-[11px] font-bold text-[#138443] shadow-xs">
+                      <MapPin className="h-3.5 w-3.5 text-[#F47716]" />
                       {filtered[0].location}
                     </span>
                   </div>
@@ -232,16 +232,16 @@ export function GuidesDirectoryClient({
                   <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-5">
                     <div className="space-y-3">
                       <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-[#6b6258]">
-                        <span className="rounded-full bg-[#fdf6eb] border border-[#e7cfa8] px-2.5 py-0.5 text-[11px] font-bold text-[#9a6315]">
+                        <span className="rounded-full bg-[#FFF6EE] border border-[#FCD9B6] px-2.5 py-0.5 text-[11px] font-bold text-[#C94E12]">
                           Featured Stop Guide
                         </span>
                         <span className="inline-flex items-center gap-1">
-                          <Clock className="h-3.5 w-3.5 text-[#208048]" />
+                          <Clock className="h-3.5 w-3.5 text-[#138443]" />
                           {filtered[0].readMins} min read
                         </span>
                       </div>
 
-                      <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1e1915] group-hover:text-[#208048] transition-colors leading-snug">
+                      <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1e1915] group-hover:text-[#138443] transition-colors leading-snug">
                         {filtered[0].title}
                       </h2>
 
@@ -252,7 +252,7 @@ export function GuidesDirectoryClient({
                       )}
                     </div>
 
-                    <div className="flex items-center justify-between border-t border-[#eaf6ef] pt-4 text-xs font-bold text-[#208048]">
+                    <div className="flex items-center justify-between border-t border-[#F4F9F6] pt-4 text-xs font-bold text-[#138443]">
                       <span>Read Complete Stop Guide</span>
                       <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                     </div>
@@ -266,9 +266,9 @@ export function GuidesDirectoryClient({
                     <Link
                       key={g.id}
                       href={`/guides/${g.slug}`}
-                      className="group rounded-[18px] border border-[#cde4d6] bg-white hover:border-[#208048] hover:shadow-md p-4 flex flex-col sm:flex-row gap-4 transition-all"
+                      className="group rounded-[18px] border border-[#DCE9E1] bg-white hover:border-[#138443] hover:shadow-md p-4 flex flex-col sm:flex-row gap-4 transition-all"
                     >
-                      <div className="relative h-40 sm:h-auto sm:w-44 shrink-0 overflow-hidden rounded-[12px] bg-[#eaf6ef]">
+                      <div className="relative h-40 sm:h-auto sm:w-44 shrink-0 overflow-hidden rounded-[12px] bg-[#F4F9F6]">
                         <SafeImage
                           src={normalizeImageSrc(
                             g.heroImage,
@@ -284,18 +284,18 @@ export function GuidesDirectoryClient({
                       <div className="flex flex-col justify-between gap-3 py-1 min-w-0 flex-1">
                         <div className="space-y-1.5">
                           <div className="flex items-center gap-2.5 text-[11px] font-semibold">
-                            <span className="inline-flex items-center gap-1 text-[#b3751e]">
+                            <span className="inline-flex items-center gap-1 text-[#C94E12]">
                               <MapPin className="h-3 w-3" />
                               {g.location}
                             </span>
-                            <span className="text-[#cde4d6]">·</span>
+                            <span className="text-[#DCE9E1]">·</span>
                             <span className="text-[#6b6258] inline-flex items-center gap-1">
-                              <Calendar className="h-3 w-3 text-[#208048]" />
+                              <Calendar className="h-3 w-3 text-[#138443]" />
                               {g.updatedLabel}
                             </span>
                           </div>
 
-                          <h3 className="font-heading text-lg font-bold text-[#1e1915] group-hover:text-[#208048] transition-colors leading-snug line-clamp-2">
+                          <h3 className="font-heading text-lg font-bold text-[#1e1915] group-hover:text-[#138443] transition-colors leading-snug line-clamp-2">
                             {g.title}
                           </h3>
 
@@ -306,7 +306,7 @@ export function GuidesDirectoryClient({
                           )}
                         </div>
 
-                        <div className="flex items-center gap-1.5 text-xs font-bold text-[#208048]">
+                        <div className="flex items-center gap-1.5 text-xs font-bold text-[#138443]">
                           <span>Read Guide ({g.readMins} min)</span>
                           <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                         </div>
@@ -321,11 +321,11 @@ export function GuidesDirectoryClient({
       ) : null}
 
       {/* Interactive Essential Himalayan Planning Playbook (Always Useful Even Before CMS Guides Are Added) */}
-      <section className="rounded-[20px] sm:rounded-[22px] border border-[#cde4d6] bg-[#f6fbf8] p-4 sm:p-8 lg:p-10 space-y-6 sm:space-y-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#cde4d6] pb-6">
+      <section className="rounded-[20px] sm:rounded-[22px] border border-[#DCE9E1] bg-[#F8FBF9] p-4 sm:p-8 lg:p-10 space-y-6 sm:space-y-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#DCE9E1] pb-6">
           <div className="space-y-1.5 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#b3751e]">
-              <Compass className="h-3.5 w-3.5 text-[#d4943a]" />
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#C94E12]">
+              <Compass className="h-3.5 w-3.5 text-[#F47716]" />
               <span>Pre-Departure Field Handbook</span>
             </span>
             <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#1e1915]">
@@ -339,7 +339,7 @@ export function GuidesDirectoryClient({
           </div>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-[#208048] hover:bg-[#1b564a] px-5 py-2.5 text-xs font-bold text-white transition-colors shrink-0"
+            className="inline-flex items-center gap-2 rounded-full bg-[#138443] hover:bg-[#0D5C2E] px-5 py-2.5 text-xs font-bold text-white transition-colors shrink-0"
           >
             <span>Ask a Local Guide</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -359,15 +359,15 @@ export function GuidesDirectoryClient({
                   onClick={() => setActiveHandbook(topic.id)}
                   className={`w-full text-left rounded-[14px] border p-3.5 sm:p-4 flex items-center gap-3 sm:gap-3.5 transition-all cursor-pointer ${
                     active
-                      ? "bg-[#13382c] border-[#13382c] text-white shadow-sm"
-                      : "bg-white border-[#cde4d6] text-[#1e1915] hover:border-[#208048]"
+                      ? "bg-[#0B3D20] border-[#0B3D20] text-white shadow-sm"
+                      : "bg-white border-[#DCE9E1] text-[#1e1915] hover:border-[#138443]"
                   }`}
                 >
                   <span
                     className={`grid h-10 w-10 shrink-0 place-items-center rounded-[10px] ${
                       active
-                        ? "bg-white/15 text-[#ecc077]"
-                        : "bg-[#eaf6ef] text-[#208048]"
+                        ? "bg-white/15 text-[#FDBA74]"
+                        : "bg-[#F4F9F6] text-[#138443]"
                     }`}
                   >
                     <Icon className="h-5 w-5" />
@@ -375,7 +375,7 @@ export function GuidesDirectoryClient({
                   <div className="min-w-0 flex-1">
                     <span
                       className={`block text-[10px] font-bold uppercase tracking-wider ${
-                        active ? "text-[#ecc077]" : "text-[#b3751e]"
+                        active ? "text-[#FDBA74]" : "text-[#C94E12]"
                       }`}
                     >
                       Chapter 0{idx + 1} · {topic.tag}
@@ -390,17 +390,17 @@ export function GuidesDirectoryClient({
           </div>
 
           {/* Right Detailed Brief Panel */}
-          <div className="lg:col-span-7 rounded-[18px] border border-[#cde4d6] bg-white p-5 sm:p-8 space-y-5 shadow-2xs">
+          <div className="lg:col-span-7 rounded-[18px] border border-[#DCE9E1] bg-white p-5 sm:p-8 space-y-5 shadow-2xs">
             <div className="flex items-start justify-between gap-4">
               <div className="space-y-1">
-                <span className="inline-block rounded-full bg-[#fdf6eb] border border-[#e7cfa8] px-3 py-0.5 text-[11px] font-bold text-[#9a6315]">
+                <span className="inline-block rounded-full bg-[#FFF6EE] border border-[#FCD9B6] px-3 py-0.5 text-[11px] font-bold text-[#C94E12]">
                   {currentTopic.tag}
                 </span>
                 <h3 className="font-heading text-2xl font-bold text-[#1e1915]">
                   {currentTopic.title}
                 </h3>
               </div>
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#eaf6ef] border border-[#cde4d6] text-[#208048]">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#F4F9F6] border border-[#DCE9E1] text-[#138443]">
                 <CurrentTopicIcon className="h-5 w-5" />
               </span>
             </div>
@@ -410,16 +410,16 @@ export function GuidesDirectoryClient({
             </p>
 
             <div className="space-y-2.5 pt-2">
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#1b564a]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#138443]">
                 Key Field Rules
               </p>
               <ul className="space-y-2.5">
                 {currentTopic.highlights.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2.5 rounded-xl bg-[#f6fbf8] border border-[#cde4d6]/80 px-4 py-3 text-xs sm:text-sm text-[#1e1915]"
+                    className="flex items-start gap-2.5 rounded-xl bg-[#F8FBF9] border border-[#DCE9E1]/80 px-4 py-3 text-xs sm:text-sm text-[#1e1915]"
                   >
-                    <span className="mt-1.5 h-2 w-2 rounded-full bg-[#d4943a] shrink-0" />
+                    <span className="mt-1.5 h-2 w-2 rounded-full bg-[#F47716] shrink-0" />
                     <span>{item}</span>
                   </li>
                 ))}

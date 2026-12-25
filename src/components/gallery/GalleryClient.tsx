@@ -79,8 +79,8 @@ export function GalleryClient({ items }: { items: GalleryItemDTO[] }) {
 
   if (items.length === 0) {
     return (
-      <div className="rounded-[14px] border border-dashed border-[#d6d0c4] bg-white px-6 py-16 text-center">
-        <Camera className="h-10 w-10 text-[#3f6e15]/50 mx-auto mb-3" />
+      <div className="rounded-[14px] border border-dashed border-[#E2E8E4] bg-white px-6 py-16 text-center">
+        <Camera className="h-10 w-10 text-[#138443]/50 mx-auto mb-3" />
         <h2 className="font-heading text-xl font-bold text-[#111827]">
           Expedition Photos Coming Soon
         </h2>
@@ -95,7 +95,7 @@ export function GalleryClient({ items }: { items: GalleryItemDTO[] }) {
   return (
     <div className="space-y-8">
       {/* Category Filter Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#e7e3dc] pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E2E8E4] pb-5">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
@@ -105,8 +105,8 @@ export function GalleryClient({ items }: { items: GalleryItemDTO[] }) {
             }}
             className={`inline-flex items-center gap-1.5 rounded-[8px] border px-3.5 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
               selectedCategory === "ALL"
-                ? "border-[#3f6e15] bg-[#3f6e15] text-white shadow-xs"
-                : "border-[#e7e3dc] bg-white text-[#1c1917] hover:border-[#3f6e15]/50 hover:text-[#3f6e15]"
+                ? "border-[#138443] bg-[#138443] text-white shadow-xs"
+                : "border-[#E2E8E4] bg-white text-[#1c1917] hover:border-[#138443]/50 hover:text-[#138443]"
             }`}
           >
             <span>All Photos</span>
@@ -131,8 +131,8 @@ export function GalleryClient({ items }: { items: GalleryItemDTO[] }) {
                 }}
                 className={`inline-flex items-center gap-1.5 rounded-[8px] border px-3.5 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
                   active
-                    ? "border-[#3f6e15] bg-[#3f6e15] text-white shadow-xs"
-                    : "border-[#e7e3dc] bg-white text-[#1c1917] hover:border-[#3f6e15]/50 hover:text-[#3f6e15]"
+                    ? "border-[#138443] bg-[#138443] text-white shadow-xs"
+                    : "border-[#E2E8E4] bg-white text-[#1c1917] hover:border-[#138443]/50 hover:text-[#138443]"
                 }`}
               >
                 <span>{cat.name}</span>
@@ -162,9 +162,9 @@ export function GalleryClient({ items }: { items: GalleryItemDTO[] }) {
             type="button"
             onClick={() => setLightboxIdx(idx)}
             aria-label={`View ${item.title}`}
-            className="break-inside-avoid mb-5 block w-full text-left group relative overflow-hidden rounded-[12px] border border-[#e7e3dc] bg-white shadow-[0_6px_22px_-12px_rgba(7,16,24,0.16)] hover:shadow-[0_18px_42px_-14px_rgba(7,16,24,0.28)] transition-all duration-300 cursor-pointer"
+            className="break-inside-avoid mb-5 block w-full text-left group relative overflow-hidden rounded-[12px] border border-[#E2E8E4] bg-white shadow-[0_6px_22px_-12px_rgba(7,16,24,0.16)] hover:shadow-[0_18px_42px_-14px_rgba(7,16,24,0.28)] transition-all duration-300 cursor-pointer"
           >
-            <div className="relative overflow-hidden bg-[#efece6]">
+            <div className="relative overflow-hidden bg-[#F9FAF9]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={item.imageUrl}
@@ -174,7 +174,7 @@ export function GalleryClient({ items }: { items: GalleryItemDTO[] }) {
               />
 
               {/* Subtle Hover Overlay */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071018]/85 via-[#071018]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-4">
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#072413]/85 via-[#072413]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between p-4">
                 <div className="flex items-center justify-between gap-2">
                   <span className="rounded-[5px] bg-white/90 px-2.5 py-0.5 text-[10.5px] font-semibold uppercase tracking-wider text-[#111827]">
                     {item.category}
@@ -190,7 +190,7 @@ export function GalleryClient({ items }: { items: GalleryItemDTO[] }) {
                   </p>
                   {item.location && (
                     <p className="mt-1 flex items-center gap-1 text-[12px] text-white/85">
-                      <MapPin className="h-3 w-3 text-[#9ad65c] shrink-0" />
+                      <MapPin className="h-3 w-3 text-[#F47716] shrink-0" />
                       <span>{item.location}</span>
                     </p>
                   )}
@@ -210,7 +210,7 @@ export function GalleryClient({ items }: { items: GalleryItemDTO[] }) {
                   </p>
                 )}
               </div>
-              <span className="text-[10.5px] font-semibold uppercase tracking-wider text-[#3f6e15] shrink-0">
+              <span className="text-[10.5px] font-semibold uppercase tracking-wider text-[#138443] shrink-0">
                 {item.category}
               </span>
             </div>
@@ -227,12 +227,12 @@ export function GalleryClient({ items }: { items: GalleryItemDTO[] }) {
           onClick={(e) => {
             if (e.target === e.currentTarget) setLightboxIdx(null);
           }}
-          className="fixed inset-0 z-[90] flex flex-col justify-between bg-[#071018]/94 backdrop-blur-sm p-4 sm:p-6"
+          className="fixed inset-0 z-[90] flex flex-col justify-between bg-[#072413]/94 backdrop-blur-sm p-4 sm:p-6"
         >
           {/* Top Bar */}
           <div className="flex items-center justify-between gap-4 text-white">
             <div className="flex items-center gap-3">
-              <span className="rounded-[5px] bg-[#3f6e15] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
+              <span className="rounded-[5px] bg-[#138443] px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
                 {activePhoto.category}
               </span>
               <span className="font-mono text-xs text-white/70 tabular-nums">
@@ -256,7 +256,7 @@ export function GalleryClient({ items }: { items: GalleryItemDTO[] }) {
                 type="button"
                 onClick={showPrev}
                 aria-label="Previous photograph"
-                className="absolute left-1 sm:left-4 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/25 bg-[#071018]/75 text-white hover:bg-[#3f6e15] hover:border-[#3f6e15] transition-colors cursor-pointer"
+                className="absolute left-1 sm:left-4 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/25 bg-[#072413]/75 text-white hover:bg-[#138443] hover:border-[#138443] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -274,7 +274,7 @@ export function GalleryClient({ items }: { items: GalleryItemDTO[] }) {
                 type="button"
                 onClick={showNext}
                 aria-label="Next photograph"
-                className="absolute right-1 sm:right-4 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/25 bg-[#071018]/75 text-white hover:bg-[#3f6e15] hover:border-[#3f6e15] transition-colors cursor-pointer"
+                className="absolute right-1 sm:right-4 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/25 bg-[#072413]/75 text-white hover:bg-[#138443] hover:border-[#138443] transition-colors cursor-pointer"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -287,7 +287,7 @@ export function GalleryClient({ items }: { items: GalleryItemDTO[] }) {
               {activePhoto.title}
             </h3>
             {activePhoto.location && (
-              <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-[#9ad65c]">
+              <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-[#F47716]">
                 <MapPin className="h-3.5 w-3.5 shrink-0" />
                 <span>{activePhoto.location}</span>
               </p>

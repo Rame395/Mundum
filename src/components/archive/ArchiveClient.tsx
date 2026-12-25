@@ -174,15 +174,15 @@ export function ArchiveClient({
                   activeDecade === tab.val
                     ? "bg-primary text-on-primary shadow-md"
                     : tab.val === "1980s"
-                    ? "bg-[#006b78]/10 text-[#006b78] hover:bg-[#006b78]/20 border border-[#006b78]/20"
+                    ? "bg-[#138443]/10 text-[#138443] hover:bg-[#138443]/20 border border-[#138443]/20"
                     : tab.val === "1990s"
-                    ? "bg-[#c88a3e]/10 text-[#895508] hover:bg-[#c88a3e]/20 border border-[#c88a3e]/20"
+                    ? "bg-[#F47716]/10 text-[#C94E12] hover:bg-[#F47716]/20 border border-[#F47716]/20"
                     : tab.val === "2000s"
-                    ? "bg-[#00515b]/10 text-[#00515b] hover:bg-[#00515b]/20 border border-[#00515b]/20"
+                    ? "bg-[#0D5C2E]/10 text-[#0D5C2E] hover:bg-[#0D5C2E]/20 border border-[#0D5C2E]/20"
                     : tab.val === "2010s"
-                    ? "bg-[#006b78]/10 text-[#006b78] hover:bg-[#006b78]/20 border border-[#006b78]/20"
+                    ? "bg-[#138443]/10 text-[#138443] hover:bg-[#138443]/20 border border-[#138443]/20"
                     : tab.val === "2020s"
-                    ? "bg-[#895508]/10 text-[#895508] hover:bg-[#895508]/20 border border-[#895508]/20"
+                    ? "bg-[#C94E12]/10 text-[#C94E12] hover:bg-[#C94E12]/20 border border-[#C94E12]/20"
                     : "bg-surface-container-low text-on-surface-variant hover:bg-surface-variant border border-outline-variant/20"
                 }`}
               >
@@ -472,8 +472,8 @@ export function ArchiveClient({
                       y1="0"
                       y2="90"
                     >
-                      <stop stopColor="#006b78" stopOpacity="0.35" />
-                      <stop offset="100%" stopColor="#006b78" stopOpacity="0.0" />
+                      <stop stopColor="#138443" stopOpacity="0.35" />
+                      <stop offset="100%" stopColor="#138443" stopOpacity="0.0" />
                     </linearGradient>
                   </defs>
                   <path
@@ -482,7 +482,7 @@ export function ArchiveClient({
                   />
                   <path
                     d="M0 75 Q 40 70 80 52 T 160 42 T 220 12 T 280 48 T 320 62"
-                    stroke="#006b78"
+                    stroke="#138443"
                     strokeLinecap="round"
                     strokeWidth="2.5"
                   />
@@ -490,11 +490,11 @@ export function ArchiveClient({
                     className="animate-pulse"
                     cx="220"
                     cy="12"
-                    fill="#006b78"
+                    fill="#138443"
                     r="4.5"
                   />
                   <text
-                    fill="#00515b"
+                    fill="#0D5C2E"
                     fontFamily="Newsreader"
                     fontSize="9"
                     fontWeight="600"

@@ -86,20 +86,20 @@ export default function ProcessPage() {
           { name: "Our Process", path: "/process" },
         ])}
       />
-    <div className="flex flex-col w-full bg-[#071116] text-white selection:bg-[#c9a46a] selection:text-white">
+    <div className="flex flex-col w-full bg-[#072413] text-white selection:bg-[#F47716] selection:text-white">
       {/* ──────────────────────────────────────────────────────────
           1. PROCESS HERO SECTION
           ────────────────────────────────────────────────────────── */}
-      <section className="relative w-full pt-16 sm:pt-24 pb-20 sm:pb-28 px-6 lg:px-12 overflow-hidden border-b border-[#c59a4a]/25">
+      <section className="relative w-full pt-16 sm:pt-24 pb-20 sm:pb-28 px-6 lg:px-12 overflow-hidden border-b border-[#F47716]/25">
         <div
           className="absolute inset-0 bg-cover bg-center opacity-30"
           style={{ backgroundImage: "url('/images/cta-himalaya-bg.jpg')" }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#071116]/80 via-[#071116]/90 to-[#071116]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#072413]/80 via-[#072413]/90 to-[#072413]" />
 
         <div className="relative z-10 max-w-5xl mx-auto text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#c59a4a]/50 bg-[#0c1b22]/80 backdrop-blur-md text-[#e8b765] shadow-lg">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#c59a4a] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#F47716]/50 bg-[#072413]/80 backdrop-blur-md text-[#FFAD5C] shadow-lg">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#F47716] animate-pulse" />
             <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.25em]">
               The Expedition Methodology
             </span>
@@ -107,7 +107,7 @@ export default function ProcessPage() {
 
           <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold uppercase leading-[1.05] tracking-wide text-white">
             Precision planning,{" "}
-            <em className="text-[#a3cf75] font-serif not-italic">
+            <em className="text-[#F47716] font-serif not-italic">
               uncompromising safety.
             </em>
           </h1>
@@ -120,14 +120,14 @@ export default function ProcessPage() {
           <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/destinations"
-              className="px-8 py-3.5 rounded-full bg-gradient-to-r from-[#e8b765] via-[#dfa851] to-[#c59a4a] text-[#071317] font-semibold text-xs sm:text-sm uppercase tracking-wider shadow-lg hover:brightness-110 active:scale-95 transition-all flex items-center gap-2"
+              className="px-8 py-3.5 rounded-full bg-gradient-to-r from-[#FFAD5C] via-[#FFAD5C] to-[#F47716] text-[#072413] font-semibold text-xs sm:text-sm uppercase tracking-wider shadow-lg hover:brightness-110 active:scale-95 transition-all flex items-center gap-2"
             >
               Choose Your Route
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/contact"
-              className="px-8 py-3.5 rounded-full border border-[#c59a4a]/60 bg-[#0c1b22]/70 hover:bg-[#0c1b22] text-white font-medium text-xs sm:text-sm uppercase tracking-wider backdrop-blur-md transition-all flex items-center gap-2"
+              className="px-8 py-3.5 rounded-full border border-[#F47716]/60 bg-[#072413]/70 hover:bg-[#072413] text-white font-medium text-xs sm:text-sm uppercase tracking-wider backdrop-blur-md transition-all flex items-center gap-2"
             >
               Enquire For 2026/27
             </Link>
@@ -140,7 +140,7 @@ export default function ProcessPage() {
           ────────────────────────────────────────────────────────── */}
       <section className="relative w-full py-20 sm:py-28 px-6 lg:px-12 max-w-6xl mx-auto space-y-12">
         <div className="text-center space-y-3">
-          <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.25em] text-[#e8b765]">
+          <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.25em] text-[#FFAD5C]">
             Stage by Stage
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl text-white font-semibold leading-tight">
@@ -154,13 +154,13 @@ export default function ProcessPage() {
             return (
               <div
                 key={st.num}
-                className="rounded-2xl border border-white/10 bg-[#09151b]/80 p-6 sm:p-8 flex flex-col md:flex-row gap-6 md:gap-8 items-start md:items-center hover:border-[#c59a4a]/40 transition-all shadow-xl"
+                className="rounded-2xl border border-white/10 bg-[#072413]/80 p-6 sm:p-8 flex flex-col md:flex-row gap-6 md:gap-8 items-start md:items-center hover:border-[#F47716]/40 transition-all shadow-xl"
               >
                 <div className="flex items-center gap-4 shrink-0">
-                  <span className="font-mono text-3xl sm:text-4xl font-bold text-[#c59a4a]/40">
+                  <span className="font-mono text-3xl sm:text-4xl font-bold text-[#F47716]/40">
                     {st.num}
                   </span>
-                  <div className="w-12 h-12 rounded-xl bg-[#c59a4a]/15 border border-[#c59a4a]/30 flex items-center justify-center text-[#e8b765] shrink-0">
+                  <div className="w-12 h-12 rounded-xl bg-[#F47716]/15 border border-[#F47716]/30 flex items-center justify-center text-[#FFAD5C] shrink-0">
                     <Icon className="w-6 h-6" />
                   </div>
                 </div>
@@ -179,7 +179,7 @@ export default function ProcessPage() {
                         key={d}
                         className="flex items-center gap-2 text-[11px] text-white/80 font-mono"
                       >
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#c59a4a]" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#F47716]" />
                         <span>{d}</span>
                       </li>
                     ))}
@@ -194,10 +194,10 @@ export default function ProcessPage() {
       {/* ──────────────────────────────────────────────────────────
           3. SAFETY & EMERGENCY EVACUATION PROTOCOLS
           ────────────────────────────────────────────────────────── */}
-      <section className="relative w-full py-16 px-6 lg:px-12 bg-[#050d11] border-y border-[#c59a4a]/20">
+      <section className="relative w-full py-16 px-6 lg:px-12 bg-[#072413] border-y border-[#F47716]/20">
         <div className="max-w-6xl mx-auto space-y-10">
           <div className="text-center space-y-2">
-            <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.25em] text-[#e8b765]">
+            <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.25em] text-[#FFAD5C]">
               High Altitude Medicine &amp; Evacuation
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl text-white font-normal">
@@ -210,8 +210,8 @@ export default function ProcessPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="rounded-xl border border-white/10 bg-[#09151b] p-6 space-y-3">
-              <div className="w-10 h-10 rounded-lg bg-[#c59a4a]/15 text-[#e8b765] flex items-center justify-center">
+            <div className="rounded-xl border border-white/10 bg-[#072413] p-6 space-y-3">
+              <div className="w-10 h-10 rounded-lg bg-[#F47716]/15 text-[#FFAD5C] flex items-center justify-center">
                 <Radio className="w-5 h-5" />
               </div>
               <h3 className="font-serif text-xl text-white">
@@ -223,8 +223,8 @@ export default function ProcessPage() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-white/10 bg-[#09151b] p-6 space-y-3">
-              <div className="w-10 h-10 rounded-lg bg-[#c59a4a]/15 text-[#e8b765] flex items-center justify-center">
+            <div className="rounded-xl border border-white/10 bg-[#072413] p-6 space-y-3">
+              <div className="w-10 h-10 rounded-lg bg-[#F47716]/15 text-[#FFAD5C] flex items-center justify-center">
                 <Stethoscope className="w-5 h-5" />
               </div>
               <h3 className="font-serif text-xl text-white">
@@ -236,8 +236,8 @@ export default function ProcessPage() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-white/10 bg-[#09151b] p-6 space-y-3">
-              <div className="w-10 h-10 rounded-lg bg-[#c59a4a]/15 text-[#e8b765] flex items-center justify-center">
+            <div className="rounded-xl border border-white/10 bg-[#072413] p-6 space-y-3">
+              <div className="w-10 h-10 rounded-lg bg-[#F47716]/15 text-[#FFAD5C] flex items-center justify-center">
                 <ShieldCheck className="w-5 h-5" />
               </div>
               <h3 className="font-serif text-xl text-white">
@@ -257,7 +257,7 @@ export default function ProcessPage() {
           ────────────────────────────────────────────────────────── */}
       <section className="relative w-full py-20 px-6 lg:px-12 max-w-6xl mx-auto space-y-10">
         <div className="text-center space-y-2">
-          <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.25em] text-[#e8b765]">
+          <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.25em] text-[#FFAD5C]">
             No Hidden Fees
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl text-white font-normal">
@@ -271,9 +271,9 @@ export default function ProcessPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* Included */}
-          <div className="rounded-2xl border border-emerald-500/30 bg-[#091a16]/60 p-6 sm:p-8 space-y-4">
-            <div className="flex items-center gap-2 text-emerald-400 font-mono text-xs uppercase tracking-widest font-semibold">
-              <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+          <div className="rounded-2xl border border-[#138443]/30 bg-[#072413]/60 p-6 sm:p-8 space-y-4">
+            <div className="flex items-center gap-2 text-[#86EFAC] font-mono text-xs uppercase tracking-widest font-semibold">
+              <CheckCircle2 className="w-5 h-5 text-[#86EFAC]" />
               <span>What is always included</span>
             </div>
             <ul className="space-y-3 text-sm text-white/80">
@@ -287,7 +287,7 @@ export default function ProcessPage() {
                 "Complete porter insurance, fair wages, warm clothing and gear allowance",
               ].map((inc) => (
                 <li key={inc} className="flex items-start gap-2.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-2 shrink-0" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#138443] mt-2 shrink-0" />
                   <span className="text-xs sm:text-sm text-white/80">{inc}</span>
                 </li>
               ))}
@@ -295,7 +295,7 @@ export default function ProcessPage() {
           </div>
 
           {/* Excluded */}
-          <div className="rounded-2xl border border-white/15 bg-[#12161a]/60 p-6 sm:p-8 space-y-4">
+          <div className="rounded-2xl border border-white/15 bg-[#072413]/60 p-6 sm:p-8 space-y-4">
             <div className="flex items-center gap-2 text-white/60 font-mono text-xs uppercase tracking-widest font-semibold">
               <XCircle className="w-5 h-5 text-white/40" />
               <span>What is excluded</span>
@@ -323,7 +323,7 @@ export default function ProcessPage() {
       {/* ──────────────────────────────────────────────────────────
           5. BOTTOM CTA
           ────────────────────────────────────────────────────────── */}
-      <section className="relative w-full py-16 px-6 lg:px-12 bg-gradient-to-r from-[#0c222c] via-[#07171e] to-[#0c222c] border-t border-[#c59a4a]/30">
+      <section className="relative w-full py-16 px-6 lg:px-12 bg-gradient-to-r from-[#072413] via-[#072413] to-[#072413] border-t border-[#F47716]/30">
         <div className="max-w-4xl mx-auto text-center space-y-6">
           <h2 className="font-serif text-3xl sm:text-4xl text-white font-normal">
             Take the first step onto the trail
@@ -335,7 +335,7 @@ export default function ProcessPage() {
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
             <Link
               href="/destinations"
-              className="px-7 py-3 rounded-full bg-[#c59a4a] hover:bg-[#d8ab58] text-[#071317] font-semibold text-xs uppercase tracking-wider transition-all"
+              className="px-7 py-3 rounded-full bg-[#F47716] hover:bg-[#F47716] text-[#072413] font-semibold text-xs uppercase tracking-wider transition-all"
             >
               Browse Destinations
             </Link>

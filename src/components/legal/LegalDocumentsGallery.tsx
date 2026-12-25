@@ -38,7 +38,7 @@ export function LegalDocumentsGallery({
   return (
     <section aria-label="Official Certificate Scans" className="space-y-6">
       <div className="space-y-1.5">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#3f6e15]">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#138443]">
           Verified Registration Copies
         </p>
         <h2 className="font-serif text-2xl sm:text-3xl font-semibold uppercase tracking-wide text-[#111827]">
@@ -51,13 +51,13 @@ export function LegalDocumentsGallery({
         {documents.map((doc, idx) => (
           <article
             key={doc.id}
-            className="group rounded-[14px] border border-[#e7e3dc] bg-white overflow-hidden shadow-2xs transition-[border-color,box-shadow] duration-200 hover:border-[#cfc9be] hover:shadow-[0_12px_28px_-14px_rgba(17,24,39,0.14)] flex flex-col"
+            className="group rounded-[14px] border border-[#E2E8E4] bg-white overflow-hidden shadow-2xs transition-[border-color,box-shadow] duration-200 hover:border-[#E2E8E4] hover:shadow-[0_12px_28px_-14px_rgba(17,24,39,0.14)] flex flex-col"
           >
             <button
               type="button"
               onClick={() => setActiveIndex(idx)}
               aria-label={`View full size scan of ${doc.title}`}
-              className="relative aspect-[4/3] w-full bg-[#faf9f6] border-b border-[#e7e3dc] p-3 sm:p-4 flex items-center justify-center overflow-hidden cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3f6e15]"
+              className="relative aspect-[4/3] w-full bg-[#F9FAF9] border-b border-[#E2E8E4] p-3 sm:p-4 flex items-center justify-center overflow-hidden cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#138443]"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -65,7 +65,7 @@ export function LegalDocumentsGallery({
                 alt={doc.title}
                 className="h-full w-full object-contain rounded-[8px] transition-transform duration-300 group-hover:scale-[1.015]"
               />
-              <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white/95 px-3 py-1 text-[11px] font-semibold text-[#111827] shadow-xs opacity-90 group-hover:opacity-100 group-hover:border-[#3f6e15] group-hover:text-[#3f6e15] transition-all">
+              <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white/95 px-3 py-1 text-[11px] font-semibold text-[#111827] shadow-xs opacity-90 group-hover:opacity-100 group-hover:border-[#138443] group-hover:text-[#138443] transition-all">
                 <Expand className="w-3 h-3" />
                 <span>Zoom Scan</span>
               </span>
@@ -88,7 +88,7 @@ export function LegalDocumentsGallery({
                 )}
               </div>
               <FileCheck2
-                className="w-4.5 h-4.5 text-[#3f6e15] shrink-0 mt-0.5"
+                className="w-4.5 h-4.5 text-[#138443] shrink-0 mt-0.5"
                 aria-hidden="true"
               />
             </div>
@@ -109,7 +109,7 @@ export function LegalDocumentsGallery({
             type="button"
             onClick={() => setActiveIndex(null)}
             aria-label="Close document preview"
-            className="absolute right-4 sm:right-6 top-4 sm:top-6 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 text-white hover:bg-[#3f6e15] hover:border-[#3f6e15] transition-colors cursor-pointer"
+            className="absolute right-4 sm:right-6 top-4 sm:top-6 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 text-white hover:bg-[#138443] hover:border-[#138443] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -125,7 +125,7 @@ export function LegalDocumentsGallery({
                   );
                 }}
                 aria-label="Previous document"
-                className="absolute left-3 sm:left-6 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 text-white hover:bg-[#3f6e15] hover:border-[#3f6e15] transition-colors cursor-pointer"
+                className="absolute left-3 sm:left-6 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 text-white hover:bg-[#138443] hover:border-[#138443] transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -136,7 +136,7 @@ export function LegalDocumentsGallery({
                   setActiveIndex((activeIndex + 1) % documents.length);
                 }}
                 aria-label="Next document"
-                className="absolute right-3 sm:right-6 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 text-white hover:bg-[#3f6e15] hover:border-[#3f6e15] transition-colors cursor-pointer"
+                className="absolute right-3 sm:right-6 z-10 grid h-10 w-10 place-items-center rounded-full border border-white/20 bg-white/10 text-white hover:bg-[#138443] hover:border-[#138443] transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>

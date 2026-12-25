@@ -66,9 +66,9 @@ export default function OurVisionPage() {
 
           <div className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 space-y-10">
             {/* Grounded Editorial Quote / Purpose Block */}
-            <div className="rounded-[14px] border border-[#e7e3dc] bg-white/95 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="rounded-[14px] border border-[#E2E8E4] bg-white/95 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-2 max-w-2xl">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#3f6e15]">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#138443]">
                   Looking Ahead · 2026 &amp; Beyond
                 </p>
                 <p className="text-base sm:text-lg font-medium text-[#111827] leading-relaxed">
@@ -79,10 +79,10 @@ export default function OurVisionPage() {
               <div className="shrink-0">
                 <Link
                   href="/destinations"
-                  className="group inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border border-[#3f6e15]/25 bg-white pl-5 pr-2 py-2 text-[13px] font-semibold text-[#111827] transition-all duration-200 hover:border-[#3f6e15] hover:bg-[#3f6e15] hover:text-white"
+                  className="group inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border border-[#138443]/25 bg-white pl-5 pr-2 py-2 text-[13px] font-semibold text-[#111827] transition-all duration-200 hover:border-[#138443] hover:bg-[#138443] hover:text-white"
                 >
                   <span>Explore Open Routes</span>
-                  <span className="grid h-7 w-7 place-items-center rounded-full bg-[#3f6e15]/10 text-[#3f6e15] transition-colors group-hover:bg-white/20 group-hover:text-white">
+                  <span className="grid h-7 w-7 place-items-center rounded-full bg-[#138443]/10 text-[#138443] transition-colors group-hover:bg-white/20 group-hover:text-white">
                     <ArrowRight className="w-3.5 h-3.5 stroke-[2]" />
                   </span>
                 </Link>
@@ -96,10 +96,10 @@ export default function OurVisionPage() {
                 return (
                   <article
                     key={pillar.number}
-                    className="rounded-[14px] border border-[#e7e3dc] bg-white/95 p-6 sm:p-7 space-y-3"
+                    className="rounded-[14px] border border-[#E2E8E4] bg-white/95 p-6 sm:p-7 space-y-3"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="grid h-9 w-9 place-items-center rounded-[10px] bg-[#faf9f6] border border-[#e7e3dc] text-[#3f6e15]">
+                      <span className="grid h-9 w-9 place-items-center rounded-[10px] bg-[#F9FAF9] border border-[#E2E8E4] text-[#138443]">
                         <Icon className="w-4.5 h-4.5 stroke-[1.75]" />
                       </span>
                       <span className="text-xs font-semibold text-[#374151] tabular-nums">

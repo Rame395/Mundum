@@ -15,10 +15,10 @@ export function RegionSeoContentSection({
 
   return (
     <section className="mx-auto max-w-7xl px-5 pb-16 lg:px-8">
-      <article className="rounded-3xl border border-[#cde4d6] bg-white p-6 sm:p-10 lg:p-12 shadow-sm">
-        <div className="mb-6 pb-4 border-b border-[#dfeee5] flex flex-wrap items-center justify-between gap-3">
+      <article className="rounded-3xl border border-[#DCE9E1] bg-white p-6 sm:p-10 lg:p-12 shadow-sm">
+        <div className="mb-6 pb-4 border-b border-[#E6EFEA] flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-1">
-            <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#208048]">
+            <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#138443]">
               <BookOpen className="h-3.5 w-3.5" />
               <span>Regional Trail Guide</span>
             </p>

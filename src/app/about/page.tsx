@@ -134,13 +134,13 @@ export default async function AboutPage() {
         ])}
       />
 
-      <div className="flex flex-col w-full bg-white text-[#111827] selection:bg-[#3f6e15]/15 selection:text-[#111827]">
+      <div className="flex flex-col w-full bg-white text-[#111827] selection:bg-[#138443]/15 selection:text-[#111827]">
         {/* 1. CINEMATIC MULTI-LAYER PARALLAX HERO (COMPACT HALF-SCREEN) */}
         <section className="relative w-full overflow-hidden">
           <AboutHeroParallax>
             <div className="pt-24 sm:pt-28 pb-10 sm:pb-12 px-5 sm:px-6 lg:px-12 max-w-5xl mx-auto text-center space-y-4">
               <div className="animate-blog-fade-up inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/25 bg-black/40 lg:backdrop-blur-md text-white shadow-sm">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#8bc34a] animate-pulse" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[#F47716] animate-pulse" />
                 <span className="text-[11px] font-semibold uppercase tracking-[0.22em]">
                   Our Heritage · Kathmandu, Nepal
                 </span>
@@ -151,7 +151,7 @@ export default async function AboutPage() {
                 style={{ animationDelay: "90ms" }}
               >
                 Rooted in the high passes,{" "}
-                <span className="italic text-[#a3cf75]">
+                <span className="italic text-[#F47716]">
                   crafted for the silence.
                 </span>
               </h1>
@@ -172,7 +172,7 @@ export default async function AboutPage() {
               >
                 <Link
                   href="/destinations"
-                  className="group inline-flex items-center gap-2 rounded-full bg-[#3f6e15] hover:bg-[#315710] px-6 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-white shadow-lg shadow-black/25 transition-all duration-300 hover:-translate-y-0.5 active:scale-95"
+                  className="group inline-flex items-center gap-2 rounded-full bg-[#138443] hover:bg-[#0D5C2E] px-6 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-white shadow-lg shadow-black/25 transition-all duration-300 hover:-translate-y-0.5 active:scale-95"
                 >
                   <span>Explore Our Routes</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -193,12 +193,12 @@ export default async function AboutPage() {
           <RidgeTrekkerWatermark />
           <div className="relative z-10 max-w-4xl mx-auto text-center space-y-6">
             <ScrollReveal delay={0} distance={28} duration={700}>
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#3f6e15]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#138443]">
                 Who We Are
               </p>
               <h2 className="mt-3 font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-[#111827] tracking-tight leading-[1.1]">
                 A refusal to turn sacred peaks into{" "}
-                <span className="italic text-[#3f6e15]">
+                <span className="italic text-[#138443]">
                   crowded conveyer belts.
                 </span>
               </h2>
@@ -206,7 +206,7 @@ export default async function AboutPage() {
 
             <ScrollReveal delay={120} distance={32} duration={800}>
               <p className="text-base sm:text-lg text-[#374151] leading-[1.85] max-w-3xl mx-auto">
-                Born in Thamel, Kathmandu from decades of rope-fixing, high-pass
+                Born in Gairidhara, Kathmandu from decades of rope-fixing, high-pass
                 guiding, and family roots across the Khumbu, Annapurna, and
                 Manaslu valleys, Mundum Travels chooses depth over
                 volume. While commercial operators compress acclimatization and
@@ -225,10 +225,10 @@ export default async function AboutPage() {
                 distance={28}
                 duration={750}
               >
-                <div className="relative overflow-hidden rounded-2xl border border-stone-200/85 bg-[#faf9f7] hover:bg-white p-6 sm:p-7 text-center space-y-2 shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                <div className="relative overflow-hidden rounded-2xl border border-stone-200/85 bg-[#F9FAF9] hover:bg-white p-6 sm:p-7 text-center space-y-2 shadow-2xs hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
                   <span
                     aria-hidden="true"
-                    className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-transparent via-[#3f6e15]/70 to-transparent"
+                    className="absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-transparent via-[#138443]/70 to-transparent"
                   />
                   <div className="font-heading text-4xl sm:text-5xl font-bold text-[#111827] tracking-tight tabular-nums">
                     <AnimatedCounter
@@ -249,7 +249,7 @@ export default async function AboutPage() {
         {/* 3. ASYMMETRICAL MISSION & VISION EDITORIAL SPLIT */}
         <section
           id="responsible-travel"
-          className="scroll-mt-28 relative w-full overflow-hidden bg-[#faf9f7] py-20 sm:py-28 lg:py-32 px-5 sm:px-6 lg:px-12 border-y border-stone-200/70"
+          className="scroll-mt-28 relative w-full overflow-hidden bg-[#F9FAF9] py-20 sm:py-28 lg:py-32 px-5 sm:px-6 lg:px-12 border-y border-stone-200/70"
         >
           {/* Subtle Mountain Silhouette Watermark */}
           <svg
@@ -266,7 +266,7 @@ export default async function AboutPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-16">
               <div className="lg:col-span-5 space-y-5">
                 <ScrollReveal direction="left" delay={0} distance={34} duration={780}>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#3f6e15]">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#138443]">
                     01 · Our Mission
                   </p>
                   <h2 className="mt-2 font-heading text-3xl sm:text-4xl font-bold text-[#111827] tracking-tight leading-[1.12]">
@@ -285,7 +285,7 @@ export default async function AboutPage() {
                 </ScrollReveal>
 
                 <ScrollReveal direction="left" delay={190} distance={28} duration={780}>
-                  <div className="pt-2 border-l-2 border-[#3f6e15] pl-4 space-y-1">
+                  <div className="pt-2 border-l-2 border-[#138443] pl-4 space-y-1">
                     <p className="text-sm font-semibold text-[#111827]">
                       Certified Sherpa &amp; Tamang Leads on Every Departure
                     </p>
@@ -324,7 +324,7 @@ export default async function AboutPage() {
 
               <div className="lg:col-span-6 order-1 lg:order-2 space-y-5">
                 <ScrollReveal direction="right" delay={0} distance={34} duration={780}>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#3f6e15]">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#138443]">
                     02 · Our Vision
                   </p>
                   <h2 className="mt-2 font-heading text-3xl sm:text-4xl font-bold text-[#111827] tracking-tight leading-[1.12]">
@@ -387,7 +387,7 @@ export default async function AboutPage() {
               duration={750}
               className="text-center max-w-2xl mx-auto space-y-3"
             >
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#3f6e15]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#138443]">
                 Why Choose Us
               </p>
               <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#111827] tracking-tight">
@@ -407,9 +407,9 @@ export default async function AboutPage() {
                   distance={34}
                   duration={760}
                 >
-                  <div className="group h-full rounded-2xl border border-stone-200/85 bg-[#faf9f7]/70 hover:bg-white p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#3f6e15]/35 hover:shadow-[0_14px_34px_-12px_rgba(28,25,23,0.14)] flex flex-col justify-between space-y-5">
+                  <div className="group h-full rounded-2xl border border-stone-200/85 bg-[#F9FAF9]/70 hover:bg-white p-6 sm:p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#138443]/35 hover:shadow-[0_14px_34px_-12px_rgba(28,25,23,0.14)] flex flex-col justify-between space-y-5">
                     <div className="space-y-4">
-                      <div className="grid h-11 w-11 place-items-center rounded-xl bg-[#3f6e15]/10 text-[#3f6e15] transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105">
+                      <div className="grid h-11 w-11 place-items-center rounded-xl bg-[#138443]/10 text-[#138443] transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105">
                         <item.icon className="h-5 w-5" />
                       </div>
                       <h3 className="font-heading text-xl font-bold text-[#111827] tracking-tight">
@@ -420,7 +420,7 @@ export default async function AboutPage() {
                       </p>
                     </div>
                     <div className="pt-2">
-                      <span className="block h-0.5 w-8 rounded-full bg-[#3f6e15]/70 transition-all duration-300 group-hover:w-16 group-hover:bg-[#3f6e15]" />
+                      <span className="block h-0.5 w-8 rounded-full bg-[#138443]/70 transition-all duration-300 group-hover:w-16 group-hover:bg-[#138443]" />
                     </div>
                   </div>
                 </ScrollReveal>
@@ -453,7 +453,7 @@ export default async function AboutPage() {
 
           <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-6 lg:px-12 py-24 text-center space-y-6">
             <ScrollReveal delay={0} distance={32} duration={900}>
-              <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#a3cf75]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#F47716]">
                 More Than Travel
               </p>
               <blockquote className="mt-4 font-heading text-3xl sm:text-5xl lg:text-[54px] font-bold uppercase leading-[1.08] tracking-tight text-white drop-shadow-sm">
@@ -481,7 +481,7 @@ export default async function AboutPage() {
               duration={750}
               className="text-center max-w-2xl mx-auto space-y-3"
             >
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#3f6e15]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#138443]">
                 Veteran Guides
               </p>
               <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#111827] tracking-tight">
@@ -513,13 +513,13 @@ export default async function AboutPage() {
 
                     <div className="space-y-2 px-1 pb-2">
                       <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-[#374151]">
-                        <Compass className="h-3.5 w-3.5 text-[#3f6e15]" />
+                        <Compass className="h-3.5 w-3.5 text-[#138443]" />
                         <span>{member.experience}</span>
                       </div>
                       <h3 className="font-heading text-2xl font-bold text-[#111827] tracking-tight">
                         {member.name}
                       </h3>
-                      <p className="text-xs sm:text-sm font-semibold text-[#3f6e15]">
+                      <p className="text-xs sm:text-sm font-semibold text-[#138443]">
                         {member.role}
                       </p>
                       <p className="pt-2.5 border-t border-stone-100 text-sm italic text-[#374151] leading-relaxed">
@@ -534,7 +534,7 @@ export default async function AboutPage() {
         </section>
 
         {/* 7. CREDIBILITY & GOVERNMENT ACCREDITATIONS */}
-        <section className="relative w-full bg-[#faf9f7] py-16 sm:py-24 px-5 sm:px-6 lg:px-12 border-y border-stone-200/70">
+        <section className="relative w-full bg-[#F9FAF9] py-16 sm:py-24 px-5 sm:px-6 lg:px-12 border-y border-stone-200/70">
           <div className="max-w-6xl mx-auto space-y-12">
             <ScrollReveal
               delay={0}
@@ -542,7 +542,7 @@ export default async function AboutPage() {
               duration={750}
               className="text-center max-w-2xl mx-auto space-y-3"
             >
-              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#3f6e15]">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#138443]">
                 Full Legal Protection
               </p>
               <h2 className="font-heading text-3xl sm:text-4xl font-bold text-[#111827] tracking-tight">
@@ -562,8 +562,8 @@ export default async function AboutPage() {
                   distance={28}
                   duration={720}
                 >
-                  <div className="group h-full rounded-2xl border border-stone-200/85 bg-white p-6 space-y-3 shadow-2xs hover:-translate-y-1 hover:shadow-md hover:border-[#3f6e15]/35 transition-all duration-300">
-                    <div className="inline-flex items-center gap-1.5 rounded-full bg-[#3f6e15]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#3f6e15]">
+                  <div className="group h-full rounded-2xl border border-stone-200/85 bg-white p-6 space-y-3 shadow-2xs hover:-translate-y-1 hover:shadow-md hover:border-[#138443]/35 transition-all duration-300">
+                    <div className="inline-flex items-center gap-1.5 rounded-full bg-[#138443]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#138443]">
                       <ShieldCheck className="h-3.5 w-3.5" />
                       <span>{card.badge}</span>
                     </div>
@@ -581,7 +581,7 @@ export default async function AboutPage() {
             <div className="text-center pt-2">
               <Link
                 href="/legal-documents"
-                className="group inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white hover:border-[#3f6e15] hover:bg-[#3f6e15] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-[#111827] hover:text-white transition-all shadow-xs"
+                className="group inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white hover:border-[#138443] hover:bg-[#138443] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-[#111827] hover:text-white transition-all shadow-xs"
               >
                 <span>View Official Legal Documents</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
@@ -593,7 +593,7 @@ export default async function AboutPage() {
         </section>
 
         {/* 8. MOUNTAIN BACKGROUND CLOSING CTA */}
-        <section className="relative w-full py-24 sm:py-32 flex items-center overflow-hidden bg-[#081207]">
+        <section className="relative w-full py-24 sm:py-32 flex items-center overflow-hidden bg-[#072413]">
           <ParallaxBackdrop
             imageSrc="/images/trips/hero-ama-dablam.jpg"
             imageAlt="Golden sunrise light over Ama Dablam peak in the Everest region"
@@ -611,22 +611,22 @@ export default async function AboutPage() {
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-10 left-1/4 z-[1] h-64 w-64 rounded-full bg-[#3f6e15]/25 blur-3xl animate-cta-aura"
+            className="pointer-events-none absolute -top-10 left-1/4 z-[1] h-64 w-64 rounded-full bg-[#138443]/25 blur-3xl animate-cta-aura"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-10 right-1/4 z-[1] h-72 w-72 rounded-full bg-[#3f6e15]/20 blur-3xl animate-cta-aura"
+            className="pointer-events-none absolute bottom-10 right-1/4 z-[1] h-72 w-72 rounded-full bg-[#138443]/20 blur-3xl animate-cta-aura"
             style={{ animationDelay: "3s" }}
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-16 bg-gradient-to-b from-[#faf9f7] to-transparent opacity-90"
+            className="pointer-events-none absolute inset-x-0 top-0 z-[2] h-16 bg-gradient-to-b from-[#F9FAF9] to-transparent opacity-90"
           />
 
           <div className="relative z-10 max-w-4xl mx-auto px-5 sm:px-6 lg:px-12 text-center space-y-6">
             <ScrollReveal delay={0} distance={34} duration={800} className="space-y-5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 backdrop-blur-md px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-[#a3cf75]">
-                <span className="h-2 w-2 rounded-full bg-[#8bc34a] animate-pulse" />
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 backdrop-blur-md px-4 py-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-[#F47716]">
+                <span className="h-2 w-2 rounded-full bg-[#F47716] animate-pulse" />
                 <span>Begin Your Expedition</span>
               </div>
 
@@ -644,7 +644,7 @@ export default async function AboutPage() {
               <div className="pt-3 flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link
                   href="/destinations"
-                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-[#3f6e15] hover:bg-[#315710] px-8 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white shadow-lg shadow-black/25 transition-all duration-300 hover:-translate-y-0.5"
+                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-[#138443] hover:bg-[#0D5C2E] px-8 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white shadow-lg shadow-black/25 transition-all duration-300 hover:-translate-y-0.5"
                 >
                   <Calendar className="h-4 w-4" />
                   <span>Browse All Treks</span>
@@ -652,7 +652,7 @@ export default async function AboutPage() {
                 </Link>
                 <Link
                   href="/contact"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 backdrop-blur-md hover:bg-white/20 hover:border-[#a3cf75]/60 px-8 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white transition-all duration-300 hover:-translate-y-0.5"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 backdrop-blur-md hover:bg-white/20 hover:border-[#F47716]/60 px-8 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-white transition-all duration-300 hover:-translate-y-0.5"
                 >
                   <span>Contact Nepal Head Office</span>
                 </Link>

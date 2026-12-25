@@ -44,27 +44,27 @@ function WeatherConditionIcon({
   className?: string;
 }) {
   if (code === 0) {
-    return <Sun className={`${className} text-[#d4943a]`} />;
+    return <Sun className={`${className} text-[#F47716]`} />;
   }
   if (code <= 2) {
-    return <CloudSun className={`${className} text-[#208048]`} />;
+    return <CloudSun className={`${className} text-[#138443]`} />;
   }
   if (code === 3) {
-    return <Cloud className={`${className} text-[#208048]`} />;
+    return <Cloud className={`${className} text-[#138443]`} />;
   }
   if (code === 45 || code === 48) {
     return <CloudFog className={`${className} text-[#4a423a]`} />;
   }
   if ((code >= 71 && code <= 77) || code === 85 || code === 86) {
-    return <CloudSnow className={`${className} text-[#208048]`} />;
+    return <CloudSnow className={`${className} text-[#138443]`} />;
   }
   if (code >= 95) {
-    return <CloudLightning className={`${className} text-[#208048]`} />;
+    return <CloudLightning className={`${className} text-[#138443]`} />;
   }
   if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) {
-    return <CloudRain className={`${className} text-[#208048]`} />;
+    return <CloudRain className={`${className} text-[#138443]`} />;
   }
-  return <CloudSun className={`${className} text-[#208048]`} />;
+  return <CloudSun className={`${className} text-[#138443]`} />;
 }
 
 function formatDayLabel(dateIso: string, index: number): string {
@@ -186,7 +186,7 @@ export function TripWeatherWidget({
         {/* Left: Current Live Conditions */}
         <div className="space-y-3 min-w-0">
           <div className="flex items-start gap-4">
-            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#eaf6ef] border border-[#cde4d6]">
+            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#F4F9F6] border border-[#DCE9E1]">
               <WeatherConditionIcon
                 code={weather.current.weatherCode}
                 className="h-6 w-6"
@@ -218,11 +218,11 @@ export function TripWeatherWidget({
 
           <div className="flex flex-wrap items-center gap-4 text-xs text-[#374151] tabular-nums">
             <span className="inline-flex items-center gap-1.5">
-              <Droplets className="h-3.5 w-3.5 text-[#208048]" />
+              <Droplets className="h-3.5 w-3.5 text-[#138443]" />
               {weather.current.humidity}% humidity
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Wind className="h-3.5 w-3.5 text-[#208048]" />
+              <Wind className="h-3.5 w-3.5 text-[#138443]" />
               {weather.current.windKmh} km/h wind
             </span>
           </div>
@@ -242,7 +242,7 @@ export function TripWeatherWidget({
             {weather.daily.map((d, idx) => (
               <div
                 key={d.date}
-                className="min-w-[92px] shrink-0 rounded-[12px] border border-[#cde4d6] bg-[#f6fbf8] px-3 py-3 text-center flex flex-col items-center justify-between gap-2"
+                className="min-w-[92px] shrink-0 rounded-[12px] border border-[#DCE9E1] bg-[#F8FBF9] px-3 py-3 text-center flex flex-col items-center justify-between gap-2"
               >
                 <span className="text-xs font-medium text-[#374151]">
                   {formatDayLabel(d.date, idx)}
@@ -259,7 +259,7 @@ export function TripWeatherWidget({
                     </span>
                   </p>
                   <p className="inline-flex items-center justify-center gap-1 text-[11px] text-[#374151]">
-                    <Droplets className="h-3 w-3 text-[#208048]" />
+                    <Droplets className="h-3 w-3 text-[#138443]" />
                     {d.precipMm} mm
                   </p>
                 </div>
@@ -273,7 +273,7 @@ export function TripWeatherWidget({
                 type="button"
                 onClick={() => scrollDays(-180)}
                 aria-label="Scroll earlier days"
-                className="grid h-6 w-6 place-items-center rounded-full border border-[#cde4d6] bg-white text-[#4a423a] hover:border-[#208048] hover:text-[#208048] cursor-pointer transition-colors"
+                className="grid h-6 w-6 place-items-center rounded-full border border-[#DCE9E1] bg-white text-[#4a423a] hover:border-[#138443] hover:text-[#138443] cursor-pointer transition-colors"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
               </button>
@@ -281,7 +281,7 @@ export function TripWeatherWidget({
                 type="button"
                 onClick={() => scrollDays(180)}
                 aria-label="Scroll later days"
-                className="grid h-6 w-6 place-items-center rounded-full border border-[#cde4d6] bg-white text-[#4a423a] hover:border-[#208048] hover:text-[#208048] cursor-pointer transition-colors"
+                className="grid h-6 w-6 place-items-center rounded-full border border-[#DCE9E1] bg-white text-[#4a423a] hover:border-[#138443] hover:text-[#138443] cursor-pointer transition-colors"
               >
                 <ChevronRight className="h-3.5 w-3.5" />
               </button>
@@ -290,7 +290,7 @@ export function TripWeatherWidget({
               href="https://open-meteo.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[11px] text-[#4a423a] hover:text-[#208048] transition-colors"
+              className="text-[11px] text-[#4a423a] hover:text-[#138443] transition-colors"
             >
               Forecast via Open-Meteo
             </a>

@@ -21,8 +21,8 @@ export default function ComparePage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#f3f1eb] pt-28 pb-20 px-4">
-          <div className="mx-auto max-w-7xl rounded-[18px] border border-[#e0dad0] bg-white p-12 text-center text-sm font-semibold text-[#3f6e15]">
+        <div className="min-h-screen bg-[#F9FAF9] pt-28 pb-20 px-4">
+          <div className="mx-auto max-w-7xl rounded-[18px] border border-[#E2E8E4] bg-white p-12 text-center text-sm font-semibold text-[#138443]">
             Loading expedition comparison...
           </div>
         </div>

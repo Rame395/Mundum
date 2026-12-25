@@ -67,7 +67,7 @@ export default function WhyMundumTravelsPage() {
 
       <main className="min-h-screen bg-white text-[#111827]">
         <CompanyPageHero
-          eyebrow="The Mundum Difference · Thamel, Kathmandu"
+          eyebrow="The Mundum Difference · Gairidhara, Kathmandu"
           title="Why Mundum Travels"
           subtitle="Direct Kathmandu outfitting built by mountain guides rather than middlemen—combining conservative altitude safety with warm local hospitality."
           imageSrc="/images/trips/annapurna.jpg"
@@ -80,7 +80,7 @@ export default function WhyMundumTravelsPage() {
 
           <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 space-y-14">
             <div className="max-w-2xl space-y-2.5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#3f6e15]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#138443]">
                 Six Pillars of Every Expedition
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold uppercase tracking-wide text-[#111827]">
@@ -97,9 +97,9 @@ export default function WhyMundumTravelsPage() {
                 return (
                   <article
                     key={item.title}
-                    className="flex items-start gap-4 rounded-2xl border border-[#e7e3dc]/85 bg-white/90 p-5 shadow-2xs"
+                    className="flex items-start gap-4 rounded-2xl border border-[#E2E8E4]/85 bg-white/90 p-5 shadow-2xs"
                   >
-                    <div className="w-12 h-12 rounded-[12px] bg-[#faf9f6] border border-[#e7e3dc] text-[#3f6e15] flex items-center justify-center shrink-0">
+                    <div className="w-12 h-12 rounded-[12px] bg-[#F9FAF9] border border-[#E2E8E4] text-[#138443] flex items-center justify-center shrink-0">
                       <Icon className="w-5 h-5" />
                     </div>
                     <div className="space-y-1.5 min-w-0">
@@ -116,9 +116,9 @@ export default function WhyMundumTravelsPage() {
             </div>
 
             {/* Direct Operator Promise Box */}
-            <div className="rounded-2xl border border-[#e7e3dc] bg-white/95 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xs">
+            <div className="rounded-2xl border border-[#E2E8E4] bg-white/95 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xs">
               <div className="space-y-1.5 max-w-2xl">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#3f6e15]">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#138443]">
                   Direct Nepal Operator Guarantee
                 </p>
                 <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#111827]">
@@ -131,14 +131,14 @@ export default function WhyMundumTravelsPage() {
               <div className="flex flex-wrap items-center gap-3 shrink-0">
                 <Link
                   href="/destinations"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#3f6e15] hover:bg-[#315710] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#138443] hover:bg-[#0D5C2E] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors"
                 >
                   <span>Browse Routes</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#e7e3dc] bg-[#faf9f6] hover:border-[#3f6e15] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#111827] hover:text-[#3f6e15] transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#E2E8E4] bg-[#F9FAF9] hover:border-[#138443] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#111827] hover:text-[#138443] transition-colors"
                 >
                   <span>Plan a Custom Trek</span>
                 </Link>

@@ -79,13 +79,13 @@ export default function ResponsibleTravelPage() {
                 return (
                   <article
                     key={item.title}
-                    className="rounded-2xl border border-[#e7e3dc] bg-white/95 p-6 sm:p-7 space-y-3.5 shadow-2xs"
+                    className="rounded-2xl border border-[#E2E8E4] bg-white/95 p-6 sm:p-7 space-y-3.5 shadow-2xs"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="h-10 w-10 rounded-xl bg-[#3f6e15]/10 text-[#3f6e15] flex items-center justify-center">
+                      <span className="h-10 w-10 rounded-xl bg-[#138443]/10 text-[#138443] flex items-center justify-center">
                         <Icon className="w-5 h-5" />
                       </span>
-                      <span className="rounded-full bg-[#faf9f6] border border-[#e7e3dc] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#3f6e15]">
+                      <span className="rounded-full bg-[#F9FAF9] border border-[#E2E8E4] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#138443]">
                         {item.code}
                       </span>
                     </div>
@@ -101,10 +101,10 @@ export default function ResponsibleTravelPage() {
             </div>
 
             {/* Compact Impact Metrics */}
-            <div className="rounded-2xl border border-[#e7e3dc] bg-white/95 p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 shadow-2xs">
+            <div className="rounded-2xl border border-[#E2E8E4] bg-white/95 p-6 sm:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 shadow-2xs">
               {IMPACT_STATS.map((stat) => (
                 <div key={stat.label} className="space-y-1">
-                  <p className="font-serif text-3xl sm:text-4xl font-bold text-[#3f6e15]">
+                  <p className="font-serif text-3xl sm:text-4xl font-bold text-[#138443]">
                     {stat.value}
                   </p>
                   <p className="text-xs sm:text-sm font-medium text-[#374151]">
@@ -115,7 +115,7 @@ export default function ResponsibleTravelPage() {
             </div>
 
             {/* Bottom Callout */}
-            <div className="rounded-2xl border border-[#e7e3dc] bg-white/95 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="rounded-2xl border border-[#E2E8E4] bg-white/95 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1 max-w-2xl">
                 <p className="font-heading text-xl font-bold text-[#111827]">
                   Travel responsibly with our Kathmandu &amp; Khumbu team
@@ -126,7 +126,7 @@ export default function ResponsibleTravelPage() {
               </div>
               <Link
                 href="/destinations"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#3f6e15] hover:bg-[#315710] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors shrink-0"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#138443] hover:bg-[#0D5C2E] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors shrink-0"
               >
                 <span>Explore Responsible Treks</span>
                 <ArrowRight className="w-4 h-4" />

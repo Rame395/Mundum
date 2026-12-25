@@ -108,7 +108,7 @@ export default async function OurTeamPage() {
 
           <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 space-y-14">
             <div className="max-w-2xl space-y-2.5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#3f6e15]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#138443]">
                 Veteran Leadership
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl font-semibold uppercase tracking-wide text-[#111827]">
@@ -123,9 +123,9 @@ export default async function OurTeamPage() {
               {teamMembers.map((member) => (
                 <article
                   key={member.id}
-                  className="group overflow-hidden rounded-[14px] border border-[#e7e3dc] bg-white shadow-[0_8px_28px_-14px_rgba(17,24,39,0.12)] hover:shadow-[0_18px_40px_-16px_rgba(17,24,39,0.18)] hover:-translate-y-1 transition-all duration-300 flex flex-col"
+                  className="group overflow-hidden rounded-[14px] border border-[#E2E8E4] bg-white shadow-[0_8px_28px_-14px_rgba(17,24,39,0.12)] hover:shadow-[0_18px_40px_-16px_rgba(17,24,39,0.18)] hover:-translate-y-1 transition-all duration-300 flex flex-col"
                 >
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#f5f3ef]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F9FAF9]">
                     <Image
                       src={member.image}
                       alt={member.alt}
@@ -143,18 +143,18 @@ export default async function OurTeamPage() {
                   <div className="p-5 sm:p-6 flex-1 flex flex-col">
                     <div className="space-y-1.5">
                       <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#57534d]">
-                        <Compass className="h-3.5 w-3.5 text-[#3f6e15] shrink-0" />
+                        <Compass className="h-3.5 w-3.5 text-[#138443] shrink-0" />
                         <span>{member.experience}</span>
                       </div>
-                      <h3 className="font-heading text-2xl font-bold text-[#0f172a] tracking-tight leading-snug">
+                      <h3 className="font-heading text-2xl font-bold text-[#072413] tracking-tight leading-snug">
                         {member.name}
                       </h3>
-                      <p className="text-[13.5px] font-semibold text-[#3f6e15]">
+                      <p className="text-[13.5px] font-semibold text-[#138443]">
                         {member.role}
                       </p>
                     </div>
 
-                    <p className="mt-4 pt-4 border-t border-[#ece7de] border-l-2 border-l-[#3f6e15]/45 pl-3.5 text-[13.5px] text-[#374151] leading-relaxed">
+                    <p className="mt-4 pt-4 border-t border-[#E2E8E4] border-l-2 border-l-[#138443]/45 pl-3.5 text-[13.5px] text-[#374151] leading-relaxed">
                       &ldquo;{member.quote}&rdquo;
                     </p>
                   </div>
@@ -169,9 +169,9 @@ export default async function OurTeamPage() {
                 return (
                   <div
                     key={item.title}
-                    className="rounded-[14px] border border-[#e7e3dc] bg-white/95 p-6 space-y-2.5 shadow-2xs"
+                    className="rounded-[14px] border border-[#E2E8E4] bg-white/95 p-6 space-y-2.5 shadow-2xs"
                   >
-                    <div className="h-10 w-10 rounded-[10px] bg-[#3f6e15]/10 text-[#3f6e15] flex items-center justify-center">
+                    <div className="h-10 w-10 rounded-[10px] bg-[#138443]/10 text-[#138443] flex items-center justify-center">
                       <Icon className="w-5 h-5" />
                     </div>
                     <h3 className="font-heading text-lg font-bold text-[#111827]">
@@ -186,7 +186,7 @@ export default async function OurTeamPage() {
             </div>
 
             {/* CTA */}
-            <div className="rounded-[14px] border border-[#e7e3dc] bg-white/95 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="rounded-[14px] border border-[#E2E8E4] bg-white/95 p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
                 <p className="font-heading text-xl font-bold text-[#111827]">
                   Want to speak directly with a lead guide about your route?
@@ -197,7 +197,7 @@ export default async function OurTeamPage() {
               </div>
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#3f6e15] hover:bg-[#315710] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors shrink-0"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#138443] hover:bg-[#0D5C2E] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors shrink-0"
               >
                 <span>Talk With a Guide</span>
                 <ArrowRight className="w-4 h-4" />

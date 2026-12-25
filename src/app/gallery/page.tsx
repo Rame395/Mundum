@@ -36,14 +36,14 @@ export default async function GalleryPage() {
         metaNote="Kathmandu · Sherpa-Led Photography"
       />
 
-      <main className="bg-[#f8f7f4] py-12 sm:py-16">
+      <main className="bg-[#F9FAF9] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
           <GalleryClient items={items} />
 
           {/* Bottom CTA */}
-          <div className="rounded-[14px] border border-[#e7e3dc] bg-white p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xs">
+          <div className="rounded-[14px] border border-[#E2E8E4] bg-white p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xs">
             <div className="max-w-xl">
-              <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.2em] text-[#3f6e15]">
+              <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.2em] text-[#138443]">
                 <Compass className="h-3.5 w-3.5" />
                 <span>Plan Your Own Journey</span>
               </div>
@@ -58,14 +58,14 @@ export default async function GalleryPage() {
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-[8px] bg-[#3f6e15] hover:bg-[#315710] px-5 py-2.5 text-sm font-medium text-white transition-colors"
+                className="inline-flex items-center gap-2 rounded-[8px] bg-[#138443] hover:bg-[#0D5C2E] px-5 py-2.5 text-sm font-medium text-white transition-colors"
               >
                 <span>Plan a Trek</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/destinations"
-                className="inline-flex items-center gap-2 rounded-[8px] border border-[#e7e3dc] bg-[#faf9f6] hover:border-[#3f6e15] px-5 py-2.5 text-sm font-medium text-[#111827] hover:text-[#3f6e15] transition-colors"
+                className="inline-flex items-center gap-2 rounded-[8px] border border-[#E2E8E4] bg-[#F9FAF9] hover:border-[#138443] px-5 py-2.5 text-sm font-medium text-[#111827] hover:text-[#138443] transition-colors"
               >
                 <span>Explore All Trips</span>
               </Link>

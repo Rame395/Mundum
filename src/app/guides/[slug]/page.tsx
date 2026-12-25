@@ -206,29 +206,29 @@ export default async function TravelGuidePage({
 
       <div className="min-h-screen bg-white text-[#1e1915]">
         {/* Top Breadcrumb & Title Header with fixed-navbar clearance */}
-        <section className="bg-[#f6fbf8] border-b border-[#cde4d6] pt-24 sm:pt-28 pb-10">
+        <section className="bg-[#F8FBF9] border-b border-[#DCE9E1] pt-24 sm:pt-28 pb-10">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm text-[#4a423a]">
               <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2">
-                <Link href="/" className="hover:text-[#208048] transition-colors">
+                <Link href="/" className="hover:text-[#138443] transition-colors">
                   Home
                 </Link>
-                <span className="text-[#cde4d6]">/</span>
+                <span className="text-[#DCE9E1]">/</span>
                 <Link
                   href="/guides"
-                  className="hover:text-[#208048] transition-colors"
+                  className="hover:text-[#138443] transition-colors"
                 >
                   Travel Guides
                 </Link>
-                <span className="text-[#cde4d6]">/</span>
-                <span className="text-[#1b564a] font-semibold truncate max-w-[240px] sm:max-w-md">
+                <span className="text-[#DCE9E1]">/</span>
+                <span className="text-[#138443] font-semibold truncate max-w-[240px] sm:max-w-md">
                   {guide.location}
                 </span>
               </nav>
 
               <Link
                 href="/guides"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#cde4d6] bg-white hover:border-[#208048] px-3.5 py-1.5 text-xs font-semibold text-[#1b564a] transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE9E1] bg-white hover:border-[#138443] px-3.5 py-1.5 text-xs font-semibold text-[#138443] transition-colors"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>All Travel Guides</span>
@@ -238,16 +238,16 @@ export default async function TravelGuidePage({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7 space-y-4">
                 <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eaf6ef] border border-[#cde4d6] px-3 py-1 text-[#1b564a]">
-                    <MapPin className="h-3.5 w-3.5 text-[#d4943a]" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F4F9F6] border border-[#DCE9E1] px-3 py-1 text-[#138443]">
+                    <MapPin className="h-3.5 w-3.5 text-[#F47716]" />
                     <span>{guide.location}</span>
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#cde4d6] px-3 py-1 text-[#4a423a]">
-                    <Clock className="h-3.5 w-3.5 text-[#208048]" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#DCE9E1] px-3 py-1 text-[#4a423a]">
+                    <Clock className="h-3.5 w-3.5 text-[#138443]" />
                     <span>{readMins} min read</span>
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fdf6eb] border border-[#e7cfa8] px-3 py-1 text-[#9a6315]">
-                    <Calendar className="h-3.5 w-3.5 text-[#d4943a]" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF6EE] border border-[#FCD9B6] px-3 py-1 text-[#C94E12]">
+                    <Calendar className="h-3.5 w-3.5 text-[#F47716]" />
                     <span>
                       Updated{" "}
                       {guide.updatedAt.toLocaleDateString("en-US", {
@@ -271,7 +271,7 @@ export default async function TravelGuidePage({
               </div>
 
               {guide.heroImage && (
-                <div className="lg:col-span-5 relative aspect-[16/10] w-full overflow-hidden rounded-[18px] border border-[#cde4d6] bg-white shadow-sm">
+                <div className="lg:col-span-5 relative aspect-[16/10] w-full overflow-hidden rounded-[18px] border border-[#DCE9E1] bg-white shadow-sm">
                   <SafeImage
                     src={normalizeImageSrc(guide.heroImage, "/images/trips/kathmandu.jpg")}
                     alt={guide.title}
@@ -288,7 +288,7 @@ export default async function TravelGuidePage({
 
         {/* Main Content + Sticky Sidebar TOC */}
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <article className="lg:col-span-8 rounded-[18px] border border-[#cde4d6] bg-white p-6 sm:p-10 shadow-[0_6px_24px_-18px_rgba(19,56,44,0.18)]">
+          <article className="lg:col-span-8 rounded-[18px] border border-[#DCE9E1] bg-white p-6 sm:p-10 shadow-[0_6px_24px_-18px_rgba(19,56,44,0.18)]">
             {htmlWithIds ? (
               <div
                 className="region-seo-prose"
@@ -305,9 +305,9 @@ export default async function TravelGuidePage({
 
           <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
             {headings.length > 0 && (
-              <div className="rounded-[16px] border border-[#cde4d6] bg-[#f6fbf8] p-5 space-y-3">
-                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#1b564a]">
-                  <ListChecks className="h-4 w-4 text-[#208048]" />
+              <div className="rounded-[16px] border border-[#DCE9E1] bg-[#F8FBF9] p-5 space-y-3">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#138443]">
+                  <ListChecks className="h-4 w-4 text-[#138443]" />
                   <span>Inside This Guide</span>
                 </div>
                 <nav aria-label="Table of contents" className="space-y-1.5">
@@ -315,7 +315,7 @@ export default async function TravelGuidePage({
                     <a
                       key={h.id}
                       href={`#${h.id}`}
-                      className={`block rounded-lg px-2.5 py-1.5 text-xs leading-snug transition-colors hover:bg-white hover:text-[#208048] ${
+                      className={`block rounded-lg px-2.5 py-1.5 text-xs leading-snug transition-colors hover:bg-white hover:text-[#138443] ${
                         h.level === 2
                           ? "font-semibold text-[#1e1915]"
                           : "pl-5 text-[#4a423a]"
@@ -328,9 +328,9 @@ export default async function TravelGuidePage({
               </div>
             )}
 
-            <div className="rounded-[16px] border border-[#e7cfa8] bg-[#fdf6eb] p-5 space-y-3">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#9a6315]">
-                <Compass className="h-3.5 w-3.5 text-[#d4943a]" />
+            <div className="rounded-[16px] border border-[#FCD9B6] bg-[#FFF6EE] p-5 space-y-3">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#C94E12]">
+                <Compass className="h-3.5 w-3.5 text-[#F47716]" />
                 <span>Plan With Local Leads</span>
               </span>
               <h2 className="font-heading text-lg font-bold text-[#1e1915]">
@@ -343,14 +343,14 @@ export default async function TravelGuidePage({
               <div className="flex flex-wrap gap-2 pt-1">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#208048] hover:bg-[#1b564a] px-4 py-2 text-xs font-bold text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#138443] hover:bg-[#0D5C2E] px-4 py-2 text-xs font-bold text-white transition-colors"
                 >
                   <span>Ask an Expert</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
                 <Link
                   href="/booking-policy"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#e7cfa8] bg-white hover:bg-[#eaf6ef] px-4 py-2 text-xs font-semibold text-[#1e1915] transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#FCD9B6] bg-white hover:bg-[#F4F9F6] px-4 py-2 text-xs font-semibold text-[#1e1915] transition-colors"
                 >
                   <span>Booking Policy</span>
                 </Link>
@@ -361,11 +361,11 @@ export default async function TravelGuidePage({
 
         {/* Related Trips Visiting This Stop */}
         {relatedTrips.length > 0 && (
-          <section className="bg-[#f6fbf8] border-t border-[#cde4d6] py-14">
+          <section className="bg-[#F8FBF9] border-t border-[#DCE9E1] py-14">
             <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-8">
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#b3751e]">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#C94E12]">
                     Guided Departures
                   </p>
                   <h2 className="mt-1 font-heading text-2xl sm:text-3xl font-bold text-[#1e1915] tracking-tight">
@@ -377,7 +377,7 @@ export default async function TravelGuidePage({
 
                 <Link
                   href="/destinations"
-                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#208048] hover:text-[#1b564a] transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#138443] hover:text-[#0D5C2E] transition-colors"
                 >
                   <span>View All Trips</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -395,11 +395,11 @@ export default async function TravelGuidePage({
 
         {/* More Travel Guides */}
         {otherGuides.length > 0 && (
-          <section className="bg-white border-t border-[#cde4d6] py-14">
+          <section className="bg-white border-t border-[#DCE9E1] py-14">
             <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-6">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#208048]">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#138443]">
                     Trail Encyclopaedia
                   </p>
                   <h2 className="font-heading text-2xl font-bold text-[#1e1915] mt-0.5">
@@ -408,7 +408,7 @@ export default async function TravelGuidePage({
                 </div>
                 <Link
                   href="/guides"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#208048] hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#138443] hover:underline"
                 >
                   <span>All Guides</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -420,9 +420,9 @@ export default async function TravelGuidePage({
                   <Link
                     key={og.id}
                     href={`/guides/${og.slug}`}
-                    className="group rounded-[16px] border border-[#cde4d6] bg-[#f6fbf8] hover:bg-white hover:border-[#208048] p-4 flex items-start gap-3.5 transition-all"
+                    className="group rounded-[16px] border border-[#DCE9E1] bg-[#F8FBF9] hover:bg-white hover:border-[#138443] p-4 flex items-start gap-3.5 transition-all"
                   >
-                    <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-[10px] border border-[#cde4d6] bg-white">
+                    <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-[10px] border border-[#DCE9E1] bg-white">
                       <SafeImage
                         src={normalizeImageSrc(og.heroImage, "/images/trips/kathmandu.jpg")}
                         alt={og.title}
@@ -432,11 +432,11 @@ export default async function TravelGuidePage({
                       />
                     </div>
                     <div className="min-w-0 space-y-1">
-                      <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#b3751e]">
+                      <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#C94E12]">
                         <BookOpen className="h-3 w-3" />
                         {og.location}
                       </span>
-                      <h3 className="font-heading text-sm font-bold text-[#1e1915] group-hover:text-[#208048] line-clamp-2 leading-snug">
+                      <h3 className="font-heading text-sm font-bold text-[#1e1915] group-hover:text-[#138443] line-clamp-2 leading-snug">
                         {og.title}
                       </h3>
                     </div>

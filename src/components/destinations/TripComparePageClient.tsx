@@ -46,15 +46,15 @@ function getDifficultyLevel(difficulty: string): {
   if (d.includes("easy")) {
     return {
       bars: 1,
-      barClass: "bg-emerald-500",
-      pillClass: "border-emerald-200 bg-emerald-50 text-emerald-800",
+      barClass: "bg-[#138443]",
+      pillClass: "border-[#DCE9E1] bg-[#F4F9F6] text-[#138443]",
     };
   }
   if (d.includes("moderate")) {
     return {
       bars: 2,
-      barClass: "bg-[#3f6e15]",
-      pillClass: "border-[#3f6e15]/25 bg-[#f4f8ee] text-[#2d520e]",
+      barClass: "bg-[#138443]",
+      pillClass: "border-[#138443]/25 bg-[#F4F9F6] text-[#0D5C2E]",
     };
   }
   if (d.includes("strenuous") || d.includes("extreme")) {
@@ -66,8 +66,8 @@ function getDifficultyLevel(difficulty: string): {
   }
   return {
     bars: 3,
-    barClass: "bg-amber-500",
-    pillClass: "border-amber-200 bg-amber-50 text-amber-800",
+    barClass: "bg-[#F47716]",
+    pillClass: "border-[#FCD9B6] bg-[#FFF6EE] text-[#C94E12]",
   };
 }
 
@@ -323,7 +323,7 @@ export function TripComparePageClient({
   const showWinnerBadges = selectedTrips.length >= 2;
 
   const rowHighlightCls = (differs: boolean) =>
-    highlightDiffs && differs ? "bg-[#f4f8ee]/75" : "";
+    highlightDiffs && differs ? "bg-[#F4F9F6]/75" : "";
 
   // Mobile pair indices
   const safeLeftIdx =
@@ -343,22 +343,22 @@ export function TripComparePageClient({
   const mobileVisiblePair = [mobileLeftTrip, mobileRightTrip];
 
   return (
-    <div className="min-h-screen bg-[#f3f1eb] pt-24 sm:pt-28 pb-16 sm:pb-24 text-[#111827]">
+    <div className="min-h-screen bg-[#F9FAF9] pt-24 sm:pt-28 pb-16 sm:pb-24 text-[#111827]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
         {/* 1. PAGE HEADER & CONTROLS */}
-        <div className="rounded-[18px] border border-[#e0dad0] bg-white p-6 sm:p-8 shadow-[0_6px_24px_-12px_rgba(17,24,39,0.09)]">
+        <div className="rounded-[18px] border border-[#E2E8E4] bg-white p-6 sm:p-8 shadow-[0_6px_24px_-12px_rgba(17,24,39,0.09)]">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d6e4c3] bg-[#f4f8ee] px-3 py-1 text-xs font-semibold text-[#2d520e]">
-                  <Scale className="h-3.5 w-3.5 text-[#3f6e15]" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE9E1] bg-[#F4F9F6] px-3 py-1 text-xs font-semibold text-[#0D5C2E]">
+                  <Scale className="h-3.5 w-3.5 text-[#138443]" />
                   <span>Side-by-Side Comparison</span>
                 </span>
-                <span className="rounded-full border border-[#e2ddd3] bg-[#faf9f5] px-3 py-1 text-xs font-bold text-[#0f172a] tabular-nums">
+                <span className="rounded-full border border-[#E2E8E4] bg-[#F9FAF9] px-3 py-1 text-xs font-bold text-[#072413] tabular-nums">
                   {selectedTrips.length} of {MAX_COMPARE_TRIPS} selected
                 </span>
               </div>
-              <h1 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-[#0f172a] leading-tight">
+              <h1 className="font-heading text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-[#072413] leading-tight">
                 Compare Expeditions
               </h1>
               <p className="max-w-2xl text-sm sm:text-[15px] font-[450] text-[#1f2937] leading-relaxed">
@@ -376,8 +376,8 @@ export function TripComparePageClient({
                   aria-pressed={highlightDiffs}
                   className={`inline-flex items-center gap-2 rounded-[10px] border px-3.5 py-2 text-xs sm:text-[13px] font-semibold transition-colors cursor-pointer ${
                     highlightDiffs
-                      ? "border-[#3f6e15] bg-[#3f6e15] text-white"
-                      : "border-[#d6d0c4] bg-[#faf9f5] text-[#111827] hover:border-[#3f6e15]/50 hover:text-[#3f6e15]"
+                      ? "border-[#138443] bg-[#138443] text-white"
+                      : "border-[#E2E8E4] bg-[#F9FAF9] text-[#111827] hover:border-[#138443]/50 hover:text-[#138443]"
                   }`}
                 >
                   <Eye className="h-3.5 w-3.5" />
@@ -390,16 +390,16 @@ export function TripComparePageClient({
                   <button
                     type="button"
                     onClick={handleShareLink}
-                    className="inline-flex items-center gap-2 rounded-[10px] border border-[#d6d0c4] bg-white px-3.5 py-2 text-xs sm:text-[13px] font-semibold text-[#111827] hover:border-[#3f6e15] hover:text-[#3f6e15] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-[10px] border border-[#E2E8E4] bg-white px-3.5 py-2 text-xs sm:text-[13px] font-semibold text-[#111827] hover:border-[#138443] hover:text-[#138443] transition-colors cursor-pointer"
                   >
                     {copiedShare ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-[#3f6e15]" />
-                        <span className="text-[#2d520e]">Link Copied</span>
+                        <Check className="h-3.5 w-3.5 text-[#138443]" />
+                        <span className="text-[#0D5C2E]">Link Copied</span>
                       </>
                     ) : (
                       <>
-                        <Share2 className="h-3.5 w-3.5 text-[#3f6e15]" />
+                        <Share2 className="h-3.5 w-3.5 text-[#138443]" />
                         <span>Share Link</span>
                       </>
                     )}
@@ -408,7 +408,7 @@ export function TripComparePageClient({
                   <button
                     type="button"
                     onClick={() => clearCompareTripSlugs()}
-                    className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#d6d0c4] bg-white px-3.5 py-2 text-xs sm:text-[13px] font-semibold text-[#374151] hover:border-red-300 hover:text-red-700 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#E2E8E4] bg-white px-3.5 py-2 text-xs sm:text-[13px] font-semibold text-[#374151] hover:border-red-300 hover:text-red-700 transition-colors cursor-pointer"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                     <span>Clear All</span>
@@ -421,15 +421,15 @@ export function TripComparePageClient({
 
         {/* 2. QUICK-START PRESETS WHEN NOTHING IS SELECTED */}
         {selectedTrips.length === 0 && (
-          <section className="rounded-[18px] border border-[#e0dad0] bg-white p-6 sm:p-8 shadow-[0_6px_24px_-12px_rgba(17,24,39,0.09)] space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#ece7de] pb-4">
+          <section className="rounded-[18px] border border-[#E2E8E4] bg-white p-6 sm:p-8 shadow-[0_6px_24px_-12px_rgba(17,24,39,0.09)] space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8E4] pb-4">
               <div className="flex items-center gap-3">
                 <span
-                  className="h-6 w-1 rounded-full bg-[#3f6e15] shrink-0"
+                  className="h-6 w-1 rounded-full bg-[#138443] shrink-0"
                   aria-hidden="true"
                 />
                 <div>
-                  <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#0f172a]">
+                  <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#072413]">
                     Start With a Popular Comparison
                   </h2>
                   <p className="text-xs sm:text-sm font-medium text-[#374151]">
@@ -441,7 +441,7 @@ export function TripComparePageClient({
               <button
                 type="button"
                 onClick={handleJumpToCatalog}
-                className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#3f6e15] hover:bg-[#315710] px-4 py-2 text-xs font-semibold text-white transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#138443] hover:bg-[#0D5C2E] px-4 py-2 text-xs font-semibold text-white transition-colors cursor-pointer"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>Browse All Trips</span>
@@ -455,10 +455,10 @@ export function TripComparePageClient({
                     key={pair.id}
                     type="button"
                     onClick={() => handleLoadPreset(pair)}
-                    className="group text-left rounded-[14px] border border-[#e2ddd3] bg-[#faf9f5] hover:bg-white hover:border-[#3f6e15]/50 p-4 space-y-3.5 transition-all shadow-2xs hover:shadow-md cursor-pointer"
+                    className="group text-left rounded-[14px] border border-[#E2E8E4] bg-[#F9FAF9] hover:bg-white hover:border-[#138443]/50 p-4 space-y-3.5 transition-all shadow-2xs hover:shadow-md cursor-pointer"
                   >
                     <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-                      <div className="relative h-16 overflow-hidden rounded-[10px] border border-[#e2ddd3] bg-stone-200">
+                      <div className="relative h-16 overflow-hidden rounded-[10px] border border-[#E2E8E4] bg-stone-200">
                         <Image
                           src={pair.trips[0].image}
                           alt={pair.trips[0].name}
@@ -467,10 +467,10 @@ export function TripComparePageClient({
                           className="object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                       </div>
-                      <span className="grid h-7 w-7 place-items-center rounded-full bg-[#3f6e15] text-white text-[10px] font-bold shadow-xs">
+                      <span className="grid h-7 w-7 place-items-center rounded-full bg-[#138443] text-white text-[10px] font-bold shadow-xs">
                         VS
                       </span>
-                      <div className="relative h-16 overflow-hidden rounded-[10px] border border-[#e2ddd3] bg-stone-200">
+                      <div className="relative h-16 overflow-hidden rounded-[10px] border border-[#E2E8E4] bg-stone-200">
                         <Image
                           src={pair.trips[1].image}
                           alt={pair.trips[1].name}
@@ -482,7 +482,7 @@ export function TripComparePageClient({
                     </div>
 
                     <div>
-                      <h3 className="text-sm sm:text-[15px] font-bold text-[#0f172a] group-hover:text-[#3f6e15] transition-colors leading-snug">
+                      <h3 className="text-sm sm:text-[15px] font-bold text-[#072413] group-hover:text-[#138443] transition-colors leading-snug">
                         {pair.title}
                       </h3>
                       <p className="mt-1 text-xs font-medium text-[#374151]">
@@ -490,7 +490,7 @@ export function TripComparePageClient({
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between pt-2 border-t border-[#e2ddd3] text-xs font-semibold text-[#2d520e]">
+                    <div className="flex items-center justify-between pt-2 border-t border-[#E2E8E4] text-xs font-semibold text-[#0D5C2E]">
                       <span>Compare side by side</span>
                       <ArrowLeftRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
                     </div>
@@ -503,13 +503,13 @@ export function TripComparePageClient({
 
         {/* 3. ACTIVE SIDE-BY-SIDE COMPARISON MATRIX */}
         {selectedTrips.length > 0 && (
-          <section className="rounded-[18px] border border-[#e0dad0] bg-white shadow-[0_6px_24px_-12px_rgba(17,24,39,0.09)] overflow-hidden">
+          <section className="rounded-[18px] border border-[#E2E8E4] bg-white shadow-[0_6px_24px_-12px_rgba(17,24,39,0.09)] overflow-hidden">
             {/* ============================================================ */}
             {/* MOBILE (< md): 2-Column Side-by-Side Cards & Metrics          */}
             {/* ============================================================ */}
             <div className="md:hidden p-4 space-y-4">
               {selectedTrips.length > 2 && (
-                <div className="rounded-[12px] border border-[#e2ddd3] bg-[#faf9f5] p-3 space-y-2">
+                <div className="rounded-[12px] border border-[#E2E8E4] bg-[#F9FAF9] p-3 space-y-2">
                   <div className="flex items-center justify-between text-xs font-semibold text-[#374151]">
                     <span>Switch Pair to View</span>
                     <span>{selectedTrips.length} selected</span>
@@ -521,7 +521,7 @@ export function TripComparePageClient({
                       onChange={(e) =>
                         setMobilePair([Number(e.target.value), safeRightIdx])
                       }
-                      className="w-full rounded-[10px] border border-[#d6d0c4] bg-white px-2.5 py-2 text-xs font-semibold text-[#0f172a] truncate"
+                      className="w-full rounded-[10px] border border-[#E2E8E4] bg-white px-2.5 py-2 text-xs font-semibold text-[#072413] truncate"
                     >
                       {selectedTrips.map((t, idx) => (
                         <option key={`ml-${t.slug}`} value={idx}>
@@ -535,7 +535,7 @@ export function TripComparePageClient({
                       onChange={(e) =>
                         setMobilePair([safeLeftIdx, Number(e.target.value)])
                       }
-                      className="w-full rounded-[10px] border border-[#d6d0c4] bg-white px-2.5 py-2 text-xs font-semibold text-[#0f172a] truncate"
+                      className="w-full rounded-[10px] border border-[#E2E8E4] bg-white px-2.5 py-2 text-xs font-semibold text-[#072413] truncate"
                     >
                       {selectedTrips.map((t, idx) => (
                         <option key={`mr-${t.slug}`} value={idx}>
@@ -556,12 +556,12 @@ export function TripComparePageClient({
                         key={`mobile-add-${slotIdx}`}
                         type="button"
                         onClick={handleJumpToCatalog}
-                        className="flex flex-col items-center justify-center gap-2 rounded-[14px] border-2 border-dashed border-[#3f6e15]/35 bg-[#f4f8ee] p-3 text-center min-h-[170px] cursor-pointer"
+                        className="flex flex-col items-center justify-center gap-2 rounded-[14px] border-2 border-dashed border-[#138443]/35 bg-[#F4F9F6] p-3 text-center min-h-[170px] cursor-pointer"
                       >
-                        <span className="grid h-9 w-9 place-items-center rounded-full bg-[#3f6e15] text-white">
+                        <span className="grid h-9 w-9 place-items-center rounded-full bg-[#138443] text-white">
                           <Plus className="h-4 w-4" />
                         </span>
-                        <span className="text-xs font-bold text-[#0f172a]">
+                        <span className="text-xs font-bold text-[#072413]">
                           Add 2nd Trip
                         </span>
                         <span className="text-[11px] font-medium text-[#374151]">
@@ -574,7 +574,7 @@ export function TripComparePageClient({
                   return (
                     <div
                       key={trip.slug}
-                      className="relative flex flex-col justify-between rounded-[14px] border border-[#e2ddd3] bg-[#faf9f5] p-2.5 space-y-2"
+                      className="relative flex flex-col justify-between rounded-[14px] border border-[#E2E8E4] bg-[#F9FAF9] p-2.5 space-y-2"
                     >
                       <button
                         type="button"
@@ -599,12 +599,12 @@ export function TripComparePageClient({
                       </Link>
 
                       <div className="space-y-1">
-                        <p className="text-[10px] font-bold uppercase tracking-wider text-[#3f6e15] truncate">
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-[#138443] truncate">
                           {trip.area}
                         </p>
                         <Link
                           href={`/destinations/${trip.slug}`}
-                          className="block text-[13px] font-bold text-[#0f172a] hover:text-[#3f6e15] leading-snug line-clamp-2"
+                          className="block text-[13px] font-bold text-[#072413] hover:text-[#138443] leading-snug line-clamp-2"
                         >
                           {trip.name}
                         </Link>
@@ -615,18 +615,18 @@ export function TripComparePageClient({
               </div>
 
               {/* Mobile Metric Blocks */}
-              <div className="divide-y divide-[#ece7de] rounded-[14px] border border-[#e2ddd3] overflow-hidden bg-white">
+              <div className="divide-y divide-[#E2E8E4] rounded-[14px] border border-[#E2E8E4] overflow-hidden bg-white">
                 {/* Tariff */}
                 <div className={`p-3 space-y-2 ${rowHighlightCls(rowDiffs.price)}`}>
                   <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#374151]">
-                    <Wallet className="h-3.5 w-3.5 text-[#3f6e15]" />
+                    <Wallet className="h-3.5 w-3.5 text-[#138443]" />
                     <span>Tariff &amp; Daily Rate</span>
                   </div>
                   <div className="grid grid-cols-2 gap-2.5">
                     {mobileVisiblePair.map((t, idx) =>
                       t ? (
                         <div key={`mp-${t.slug}`} className="space-y-0.5">
-                          <div className="text-base font-bold text-[#0f172a] tabular-nums">
+                          <div className="text-base font-bold text-[#072413] tabular-nums">
                             {formatPriceUsd(t.price, t.priceUsd)}
                           </div>
                           <div className="text-[11px] font-medium text-[#374151] tabular-nums">
@@ -634,7 +634,7 @@ export function TripComparePageClient({
                           </div>
                           {showWinnerBadges &&
                             nprToUsd(t.price, t.priceUsd) === metrics.lowestUsd && (
-                              <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                              <span className="inline-flex items-center gap-0.5 rounded-full bg-[#F4F9F6] border border-[#DCE9E1] px-2 py-0.5 text-[10px] font-bold text-[#138443]">
                                 <Sparkles className="h-2.5 w-2.5" />
                                 Best Value
                               </span>
@@ -652,18 +652,18 @@ export function TripComparePageClient({
                 {/* Duration */}
                 <div className={`p-3 space-y-2 ${rowHighlightCls(rowDiffs.days)}`}>
                   <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#374151]">
-                    <Clock className="h-3.5 w-3.5 text-[#3f6e15]" />
+                    <Clock className="h-3.5 w-3.5 text-[#138443]" />
                     <span>Duration</span>
                   </div>
                   <div className="grid grid-cols-2 gap-2.5">
                     {mobileVisiblePair.map((t, idx) =>
                       t ? (
                         <div key={`md-${t.slug}`}>
-                          <span className="text-sm font-bold text-[#0f172a] tabular-nums">
+                          <span className="text-sm font-bold text-[#072413] tabular-nums">
                             {t.days} {t.days === 1 ? "day" : "days"}
                           </span>
                           {showWinnerBadges && t.days === metrics.shortestDays && (
-                            <span className="ml-1.5 rounded-full bg-[#f4f8ee] border border-[#d6e4c3] px-1.5 py-0.5 text-[10px] font-semibold text-[#2d520e]">
+                            <span className="ml-1.5 rounded-full bg-[#F4F9F6] border border-[#DCE9E1] px-1.5 py-0.5 text-[10px] font-semibold text-[#0D5C2E]">
                               Shortest
                             </span>
                           )}
@@ -680,19 +680,19 @@ export function TripComparePageClient({
                 {/* Max Altitude */}
                 <div className={`p-3 space-y-2 ${rowHighlightCls(rowDiffs.altitude)}`}>
                   <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#374151]">
-                    <Mountain className="h-3.5 w-3.5 text-[#3f6e15]" />
+                    <Mountain className="h-3.5 w-3.5 text-[#138443]" />
                     <span>Max Altitude</span>
                   </div>
                   <div className="grid grid-cols-2 gap-2.5">
                     {mobileVisiblePair.map((t, idx) =>
                       t ? (
                         <div key={`ma-${t.slug}`} className="space-y-1">
-                          <div className="text-sm font-bold text-[#0f172a] tabular-nums">
+                          <div className="text-sm font-bold text-[#072413] tabular-nums">
                             {t.maxAltitude.toLocaleString("en-US")} m
                           </div>
                           <div className="h-1.5 w-full rounded-full bg-stone-200 overflow-hidden">
                             <div
-                              className="h-full rounded-full bg-[#3f6e15]"
+                              className="h-full rounded-full bg-[#138443]"
                               style={{
                                 width: `${Math.max(
                                   16,
@@ -717,7 +717,7 @@ export function TripComparePageClient({
                 {/* Difficulty */}
                 <div className={`p-3 space-y-2 ${rowHighlightCls(rowDiffs.difficulty)}`}>
                   <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#374151]">
-                    <Gauge className="h-3.5 w-3.5 text-[#3f6e15]" />
+                    <Gauge className="h-3.5 w-3.5 text-[#138443]" />
                     <span>Difficulty</span>
                   </div>
                   <div className="grid grid-cols-2 gap-2.5">
@@ -758,7 +758,7 @@ export function TripComparePageClient({
                 {/* Season */}
                 <div className={`p-3 space-y-2 ${rowHighlightCls(rowDiffs.season)}`}>
                   <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#374151]">
-                    <Sun className="h-3.5 w-3.5 text-[#3f6e15]" />
+                    <Sun className="h-3.5 w-3.5 text-[#138443]" />
                     <span>Best Seasons</span>
                   </div>
                   <div className="grid grid-cols-2 gap-2.5">
@@ -780,19 +780,19 @@ export function TripComparePageClient({
                 </div>
 
                 {/* Actions */}
-                <div className="p-3 bg-[#faf9f5] grid grid-cols-2 gap-2.5">
+                <div className="p-3 bg-[#F9FAF9] grid grid-cols-2 gap-2.5">
                   {mobileVisiblePair.map((t, idx) =>
                     t ? (
                       <div key={`mact-${t.slug}`} className="space-y-1.5">
                         <Link
                           href={`/destinations/${t.slug}#booking`}
-                          className="flex w-full items-center justify-center rounded-[10px] bg-[#3f6e15] hover:bg-[#315710] px-3 py-2 text-xs font-semibold text-white transition-colors"
+                          className="flex w-full items-center justify-center rounded-[10px] bg-[#138443] hover:bg-[#0D5C2E] px-3 py-2 text-xs font-semibold text-white transition-colors"
                         >
                           Book Now
                         </Link>
                         <Link
                           href={`/destinations/${t.slug}`}
-                          className="flex w-full items-center justify-center gap-1 rounded-[10px] border border-[#d6d0c4] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#111827]"
+                          className="flex w-full items-center justify-center gap-1 rounded-[10px] border border-[#E2E8E4] bg-white px-3 py-1.5 text-[11px] font-semibold text-[#111827]"
                         >
                           <span>Itinerary</span>
                           <ArrowUpRight className="h-3 w-3" />
@@ -811,7 +811,7 @@ export function TripComparePageClient({
             {/* ============================================================ */}
             <div className="hidden md:block overflow-x-auto">
               <div
-                className="min-w-[780px] grid divide-x divide-[#ece7de]"
+                className="min-w-[780px] grid divide-x divide-[#E2E8E4]"
                 style={{
                   gridTemplateColumns: `220px repeat(${
                     selectedTrips.length + (canAddSlot ? 1 : 0)
@@ -819,12 +819,12 @@ export function TripComparePageClient({
                 }}
               >
                 {/* Row 0 Label Cell */}
-                <div className="p-6 bg-[#faf9f5] flex flex-col justify-between border-b border-[#ece7de]">
+                <div className="p-6 bg-[#F9FAF9] flex flex-col justify-between border-b border-[#E2E8E4]">
                   <div className="space-y-2">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#3f6e15]">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#138443]">
                       Expedition Specs
                     </p>
-                    <p className="text-sm font-semibold text-[#0f172a] leading-snug">
+                    <p className="text-sm font-semibold text-[#072413] leading-snug">
                       Compare {selectedTrips.length}{" "}
                       {selectedTrips.length === 1 ? "route" : "routes"} across 10
                       criteria
@@ -839,13 +839,13 @@ export function TripComparePageClient({
                 {selectedTrips.map((trip) => (
                   <div
                     key={trip.slug}
-                    className="relative p-5 border-b border-[#ece7de] flex flex-col justify-between gap-4 bg-white"
+                    className="relative p-5 border-b border-[#E2E8E4] flex flex-col justify-between gap-4 bg-white"
                   >
                     <button
                       type="button"
                       onClick={() => removeCompareTripSlug(trip.slug)}
                       aria-label={`Remove ${trip.name} from comparison`}
-                      className="absolute right-4 top-4 z-10 grid h-7 w-7 place-items-center rounded-full border border-[#d6d0c4] bg-white/95 text-[#374151] hover:border-red-300 hover:bg-red-50 hover:text-red-700 transition-colors cursor-pointer"
+                      className="absolute right-4 top-4 z-10 grid h-7 w-7 place-items-center rounded-full border border-[#E2E8E4] bg-white/95 text-[#374151] hover:border-red-300 hover:bg-red-50 hover:text-red-700 transition-colors cursor-pointer"
                     >
                       <X className="h-3.5 w-3.5" />
                     </button>
@@ -853,7 +853,7 @@ export function TripComparePageClient({
                     <div className="space-y-3">
                       <Link
                         href={`/destinations/${trip.slug}`}
-                        className="relative block aspect-[16/10] w-full overflow-hidden rounded-[12px] border border-[#e2ddd3] bg-stone-200 group"
+                        className="relative block aspect-[16/10] w-full overflow-hidden rounded-[12px] border border-[#E2E8E4] bg-stone-200 group"
                       >
                         <Image
                           src={trip.image}
@@ -870,13 +870,13 @@ export function TripComparePageClient({
                       </Link>
 
                       <div className="space-y-1">
-                        <span className="inline-flex items-center gap-1 rounded-full bg-[#f4f8ee] border border-[#d6e4c3] px-2.5 py-0.5 text-[11px] font-semibold text-[#2d520e]">
-                          <MapPin className="h-3 w-3 text-[#3f6e15]" />
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#F4F9F6] border border-[#DCE9E1] px-2.5 py-0.5 text-[11px] font-semibold text-[#0D5C2E]">
+                          <MapPin className="h-3 w-3 text-[#138443]" />
                           <span>{trip.area}</span>
                         </span>
                         <Link
                           href={`/destinations/${trip.slug}`}
-                          className="block font-heading text-lg font-bold text-[#0f172a] hover:text-[#3f6e15] transition-colors leading-snug"
+                          className="block font-heading text-lg font-bold text-[#072413] hover:text-[#138443] transition-colors leading-snug"
                         >
                           {trip.name}
                         </Link>
@@ -887,16 +887,16 @@ export function TripComparePageClient({
 
                 {/* Optional "+ Add Trip" Column Header */}
                 {canAddSlot && (
-                  <div className="p-5 border-b border-[#ece7de] bg-[#faf9f5]/70 flex flex-col items-center justify-center text-center gap-3">
+                  <div className="p-5 border-b border-[#E2E8E4] bg-[#F9FAF9]/70 flex flex-col items-center justify-center text-center gap-3">
                     <button
                       type="button"
                       onClick={handleJumpToCatalog}
-                      className="group flex flex-col items-center justify-center gap-2.5 rounded-[14px] border-2 border-dashed border-[#3f6e15]/35 bg-white hover:border-[#3f6e15] hover:bg-[#f4f8ee] p-6 w-full h-full min-h-[190px] transition-colors cursor-pointer"
+                      className="group flex flex-col items-center justify-center gap-2.5 rounded-[14px] border-2 border-dashed border-[#138443]/35 bg-white hover:border-[#138443] hover:bg-[#F4F9F6] p-6 w-full h-full min-h-[190px] transition-colors cursor-pointer"
                     >
-                      <span className="grid h-10 w-10 place-items-center rounded-full bg-[#3f6e15] text-white group-hover:scale-105 transition-transform">
+                      <span className="grid h-10 w-10 place-items-center rounded-full bg-[#138443] text-white group-hover:scale-105 transition-transform">
                         <Plus className="h-5 w-5" />
                       </span>
-                      <span className="text-sm font-bold text-[#0f172a]">
+                      <span className="text-sm font-bold text-[#072413]">
                         Add Trip to Compare
                       </span>
                       <span className="text-xs font-medium text-[#374151]">
@@ -908,11 +908,11 @@ export function TripComparePageClient({
 
                 {/* ROW 1: Tariff */}
                 <div
-                  className={`px-6 py-4 bg-[#faf9f5] border-b border-[#ece7de] flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#374151] ${rowHighlightCls(
+                  className={`px-6 py-4 bg-[#F9FAF9] border-b border-[#E2E8E4] flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#374151] ${rowHighlightCls(
                     rowDiffs.price
                   )}`}
                 >
-                  <Wallet className="h-4 w-4 text-[#3f6e15] shrink-0" />
+                  <Wallet className="h-4 w-4 text-[#138443] shrink-0" />
                   <span>Tariff</span>
                 </div>
                 {selectedTrips.map((t) => {
@@ -922,12 +922,12 @@ export function TripComparePageClient({
                   return (
                     <div
                       key={`p-${t.slug}`}
-                      className={`px-5 py-4 border-b border-[#ece7de] flex flex-col justify-center gap-1 ${rowHighlightCls(
+                      className={`px-5 py-4 border-b border-[#E2E8E4] flex flex-col justify-center gap-1 ${rowHighlightCls(
                         rowDiffs.price
                       )}`}
                     >
                       <div className="flex flex-wrap items-baseline gap-2">
-                        <span className="text-xl font-bold text-[#0f172a] tabular-nums">
+                        <span className="text-xl font-bold text-[#072413] tabular-nums">
                           {formatPriceUsd(t.price, t.priceUsd)}
                         </span>
                         <span className="text-xs font-medium text-[#374151]">
@@ -939,7 +939,7 @@ export function TripComparePageClient({
                           ~${perDay} / day
                         </span>
                         {isBest && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[#F4F9F6] border border-[#DCE9E1] px-2.5 py-0.5 text-[11px] font-bold text-[#138443]">
                             <Sparkles className="h-3 w-3" />
                             Best Value
                           </span>
@@ -949,16 +949,16 @@ export function TripComparePageClient({
                   );
                 })}
                 {canAddSlot && (
-                  <div className="px-5 py-4 border-b border-[#ece7de] bg-[#faf9f5]/40" />
+                  <div className="px-5 py-4 border-b border-[#E2E8E4] bg-[#F9FAF9]/40" />
                 )}
 
                 {/* ROW 2: Duration */}
                 <div
-                  className={`px-6 py-4 bg-[#faf9f5] border-b border-[#ece7de] flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#374151] ${rowHighlightCls(
+                  className={`px-6 py-4 bg-[#F9FAF9] border-b border-[#E2E8E4] flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#374151] ${rowHighlightCls(
                     rowDiffs.days
                   )}`}
                 >
-                  <Clock className="h-4 w-4 text-[#3f6e15] shrink-0" />
+                  <Clock className="h-4 w-4 text-[#138443] shrink-0" />
                   <span>Duration</span>
                 </div>
                 {selectedTrips.map((t) => {
@@ -971,23 +971,23 @@ export function TripComparePageClient({
                   return (
                     <div
                       key={`d-${t.slug}`}
-                      className={`px-5 py-4 border-b border-[#ece7de] space-y-2 ${rowHighlightCls(
+                      className={`px-5 py-4 border-b border-[#E2E8E4] space-y-2 ${rowHighlightCls(
                         rowDiffs.days
                       )}`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-sm font-bold text-[#0f172a] tabular-nums">
+                        <span className="text-sm font-bold text-[#072413] tabular-nums">
                           {t.days} {t.days === 1 ? "day" : "days"}
                         </span>
                         {isShortest && (
-                          <span className="rounded-full bg-[#f4f8ee] border border-[#d6e4c3] px-2.5 py-0.5 text-[11px] font-bold text-[#2d520e]">
+                          <span className="rounded-full bg-[#F4F9F6] border border-[#DCE9E1] px-2.5 py-0.5 text-[11px] font-bold text-[#0D5C2E]">
                             Shortest
                           </span>
                         )}
                       </div>
-                      <div className="h-1.5 w-full rounded-full bg-[#ece7de] overflow-hidden">
+                      <div className="h-1.5 w-full rounded-full bg-[#E2E8E4] overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-[#3f6e15]"
+                          className="h-full rounded-full bg-[#138443]"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -995,16 +995,16 @@ export function TripComparePageClient({
                   );
                 })}
                 {canAddSlot && (
-                  <div className="px-5 py-4 border-b border-[#ece7de] bg-[#faf9f5]/40" />
+                  <div className="px-5 py-4 border-b border-[#E2E8E4] bg-[#F9FAF9]/40" />
                 )}
 
                 {/* ROW 3: Max Altitude */}
                 <div
-                  className={`px-6 py-4 bg-[#faf9f5] border-b border-[#ece7de] flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#374151] ${rowHighlightCls(
+                  className={`px-6 py-4 bg-[#F9FAF9] border-b border-[#E2E8E4] flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#374151] ${rowHighlightCls(
                     rowDiffs.altitude
                   )}`}
                 >
-                  <Mountain className="h-4 w-4 text-[#3f6e15] shrink-0" />
+                  <Mountain className="h-4 w-4 text-[#138443] shrink-0" />
                   <span>Max Altitude</span>
                 </div>
                 {selectedTrips.map((t) => {
@@ -1017,23 +1017,23 @@ export function TripComparePageClient({
                   return (
                     <div
                       key={`a-${t.slug}`}
-                      className={`px-5 py-4 border-b border-[#ece7de] space-y-2 ${rowHighlightCls(
+                      className={`px-5 py-4 border-b border-[#E2E8E4] space-y-2 ${rowHighlightCls(
                         rowDiffs.altitude
                       )}`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="text-sm font-bold text-[#0f172a] tabular-nums">
+                        <span className="text-sm font-bold text-[#072413] tabular-nums">
                           {t.maxAltitude.toLocaleString("en-US")} m
                         </span>
                         {isHighest && (
-                          <span className="rounded-full bg-[#f4f8ee] border border-[#d6e4c3] px-2.5 py-0.5 text-[11px] font-bold text-[#2d520e]">
+                          <span className="rounded-full bg-[#F4F9F6] border border-[#DCE9E1] px-2.5 py-0.5 text-[11px] font-bold text-[#0D5C2E]">
                             Highest Peak
                           </span>
                         )}
                       </div>
-                      <div className="h-1.5 w-full rounded-full bg-[#ece7de] overflow-hidden">
+                      <div className="h-1.5 w-full rounded-full bg-[#E2E8E4] overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-[#3f6e15]"
+                          className="h-full rounded-full bg-[#138443]"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -1041,16 +1041,16 @@ export function TripComparePageClient({
                   );
                 })}
                 {canAddSlot && (
-                  <div className="px-5 py-4 border-b border-[#ece7de] bg-[#faf9f5]/40" />
+                  <div className="px-5 py-4 border-b border-[#E2E8E4] bg-[#F9FAF9]/40" />
                 )}
 
                 {/* ROW 4: Difficulty */}
                 <div
-                  className={`px-6 py-4 bg-[#faf9f5] border-b border-[#ece7de] flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#374151] ${rowHighlightCls(
+                  className={`px-6 py-4 bg-[#F9FAF9] border-b border-[#E2E8E4] flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#374151] ${rowHighlightCls(
                     rowDiffs.difficulty
                   )}`}
                 >
-                  <Gauge className="h-4 w-4 text-[#3f6e15] shrink-0" />
+                  <Gauge className="h-4 w-4 text-[#138443] shrink-0" />
                   <span>Difficulty</span>
                 </div>
                 {selectedTrips.map((t) => {
@@ -1058,7 +1058,7 @@ export function TripComparePageClient({
                   return (
                     <div
                       key={`df-${t.slug}`}
-                      className={`px-5 py-4 border-b border-[#ece7de] space-y-2 ${rowHighlightCls(
+                      className={`px-5 py-4 border-b border-[#E2E8E4] space-y-2 ${rowHighlightCls(
                         rowDiffs.difficulty
                       )}`}
                     >
@@ -1072,7 +1072,7 @@ export function TripComparePageClient({
                           <span
                             key={seg}
                             className={`h-1.5 rounded-full ${
-                              seg <= diff.bars ? diff.barClass : "bg-[#e5e0d6]"
+                              seg <= diff.bars ? diff.barClass : "bg-[#E2E8E4]"
                             }`}
                           />
                         ))}
@@ -1081,48 +1081,48 @@ export function TripComparePageClient({
                   );
                 })}
                 {canAddSlot && (
-                  <div className="px-5 py-4 border-b border-[#ece7de] bg-[#faf9f5]/40" />
+                  <div className="px-5 py-4 border-b border-[#E2E8E4] bg-[#F9FAF9]/40" />
                 )}
 
                 {/* ROW 5: Route & Region */}
                 <div
-                  className={`px-6 py-4 bg-[#faf9f5] border-b border-[#ece7de] flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#374151] ${rowHighlightCls(
+                  className={`px-6 py-4 bg-[#F9FAF9] border-b border-[#E2E8E4] flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#374151] ${rowHighlightCls(
                     rowDiffs.route
                   )}`}
                 >
-                  <MapPin className="h-4 w-4 text-[#3f6e15] shrink-0" />
+                  <MapPin className="h-4 w-4 text-[#138443] shrink-0" />
                   <span>Route &amp; Region</span>
                 </div>
                 {selectedTrips.map((t) => (
                   <div
                     key={`r-${t.slug}`}
-                    className={`px-5 py-4 border-b border-[#ece7de] space-y-1 ${rowHighlightCls(
+                    className={`px-5 py-4 border-b border-[#E2E8E4] space-y-1 ${rowHighlightCls(
                       rowDiffs.route
                     )}`}
                   >
-                    <p className="text-sm font-bold text-[#0f172a]">{t.area}</p>
+                    <p className="text-sm font-bold text-[#072413]">{t.area}</p>
                     <p className="text-xs font-medium text-[#374151]">
                       {t.start} → {t.end}
                     </p>
                   </div>
                 ))}
                 {canAddSlot && (
-                  <div className="px-5 py-4 border-b border-[#ece7de] bg-[#faf9f5]/40" />
+                  <div className="px-5 py-4 border-b border-[#E2E8E4] bg-[#F9FAF9]/40" />
                 )}
 
                 {/* ROW 6: Best Seasons */}
                 <div
-                  className={`px-6 py-4 bg-[#faf9f5] border-b border-[#ece7de] flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#374151] ${rowHighlightCls(
+                  className={`px-6 py-4 bg-[#F9FAF9] border-b border-[#E2E8E4] flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#374151] ${rowHighlightCls(
                     rowDiffs.season
                   )}`}
                 >
-                  <Sun className="h-4 w-4 text-[#3f6e15] shrink-0" />
+                  <Sun className="h-4 w-4 text-[#138443] shrink-0" />
                   <span>Best Seasons</span>
                 </div>
                 {selectedTrips.map((t) => (
                   <div
                     key={`s-${t.slug}`}
-                    className={`px-5 py-4 border-b border-[#ece7de] flex items-center text-sm font-semibold text-[#111827] ${rowHighlightCls(
+                    className={`px-5 py-4 border-b border-[#E2E8E4] flex items-center text-sm font-semibold text-[#111827] ${rowHighlightCls(
                       rowDiffs.season
                     )}`}
                   >
@@ -1130,22 +1130,22 @@ export function TripComparePageClient({
                   </div>
                 ))}
                 {canAddSlot && (
-                  <div className="px-5 py-4 border-b border-[#ece7de] bg-[#faf9f5]/40" />
+                  <div className="px-5 py-4 border-b border-[#E2E8E4] bg-[#F9FAF9]/40" />
                 )}
 
                 {/* ROW 7: Group Size */}
                 <div
-                  className={`px-6 py-4 bg-[#faf9f5] border-b border-[#ece7de] flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#374151] ${rowHighlightCls(
+                  className={`px-6 py-4 bg-[#F9FAF9] border-b border-[#E2E8E4] flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#374151] ${rowHighlightCls(
                     rowDiffs.groupSize
                   )}`}
                 >
-                  <Users className="h-4 w-4 text-[#3f6e15] shrink-0" />
+                  <Users className="h-4 w-4 text-[#138443] shrink-0" />
                   <span>Group Size</span>
                 </div>
                 {selectedTrips.map((t) => (
                   <div
                     key={`g-${t.slug}`}
-                    className={`px-5 py-4 border-b border-[#ece7de] flex items-center text-sm font-semibold text-[#111827] ${rowHighlightCls(
+                    className={`px-5 py-4 border-b border-[#E2E8E4] flex items-center text-sm font-semibold text-[#111827] ${rowHighlightCls(
                       rowDiffs.groupSize
                     )}`}
                   >
@@ -1153,22 +1153,22 @@ export function TripComparePageClient({
                   </div>
                 ))}
                 {canAddSlot && (
-                  <div className="px-5 py-4 border-b border-[#ece7de] bg-[#faf9f5]/40" />
+                  <div className="px-5 py-4 border-b border-[#E2E8E4] bg-[#F9FAF9]/40" />
                 )}
 
                 {/* ROW 8: Accommodation */}
                 <div
-                  className={`px-6 py-4 bg-[#faf9f5] border-b border-[#ece7de] flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#374151] ${rowHighlightCls(
+                  className={`px-6 py-4 bg-[#F9FAF9] border-b border-[#E2E8E4] flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#374151] ${rowHighlightCls(
                     rowDiffs.accommodation
                   )}`}
                 >
-                  <BedDouble className="h-4 w-4 text-[#3f6e15] shrink-0" />
+                  <BedDouble className="h-4 w-4 text-[#138443] shrink-0" />
                   <span>Accommodation</span>
                 </div>
                 {selectedTrips.map((t) => (
                   <div
                     key={`ac-${t.slug}`}
-                    className={`px-5 py-4 border-b border-[#ece7de] flex items-center text-sm font-[450] text-[#111827] ${rowHighlightCls(
+                    className={`px-5 py-4 border-b border-[#E2E8E4] flex items-center text-sm font-[450] text-[#111827] ${rowHighlightCls(
                       rowDiffs.accommodation
                     )}`}
                   >
@@ -1176,22 +1176,22 @@ export function TripComparePageClient({
                   </div>
                 ))}
                 {canAddSlot && (
-                  <div className="px-5 py-4 border-b border-[#ece7de] bg-[#faf9f5]/40" />
+                  <div className="px-5 py-4 border-b border-[#E2E8E4] bg-[#F9FAF9]/40" />
                 )}
 
                 {/* ROW 9: Meals */}
                 <div
-                  className={`px-6 py-4 bg-[#faf9f5] border-b border-[#ece7de] flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#374151] ${rowHighlightCls(
+                  className={`px-6 py-4 bg-[#F9FAF9] border-b border-[#E2E8E4] flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#374151] ${rowHighlightCls(
                     rowDiffs.meals
                   )}`}
                 >
-                  <Utensils className="h-4 w-4 text-[#3f6e15] shrink-0" />
+                  <Utensils className="h-4 w-4 text-[#138443] shrink-0" />
                   <span>Meals</span>
                 </div>
                 {selectedTrips.map((t) => (
                   <div
                     key={`ml-${t.slug}`}
-                    className={`px-5 py-4 border-b border-[#ece7de] flex items-center text-sm font-[450] text-[#111827] ${rowHighlightCls(
+                    className={`px-5 py-4 border-b border-[#E2E8E4] flex items-center text-sm font-[450] text-[#111827] ${rowHighlightCls(
                       rowDiffs.meals
                     )}`}
                   >
@@ -1199,18 +1199,18 @@ export function TripComparePageClient({
                   </div>
                 ))}
                 {canAddSlot && (
-                  <div className="px-5 py-4 border-b border-[#ece7de] bg-[#faf9f5]/40" />
+                  <div className="px-5 py-4 border-b border-[#E2E8E4] bg-[#F9FAF9]/40" />
                 )}
 
                 {/* ROW 10: Top Highlights */}
-                <div className="px-6 py-5 bg-[#faf9f5] border-b border-[#ece7de] flex items-start gap-2 text-xs font-bold uppercase tracking-wider text-[#374151]">
-                  <Sparkles className="h-4 w-4 text-[#3f6e15] shrink-0 mt-0.5" />
+                <div className="px-6 py-5 bg-[#F9FAF9] border-b border-[#E2E8E4] flex items-start gap-2 text-xs font-bold uppercase tracking-wider text-[#374151]">
+                  <Sparkles className="h-4 w-4 text-[#138443] shrink-0 mt-0.5" />
                   <span>Top Highlights</span>
                 </div>
                 {selectedTrips.map((t) => (
                   <div
                     key={`hl-${t.slug}`}
-                    className="px-5 py-5 border-b border-[#ece7de]"
+                    className="px-5 py-5 border-b border-[#E2E8E4]"
                   >
                     {t.highlights.length > 0 ? (
                       <ul className="space-y-2">
@@ -1219,7 +1219,7 @@ export function TripComparePageClient({
                             key={idx}
                             className="flex items-start gap-2 text-xs font-[450] text-[#1f2937] leading-relaxed"
                           >
-                            <Check className="h-3.5 w-3.5 text-[#3f6e15] shrink-0 mt-0.5" />
+                            <Check className="h-3.5 w-3.5 text-[#138443] shrink-0 mt-0.5" />
                             <span>{hl}</span>
                           </li>
                         ))}
@@ -1230,24 +1230,24 @@ export function TripComparePageClient({
                   </div>
                 ))}
                 {canAddSlot && (
-                  <div className="px-5 py-5 border-b border-[#ece7de] bg-[#faf9f5]/40" />
+                  <div className="px-5 py-5 border-b border-[#E2E8E4] bg-[#F9FAF9]/40" />
                 )}
 
                 {/* ROW 11: Actions */}
-                <div className="px-6 py-5 bg-[#faf9f5] flex items-center text-xs font-bold uppercase tracking-wider text-[#374151]">
+                <div className="px-6 py-5 bg-[#F9FAF9] flex items-center text-xs font-bold uppercase tracking-wider text-[#374151]">
                   Next Step
                 </div>
                 {selectedTrips.map((t) => (
                   <div key={`act-${t.slug}`} className="px-5 py-5 space-y-2">
                     <Link
                       href={`/destinations/${t.slug}#booking`}
-                      className="flex w-full items-center justify-center rounded-[10px] bg-[#3f6e15] hover:bg-[#315710] px-4 py-2.5 text-xs font-semibold text-white transition-colors shadow-xs"
+                      className="flex w-full items-center justify-center rounded-[10px] bg-[#138443] hover:bg-[#0D5C2E] px-4 py-2.5 text-xs font-semibold text-white transition-colors shadow-xs"
                     >
                       Book Now
                     </Link>
                     <Link
                       href={`/destinations/${t.slug}`}
-                      className="flex w-full items-center justify-center gap-1.5 rounded-[10px] border border-[#d6d0c4] bg-white hover:border-[#3f6e15] hover:text-[#3f6e15] px-4 py-2 text-xs font-semibold text-[#111827] transition-colors"
+                      className="flex w-full items-center justify-center gap-1.5 rounded-[10px] border border-[#E2E8E4] bg-white hover:border-[#138443] hover:text-[#138443] px-4 py-2 text-xs font-semibold text-[#111827] transition-colors"
                     >
                       <span>View Itinerary</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -1255,11 +1255,11 @@ export function TripComparePageClient({
                   </div>
                 ))}
                 {canAddSlot && (
-                  <div className="px-5 py-5 bg-[#faf9f5]/40 flex items-center justify-center">
+                  <div className="px-5 py-5 bg-[#F9FAF9]/40 flex items-center justify-center">
                     <button
                       type="button"
                       onClick={handleJumpToCatalog}
-                      className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#d6d0c4] bg-white hover:border-[#3f6e15] hover:text-[#3f6e15] px-4 py-2 text-xs font-semibold text-[#111827] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#E2E8E4] bg-white hover:border-[#138443] hover:text-[#138443] px-4 py-2 text-xs font-semibold text-[#111827] transition-colors cursor-pointer"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       <span>Pick Another Trip</span>
@@ -1275,16 +1275,16 @@ export function TripComparePageClient({
         <section
           ref={catalogSectionRef}
           aria-label="Add Expeditions to Compare"
-          className="rounded-[18px] border border-[#e0dad0] bg-white p-6 sm:p-8 shadow-[0_6px_24px_-12px_rgba(17,24,39,0.09)] space-y-6"
+          className="rounded-[18px] border border-[#E2E8E4] bg-white p-6 sm:p-8 shadow-[0_6px_24px_-12px_rgba(17,24,39,0.09)] space-y-6"
         >
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-[#ece7de] pb-5">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-[#E2E8E4] pb-5">
             <div className="flex items-center gap-3">
               <span
-                className="h-6 w-1 rounded-full bg-[#3f6e15] shrink-0"
+                className="h-6 w-1 rounded-full bg-[#138443] shrink-0"
                 aria-hidden="true"
               />
               <div>
-                <h2 className="font-heading text-2xl font-bold text-[#0f172a] tracking-tight">
+                <h2 className="font-heading text-2xl font-bold text-[#072413] tracking-tight">
                   Add Expeditions to Compare
                 </h2>
                 <p className="text-xs sm:text-sm font-medium text-[#374151]">
@@ -1302,7 +1302,7 @@ export function TripComparePageClient({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search treks by name, region, or difficulty..."
-                className="w-full rounded-[10px] border border-[#cfc8bc] bg-white pl-10 pr-4 py-2.5 text-sm text-[#111827] placeholder:text-[#57534d] focus:border-[#3f6e15] focus:outline-none focus:ring-2 focus:ring-[#3f6e15]/15"
+                className="w-full rounded-[10px] border border-[#E2E8E4] bg-white pl-10 pr-4 py-2.5 text-sm text-[#111827] placeholder:text-[#57534d] focus:border-[#138443] focus:outline-none focus:ring-2 focus:ring-[#138443]/15"
               />
             </div>
           </div>
@@ -1315,8 +1315,8 @@ export function TripComparePageClient({
                 onClick={() => setRegionFilter("all")}
                 className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                   regionFilter === "all"
-                    ? "border-[#3f6e15] bg-[#3f6e15] text-white"
-                    : "border-[#e2ddd3] bg-[#faf9f5] text-[#1f2937] hover:border-[#3f6e15]/45"
+                    ? "border-[#138443] bg-[#138443] text-white"
+                    : "border-[#E2E8E4] bg-[#F9FAF9] text-[#1f2937] hover:border-[#138443]/45"
                 }`}
               >
                 All Regions
@@ -1330,8 +1330,8 @@ export function TripComparePageClient({
                     onClick={() => setRegionFilter(reg)}
                     className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                       active
-                        ? "border-[#3f6e15] bg-[#3f6e15] text-white"
-                        : "border-[#e2ddd3] bg-[#faf9f5] text-[#1f2937] hover:border-[#3f6e15]/45"
+                        ? "border-[#138443] bg-[#138443] text-white"
+                        : "border-[#E2E8E4] bg-[#F9FAF9] text-[#1f2937] hover:border-[#138443]/45"
                     }`}
                   >
                     {formatRegionChipLabel(reg)}
@@ -1352,13 +1352,13 @@ export function TripComparePageClient({
                     key={item.slug}
                     className={`rounded-[14px] border p-4 flex items-center gap-3.5 transition-colors ${
                       isSelected
-                        ? "border-[#3f6e15]/50 bg-[#f4f8ee]/65"
-                        : "border-[#e2ddd3] bg-white hover:border-[#cfc8bc]"
+                        ? "border-[#138443]/50 bg-[#F4F9F6]/65"
+                        : "border-[#E2E8E4] bg-white hover:border-[#E2E8E4]"
                     }`}
                   >
                     <Link
                       href={`/destinations/${item.slug}`}
-                      className="relative h-16 w-20 shrink-0 overflow-hidden rounded-[10px] border border-[#e2ddd3] bg-stone-200"
+                      className="relative h-16 w-20 shrink-0 overflow-hidden rounded-[10px] border border-[#E2E8E4] bg-stone-200"
                     >
                       <Image
                         src={item.image}
@@ -1372,13 +1372,13 @@ export function TripComparePageClient({
                     <div className="min-w-0 flex-1 space-y-1">
                       <Link
                         href={`/destinations/${item.slug}`}
-                        className="block text-sm font-bold text-[#0f172a] hover:text-[#3f6e15] truncate"
+                        className="block text-sm font-bold text-[#072413] hover:text-[#138443] truncate"
                       >
                         {item.name}
                       </Link>
                       <p className="text-xs font-medium text-[#374151] tabular-nums truncate">
                         {item.days}d · {item.maxAltitude.toLocaleString("en-US")}m ·{" "}
-                        <span className="font-bold text-[#0f172a]">
+                        <span className="font-bold text-[#072413]">
                           {formatPriceUsd(item.price, item.priceUsd)}
                         </span>
                       </p>
@@ -1398,10 +1398,10 @@ export function TripComparePageClient({
                           }
                           className={`inline-flex items-center gap-1 rounded-[8px] border px-2.5 py-1 text-xs font-semibold transition-colors ${
                             isSelected
-                              ? "border-[#3f6e15] bg-[#3f6e15] text-white hover:bg-[#315710] cursor-pointer"
+                              ? "border-[#138443] bg-[#138443] text-white hover:bg-[#0D5C2E] cursor-pointer"
                               : disabledAdd
-                              ? "border-[#e2ddd3] bg-[#faf9f5] text-[#9ca3af] cursor-not-allowed"
-                              : "border-[#d6d0c4] bg-[#faf9f5] text-[#111827] hover:border-[#3f6e15] hover:bg-[#f4f8ee] hover:text-[#2d520e] cursor-pointer"
+                              ? "border-[#E2E8E4] bg-[#F9FAF9] text-[#9ca3af] cursor-not-allowed"
+                              : "border-[#E2E8E4] bg-[#F9FAF9] text-[#111827] hover:border-[#138443] hover:bg-[#F4F9F6] hover:text-[#0D5C2E] cursor-pointer"
                           }`}
                         >
                           {isSelected ? (
@@ -1423,7 +1423,7 @@ export function TripComparePageClient({
               })}
             </div>
           ) : (
-            <div className="rounded-[14px] border border-dashed border-[#d6d0c4] bg-[#faf9f5] p-8 text-center text-sm font-medium text-[#374151]">
+            <div className="rounded-[14px] border border-dashed border-[#E2E8E4] bg-[#F9FAF9] p-8 text-center text-sm font-medium text-[#374151]">
               No trips match &ldquo;{searchQuery}&rdquo;. Try clearing the search or
               switching regions.
             </div>

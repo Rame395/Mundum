@@ -102,7 +102,7 @@ export default function AnimatedStat({
     primary: "text-primary",
     tertiary: "text-tertiary",
     white: "text-surface-container-lowest",
-    amber: "text-[#c88a3e]",
+    amber: "text-[#F47716]",
   }[colorScheme];
 
   const sizeClasses = {
@@ -126,14 +126,14 @@ export default function AnimatedStat({
         <span
           className={`w-1.5 h-1.5 rounded-full transition-all duration-500 ${
             isAnimating
-              ? "bg-amber-400 animate-ping"
+              ? "bg-[#F47716] animate-ping"
               : hasAnimated
               ? "bg-primary"
               : "bg-outline-variant/50"
           }`}
         ></span>
         {isAnimating ? (
-          <span className="text-[10px] uppercase font-mono tracking-widest text-amber-500/90 animate-pulse">
+          <span className="text-[10px] uppercase font-mono tracking-widest text-[#F47716]/90 animate-pulse">
             Syncing...
           </span>
         ) : (
@@ -179,7 +179,7 @@ export default function AnimatedStat({
           <div
             className={`h-full rounded-full transition-all duration-1000 ease-out ${
               colorScheme === "tertiary"
-                ? "bg-gradient-to-r from-tertiary to-amber-500"
+                ? "bg-gradient-to-r from-tertiary to-[#F47716]"
                 : "bg-gradient-to-r from-primary to-primary-container"
             }`}
             style={{

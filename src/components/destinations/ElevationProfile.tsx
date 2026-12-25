@@ -90,14 +90,14 @@ export function ElevationProfile({
       >
         <defs>
           <linearGradient id={`fill-${gid}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#208048" stopOpacity="0.24" />
-            <stop offset="65%" stopColor="#208048" stopOpacity="0.08" />
-            <stop offset="100%" stopColor="#208048" stopOpacity="0" />
+            <stop offset="0%" stopColor="#138443" stopOpacity="0.24" />
+            <stop offset="65%" stopColor="#138443" stopOpacity="0.08" />
+            <stop offset="100%" stopColor="#138443" stopOpacity="0" />
           </linearGradient>
           <linearGradient id={`stroke-${gid}`} x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#208048" />
-            <stop offset="52%" stopColor="#1b564a" />
-            <stop offset="100%" stopColor="#d4943a" />
+            <stop offset="0%" stopColor="#138443" />
+            <stop offset="52%" stopColor="#138443" />
+            <stop offset="100%" stopColor="#F47716" />
           </linearGradient>
         </defs>
 
@@ -108,7 +108,7 @@ export function ElevationProfile({
             x2={W}
             y1={padTop + f * (H - padTop - padBottom)}
             y2={padTop + f * (H - padTop - padBottom)}
-            stroke="#cde4d6"
+            stroke="#DCE9E1"
             strokeDasharray="4 6"
             vectorEffect="non-scaling-stroke"
           />
@@ -130,7 +130,7 @@ export function ElevationProfile({
             x2={coords[hover]!.x}
             y1={0}
             y2={H}
-            stroke="#208048"
+            stroke="#138443"
             strokeOpacity="0.32"
             strokeDasharray="3 3"
             vectorEffect="non-scaling-stroke"
@@ -166,24 +166,24 @@ export function ElevationProfile({
             <span
               className={`block rounded-full border-2 border-white transition-transform ${
                 isPeak
-                  ? "h-4 w-4 bg-[#d4943a] shadow-[0_0_12px_rgba(212,148,58,0.5)]"
+                  ? "h-4 w-4 bg-[#F47716] shadow-[0_0_12px_rgba(244,119,22,0.5)]"
                   : isHovered
-                  ? "h-3.5 w-3.5 scale-110 bg-[#208048] shadow-sm"
-                  : "h-2.5 w-2.5 bg-[#208048]"
+                  ? "h-3.5 w-3.5 scale-110 bg-[#138443] shadow-sm"
+                  : "h-2.5 w-2.5 bg-[#138443]"
               }`}
             />
             {show && (
               <div
                 className={`absolute bottom-full mb-2.5 ${alignClass} whitespace-nowrap text-center transition-all ${
                   isDarkTooltip
-                    ? "z-20 rounded-xl border border-white/15 bg-[#0f172a]/95 backdrop-blur-md px-3 py-2 text-white shadow-xl"
+                    ? "z-20 rounded-xl border border-white/15 bg-[#072413]/95 backdrop-blur-md px-3 py-2 text-white shadow-xl"
                     : "z-10 rounded-lg border border-stone-200 bg-white px-2.5 py-1 text-[#111827] shadow-md"
                 }`}
               >
                 {(points[i]!.sub || isPeak) && (
                   <div
                     className={`font-mono text-[9px] font-bold uppercase tracking-widest ${
-                      isDarkTooltip ? "text-[#ecc077]" : "text-[#208048]"
+                      isDarkTooltip ? "text-[#FDBA74]" : "text-[#138443]"
                     }`}
                   >
                     {isPeak ? "PEAK · " : ""}

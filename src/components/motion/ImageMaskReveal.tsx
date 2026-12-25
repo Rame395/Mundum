@@ -135,14 +135,14 @@ export function ImageMaskReveal({
         {softBottomFade === "alabaster" && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 sm:h-32 bg-gradient-to-t from-[#faf9f7] via-[#faf9f7]/70 to-transparent"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 sm:h-32 bg-gradient-to-t from-[#F9FAF9] via-[#F9FAF9]/70 to-transparent"
           />
         )}
       </div>
 
       {caption && (
         <figcaption className="mt-3 flex items-center gap-2 text-xs font-medium tracking-wide text-[#57534d]">
-          <span className="inline-block h-px w-5 bg-[#3f6e15]/50" />
+          <span className="inline-block h-px w-5 bg-[#138443]/50" />
           <span>{caption}</span>
         </figcaption>
       )}

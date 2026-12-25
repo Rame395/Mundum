@@ -98,7 +98,7 @@ export default async function LegalDocumentsPage() {
         <CompanyPageHero
           eyebrow="Government Authorized · Nepal"
           title="Legal Documents & Official Accreditations"
-          subtitle="100% locally owned, government-registered trekking and mountaineering outfitter based in Thamel, Kathmandu—operating under full statutory licensing."
+          subtitle="100% locally owned, government-registered trekking and mountaineering outfitter based in Gairidhara, Kathmandu—operating under full statutory licensing."
           imageSrc="/images/trips/kathmandu.jpg"
           imageAlt="Kathmandu valley heritage temples and Himalayan foothill skyline"
         />
@@ -112,7 +112,7 @@ export default async function LegalDocumentsPage() {
 
           <div className="space-y-5">
             <div className="space-y-1">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#3f6e15]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#138443]">
                 Statutory Licenses
               </p>
               <h2 className="font-serif text-2xl sm:text-3xl font-semibold uppercase tracking-wide text-[#111827]">
@@ -126,20 +126,20 @@ export default async function LegalDocumentsPage() {
               return (
                 <article
                   key={doc.title}
-                  className="rounded-2xl border border-stone-200/90 bg-white p-6 shadow-xs hover:border-[#3f6e15]/40 transition-colors flex flex-col justify-between space-y-5"
+                  className="rounded-2xl border border-stone-200/90 bg-white p-6 shadow-xs hover:border-[#138443]/40 transition-colors flex flex-col justify-between space-y-5"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#3f6e15]/10 text-[#3f6e15] flex items-center justify-center shrink-0">
+                      <div className="w-10 h-10 rounded-xl bg-[#138443]/10 text-[#138443] flex items-center justify-center shrink-0">
                         <Icon className="w-5 h-5" />
                       </div>
-                      <span className="inline-flex items-center rounded-full bg-[#faf9f7] border border-stone-200 px-3 py-1 text-[11px] font-bold text-[#3f6e15]">
+                      <span className="inline-flex items-center rounded-full bg-[#F9FAF9] border border-stone-200 px-3 py-1 text-[11px] font-bold text-[#138443]">
                         {doc.code}
                       </span>
                     </div>
 
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#3f6e15]">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#138443]">
                         {doc.authority}
                       </p>
                       <h2 className="font-heading text-xl font-bold text-[#111827] mt-1">
@@ -162,9 +162,9 @@ export default async function LegalDocumentsPage() {
           </div>
 
           {/* Direct Verification CTA */}
-          <div className="rounded-2xl border border-[#3f6e15]/20 bg-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xs">
+          <div className="rounded-2xl border border-[#138443]/20 bg-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xs">
             <div className="space-y-2 max-w-2xl">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#3f6e15]">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#138443]">
                 Verified Peace of Mind
               </p>
               <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#111827]">
@@ -179,16 +179,16 @@ export default async function LegalDocumentsPage() {
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-full bg-[#3f6e15] hover:bg-[#315710] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors"
+                className="inline-flex items-center gap-2 rounded-full bg-[#138443] hover:bg-[#0D5C2E] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition-colors"
               >
                 <span>Request Document Copies</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/booking-policy"
-                className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-stone-50 hover:border-[#3f6e15] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#111827] hover:text-[#3f6e15] transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-stone-50 hover:border-[#138443] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#111827] hover:text-[#138443] transition-colors"
               >
-                <Phone className="w-3.5 h-3.5 text-[#3f6e15]" />
+                <Phone className="w-3.5 h-3.5 text-[#138443]" />
                 <span>Booking Policy</span>
               </Link>
             </div>

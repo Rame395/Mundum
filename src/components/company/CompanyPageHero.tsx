@@ -18,7 +18,7 @@ export function CompanyPageHero({
   objectPosition?: string;
 }) {
   return (
-    <section className="relative w-full h-[46vh] min-h-[340px] max-h-[460px] flex items-end overflow-hidden bg-[#081318] text-white">
+    <section className="relative w-full h-[46vh] min-h-[340px] max-h-[460px] flex items-end overflow-hidden bg-[#072413] text-white">
       <Image
         src={imageSrc}
         alt={imageAlt}
@@ -38,8 +38,8 @@ export function CompanyPageHero({
 
       <div className="relative z-10 max-w-6xl mx-auto w-full px-5 sm:px-8 pt-28 pb-10 sm:pb-12 space-y-3">
         <div className="flex items-center gap-2.5">
-          <span className="h-[1.5px] w-7 bg-[#a3cf75] shrink-0" />
-          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#a3cf75]">
+          <span className="h-[1.5px] w-7 bg-[#F47716] shrink-0" />
+          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#F47716]">
             {eyebrow}
           </p>
         </div>

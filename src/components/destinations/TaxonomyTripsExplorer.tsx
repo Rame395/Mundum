@@ -57,9 +57,9 @@ function PaginatedListTrips({ trips }: { trips: TripDTO[] }) {
           <Link
             key={trip.slug}
             href={`/destinations/${trip.slug}`}
-            className="group grid grid-cols-1 md:grid-cols-12 items-center gap-4 sm:gap-5 rounded-[16px] border border-[#cde4d6] hover:border-[#208048] bg-white p-3.5 sm:p-4 shadow-[0_10px_28px_-20px_rgba(27,86,74,0.2)] hover:shadow-[0_18px_36px_-18px_rgba(32,128,72,0.25)] transition-all duration-200"
+            className="group grid grid-cols-1 md:grid-cols-12 items-center gap-4 sm:gap-5 rounded-[16px] border border-[#DCE9E1] hover:border-[#138443] bg-white p-3.5 sm:p-4 shadow-[0_10px_28px_-20px_rgba(27,86,74,0.2)] hover:shadow-[0_18px_36px_-18px_rgba(32,128,72,0.25)] transition-all duration-200"
           >
-            <div className="md:col-span-4 lg:col-span-3 relative aspect-[16/10] w-full overflow-hidden rounded-[12px] bg-[#13382c]">
+            <div className="md:col-span-4 lg:col-span-3 relative aspect-[16/10] w-full overflow-hidden rounded-[12px] bg-[#0B3D20]">
               <SafeImage
                 src={trip.image}
                 alt={trip.name}
@@ -71,16 +71,16 @@ function PaginatedListTrips({ trips }: { trips: TripDTO[] }) {
 
             <div className="md:col-span-5 lg:col-span-6 space-y-1.5 min-w-0">
               <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em]">
-                <span className="inline-flex items-center gap-1 text-[#d4943a]">
+                <span className="inline-flex items-center gap-1 text-[#F47716]">
                   <MapPin className="h-3 w-3 shrink-0" />
                   <span>{trip.area}</span>
                 </span>
-                <span className="rounded-full bg-[#eaf6ef] px-2.5 py-0.5 text-[10px] font-semibold text-[#1b564a]">
+                <span className="rounded-full bg-[#F4F9F6] px-2.5 py-0.5 text-[10px] font-semibold text-[#138443]">
                   {trip.difficulty}
                 </span>
               </div>
 
-              <h3 className="font-heading font-bold text-[18px] sm:text-[19px] text-[#1e1915] group-hover:text-[#208048] leading-snug transition-colors">
+              <h3 className="font-heading font-bold text-[18px] sm:text-[19px] text-[#1e1915] group-hover:text-[#138443] leading-snug transition-colors">
                 {trip.name}
               </h3>
 
@@ -88,31 +88,31 @@ function PaginatedListTrips({ trips }: { trips: TripDTO[] }) {
                 {trip.tagline}
               </p>
 
-              <div className="pt-1 flex flex-wrap items-center gap-4 text-xs font-semibold text-[#1b564a] tabular-nums">
+              <div className="pt-1 flex flex-wrap items-center gap-4 text-xs font-semibold text-[#138443] tabular-nums">
                 <span className="inline-flex items-center gap-1.5">
-                  <Clock className="h-3.5 w-3.5 text-[#208048]" />
+                  <Clock className="h-3.5 w-3.5 text-[#138443]" />
                   {trip.days} {trip.days === 1 ? "Day" : "Days"}
                 </span>
                 {trip.maxAltitude > 0 && (
                   <span className="inline-flex items-center gap-1.5">
-                    <Mountain className="h-3.5 w-3.5 text-[#d4943a]" />
+                    <Mountain className="h-3.5 w-3.5 text-[#F47716]" />
                     {trip.maxAltitude.toLocaleString("en-US")} m max
                   </span>
                 )}
               </div>
             </div>
 
-            <div className="md:col-span-3 flex md:flex-col items-center md:items-end justify-between md:justify-center gap-2 pt-3 md:pt-0 border-t md:border-t-0 md:border-l border-[#dfeee5] md:pl-5 tabular-nums">
+            <div className="md:col-span-3 flex md:flex-col items-center md:items-end justify-between md:justify-center gap-2 pt-3 md:pt-0 border-t md:border-t-0 md:border-l border-[#E6EFEA] md:pl-5 tabular-nums">
               <div className="md:text-right">
                 <span className="block text-[10.5px] font-medium uppercase tracking-wider text-[#6b6258]">
                   From per person
                 </span>
-                <span className="font-heading font-extrabold text-[20px] text-[#208048]">
+                <span className="font-heading font-extrabold text-[20px] text-[#138443]">
                   {formatPriceUsd(trip.price, trip.priceUsd)}
                 </span>
               </div>
 
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eaf6ef] group-hover:bg-[#d4943a] px-4 py-2 text-xs font-bold text-[#1b564a] group-hover:text-white transition-colors">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F4F9F6] group-hover:bg-[#F47716] px-4 py-2 text-xs font-bold text-[#138443] group-hover:text-white transition-colors">
                 <span>View Trip</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </span>
@@ -124,7 +124,7 @@ function PaginatedListTrips({ trips }: { trips: TripDTO[] }) {
       {totalPages > 1 && (
         <nav
           aria-label="Pagination"
-          className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[#dfeee5]"
+          className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[#E6EFEA]"
         >
           <p className="text-xs font-medium text-[#6b6258] tabular-nums">
             Showing{" "}
@@ -141,7 +141,7 @@ function PaginatedListTrips({ trips }: { trips: TripDTO[] }) {
               type="button"
               disabled={safePage <= 1}
               onClick={() => goToPage(safePage - 1)}
-              className="inline-flex items-center gap-1 rounded-full border border-[#cde4d6] bg-white hover:border-[#208048] disabled:opacity-45 disabled:pointer-events-none px-3.5 py-2 text-xs font-semibold text-[#1e1915] cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-full border border-[#DCE9E1] bg-white hover:border-[#138443] disabled:opacity-45 disabled:pointer-events-none px-3.5 py-2 text-xs font-semibold text-[#1e1915] cursor-pointer"
             >
               <ChevronLeft className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Prev</span>
@@ -155,8 +155,8 @@ function PaginatedListTrips({ trips }: { trips: TripDTO[] }) {
                 aria-current={p === safePage ? "page" : undefined}
                 className={`min-w-[36px] h-9 rounded-full px-3 text-xs font-bold tabular-nums transition-all cursor-pointer ${
                   p === safePage
-                    ? "bg-[#208048] text-white shadow-sm"
-                    : "border border-[#cde4d6] bg-white text-[#1e1915] hover:border-[#d4943a]"
+                    ? "bg-[#138443] text-white shadow-sm"
+                    : "border border-[#DCE9E1] bg-white text-[#1e1915] hover:border-[#F47716]"
                 }`}
               >
                 {p}
@@ -167,7 +167,7 @@ function PaginatedListTrips({ trips }: { trips: TripDTO[] }) {
               type="button"
               disabled={safePage >= totalPages}
               onClick={() => goToPage(safePage + 1)}
-              className="inline-flex items-center gap-1 rounded-full border border-[#cde4d6] bg-white hover:border-[#208048] disabled:opacity-45 disabled:pointer-events-none px-3.5 py-2 text-xs font-semibold text-[#1e1915] cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-full border border-[#DCE9E1] bg-white hover:border-[#138443] disabled:opacity-45 disabled:pointer-events-none px-3.5 py-2 text-xs font-semibold text-[#1e1915] cursor-pointer"
             >
               <span className="hidden sm:inline">Next</span>
               <ChevronRight className="h-3.5 w-3.5" />
@@ -270,14 +270,14 @@ export function TaxonomyTripsExplorer({
   return (
     <div className="space-y-7">
       {/* Interactive Filter, Sort & View Toolbar */}
-      <div className="rounded-[18px] border border-[#cde4d6] bg-[#f6fbf8] p-4 sm:p-5 space-y-4">
+      <div className="rounded-[18px] border border-[#DCE9E1] bg-[#F8FBF9] p-4 sm:p-5 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           {/* Inline Search Box */}
           <label
             htmlFor="taxonomy-filter-search"
-            className="flex-1 flex items-center gap-2.5 rounded-[12px] border border-[#cde4d6] bg-white focus-within:border-[#208048] focus-within:ring-2 focus-within:ring-[#208048]/15 px-3.5 py-2.5 transition-all cursor-text"
+            className="flex-1 flex items-center gap-2.5 rounded-[12px] border border-[#DCE9E1] bg-white focus-within:border-[#138443] focus-within:ring-2 focus-within:ring-[#138443]/15 px-3.5 py-2.5 transition-all cursor-text"
           >
-            <Search className="h-4 w-4 text-[#208048] shrink-0" />
+            <Search className="h-4 w-4 text-[#138443] shrink-0" />
             <input
               id="taxonomy-filter-search"
               type="text"
@@ -308,14 +308,14 @@ export function TaxonomyTripsExplorer({
                 htmlFor="taxonomy-sort-select"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4a423a]"
               >
-                <ArrowUpDown className="h-3.5 w-3.5 text-[#d4943a]" />
+                <ArrowUpDown className="h-3.5 w-3.5 text-[#F47716]" />
                 <span>Sort:</span>
               </label>
               <select
                 id="taxonomy-sort-select"
                 value={sortMode}
                 onChange={(e) => setSortMode(e.target.value as SortMode)}
-                className="rounded-[10px] border border-[#cde4d6] bg-white px-3 py-2 text-[13px] font-semibold text-[#1e1915] focus:border-[#208048] focus:outline-none cursor-pointer"
+                className="rounded-[10px] border border-[#DCE9E1] bg-white px-3 py-2 text-[13px] font-semibold text-[#1e1915] focus:border-[#138443] focus:outline-none cursor-pointer"
               >
                 <option value="recommended">Recommended</option>
                 <option value="duration-asc">Shortest Duration</option>
@@ -327,7 +327,7 @@ export function TaxonomyTripsExplorer({
             <div
               role="group"
               aria-label="View layout"
-              className="inline-flex items-center rounded-[10px] border border-[#cde4d6] bg-white p-0.5"
+              className="inline-flex items-center rounded-[10px] border border-[#DCE9E1] bg-white p-0.5"
             >
               <button
                 type="button"
@@ -336,7 +336,7 @@ export function TaxonomyTripsExplorer({
                 aria-pressed={viewMode === "grid"}
                 className={`inline-flex items-center gap-1.5 rounded-[8px] px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                   viewMode === "grid"
-                    ? "bg-[#208048] text-white"
+                    ? "bg-[#138443] text-white"
                     : "text-[#4a423a] hover:text-[#1e1915]"
                 }`}
               >
@@ -350,7 +350,7 @@ export function TaxonomyTripsExplorer({
                 aria-pressed={viewMode === "list"}
                 className={`inline-flex items-center gap-1.5 rounded-[8px] px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                   viewMode === "list"
-                    ? "bg-[#208048] text-white"
+                    ? "bg-[#138443] text-white"
                     : "text-[#4a423a] hover:text-[#1e1915]"
                 }`}
               >
@@ -362,10 +362,10 @@ export function TaxonomyTripsExplorer({
         </div>
 
         {/* Season & Difficulty Pills Row */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-1 border-t border-[#dfeee5]">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-1 border-t border-[#E6EFEA]">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#1b564a] mr-1">
-              <SlidersHorizontal className="h-3 w-3 text-[#d4943a]" />
+            <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#138443] mr-1">
+              <SlidersHorizontal className="h-3 w-3 text-[#F47716]" />
               Season:
             </span>
             {SEASON_FILTERS.map((s) => {
@@ -377,8 +377,8 @@ export function TaxonomyTripsExplorer({
                   onClick={() => setSeasonFilter(s.id)}
                   className={`rounded-full px-3 py-1 text-[11.5px] font-semibold transition-colors cursor-pointer ${
                     active
-                      ? "bg-[#d4943a] text-white shadow-xs"
-                      : "bg-white border border-[#cde4d6] text-[#4a423a] hover:border-[#208048] hover:text-[#1b564a]"
+                      ? "bg-[#F47716] text-white shadow-xs"
+                      : "bg-white border border-[#DCE9E1] text-[#4a423a] hover:border-[#138443] hover:text-[#138443]"
                   }`}
                 >
                   {s.label}
@@ -389,7 +389,7 @@ export function TaxonomyTripsExplorer({
 
           {difficultyOptions.length > 2 && (
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#1b564a] mr-1">
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#138443] mr-1">
                 Grade:
               </span>
               {difficultyOptions.map((diff) => {
@@ -401,8 +401,8 @@ export function TaxonomyTripsExplorer({
                     onClick={() => setDifficultyFilter(diff)}
                     className={`rounded-full px-3 py-1 text-[11.5px] font-semibold transition-colors cursor-pointer ${
                       active
-                        ? "bg-[#208048] text-white shadow-xs"
-                        : "bg-white border border-[#cde4d6] text-[#4a423a] hover:border-[#208048] hover:text-[#1b564a]"
+                        ? "bg-[#138443] text-white shadow-xs"
+                        : "bg-white border border-[#DCE9E1] text-[#4a423a] hover:border-[#138443] hover:text-[#138443]"
                     }`}
                   >
                     {diff === "all" ? "All Grades" : diff}
@@ -428,7 +428,7 @@ export function TaxonomyTripsExplorer({
             <button
               type="button"
               onClick={resetFilters}
-              className="font-semibold text-[#b3751e] hover:text-[#208048] underline cursor-pointer"
+              className="font-semibold text-[#C94E12] hover:text-[#138443] underline cursor-pointer"
             >
               Reset all filters
             </button>
@@ -452,8 +452,8 @@ export function TaxonomyTripsExplorer({
           />
         )
       ) : (
-        <div className="rounded-[20px] border border-dashed border-[#cde4d6] bg-[#eaf6ef]/65 p-10 text-center space-y-3">
-          <Compass className="h-8 w-8 text-[#208048] mx-auto" />
+        <div className="rounded-[20px] border border-dashed border-[#DCE9E1] bg-[#F4F9F6]/65 p-10 text-center space-y-3">
+          <Compass className="h-8 w-8 text-[#138443] mx-auto" />
           <h3 className="font-heading font-bold text-xl text-[#1e1915]">
             No routes match those filters
           </h3>
@@ -464,7 +464,7 @@ export function TaxonomyTripsExplorer({
           <button
             type="button"
             onClick={resetFilters}
-            className="inline-flex items-center justify-center rounded-full bg-[#d4943a] hover:bg-[#b3751e] px-5 py-2.5 text-xs font-semibold text-white transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center rounded-full bg-[#F47716] hover:bg-[#C94E12] px-5 py-2.5 text-xs font-semibold text-white transition-colors cursor-pointer"
           >
             Reset Filters
           </button>

@@ -21,9 +21,9 @@ export function CompanyPagesFooterNav({
 }) {
   return (
     <div
-      className={`rounded-[14px] border border-[#e7e3dc] bg-white/95 p-5 sm:p-6 space-y-3 shadow-2xs ${className}`}
+      className={`rounded-[14px] border border-[#E2E8E4] bg-white/95 p-5 sm:p-6 space-y-3 shadow-2xs ${className}`}
     >
-      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#3f6e15]">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#138443]">
         Explore Company
       </p>
       <div className="flex flex-wrap items-center gap-2">
@@ -36,8 +36,8 @@ export function CompanyPagesFooterNav({
               aria-current={isCurrent ? "page" : undefined}
               className={`inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                 isCurrent
-                  ? "bg-[#3f6e15] text-white"
-                  : "border border-[#e7e3dc] bg-[#faf9f6] text-[#111827] hover:border-[#3f6e15] hover:text-[#3f6e15]"
+                  ? "bg-[#138443] text-white"
+                  : "border border-[#E2E8E4] bg-[#F9FAF9] text-[#111827] hover:border-[#138443] hover:text-[#138443]"
               }`}
             >
               {item.label}

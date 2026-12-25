@@ -35,7 +35,7 @@ export default async function ContactPage() {
             question:
               "Where is the Mundum Travels office located?",
             answer:
-              "Our main operations office is in Thamel, Kathmandu 44600, Nepal, open Sunday through Friday from 9:00 AM to 6:00 PM NPT.",
+              "Our main operations office is in Nil Saraswoti Marg, Gairidhara, Kathmandu, Nepal, open Sunday through Friday from 9:00 AM to 6:00 PM NPT.",
           },
         ])}
       />

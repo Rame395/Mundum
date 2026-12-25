@@ -282,7 +282,7 @@ function BookingPanelInner({
 
   const cleanWhatsapp = useMemo(() => {
     const raw = (whatsappNumber || "").replace(/[^0-9]/g, "");
-    if (!raw || raw === "9779800000000") return "61426378149";
+    if (!raw || raw === "9779800000000") return "9779851137860";
     return raw;
   }, [whatsappNumber]);
 
@@ -489,10 +489,10 @@ function BookingPanelInner({
   return (
     <div
       id="book"
-      className="scroll-mt-24 rounded-[16px] border border-[#cde4d6] bg-white shadow-[0_14px_38px_-18px_rgba(27,86,74,0.22)] text-[#1e1915] font-sans overflow-visible"
+      className="scroll-mt-24 rounded-[16px] border border-[#DCE9E1] bg-white shadow-[0_14px_38px_-18px_rgba(27,86,74,0.22)] text-[#1e1915] font-sans overflow-visible"
     >
       {/* Top Mint Price Header matching Reference */}
-      <div className="rounded-t-[16px] px-5 sm:px-6 pt-5 pb-4 bg-[#eaf6ef]/80 border-b border-[#cde4d6]">
+      <div className="rounded-t-[16px] px-5 sm:px-6 pt-5 pb-4 bg-[#F4F9F6]/80 border-b border-[#DCE9E1]">
         <p className="text-xs font-medium text-[#4a423a]">Price from</p>
         <div className="mt-1 flex items-baseline gap-2">
           <span className="font-heading text-[28px] font-extrabold text-[#1e1915] tabular-nums tracking-tight leading-none">
@@ -503,7 +503,7 @@ function BookingPanelInner({
           </span>
         </div>
         <div className="mt-2.5 flex items-center gap-2 text-xs font-medium text-[#4a423a]">
-          <Users className="h-4 w-4 text-[#d4943a] shrink-0" />
+          <Users className="h-4 w-4 text-[#F47716] shrink-0" />
           <span>Price varies by group size</span>
         </div>
       </div>
@@ -511,7 +511,7 @@ function BookingPanelInner({
       {step === "quote" && (
         <div>
           {/* Collapsible Group Discount Price Drawer */}
-          <div className="bg-[#fdf6eb]/85 border-b border-[#e7cfa8]/80">
+          <div className="bg-[#FFF6EE]/85 border-b border-[#FCD9B6]/80">
             <button
               type="button"
               onClick={() => setDiscountsOpen((v) => !v)}
@@ -525,7 +525,7 @@ function BookingPanelInner({
             </button>
 
             {discountsOpen && (
-              <div className="px-5 sm:px-6 pb-3 divide-y divide-[#e7cfa8]/60 text-xs">
+              <div className="px-5 sm:px-6 pb-3 divide-y divide-[#FCD9B6]/60 text-xs">
                 {trip.priceTiers && trip.priceTiers.length > 0 ? (
                   trip.priceTiers.map((tier) => (
                     <div
@@ -576,12 +576,12 @@ function BookingPanelInner({
               onClick={handleToggleCalendar}
               className={`w-full rounded-[10px] border bg-white px-3.5 py-2.5 text-sm font-semibold text-[#1e1915] flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                 calendarOpen
-                  ? "border-[#208048] ring-2 ring-[#208048]/15"
-                  : "border-[#cde4d6] hover:border-[#208048]/60"
+                  ? "border-[#138443] ring-2 ring-[#138443]/15"
+                  : "border-[#DCE9E1] hover:border-[#138443]/60"
               }`}
             >
               <span className="flex items-center gap-2.5 min-w-0">
-                <span className="grid h-8 w-8 place-items-center rounded-[8px] bg-[#eaf6ef] text-[#208048] shrink-0">
+                <span className="grid h-8 w-8 place-items-center rounded-[8px] bg-[#F4F9F6] text-[#138443] shrink-0">
                   <Calendar className="h-4 w-4" />
                 </span>
                 <span className="truncate">
@@ -590,7 +590,7 @@ function BookingPanelInner({
               </span>
               <ChevronDown
                 className={`h-4 w-4 text-[#57534d] shrink-0 transition-transform duration-150 ${
-                  calendarOpen ? "rotate-180 text-[#208048]" : ""
+                  calendarOpen ? "rotate-180 text-[#138443]" : ""
                 }`}
               />
             </button>
@@ -599,7 +599,7 @@ function BookingPanelInner({
               <div
                 role="dialog"
                 aria-label="Choose departure date"
-                className="absolute left-0 top-full mt-2 z-50 w-[296px] max-w-full rounded-[14px] border border-[#cde4d6] bg-white p-4 shadow-[0_18px_42px_-12px_rgba(27,86,74,0.22)]"
+                className="absolute left-0 top-full mt-2 z-50 w-[296px] max-w-full rounded-[14px] border border-[#DCE9E1] bg-white p-4 shadow-[0_18px_42px_-12px_rgba(27,86,74,0.22)]"
               >
                 {/* Calendar Month / Year Header */}
                 <div className="flex items-center justify-between gap-1.5 mb-3">
@@ -608,7 +608,7 @@ function BookingPanelInner({
                     onClick={handlePrevMonth}
                     disabled={isPrevMonthDisabled}
                     aria-label="Previous month"
-                    className="grid h-8 w-8 place-items-center rounded-full text-[#4a423a] hover:bg-[#eaf6ef] hover:text-[#208048] disabled:opacity-30 cursor-pointer transition-colors"
+                    className="grid h-8 w-8 place-items-center rounded-full text-[#4a423a] hover:bg-[#F4F9F6] hover:text-[#138443] disabled:opacity-30 cursor-pointer transition-colors"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
@@ -618,7 +618,7 @@ function BookingPanelInner({
                       aria-label="Month"
                       value={viewMonth}
                       onChange={(e) => setViewMonth(Number(e.target.value))}
-                      className="rounded-[8px] border border-transparent bg-transparent px-1.5 py-1 text-sm font-semibold text-[#1e1915] hover:bg-[#eaf6ef] focus:border-[#208048] focus:outline-none cursor-pointer"
+                      className="rounded-[8px] border border-transparent bg-transparent px-1.5 py-1 text-sm font-semibold text-[#1e1915] hover:bg-[#F4F9F6] focus:border-[#138443] focus:outline-none cursor-pointer"
                     >
                       {MONTH_NAMES.map((name, idx) => {
                         const isPastMonth =
@@ -639,7 +639,7 @@ function BookingPanelInner({
                       aria-label="Year"
                       value={viewYear}
                       onChange={(e) => handleYearChange(Number(e.target.value))}
-                      className="rounded-[8px] border border-transparent bg-transparent px-1.5 py-1 text-sm font-semibold text-[#1e1915] hover:bg-[#eaf6ef] focus:border-[#208048] focus:outline-none cursor-pointer tabular-nums"
+                      className="rounded-[8px] border border-transparent bg-transparent px-1.5 py-1 text-sm font-semibold text-[#1e1915] hover:bg-[#F4F9F6] focus:border-[#138443] focus:outline-none cursor-pointer tabular-nums"
                     >
                       {yearOptions.map((yr) => (
                         <option key={yr} value={yr}>
@@ -654,7 +654,7 @@ function BookingPanelInner({
                     onClick={handleNextMonth}
                     disabled={isNextMonthDisabled}
                     aria-label="Next month"
-                    className="grid h-8 w-8 place-items-center rounded-full text-[#4a423a] hover:bg-[#eaf6ef] hover:text-[#208048] disabled:opacity-30 cursor-pointer transition-colors"
+                    className="grid h-8 w-8 place-items-center rounded-full text-[#4a423a] hover:bg-[#F4F9F6] hover:text-[#138443] disabled:opacity-30 cursor-pointer transition-colors"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>
@@ -697,10 +697,10 @@ function BookingPanelInner({
                           isPast
                             ? "text-slate-300 cursor-not-allowed"
                             : isSelected
-                            ? "bg-[#208048] text-white font-semibold shadow-xs cursor-pointer"
+                            ? "bg-[#138443] text-white font-semibold shadow-xs cursor-pointer"
                             : isToday
-                            ? "border border-[#d4943a] text-[#b3751e] font-semibold hover:bg-[#eaf6ef] cursor-pointer"
-                            : "text-[#1e1915] font-medium hover:bg-[#eaf6ef] hover:text-[#208048] cursor-pointer"
+                            ? "border border-[#F47716] text-[#C94E12] font-semibold hover:bg-[#F4F9F6] cursor-pointer"
+                            : "text-[#1e1915] font-medium hover:bg-[#F4F9F6] hover:text-[#138443] cursor-pointer"
                         }`}
                       >
                         {cell.day}
@@ -719,13 +719,13 @@ function BookingPanelInner({
                 Travellers
               </span>
               {hasGroupDiscount && (
-                <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700">
+                <span className="rounded-full bg-[#F4F9F6] border border-[#DCE9E1] px-2.5 py-0.5 text-[10px] font-semibold text-[#138443]">
                   Group discount applied
                 </span>
               )}
             </div>
             <div className="flex items-center justify-between gap-4">
-              <div className="inline-flex items-center rounded-[12px] border border-[#cde4d6] bg-[#f6fbf8] p-1">
+              <div className="inline-flex items-center rounded-[12px] border border-[#DCE9E1] bg-[#F8FBF9] p-1">
                 <button
                   type="button"
                   aria-label="Fewer travellers"
@@ -735,7 +735,7 @@ function BookingPanelInner({
                     )
                   }
                   disabled={travellers <= 1}
-                  className="grid h-9 w-9 place-items-center rounded-[8px] bg-white text-[#1e1915] shadow-2xs hover:bg-[#eaf6ef] hover:text-[#208048] disabled:opacity-35 cursor-pointer transition-colors"
+                  className="grid h-9 w-9 place-items-center rounded-[8px] bg-white text-[#1e1915] shadow-2xs hover:bg-[#F4F9F6] hover:text-[#138443] disabled:opacity-35 cursor-pointer transition-colors"
                 >
                   <Minus className="h-3.5 w-3.5" />
                 </button>
@@ -754,14 +754,14 @@ function BookingPanelInner({
                     )
                   }
                   disabled={travellers >= maxGroupCapacity}
-                  className="grid h-9 w-9 place-items-center rounded-[8px] bg-white text-[#1e1915] shadow-2xs hover:bg-[#eaf6ef] hover:text-[#208048] disabled:opacity-35 cursor-pointer transition-colors"
+                  className="grid h-9 w-9 place-items-center rounded-[8px] bg-white text-[#1e1915] shadow-2xs hover:bg-[#F4F9F6] hover:text-[#138443] disabled:opacity-35 cursor-pointer transition-colors"
                 >
                   <Plus className="h-3.5 w-3.5" />
                 </button>
               </div>
 
               <div className="text-right">
-                <p className="text-xl font-bold text-[#0f172a] tabular-nums leading-tight">
+                <p className="text-xl font-bold text-[#072413] tabular-nums leading-tight">
                   {formatUsd(activeUnitPrice)}
                 </p>
                 <p className="text-xs font-medium text-[#57534d] mt-0.5">
@@ -772,12 +772,12 @@ function BookingPanelInner({
           </div>
 
           {/* Estimated Total Summary Bar */}
-          <div className="rounded-[10px] border border-[#dfeee5] bg-[#f6fbf8] px-3.5 py-3 flex items-center justify-between gap-3">
+          <div className="rounded-[10px] border border-[#E6EFEA] bg-[#F8FBF9] px-3.5 py-3 flex items-center justify-between gap-3">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6b6258]">
                 Est. Total ({travellers} {travellers === 1 ? "pax" : "pax"})
               </p>
-              <p className="text-[11px] font-medium text-[#208048] flex items-center gap-1 mt-0.5">
+              <p className="text-[11px] font-medium text-[#138443] flex items-center gap-1 mt-0.5">
                 <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
                 <span>No deposit required</span>
               </p>
@@ -793,7 +793,7 @@ function BookingPanelInner({
               type="button"
               onClick={handleProceedToDetails}
               disabled={!activeDateIso}
-              className="flex h-11 w-full items-center justify-center rounded-[8px] bg-[#208048] hover:bg-[#165e36] text-sm font-bold text-white transition-colors disabled:opacity-50 cursor-pointer"
+              className="flex h-11 w-full items-center justify-center rounded-[8px] bg-[#138443] hover:bg-[#0D5C2E] text-sm font-bold text-white transition-colors disabled:opacity-50 cursor-pointer"
             >
               Book This Trip
             </button>
@@ -811,7 +811,7 @@ function BookingPanelInner({
                   travellers,
                 });
               }}
-              className="flex h-11 w-full items-center justify-center gap-2 rounded-[8px] bg-[#13382c] hover:bg-[#1b564a] text-sm font-bold text-white transition-colors cursor-pointer"
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-[8px] bg-[#0B3D20] hover:bg-[#138443] text-sm font-bold text-white transition-colors cursor-pointer"
             >
               <WhatsAppIcon className="h-4 w-4 text-[#25D366] shrink-0" />
               <span>Book via WhatsApp</span>
@@ -820,18 +820,18 @@ function BookingPanelInner({
             <button
               type="button"
               onClick={handleOpenInquiry}
-              className="flex h-11 w-full items-center justify-center gap-2 rounded-[8px] border border-[#cde4d6] bg-[#eaf6ef] hover:bg-[#d7eee0] text-sm font-bold text-[#1b564a] transition-colors cursor-pointer"
+              className="flex h-11 w-full items-center justify-center gap-2 rounded-[8px] border border-[#DCE9E1] bg-[#F4F9F6] hover:bg-[#DCE9E1] text-sm font-bold text-[#138443] transition-colors cursor-pointer"
             >
-              <Mail className="h-4 w-4 text-[#208048] shrink-0" />
+              <Mail className="h-4 w-4 text-[#138443] shrink-0" />
               <span>Send an Inquiry</span>
             </button>
           </div>
 
           {/* Compact Footer Utility Links: Customize Trip & Download Brochure */}
-          <div className="pt-2 border-t border-[#dfeee5] flex items-center justify-between gap-2 text-xs font-medium text-[#4a423a]">
+          <div className="pt-2 border-t border-[#E6EFEA] flex items-center justify-between gap-2 text-xs font-medium text-[#4a423a]">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-1.5 hover:text-[#208048] transition-colors"
+              className="inline-flex items-center gap-1.5 hover:text-[#138443] transition-colors"
             >
               <PenLine className="h-3.5 w-3.5 text-[#6b6258]" />
               <span>Customize Trip</span>
@@ -842,7 +842,7 @@ function BookingPanelInner({
                 type="button"
                 onClick={onDownloadPdf}
                 disabled={isGeneratingPdf}
-                className="inline-flex items-center gap-1.5 hover:text-[#208048] transition-colors disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 hover:text-[#138443] transition-colors disabled:opacity-50 cursor-pointer"
               >
                 <Download className="h-3.5 w-3.5 text-[#6b6258]" />
                 <span>{isGeneratingPdf ? "Generating..." : "Download Brochure"}</span>
@@ -850,7 +850,7 @@ function BookingPanelInner({
             ) : (
               <a
                 href="#cost"
-                className="inline-flex items-center gap-1.5 hover:text-[#208048] transition-colors"
+                className="inline-flex items-center gap-1.5 hover:text-[#138443] transition-colors"
               >
                 <Calendar className="h-3.5 w-3.5 text-[#6b6258]" />
                 <span>View Cost Details</span>
@@ -876,18 +876,18 @@ function BookingPanelInner({
               onChange={(e) => setForm({ ...form, website: e.target.value })}
             />
           </div>
-          <div className="rounded-[10px] bg-[#eaf6ef] border border-[#cde4d6] px-3.5 py-2.5 text-xs text-[#1e1915] flex items-center justify-between gap-2">
+          <div className="rounded-[10px] bg-[#F4F9F6] border border-[#DCE9E1] px-3.5 py-2.5 text-xs text-[#1e1915] flex items-center justify-between gap-2">
             <span className="truncate font-semibold">
               {formattedSelectedDate} · {travellers}{" "}
               {travellers === 1 ? "guest" : "guests"}
             </span>
-            <span className="font-bold text-[#208048] tabular-nums shrink-0">
+            <span className="font-bold text-[#138443] tabular-nums shrink-0">
               {formatUsd(total)}
             </span>
           </div>
 
           <div>
-            <p className="text-sm font-semibold text-[#0f172a]">
+            <p className="text-sm font-semibold text-[#072413]">
               {step === "inquiry"
                 ? "Send an email question"
                 : "Reserve without online payment"}
@@ -913,8 +913,8 @@ function BookingPanelInner({
                 onChange={(e) =>
                   setForm((f) => ({ ...f, [key]: e.target.value }))
                 }
-                className={`w-full rounded-[10px] border bg-white px-3.5 py-2.5 text-sm text-[#1e1915] placeholder:text-[#6b6258] focus:border-[#208048] focus:outline-none focus:ring-2 focus:ring-[#208048]/15 ${
-                  errors[key] ? "border-[#ba1a1a]" : "border-[#cde4d6]"
+                className={`w-full rounded-[10px] border bg-white px-3.5 py-2.5 text-sm text-[#1e1915] placeholder:text-[#6b6258] focus:border-[#138443] focus:outline-none focus:ring-2 focus:ring-[#138443]/15 ${
+                  errors[key] ? "border-[#ba1a1a]" : "border-[#DCE9E1]"
                 }`}
               />
               {errors[key] && (
@@ -935,7 +935,7 @@ function BookingPanelInner({
             onChange={(e) =>
               setForm((f) => ({ ...f, notes: e.target.value }))
             }
-            className="w-full resize-none rounded-[10px] border border-[#cde4d6] bg-white px-3.5 py-2.5 text-sm text-[#1e1915] placeholder:text-[#6b6258] focus:border-[#208048] focus:outline-none focus:ring-2 focus:ring-[#208048]/15"
+            className="w-full resize-none rounded-[10px] border border-[#DCE9E1] bg-white px-3.5 py-2.5 text-sm text-[#1e1915] placeholder:text-[#6b6258] focus:border-[#138443] focus:outline-none focus:ring-2 focus:ring-[#138443]/15"
           />
 
           {submitError && (
@@ -950,14 +950,14 @@ function BookingPanelInner({
                 setSubmitError("");
                 setStep("quote");
               }}
-              className="rounded-[10px] border border-[#cde4d6] px-4 py-2.5 text-sm font-semibold text-[#1e1915] hover:bg-[#f6fbf8] cursor-pointer transition-colors"
+              className="rounded-[10px] border border-[#DCE9E1] px-4 py-2.5 text-sm font-semibold text-[#1e1915] hover:bg-[#F8FBF9] cursor-pointer transition-colors"
             >
               Back
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="flex-1 rounded-[10px] bg-[#208048] hover:bg-[#165e36] py-2.5 text-sm font-semibold text-white shadow-xs cursor-pointer transition-colors disabled:opacity-60"
+              className="flex-1 rounded-[10px] bg-[#138443] hover:bg-[#0D5C2E] py-2.5 text-sm font-semibold text-white shadow-xs cursor-pointer transition-colors disabled:opacity-60"
             >
               {submitting
                 ? "Sending..."
@@ -974,7 +974,7 @@ function BookingPanelInner({
           <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-[#25D366] text-white shadow-xs">
             <Check className="h-6 w-6" />
           </div>
-          <h3 className="font-heading text-2xl font-bold text-[#0f172a]">
+          <h3 className="font-heading text-2xl font-bold text-[#072413]">
             {step === "inquiry_done"
               ? "Enquiry Received"
               : "Reservation Requested"}
@@ -983,17 +983,17 @@ function BookingPanelInner({
             Thank you, {form.name.split(" ")[0]}. Our Kathmandu team has
             received your{" "}
             {step === "inquiry_done" ? "question about" : "request for"}{" "}
-            <strong className="text-[#0f172a]">{trip.name}</strong>
+            <strong className="text-[#072413]">{trip.name}</strong>
             {activeDateIso ? ` (${fmtDisplayDate(activeDateIso)})` : ""} and
             will reply shortly.
           </p>
           <div className="pt-0.5">
-            <span className="inline-block rounded-[8px] bg-[#eaf6ef] border border-[#cde4d6] px-3 py-1 text-xs font-semibold text-[#208048] tabular-nums">
+            <span className="inline-block rounded-[8px] bg-[#F4F9F6] border border-[#DCE9E1] px-3 py-1 text-xs font-semibold text-[#138443] tabular-nums">
               Ref: {reference}
             </span>
           </div>
           {step === "done" && (
-            <p className="text-lg font-bold text-[#208048] tabular-nums">
+            <p className="text-lg font-bold text-[#138443] tabular-nums">
               Estimated Total: {formatUsd(confirmedTotal ?? total)}
             </p>
           )}
@@ -1002,7 +1002,7 @@ function BookingPanelInner({
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackWhatsAppClick(`booking_panel_ref_${trip.slug}`)}
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-[10px] bg-[#25D366] hover:bg-[#1ebe5d] px-4 text-sm font-bold text-white shadow-xs transition-colors cursor-pointer"
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-[10px] bg-[#25D366] hover:bg-[#138443] px-4 text-sm font-bold text-white shadow-xs transition-colors cursor-pointer"
           >
             <WhatsAppIcon className="h-4 w-4 shrink-0" />
             <span>Send Ref on WhatsApp</span>
@@ -1010,7 +1010,7 @@ function BookingPanelInner({
           <button
             type="button"
             onClick={() => setStep("quote")}
-            className="inline-block text-xs font-semibold text-[#208048] hover:underline cursor-pointer"
+            className="inline-block text-xs font-semibold text-[#138443] hover:underline cursor-pointer"
           >
             Back to booking options
           </button>
@@ -1018,10 +1018,10 @@ function BookingPanelInner({
       )}
 
       {/* Bottom Expert WhatsApp Strip */}
-      <div className="rounded-b-[22px] border-t border-[#cde4d6] bg-[#eaf6ef] px-5 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <div className="rounded-b-[22px] border-t border-[#DCE9E1] bg-[#F4F9F6] px-5 sm:px-6 py-3.5 flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="relative h-10 w-10 rounded-full border border-[#208048]/25 bg-white grid place-items-center shrink-0 shadow-2xs">
-            <Mountain className="h-4.5 w-4.5 text-[#208048]" />
+          <div className="relative h-10 w-10 rounded-full border border-[#138443]/25 bg-white grid place-items-center shrink-0 shadow-2xs">
+            <Mountain className="h-4.5 w-4.5 text-[#138443]" />
             <span
               aria-hidden="true"
               className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-[#25D366] ring-2 ring-white"
@@ -1033,7 +1033,7 @@ function BookingPanelInner({
             </p>
             <Link
               href="/contact"
-              className="text-sm font-bold text-[#1e1915] hover:text-[#208048] transition-colors truncate block"
+              className="text-sm font-bold text-[#1e1915] hover:text-[#138443] transition-colors truncate block"
             >
               Talk to a Trek Expert
             </Link>
@@ -1045,7 +1045,7 @@ function BookingPanelInner({
           rel="noopener noreferrer"
           onClick={() => trackWhatsAppClick(`booking_panel_${trip.slug}`)}
           aria-label="Chat with a trek expert on WhatsApp"
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition-colors shrink-0 cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-full bg-[#25D366] hover:bg-[#138443] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition-colors shrink-0 cursor-pointer"
         >
           <WhatsAppIcon className="h-4 w-4 shrink-0" />
           <span>Chat</span>

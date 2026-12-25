@@ -74,7 +74,7 @@ const SECTIONS = [
     id: "governing-law",
     title: "8. Governing Law",
     paragraphs: [
-      "All services operated by Mundum Travels Pvt. Ltd. (Govt. Regd. 58177/068/069, Thamel, Kathmandu) are governed by the tourism and civil laws of Nepal.",
+      "All services operated by Mundum Travels Pvt. Ltd. (Govt. Regd. 58177/068/069, Gairidhara, Kathmandu) are governed by the tourism and civil laws of Nepal.",
     ],
   },
 ];
@@ -97,7 +97,7 @@ export default function TermsAndConditionsPage() {
           subtitle="Clear, plain-language booking terms for all treks, tours, and mountaineering departures operated by Mundum Travels Pvt. Ltd. in Nepal, Tibet, and Bhutan."
           imageSrc="/images/trips/gokyo.jpg"
           imageAlt="Turquoise Gokyo lakes and glacial ridges in the Everest region"
-          metaNote="Last updated: November 2026 · Mundum Travels Pvt. Ltd., Thamel, Kathmandu"
+          metaNote="Last updated: November 2026 · Mundum Travels Pvt. Ltd., Gairidhara, Kathmandu"
         />
 
         <div className="relative w-full overflow-hidden bg-white py-12 sm:py-16">
@@ -106,8 +106,8 @@ export default function TermsAndConditionsPage() {
           <section className="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 space-y-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Desktop Sticky Quick Jump */}
-            <aside className="hidden lg:block lg:col-span-4 sticky top-24 rounded-[14px] border border-[#e7e3dc] bg-white p-5 space-y-3">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#3f6e15]">
+            <aside className="hidden lg:block lg:col-span-4 sticky top-24 rounded-[14px] border border-[#E2E8E4] bg-white p-5 space-y-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#138443]">
                 Sections
               </p>
               <nav aria-label="Terms sections" className="space-y-1.5">
@@ -115,7 +115,7 @@ export default function TermsAndConditionsPage() {
                   <a
                     key={sec.id}
                     href={`#${sec.id}`}
-                    className="block rounded-[8px] px-2.5 py-1.5 text-[13px] font-medium text-[#374151] hover:bg-[#faf9f6] hover:text-[#111827] transition-colors"
+                    className="block rounded-[8px] px-2.5 py-1.5 text-[13px] font-medium text-[#374151] hover:bg-[#F9FAF9] hover:text-[#111827] transition-colors"
                   >
                     {sec.title}
                   </a>
@@ -129,7 +129,7 @@ export default function TermsAndConditionsPage() {
                 <section
                   key={sec.id}
                   id={sec.id}
-                  className="scroll-mt-24 rounded-[14px] border border-[#e7e3dc] bg-white p-6 sm:p-7 space-y-3"
+                  className="scroll-mt-24 rounded-[14px] border border-[#E2E8E4] bg-white p-6 sm:p-7 space-y-3"
                 >
                   <h2 className="font-sans text-lg sm:text-xl font-bold text-[#111827]">
                     {sec.title}
@@ -142,23 +142,23 @@ export default function TermsAndConditionsPage() {
                 </section>
               ))}
 
-              <div className="rounded-[14px] border border-[#e7e3dc] bg-white p-6 flex flex-wrap items-center justify-between gap-4">
+              <div className="rounded-[14px] border border-[#E2E8E4] bg-white p-6 flex flex-wrap items-center justify-between gap-4">
                 <p className="text-sm font-medium text-[#374151]">
                   Questions about a specific route policy or permit rule?
                 </p>
                 <div className="flex flex-wrap items-center gap-3">
                   <Link
                     href="/booking-policy"
-                    className="text-sm font-semibold text-[#3f6e15] hover:underline"
+                    className="text-sm font-semibold text-[#138443] hover:underline"
                   >
                     Risk-Free Booking Policy
                   </Link>
                   <Link
                     href="/contact"
-                    className="group inline-flex items-center gap-2 rounded-full border border-[#3f6e15]/25 bg-white pl-4 pr-1.5 py-1.5 text-xs font-semibold text-[#111827] hover:border-[#3f6e15] hover:bg-[#3f6e15] hover:text-white transition-colors"
+                    className="group inline-flex items-center gap-2 rounded-full border border-[#138443]/25 bg-white pl-4 pr-1.5 py-1.5 text-xs font-semibold text-[#111827] hover:border-[#138443] hover:bg-[#138443] hover:text-white transition-colors"
                   >
                     <span>Contact Kathmandu Desk</span>
-                    <span className="grid h-6 w-6 place-items-center rounded-full bg-[#3f6e15]/10 text-[#3f6e15] group-hover:bg-white/20 group-hover:text-white">
+                    <span className="grid h-6 w-6 place-items-center rounded-full bg-[#138443]/10 text-[#138443] group-hover:bg-white/20 group-hover:text-white">
                       <ArrowRight className="w-3 h-3" />
                     </span>
                   </Link>
