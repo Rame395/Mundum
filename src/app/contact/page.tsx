@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ContactClient } from "@/components/contact/ContactClient";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -39,7 +40,9 @@ export default async function ContactPage() {
           },
         ])}
       />
-      <ContactClient settings={settings} />
+      <Suspense fallback={null}>
+        <ContactClient settings={settings} />
+      </Suspense>
     </>
   );
 }
