@@ -227,7 +227,7 @@ export default function SeasonalRecommendationsSection({
             <div
               role="tabpanel"
               aria-label={`${activeSeason.label} (${activeSeason.range}) recommendations`}
-              className="flex sm:grid sm:grid-cols-2 gap-3.5 sm:gap-5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory pb-1 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 no-scrollbar"
+              className="flex sm:grid sm:grid-cols-2 gap-3.5 sm:gap-5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory pb-3 sm:pb-0 no-scrollbar"
             >
               {visibleTrips.map((trip) => {
                 const usdPrice = nprToUsd(trip.price, trip.priceUsd);
@@ -236,7 +236,7 @@ export default function SeasonalRecommendationsSection({
                   <Link
                     key={trip.id}
                     href={`/destinations/${trip.slug}`}
-                    className="group w-[78vw] max-w-[300px] shrink-0 snap-start sm:w-auto sm:max-w-none flex items-center gap-3.5 sm:gap-4 rounded-[14px] bg-white border border-[#DCE9E1] hover:border-[#138443] p-3 sm:p-4 shadow-[0_8px_24px_-16px_rgba(27,86,74,0.16)] hover:shadow-[0_16px_32px_-16px_rgba(32,128,72,0.24)] transition-all duration-300"
+                    className="group w-[88%] max-w-[320px] shrink-0 snap-start sm:w-auto sm:max-w-none flex items-center gap-3.5 sm:gap-4 rounded-[14px] bg-white border border-[#DCE9E1] hover:border-[#138443] p-3 sm:p-4 shadow-[0_8px_24px_-16px_rgba(27,86,74,0.16)] hover:shadow-[0_16px_32px_-16px_rgba(32,128,72,0.24)] transition-all duration-300"
                   >
                     <div className="relative h-20 w-24 sm:h-28 sm:w-32 shrink-0 overflow-hidden rounded-[10px] bg-[#072413]">
                       <SafeImage

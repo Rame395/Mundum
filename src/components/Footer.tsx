@@ -223,20 +223,28 @@ export default function Footer({ settings }: { settings?: SiteSettingDTO }) {
       <div className="relative z-10 -mt-4 sm:-mt-10 lg:-mt-16 max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 pb-12 sm:pb-14">
         <ScrollReveal distance={16}>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-9 lg:gap-7 items-start">
-            {/* Column 1: Brand Logo Card, Bio & Direct Kathmandu Support */}
+            {/* Column 1: Clean Horizontal Emblem Logo, Bio & Direct Kathmandu Support */}
             <div className="sm:col-span-2 lg:col-span-3 space-y-5">
               <Link
                 href="/"
-                className="group inline-flex items-center rounded-[14px] bg-white px-4 py-2.5 shadow-lg transition-transform duration-200 hover:scale-[1.02]"
+                className="group inline-flex items-center gap-3"
                 aria-label="Mundum Travels Home"
               >
                 <Image
-                  src="/images/mundum_logo_official.png"
-                  alt="Mundum Travels — मुन्दुम ट्राभल्स"
-                  width={220}
-                  height={122}
-                  className="h-[50px] sm:h-[54px] w-auto object-contain"
+                  src="/images/mundum_mark.png"
+                  alt=""
+                  width={60}
+                  height={44}
+                  className="h-11 w-auto object-contain shrink-0 transition-transform duration-200 group-hover:scale-105"
                 />
+                <span className="flex flex-col leading-none">
+                  <span className="font-heading font-extrabold uppercase text-[20px] tracking-[0.02em] text-white">
+                    Mundum <span className="text-[#FFE0B5]">Travels</span>
+                  </span>
+                  <span className="mt-1 text-[12px] font-semibold tracking-[0.04em] text-[#FFE0B5]">
+                    मुन्दुम ट्राभल्स
+                  </span>
+                </span>
               </Link>
 
               <p className="text-[13px] leading-relaxed text-white/90 max-w-xs">

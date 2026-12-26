@@ -8,7 +8,6 @@ import {
   ChevronDown,
   Compass,
   Globe,
-  Mail,
   MapPin,
   Menu,
   Mountain,
@@ -131,37 +130,10 @@ export function MundumMark({ className }: { className?: string }) {
 }
 export const KharkaMark = MundumMark;
 
-function TripAdvisorOwl({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-      className={className}
-      fill="none"
-    >
-      <circle cx="8.2" cy="13.2" r="3.4" fill="#FFFFFF" stroke="#072413" strokeWidth="1.5" />
-      <circle cx="15.8" cy="13.2" r="3.4" fill="#FFFFFF" stroke="#072413" strokeWidth="1.5" />
-      <circle cx="8.2" cy="13.2" r="1.2" fill="#072413" />
-      <circle cx="15.8" cy="13.2" r="1.2" fill="#072413" />
-      <path d="M12 14.3L10.6 17h2.8L12 14.3z" fill="#072413" />
-      <path
-        d="M5.5 8.5c2-1.4 4.2-2 6.5-2s4.5.6 6.5 2"
-        stroke="#072413"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
 export function Nav({
   navTrips,
   taxonomy,
   navGuides,
-  contactPhone,
-  contactEmail,
-  officeAddress,
-  tripadvisorUrl,
 }: {
   navTrips?: NavTripDTO[];
   taxonomy?: DestinationTaxonomyDTO;
@@ -171,12 +143,6 @@ export function Nav({
   officeAddress?: string;
   tripadvisorUrl?: string | null;
 }) {
-  const phone = contactPhone?.trim() || "+977 9851137860";
-  const telHref = `tel:${phone.replace(/[^+\d]/g, "")}`;
-  const email = contactEmail?.trim() || "info@ommundumtreks.com";
-  const address =
-    officeAddress?.trim() || "Nil Saraswoti Marg, Gairidhara, Kathmandu, Nepal";
-  const taUrl = tripadvisorUrl?.trim() || null;
 
   const categories =
     taxonomy && taxonomy.categories.length > 0
@@ -478,30 +444,41 @@ export function Nav({
   const primaryKailashTrip = kailashTibetTrips[0] ?? null;
   const companionTibetTrips = kailashTibetTrips.slice(1);
 
+  const isHome = pathname === "/";
+  const isSolid = !isHome || scrolled || activeMenu !== null || open;
+
   const navLinkClass = (isOpen: boolean, isRouteActive = false) => {
     const active = isOpen || isRouteActive;
     return `relative inline-flex items-center gap-1 py-2 text-[13px] xl:text-[14px] whitespace-nowrap transition-colors duration-150 cursor-pointer after:content-[''] after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:rounded-full after:bg-[#F47716] after:origin-left after:transition-transform after:duration-200 ${
       active ? "after:scale-x-100" : "after:scale-x-0 hover:after:scale-x-100"
     } ${
-      active
+      !isSolid
+        ? active
+          ? "text-[#FFAD5C] font-semibold"
+          : "text-white/95 font-medium hover:text-[#FFAD5C]"
+        : active
         ? "text-[#C94E12] font-semibold"
-        : "text-[#1e1915] font-semibold hover:text-[#C94E12]"
+        : "text-[#1e1915] font-medium hover:text-[#C94E12]"
     }`;
   };
 
   const navChevronClass = (isOpen: boolean) =>
     `w-3.5 h-3.5 transition-transform duration-200 ${
-      isOpen ? "rotate-180 text-[#F47716]" : "text-[#6b6258]"
+      isOpen
+        ? "rotate-180 text-[#F47716]"
+        : isSolid
+        ? "text-[#6b6258]"
+        : "text-white/75"
     }`;
 
   return (
     <header
       ref={headerRef}
       aria-hidden={isHiddenForSubnav}
-      className={`fixed inset-x-0 top-0 z-50 w-full bg-white border-b border-[#DCE9E1] transition-[transform,opacity,box-shadow] duration-300 ${
-        scrolled || activeMenu !== null || open
-          ? "shadow-[0_6px_24px_-16px_rgba(7,36,19,0.14)]"
-          : ""
+      className={`fixed inset-x-0 top-0 z-50 w-full transition-[transform,opacity,background-color,border-color,box-shadow] duration-300 ${
+        !isSolid
+          ? "bg-gradient-to-b from-black/55 via-black/20 to-transparent"
+          : "bg-white/95 backdrop-blur-md border-b border-[#DCE9E1] shadow-[0_6px_24px_-18px_rgba(30,25,21,0.16)]"
       } ${
         isHiddenForSubnav
           ? "-translate-y-full opacity-0 pointer-events-none"
@@ -510,78 +487,6 @@ export function Nav({
       onMouseLeave={scheduleCloseMenu}
     >
       <GoogleTranslateEngine />
-
-      {/* Top Utility Bar (Desktop, collapses smoothly on scroll) */}
-      <div
-        className={`hidden lg:block bg-[#138443] text-white transition-[max-height,opacity] duration-200 ${
-          scrolled
-            ? "max-h-0 opacity-0 overflow-hidden pointer-events-none"
-            : "max-h-[38px] opacity-100 overflow-visible"
-        }`}
-      >
-        <div className="max-w-[1440px] mx-auto px-12 h-[38px] flex items-center justify-between gap-4 text-[12px]">
-          <div className="flex items-center gap-6 min-w-0">
-            <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-              <Phone className="h-3.5 w-3.5 text-[#FFE0B5] shrink-0" aria-hidden="true" />
-              <span className="font-semibold text-[#FFE0B5]">
-                24/7 Emergency Support:
-              </span>
-              <a
-                href={telHref}
-                className="font-medium text-white hover:text-[#FFE0B5] transition-colors whitespace-nowrap"
-              >
-                {phone}
-              </a>
-            </span>
-
-            <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-              <Mail className="h-3.5 w-3.5 text-[#FFE0B5] shrink-0" aria-hidden="true" />
-              <a
-                href={`mailto:${email}`}
-                className="text-white/95 hover:text-white transition-colors whitespace-nowrap"
-              >
-                {email}
-              </a>
-            </span>
-
-            <span className="inline-flex items-center gap-1.5 min-w-0">
-              <MapPin className="h-3.5 w-3.5 text-[#FFE0B5] shrink-0" aria-hidden="true" />
-              <span className="text-white/90 truncate">{address}</span>
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2.5 shrink-0">
-            {taUrl ? (
-              <a
-                href={taUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-white hover:bg-[#FFF6EE] px-3 py-1 text-[11.5px] font-bold text-[#0D5C2E] shadow-xs transition-colors"
-              >
-                <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#34E0A1]">
-                  <TripAdvisorOwl className="h-3 w-3 shrink-0" />
-                </span>
-                <span>Tripadvisor</span>
-              </a>
-            ) : (
-              <Link
-                href="/#client-reviews"
-                className="inline-flex items-center gap-1.5 rounded-full bg-white hover:bg-[#FFF6EE] px-3 py-1 text-[11.5px] font-bold text-[#0D5C2E] shadow-xs transition-colors"
-              >
-                <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#34E0A1]">
-                  <TripAdvisorOwl className="h-3 w-3 shrink-0" />
-                </span>
-                <span>Tripadvisor</span>
-              </Link>
-            )}
-
-            <LanguageSwitcher
-              variant="topbar"
-              forceClose={scrolled || activeMenu !== null}
-            />
-          </div>
-        </div>
-      </div>
 
       {/* Scroll Progress Hairline */}
       <div
@@ -601,24 +506,42 @@ export function Nav({
       <div className="max-w-[1440px] mx-auto relative">
         <nav
           aria-label="Main navigation"
-          className="w-full px-5 sm:px-8 lg:px-12 h-[74px] lg:h-[76px] grid grid-cols-[auto_1fr_auto] items-center gap-4"
+          className="w-full px-5 sm:px-8 lg:px-12 h-[74px] lg:h-[80px] grid grid-cols-[auto_1fr_auto] items-center gap-4"
         >
-          {/* Left Zone: Exact Official Mundum Travels Logo directly on pure white */}
+          {/* Left Zone: Yesterday's Horizontal Mundum Travels Emblem + Wordmark */}
           <Link
             href="/"
             onClick={closeAllMenus}
             onMouseEnter={scheduleCloseMenu}
-            className="group inline-flex items-center shrink-0 cursor-pointer"
+            className="group flex items-center gap-2.5 sm:gap-3 shrink-0 cursor-pointer"
             aria-label="Mundum Travels Home"
           >
             <Image
-              src="/images/mundum_logo_official.png"
-              alt="Mundum Travels — मुन्दुम ट्राभल्स"
-              width={240}
-              height={132}
+              src="/images/mundum_mark.png"
+              alt=""
+              width={64}
+              height={48}
               priority
-              className="h-[52px] sm:h-[58px] w-auto object-contain shrink-0 transition-transform duration-200 group-hover:scale-[1.02]"
+              className="h-10 sm:h-11 w-auto object-contain shrink-0 transition-transform duration-200 group-hover:scale-[1.03]"
             />
+            <span className="flex flex-col leading-none">
+              <span
+                className={`font-heading font-bold text-[19px] sm:text-[21px] tracking-[-0.02em] transition-colors ${
+                  !isSolid
+                    ? "text-white drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)]"
+                    : "text-[#1e1915]"
+                }`}
+              >
+                Mundum Travels
+              </span>
+              <span
+                className={`mt-0.5 text-[11.5px] sm:text-[12.5px] font-semibold tracking-[0.03em] transition-colors ${
+                  !isSolid ? "text-[#FFAD5C]" : "text-[#F47716]"
+                }`}
+              >
+                मुन्दुम ट्राभल्स
+              </span>
+            </span>
           </Link>
 
           {/* Center Zone: Client's 4 Core Pillars + Travel Guide (Desktop) */}
@@ -730,8 +653,19 @@ export function Nav({
             </div>
           </div>
 
-          {/* Right Zone: Search Icon + Customize Trip CTA (Desktop) + Mobile Controls */}
-          <div className="justify-self-end flex items-center gap-3">
+          {/* Right Zone: Language Switcher + Search Icon + Customize Trip CTA (Desktop) + Mobile Controls */}
+          <div className="justify-self-end flex items-center gap-2.5 sm:gap-3">
+            <div
+              onMouseEnter={scheduleCloseMenu}
+              className="hidden lg:inline-flex"
+            >
+              <LanguageSwitcher
+                variant="nav"
+                isSolid={isSolid}
+                forceClose={activeMenu !== null}
+              />
+            </div>
+
             <button
               type="button"
               onClick={() => {
@@ -741,7 +675,11 @@ export function Nav({
               onMouseEnter={scheduleCloseMenu}
               aria-label="Search treks, peaks, or regions (Ctrl+K)"
               title="Search treks (Ctrl+K)"
-              className="hidden lg:inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE9E1] bg-white hover:bg-[#FFF6EE] hover:border-[#F47716] text-[#1e1915] hover:text-[#C94E12] transition-all cursor-pointer"
+              className={`hidden lg:inline-flex h-10 w-10 items-center justify-center rounded-full transition-all cursor-pointer ${
+                !isSolid
+                  ? "border border-white/25 bg-white/10 hover:bg-[#F47716] hover:border-[#F47716] text-white backdrop-blur-sm"
+                  : "border border-[#DCE9E1] bg-white hover:bg-[#FFF6EE] hover:border-[#F47716] text-[#1e1915] hover:text-[#C94E12]"
+              }`}
             >
               <Search className="h-4 w-4 shrink-0 stroke-[2]" />
             </button>
@@ -765,7 +703,11 @@ export function Nav({
                   setSearchOpen(true);
                 }}
                 aria-label="Search treks and regions"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#DCE9E1] bg-[#F8FBF9] text-[#1e1915] hover:border-[#F47716] hover:text-[#C94E12] transition-colors cursor-pointer"
+                className={`inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors cursor-pointer ${
+                  !isSolid
+                    ? "border border-white/25 bg-white/10 text-white hover:bg-white/20 backdrop-blur-sm"
+                    : "border border-[#DCE9E1] bg-[#F8FBF9] text-[#1e1915] hover:border-[#F47716] hover:text-[#C94E12]"
+                }`}
               >
                 <Search className="h-4 w-4 stroke-[2]" />
               </button>
@@ -775,7 +717,11 @@ export function Nav({
                 onClick={() => setOpen((prev) => !prev)}
                 aria-label={open ? "Close menu" : "Open menu"}
                 aria-expanded={open}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F47716] text-white hover:bg-[#C94E12] transition-colors cursor-pointer"
+                className={`inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors cursor-pointer ${
+                  !isSolid
+                    ? "border border-white/25 bg-white/15 text-white hover:bg-white/25 backdrop-blur-sm"
+                    : "bg-[#F47716] text-white hover:bg-[#C94E12]"
+                }`}
               >
                 {open ? (
                   <X className="h-4.5 w-4.5 stroke-[2]" />

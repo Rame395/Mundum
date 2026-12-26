@@ -114,7 +114,7 @@ export default function BestSellingPackagesSection({
         <ScrollReveal
           direction="up"
           distance={22}
-          className="mt-7 sm:mt-11 flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-7 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-2 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 no-scrollbar"
+          className="mt-7 sm:mt-11 flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6 lg:gap-7 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-4 md:pb-0 no-scrollbar"
         >
           {packages.map((trip, idx) => {
             const isSaved = savedSlugs.has(trip.slug);
@@ -124,7 +124,7 @@ export default function BestSellingPackagesSection({
             return (
               <div
                 key={trip.id}
-                className="w-[84vw] max-w-[332px] shrink-0 snap-start md:w-auto md:max-w-none"
+                className="w-[88%] max-w-[330px] shrink-0 snap-start md:w-auto md:max-w-none"
               >
                 <article className="group h-full rounded-[18px] bg-white border border-[#DCE9E1] hover:border-[#138443] shadow-[0_14px_34px_-22px_rgba(13,36,24,0.2)] hover:shadow-[0_24px_48px_-20px_rgba(20,94,53,0.24)] overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1">
                   {/* Top Photo Frame with Geographic Identity & Altitude */}
@@ -247,6 +247,13 @@ export default function BestSellingPackagesSection({
             );
           })}
         </ScrollReveal>
+
+        {packages.length > 1 && (
+          <div className="flex md:hidden items-center justify-end gap-1.5 mt-1 text-[11.5px] font-medium text-[#6b6258]">
+            <span>Swipe for more</span>
+            <ArrowRight className="h-3 w-3 text-[#F47716]" aria-hidden="true" />
+          </div>
+        )}
 
         <div className="mt-7 sm:mt-10 text-center">
           <Link

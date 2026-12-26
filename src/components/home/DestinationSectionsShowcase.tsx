@@ -233,20 +233,22 @@ export default function DestinationSectionsShowcase({
               <ScrollReveal
                 direction="up"
                 distance={20}
-                className={`mt-6 sm:mt-8 flex md:grid ${gridColsClass} gap-4 sm:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-2 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 no-scrollbar`}
+                className={`mt-6 sm:mt-8 flex md:grid ${gridColsClass} gap-3.5 sm:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory pb-4 md:pb-0 no-scrollbar`}
               >
                 {pillar.trips.map((trip) => {
                   const isWideSingle = count === 1;
                   return (
                     <div
                       key={trip.id}
-                      className={`w-[84vw] max-w-[340px] shrink-0 snap-start md:w-auto md:max-w-none ${
-                        isWideSingle ? "md:col-span-2" : ""
+                      className={`shrink-0 snap-start md:w-auto md:max-w-none ${
+                        isWideSingle
+                          ? "w-full md:col-span-2"
+                          : "w-[88%] max-w-[330px]"
                       }`}
                     >
                       <Link
                         href={`/destinations/${trip.slug}`}
-                        className={`group h-full rounded-[18px] bg-white border border-[#DCE9E1] hover:border-[#138443] shadow-[0_12px_30px_-20px_rgba(19,132,67,0.22)] hover:shadow-[0_22px_44px_-20px_rgba(19,132,67,0.26)] overflow-hidden transition-all duration-300 hover:-translate-y-1 flex ${
+                        className={`group h-full rounded-[18px] bg-white border border-[#DCE9E1] hover:border-[#138443] shadow-[0_10px_28px_-16px_rgba(19,132,67,0.22)] hover:shadow-[0_22px_44px_-20px_rgba(19,132,67,0.26)] overflow-hidden transition-all duration-300 hover:-translate-y-1 flex ${
                           isWideSingle
                             ? "flex-col md:grid md:grid-cols-12"
                             : "flex-col"
@@ -291,7 +293,7 @@ export default function DestinationSectionsShowcase({
                         </div>
 
                         <div
-                          className={`p-5 flex-1 flex flex-col justify-between gap-4 ${
+                          className={`p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4 ${
                             isWideSingle ? "md:col-span-6 md:p-7" : ""
                           }`}
                         >
@@ -328,6 +330,13 @@ export default function DestinationSectionsShowcase({
                   );
                 })}
               </ScrollReveal>
+
+              {count > 1 && (
+                <div className="flex md:hidden items-center justify-end gap-1.5 mt-1 text-[11.5px] font-medium text-[#6b6258]">
+                  <span>Swipe for more</span>
+                  <ArrowRight className="h-3 w-3 text-[#F47716]" aria-hidden="true" />
+                </div>
+              )}
             </div>
           </section>
         );

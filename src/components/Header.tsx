@@ -35,6 +35,7 @@ export default function Header({
   // Pages that already have a full-bleed dark hero canvas starting below the utility bar
   const isHeroPage =
     pathname === "/" ||
+    pathname === "/contact" ||
     pathname === "/about" ||
     pathname === "/our-team" ||
     pathname === "/gallery" ||
@@ -61,15 +62,10 @@ export default function Header({
           tripadvisorUrl={tripadvisorUrl}
         />
       </Suspense>
-      {/* Spacer for fixed white navbar + desktop utility bar */}
-      {pathname === "/" || !isHeroPage ? (
+      {/* Spacer for non-hero content pages so fixed navbar never overlaps top headings */}
+      {!isHeroPage && (
         <div
-          className="h-[74px] lg:h-[114px] w-full shrink-0"
-          aria-hidden="true"
-        />
-      ) : (
-        <div
-          className="hidden lg:block h-[38px] w-full shrink-0"
+          className="h-[75px] lg:h-[81px] w-full shrink-0"
           aria-hidden="true"
         />
       )}

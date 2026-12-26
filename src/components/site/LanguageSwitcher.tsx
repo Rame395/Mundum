@@ -168,9 +168,11 @@ export function GoogleTranslateEngine() {
 
 export function LanguageSwitcher({
   variant = "topbar",
+  isSolid = true,
   forceClose = false,
 }: {
-  variant?: "topbar" | "mobile";
+  variant?: "topbar" | "nav" | "mobile";
+  isSolid?: boolean;
   forceClose?: boolean;
 }) {
   const activeCode = useSyncExternalStore(
@@ -299,15 +301,19 @@ export function LanguageSwitcher({
     );
   }
 
+  const isNavVariant = variant === "nav";
+
   return (
     <div
       ref={containerRef}
       className="notranslate relative inline-flex items-center gap-2"
     >
-      <Globe
-        className="h-4 w-4 text-[#FFE0B5] shrink-0"
-        aria-hidden="true"
-      />
+      {!isNavVariant && (
+        <Globe
+          className="h-4 w-4 text-[#FFE0B5] shrink-0"
+          aria-hidden="true"
+        />
+      )}
 
       <button
         type="button"
@@ -318,15 +324,37 @@ export function LanguageSwitcher({
         aria-haspopup="listbox"
         aria-expanded={isDropdownOpen}
         aria-label="Select website language"
-        className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/12 hover:bg-white/20 px-3 py-1 text-[11.5px] font-semibold text-white transition-colors cursor-pointer whitespace-nowrap"
+        className={
+          isNavVariant
+            ? `inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-[12px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                !isSolid
+                  ? "border border-white/25 bg-white/10 hover:bg-white/20 text-white backdrop-blur-sm"
+                  : "border border-[#DCE9E1] bg-white hover:bg-[#FFF6EE] hover:border-[#F47716] text-[#1e1915] hover:text-[#C94E12]"
+              }`
+            : "inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/12 hover:bg-white/20 px-3 py-1 text-[11.5px] font-semibold text-white transition-colors cursor-pointer whitespace-nowrap"
+        }
       >
+        {isNavVariant && (
+          <Globe
+            className={`h-3.5 w-3.5 shrink-0 ${
+              !isSolid ? "text-[#FFAD5C]" : "text-[#F47716]"
+            }`}
+            aria-hidden="true"
+          />
+        )}
         <span>
-          {activeOption.short} · {activeOption.native}
+          {isNavVariant
+            ? activeOption.short
+            : `${activeOption.short} · ${activeOption.native}`}
         </span>
         <ChevronDown
-          className={`h-3.5 w-3.5 text-white/90 transition-transform duration-150 ${
-            isDropdownOpen ? "rotate-180" : ""
-          }`}
+          className={`h-3.5 w-3.5 transition-transform duration-150 ${
+            isNavVariant
+              ? !isSolid
+                ? "text-white/80"
+                : "text-[#6b6258]"
+              : "text-white/90"
+          } ${isDropdownOpen ? "rotate-180" : ""}`}
           aria-hidden="true"
         />
       </button>

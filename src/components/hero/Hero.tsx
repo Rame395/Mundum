@@ -399,7 +399,7 @@ export function Hero({ slides, initialIndex = 0, trustStats }: HeroProps) {
           else goPrev();
         }
       }}
-      className="relative w-full min-h-[calc(88dvh-74px)] sm:min-h-[calc(92dvh-74px)] lg:min-h-[calc(100dvh-114px)] flex flex-col justify-end overflow-hidden bg-[#072413]"
+      className="relative w-full min-h-[82dvh] sm:min-h-[90dvh] lg:min-h-[100dvh] flex flex-col justify-end overflow-hidden bg-[#072413]"
     >
       <p
         className="sr-only"
@@ -507,11 +507,11 @@ export function Hero({ slides, initialIndex = 0, trustStats }: HeroProps) {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-16 z-20 pointer-events-none bg-gradient-to-b from-black/15 to-transparent"
+        className="absolute inset-x-0 top-0 h-28 z-20 pointer-events-none bg-gradient-to-b from-black/30 to-transparent"
       />
 
       {/* Foreground */}
-      <div className="relative z-30 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-12 sm:pt-16 pb-5 sm:pb-9 lg:pb-10">
+      <div className="relative z-30 w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 pt-20 sm:pt-24 pb-5 sm:pb-9 lg:pb-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-7 lg:gap-10">
           {/* Text column: one left edge, clear vertical rhythm */}
           <div className="min-w-0 w-full max-w-[640px]">
