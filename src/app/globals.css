@@ -793,3 +793,44 @@ body {
   background-color: transparent !important;
   box-shadow: none !important;
 }
+
+/* ────────── Shimmer Loading Skeletons ────────── */
+@keyframes mt-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.mt-skeleton {
+  background-color: #EAF2ED;
+  background-image: linear-gradient(
+    90deg,
+    #EAF2ED 0%,
+    #F7FBF9 48%,
+    #EAF2ED 100%
+  );
+  background-size: 200% 100%;
+  animation: mt-shimmer 1.65s ease-in-out infinite;
+}
+
+.mt-skeleton-dark {
+  background-color: rgba(255, 255, 255, 0.08);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.18) 48%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  background-size: 200% 100%;
+  animation: mt-shimmer 1.65s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-skeleton,
+  .mt-skeleton-dark {
+    animation: none !important;
+  }
+}

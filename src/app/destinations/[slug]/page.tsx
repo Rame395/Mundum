@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { TripDetailView } from "@/components/destinations/TripDetailView";
+import { TripDetailSkeleton } from "@/components/site/PageSkeletons";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { REGIONS } from "@/data/trips";
 import prisma from "@/lib/prisma";
@@ -137,13 +138,7 @@ export default function DestinationDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-[#F9FAF9] flex items-center justify-center font-mono text-sm text-[#138443]">
-          Loading Expedition Dossier…
-        </div>
-      }
-    >
+    <Suspense fallback={<TripDetailSkeleton />}>
       <DestinationDetailContent params={params} />
     </Suspense>
   );

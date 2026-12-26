@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { DestinationsCatalogClient } from "@/components/destinations/DestinationsCatalogClient";
+import { DestinationListingSkeleton } from "@/components/site/PageSkeletons";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   getDestinationTaxonomy,
@@ -86,13 +87,7 @@ export default async function DestinationsPage() {
           { name: "Destinations", path: "/destinations" },
         ])}
       />
-      <Suspense
-        fallback={
-          <div className="min-h-screen bg-[#F9FAF9] flex items-center justify-center font-mono text-sm text-[#138443]">
-            Loading Himalayan Destinations…
-          </div>
-        }
-      >
+      <Suspense fallback={<DestinationListingSkeleton />}>
         <DestinationsCatalogClient trips={trips} taxonomy={taxonomy} />
       </Suspense>
     </>

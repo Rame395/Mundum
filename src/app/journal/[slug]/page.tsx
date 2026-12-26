@@ -10,6 +10,7 @@ import {
   Tag,
 } from "lucide-react";
 import { FieldIcon } from "@/components/site/FieldIcon";
+import { EditorialArticleSkeleton } from "@/components/site/PageSkeletons";
 import { SafeImage } from "@/components/site/SafeImage";
 import { sanitizeRichHtml } from "@/lib/html-sanitize";
 import { normalizeImageSrc } from "@/lib/image-src";
@@ -425,13 +426,7 @@ export default function JournalArticlePage({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-[60vh] bg-white pt-28 flex items-center justify-center text-sm font-medium text-[#138443]">
-          Loading article...
-        </div>
-      }
-    >
+    <Suspense fallback={<EditorialArticleSkeleton />}>
       <JournalArticleContent params={params} />
     </Suspense>
   );

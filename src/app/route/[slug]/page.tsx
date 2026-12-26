@@ -9,6 +9,7 @@ import {
   getTrekRouteBySlug,
 } from "@/lib/data";
 import { buildBreadcrumbJsonLd, buildTrekRouteMetadata } from "@/lib/seo";
+import { TripDetailSkeleton } from "@/components/site/PageSkeletons";
 import RouteDetailsClient from "./RouteDetailsClient";
 
 const LEGACY_ROUTE_TO_TRIP_SLUG: Record<string, string> = {
@@ -107,15 +108,7 @@ export default function RouteDetailsPage({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen flex items-center justify-center">
-          <p className="font-headline-sm text-primary">
-            Loading Expedition Dossier...
-          </p>
-        </div>
-      }
-    >
+    <Suspense fallback={<TripDetailSkeleton />}>
       <RouteDetailContent params={params} />
     </Suspense>
   );

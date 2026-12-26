@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { TaxonomyLandingView } from "@/components/destinations/TaxonomyLandingView";
+import { DestinationListingSkeleton } from "@/components/site/PageSkeletons";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   getCountryBySlug,
@@ -324,13 +325,7 @@ export default function CountryLandingPage({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-[#F4F9F6] flex items-center justify-center font-heading font-semibold text-sm text-[#138443]">
-          Loading Country Expeditions…
-        </div>
-      }
-    >
+    <Suspense fallback={<DestinationListingSkeleton />}>
       <CountryLandingContent params={params} />
     </Suspense>
   );

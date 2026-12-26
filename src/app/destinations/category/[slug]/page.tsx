@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { TaxonomyLandingView } from "@/components/destinations/TaxonomyLandingView";
+import { DestinationListingSkeleton } from "@/components/site/PageSkeletons";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   getCategoryBySlug,
@@ -261,13 +262,7 @@ export default function CategoryLandingPage({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-[#F9FAF9] flex items-center justify-center font-mono text-sm text-[#138443]">
-          Loading Category Packages…
-        </div>
-      }
-    >
+    <Suspense fallback={<DestinationListingSkeleton />}>
       <CategoryLandingContent params={params} />
     </Suspense>
   );

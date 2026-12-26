@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { TripComparePageClient } from "@/components/destinations/TripComparePageClient";
+import { DirectoryGridSkeleton } from "@/components/site/PageSkeletons";
 import { getComparableTrips } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -19,15 +20,7 @@ async function CompareDataGate() {
 
 export default function ComparePage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-[#F9FAF9] pt-28 pb-20 px-4">
-          <div className="mx-auto max-w-7xl rounded-[18px] border border-[#E2E8E4] bg-white p-12 text-center text-sm font-semibold text-[#138443]">
-            Loading expedition comparison...
-          </div>
-        </div>
-      }
-    >
+    <Suspense fallback={<DirectoryGridSkeleton />}>
       <CompareDataGate />
     </Suspense>
   );
